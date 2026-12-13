@@ -1,5 +1,5 @@
 {
- "note": "Soal orisinal NICHIYOUBI untuk Exam Center: percakapan Level 2 dan Level 6, serta latihan JLPT N5 (Level 3) dalam 5 tipe, semuanya ditulis sendiri tanpa menyalin buku atau soal ujian. Bukan soal resmi JLPT/JFT-Basic/ujian keterampilan.",
+ "note": "Soal orisinal NICHIYOUBI untuk Exam Center: percakapan Level 2 dan Level 6, latihan JLPT N5 (Level 3) dan N4 (Level 4). Susunan soal N4 mengikuti pembagian bagian ujian JLPT N4 (kosakata, tata bahasa, membaca, mendengar), tetapi semua kalimat dan soal ditulis sendiri tanpa menyalin buku atau soal ujian. Bukan soal resmi JLPT/JFT-Basic/ujian keterampilan.",
  "questions": [
   {
    "t": "dialog",
@@ -2660,6 +2660,1046 @@
    ],
    "a": 0,
    "why": "ちち (chichi) = ayah, はは (haha) = ibu, あに (ani) = kakak laki-laki, いもうと (imōto) = adik perempuan."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv4",
+   "q": "Cara baca 「暗い」 dalam kalimat: 夜の道は暗いので、気をつけてください。",
+   "opts": [
+    "くらい",
+    "あかい",
+    "くろい",
+    "ぐらい"
+   ],
+   "a": 0,
+   "why": "暗い = くらい (kurai), artinya gelap."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv4",
+   "q": "Cara baca 「運動」 dalam kalimat: 毎朝、公園で運動しています。",
+   "opts": [
+    "うんどう",
+    "うんとう",
+    "うんどお",
+    "うどう"
+   ],
+   "a": 0,
+   "why": "運動 = うんどう (undō), artinya olahraga."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv4",
+   "q": "Cara baca 「届く」 dalam kalimat: 荷物は明日届くと思います。",
+   "opts": [
+    "とどく",
+    "とまく",
+    "とおく",
+    "ととく"
+   ],
+   "a": 0,
+   "why": "届く = とどく (todoku), artinya sampai/tiba (barang)."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv4",
+   "q": "Cara baca 「意見」 dalam kalimat: 会議でみんなの意見を聞きました。",
+   "opts": [
+    "いけん",
+    "いみ",
+    "いげん",
+    "いっけん"
+   ],
+   "a": 0,
+   "why": "意見 = いけん (iken), artinya pendapat."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv4",
+   "q": "Cara baca 「急行」 dalam kalimat: 急行に乗ると、駅まで20分です。",
+   "opts": [
+    "きゅうこう",
+    "きゅうごう",
+    "きゅこう",
+    "きょうこう"
+   ],
+   "a": 0,
+   "why": "急行 = きゅうこう (kyūkō), artinya kereta ekspres."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv4",
+   "q": "Cara baca 「熱心」 dalam kalimat: 山田さんはとても熱心に働きます。",
+   "opts": [
+    "ねっしん",
+    "ねつしん",
+    "ねしん",
+    "あつしん"
+   ],
+   "a": 0,
+   "why": "熱心 = ねっしん (nesshin), artinya tekun/bersemangat."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv4",
+   "q": "Cara baca 「計画」 dalam kalimat: 夏休みの計画を立てましょう。",
+   "opts": [
+    "けいかく",
+    "けいが",
+    "けいかい",
+    "けかく"
+   ],
+   "a": 0,
+   "why": "計画 = けいかく (keikaku), artinya rencana."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv4",
+   "q": "Cara baca 「家具」 dalam kalimat: 新しい部屋に家具を運びました。",
+   "opts": [
+    "かぐ",
+    "かく",
+    "いえぐ",
+    "かあぐ"
+   ],
+   "a": 0,
+   "why": "家具 = かぐ (kagu), artinya perabot rumah."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv4",
+   "q": "Cara baca 「正しい」 dalam kalimat: 正しい答えを一つ選んでください。",
+   "opts": [
+    "ただしい",
+    "たのしい",
+    "まさしい",
+    "ただい"
+   ],
+   "a": 0,
+   "why": "正しい = ただしい (tadashii), artinya benar/tepat."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv4",
+   "q": "Cara baca 「光って」 dalam kalimat: 夜になると、町の明かりが光って見えます。",
+   "opts": [
+    "ひかって",
+    "こうって",
+    "ひがって",
+    "ひかつて"
+   ],
+   "a": 0,
+   "why": "光って = ひかって (hikatte), dari 光る (hikaru) = bersinar."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Tulisan kanji yang tepat untuk kata bergaris: 荷物を「はこんで」ください。",
+   "opts": [
+    "運んで",
+    "動んで",
+    "送んで",
+    "連んで"
+   ],
+   "a": 0,
+   "why": "はこんで (hakonde) = 運んで, dari 運ぶ = mengangkut/membawa."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Tulisan kanji yang tepat untuk kata bergaris: 駅までの「ちず」をかきました。",
+   "opts": [
+    "地図",
+    "池図",
+    "地区",
+    "他図"
+   ],
+   "a": 0,
+   "why": "ちず (chizu) = 地図, artinya peta."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Tulisan kanji yang tepat untuk kata bergaris: 日曜日にサッカーの「しあい」があります。",
+   "opts": [
+    "試合",
+    "試会",
+    "誌合",
+    "式合"
+   ],
+   "a": 0,
+   "why": "しあい (shiai) = 試合, artinya pertandingan."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Tulisan kanji yang tepat untuk kata bergaris: この服の「ねだん」はいくらですか。",
+   "opts": [
+    "値段",
+    "直段",
+    "値談",
+    "植段"
+   ],
+   "a": 0,
+   "why": "ねだん (nedan) = 値段, artinya harga."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Tulisan kanji yang tepat untuk kata bergaris: 部長に会議の時間を「つたえて」ください。",
+   "opts": [
+    "伝えて",
+    "転えて",
+    "云えて",
+    "使えて"
+   ],
+   "a": 0,
+   "why": "つたえて (tsutaete) = 伝えて, dari 伝える = menyampaikan."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Tulisan kanji yang tepat untuk kata bergaris: 今週は仕事が「いそがしい」です。",
+   "opts": [
+    "忙しい",
+    "急しい",
+    "忘しい",
+    "怖しい"
+   ],
+   "a": 0,
+   "why": "いそがしい (isogashii) = 忙しい, artinya sibuk."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "道が＿＿いるので、車がなかなか進みません。",
+   "opts": [
+    "こんで",
+    "すいて",
+    "ならんで",
+    "のって"
+   ],
+   "a": 0,
+   "why": "道が こんで いる (michi ga konde iru) = jalannya padat/macet."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "会議の時間が変わったので、みんなに＿＿しました。",
+   "opts": [
+    "れんらく",
+    "けんぶつ",
+    "しゅっせき",
+    "よやく"
+   ],
+   "a": 0,
+   "why": "れんらく (renraku, 連絡) = menghubungi/memberi kabar."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "雨で、あしたの試合は＿＿になりました。",
+   "opts": [
+    "ちゅうし",
+    "しゅっぱつ",
+    "ていねい",
+    "ふくしゅう"
+   ],
+   "a": 0,
+   "why": "ちゅうし (chūshi, 中止) = dibatalkan."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "暗くなったので、電気を＿＿ください。",
+   "opts": [
+    "つけて",
+    "けして",
+    "しめて",
+    "あけて"
+   ],
+   "a": 0,
+   "why": "電気を つけて (denki o tsukete) = nyalakan lampu. けして = matikan."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "子どもが寝ていますから、＿＿してください。",
+   "opts": [
+    "しずかに",
+    "にぎやかに",
+    "げんきに",
+    "じょうずに"
+   ],
+   "a": 0,
+   "why": "しずかに (shizuka ni) = dengan tenang/tidak berisik."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "さいふを＿＿しまったので、交番へ行きました。",
+   "opts": [
+    "おとして",
+    "ひろって",
+    "かして",
+    "かえして"
+   ],
+   "a": 0,
+   "why": "おとして しまった (otoshite shimatta) = (tidak sengaja) menjatuhkan/kehilangan. 交番 (こうばん, kōban) = pos polisi."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "毎日練習したので、日本語が＿＿上手になりました。",
+   "opts": [
+    "だいぶ",
+    "ちっとも",
+    "ぜひ",
+    "けっして"
+   ],
+   "a": 0,
+   "why": "だいぶ (daibu) = cukup banyak/jauh (lebih). ちっとも dan けっして dipakai dengan bentuk negatif."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "飛行機が着く時間に、空港へ友だちを＿＿に行きました。",
+   "opts": [
+    "むかえ",
+    "たずね",
+    "さがし",
+    "よび"
+   ],
+   "a": 0,
+   "why": "むかえに 行く (mukae ni iku) = pergi menjemput."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「この部屋は禁煙です。」",
+   "opts": [
+    "ここでたばこをすってはいけません。",
+    "ここでたばこをすってもいいです。",
+    "ここでたばこを売っています。",
+    "ここはたばこを置く部屋です。"
+   ],
+   "a": 0,
+   "why": "禁煙 (きんえん, kin'en) = dilarang merokok."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「田中さんはるすです。」",
+   "opts": [
+    "田中さんは家にいません。",
+    "田中さんはねています。",
+    "田中さんはいそがしいです。",
+    "田中さんはびょうきです。"
+   ],
+   "a": 0,
+   "why": "るす (rusu) = tidak ada di rumah."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「この料理は作り方がかんたんです。」",
+   "opts": [
+    "この料理は作りやすいです。",
+    "この料理は作りにくいです。",
+    "この料理は高いです。",
+    "この料理はゆうめいです。"
+   ],
+   "a": 0,
+   "why": "～やすい (yasui) = mudah untuk ～. かんたん (kantan) = mudah/sederhana."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「わたしは毎日日記をつけています。」",
+   "opts": [
+    "わたしは毎日その日のことを書いています。",
+    "わたしは毎日本を読んでいます。",
+    "わたしは毎日写真をとっています。",
+    "わたしは毎日手紙を出しています。"
+   ],
+   "a": 0,
+   "why": "日記をつける (nikki o tsukeru) = menulis buku harian."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「あの店はいつもすいています。」",
+   "opts": [
+    "あの店はいつも人が少ないです。",
+    "あの店はいつも人が多いです。",
+    "あの店はいつもしまっています。",
+    "あの店はいつも安いです。"
+   ],
+   "a": 0,
+   "why": "すいて いる (suite iru) = sepi/lengang."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Pilih kalimat yang memakai 「ほめる」 dengan benar.",
+   "opts": [
+    "先生にさくぶんをほめられて、うれしかったです。",
+    "雨がほめて、出かけられません。",
+    "へやをほめてから出かけます。",
+    "かぎをほめて、ドアをあけます。"
+   ],
+   "a": 0,
+   "why": "ほめる (homeru) = memuji. ほめられる = dipuji."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Pilih kalimat yang memakai 「ていねい」 dengan benar.",
+   "opts": [
+    "林さんはいつもていねいな字で書きます。",
+    "今日はていねいな天気です。",
+    "このかばんはていねいで重いです。",
+    "ていねいに雨がふっています。"
+   ],
+   "a": 0,
+   "why": "ていねい (teinei) = rapi/sopan/cermat."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Pilih kalimat yang memakai 「しっかり」 dengan benar.",
+   "opts": [
+    "出かける前に、まどのかぎをしっかりしめてください。",
+    "しっかり天気がよくなりました。",
+    "わたしの部屋はしっかり広いです。",
+    "きのうはしっかり雨でした。"
+   ],
+   "a": 0,
+   "why": "しっかり (shikkari) = dengan kuat/benar-benar (rapat)."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Pilih kalimat yang memakai 「ちょうど」 dengan benar.",
+   "opts": [
+    "いま、ちょうど12時です。",
+    "ちょうど料理を食べてください。",
+    "ちょうどの人が来ました。",
+    "このくつはちょうど高いです。"
+   ],
+   "a": 0,
+   "why": "ちょうど (chōdo) = tepat/pas."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Pilih kalimat yang memakai 「ひろう」 dengan benar.",
+   "opts": [
+    "道でさいふをひろったので、交番にとどけました。",
+    "毎朝6時にひろいます。",
+    "かぜがひろって寒いです。",
+    "あたらしい服をひろって会社へ行きます。"
+   ],
+   "a": 0,
+   "why": "ひろう (hirou) = memungut/menemukan di jalan."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "雨が降っ＿＿、試合はあります。",
+   "opts": [
+    "ても",
+    "たら",
+    "て",
+    "たり"
+   ],
+   "a": 0,
+   "why": "～ても (temo) = meskipun ～. 雨が降っても = meskipun hujan."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "この本は子ども＿＿読めるやさしい日本語で書いてあります。",
+   "opts": [
+    "でも",
+    "しか",
+    "だけ",
+    "ほど"
+   ],
+   "a": 0,
+   "why": "子どもでも (kodomo demo) = anak-anak pun (bisa)."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "母に毎日野菜を食べる＿＿言われています。",
+   "opts": [
+    "ように",
+    "ために",
+    "ことに",
+    "のに"
+   ],
+   "a": 0,
+   "why": "～ように言われる (yō ni iwareru) = disuruh/dinasihati supaya ～."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "明日は朝6時に出かけるので、早く起き＿＿。",
+   "opts": [
+    "なければなりません",
+    "てもいいです",
+    "たことがあります",
+    "ないでください"
+   ],
+   "a": 0,
+   "why": "～なければなりません (nakereba narimasen) = harus ～."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "「このパソコン、使っ＿＿いいですか。」「ええ、どうぞ。」",
+   "opts": [
+    "ても",
+    "たら",
+    "て",
+    "ては"
+   ],
+   "a": 0,
+   "why": "～てもいいですか (temo ii desu ka) = bolehkah ～?"
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "部屋が暗いですね。電気を＿＿か。",
+   "opts": [
+    "つけましょう",
+    "つきましょう",
+    "つけています",
+    "ついています"
+   ],
+   "a": 0,
+   "why": "つけましょうか (tsukemashō ka) = bagaimana kalau saya nyalakan? つける = menyalakan (transitif)."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "弟にわたしのケーキを＿＿しまいました。",
+   "opts": [
+    "食べられて",
+    "食べさせて",
+    "食べて",
+    "食べたくて"
+   ],
+   "a": 0,
+   "why": "Kalimat pasif kerugian: 弟に食べられて しまいました (taberarete shimaimashita) = kuenya (sayangnya) dimakan adik."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "社長が＿＿ら、すぐ会議を始めます。",
+   "opts": [
+    "いらっしゃった",
+    "まいった",
+    "おった",
+    "いたした"
+   ],
+   "a": 0,
+   "why": "いらっしゃる (irassharu) = bahasa hormat untuk datang. まいる/おる/いたす adalah bahasa merendah untuk diri sendiri."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "わたしは子どものころ、母にピアノを＿＿。",
+   "opts": [
+    "習わされました",
+    "習わせました",
+    "習われました",
+    "習いさせました"
+   ],
+   "a": 0,
+   "why": "Kausatif-pasif: 習わされました (narawasaremashita) = (terpaksa) disuruh belajar."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "この道をまっすぐ行く＿＿、駅があります。",
+   "opts": [
+    "と",
+    "ても",
+    "ので",
+    "のに"
+   ],
+   "a": 0,
+   "why": "～と (to) = kalau ～ (pasti) ～. まっすぐ行くと = kalau jalan lurus, (akan ada) ～."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "熱がある＿＿、今日は休んだほうがいいですよ。",
+   "opts": [
+    "なら",
+    "のに",
+    "ても",
+    "ながら"
+   ],
+   "a": 0,
+   "why": "～なら (nara) = kalau (memang) ～. ～たほうがいい = sebaiknya ～."
+  },
+  {
+   "t": "fill",
+   "lv": "lv4",
+   "q": "「先生はもうお帰りになりましたか。」「はい、30分前に＿＿。」",
+   "opts": [
+    "お帰りになりました",
+    "お帰りしました",
+    "帰らせました",
+    "お帰りください"
+   ],
+   "a": 0,
+   "why": "Untuk tindakan guru dipakai bahasa hormat: お帰りになりました (okaeri ni narimashita). お帰りします adalah bentuk merendah."
+  },
+  {
+   "t": "order",
+   "lv": "lv4",
+   "q": "Susun: \"Menurut berita, besok akan turun salju.\"",
+   "tiles": [
+    "ニュースに",
+    "よると",
+    "明日は",
+    "雪が",
+    "降る",
+    "そうです。"
+   ],
+   "why": "ニュースによると明日は雪が降るそうです。 (Nyūsu ni yoru to ashita wa yuki ga furu sō desu.) ～によると ～そうです = menurut ～, katanya ～."
+  },
+  {
+   "t": "order",
+   "lv": "lv4",
+   "q": "Susun: \"Saya lupa menutup jendela sebelum keluar.\"",
+   "tiles": [
+    "出かける",
+    "前に",
+    "窓を",
+    "閉めるのを",
+    "忘れました。"
+   ],
+   "why": "出かける前に窓を閉めるのを忘れました。 (Dekakeru mae ni mado o shimeru no o wasuremashita.)"
+  },
+  {
+   "t": "order",
+   "lv": "lv4",
+   "q": "Susun: \"Pekerjaan ini sebaiknya dikerjakan berdua.\"",
+   "tiles": [
+    "この仕事は",
+    "二人で",
+    "やった",
+    "ほうが",
+    "いいです。"
+   ],
+   "why": "この仕事は二人でやったほうがいいです。 (Kono shigoto wa futari de yatta hō ga ii desu.)"
+  },
+  {
+   "t": "order",
+   "lv": "lv4",
+   "q": "Susun: \"Saya belajar supaya bisa lulus ujian.\"",
+   "tiles": [
+    "試験に",
+    "合格できる",
+    "ように",
+    "勉強しています。"
+   ],
+   "why": "試験に合格できるように勉強しています。 (Shiken ni gōkaku dekiru yō ni benkyō shite imasu.)"
+  },
+  {
+   "t": "order",
+   "lv": "lv4",
+   "q": "Susun: \"Kalau ada yang tidak dimengerti, silakan bertanya kapan saja.\"",
+   "tiles": [
+    "わからない",
+    "ことが",
+    "あったら",
+    "いつでも",
+    "聞いてください。"
+   ],
+   "why": "わからないことがあったら、いつでも聞いてください。 (Wakaranai koto ga attara, itsu demo kiite kudasai.)"
+  },
+  {
+   "t": "order",
+   "lv": "lv4",
+   "q": "Susun: \"Ini kamera yang dibelikan ayah untuk saya.\"",
+   "tiles": [
+    "これは",
+    "父が",
+    "買って",
+    "くれた",
+    "カメラです。"
+   ],
+   "why": "これは父が買ってくれたカメラです。 (Kore wa chichi ga katte kureta kamera desu.)"
+  },
+  {
+   "t": "order",
+   "lv": "lv4",
+   "q": "Susun: \"Saya sedang mencari kunci yang hilang.\"",
+   "tiles": [
+    "なくした",
+    "かぎを",
+    "さがして",
+    "います。"
+   ],
+   "why": "なくしたかぎをさがしています。 (Nakushita kagi o sagashite imasu.)"
+  },
+  {
+   "t": "order",
+   "lv": "lv4",
+   "q": "Susun: \"Apakah kamu pernah naik shinkansen?\"",
+   "tiles": [
+    "新幹線に",
+    "乗った",
+    "ことが",
+    "ありますか。"
+   ],
+   "why": "新幹線に乗ったことがありますか。 (Shinkansen ni notta koto ga arimasu ka.) ～たことがある = pernah ～."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Baca pengumuman di pabrik: 「今週の金曜日は機械の点検をするので、午後の作業はありません。午前中の作業が終わったら、片付けをしてから帰ってください。」 Apa yang dilakukan pekerja hari Jumat ini?",
+   "opts": [
+    "Bekerja pagi, beres-beres, lalu pulang",
+    "Bekerja sampai sore seperti biasa",
+    "Libur seharian",
+    "Ikut memeriksa mesin sore hari"
+   ],
+   "a": 0,
+   "why": "点検 (てんけん, tenken) = pemeriksaan; 午後の作業はありません = tidak ada kerja siang; 片付けをしてから帰って = beres-beres dulu, baru pulang."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Baca email: 「マリアさん、明日の歓迎会の場所が、駅前のレストランから会社の近くの居酒屋に変わりました。時間は同じ7時です。参加できるかどうか、今日中に返事をください。鈴木」 Apa yang harus dilakukan Maria?",
+   "opts": [
+    "Membalas hari ini apakah ia bisa ikut",
+    "Memesan tempat di restoran depan stasiun",
+    "Datang pukul 6",
+    "Membatalkan acara penyambutan"
+   ],
+   "a": 0,
+   "why": "歓迎会 (かんげいかい) = acara penyambutan; 今日中に返事をください = tolong balas hari ini juga."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Baca aturan sampah: 「燃えるごみは月曜日と木曜日、びんとかんは水曜日の朝8時までに出してください。前の日の夜に出さないでください。」 Kapan botol dan kaleng dibuang?",
+   "opts": [
+    "Rabu pagi sebelum pukul 8",
+    "Selasa malam",
+    "Senin dan Kamis pagi",
+    "Rabu malam"
+   ],
+   "a": 0,
+   "why": "びんとかん = botol dan kaleng → 水曜日の朝8時まで (Rabu pagi, paling lambat pukul 8). 前の日の夜に出さないで = jangan dibuang malam sebelumnya."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Baca karangan: 「私は日本に来て三年になります。最初は日本語がわからなくて、買い物も大変でした。でも、会社の先輩が休みの日に町を案内してくれたので、少しずつ生活に慣れました。今は、新しく来た後輩に私が町を案内しています。」 Apa yang dilakukan penulis sekarang?",
+   "opts": [
+    "Mengantar junior yang baru datang berkeliling kota",
+    "Belajar bahasa Jepang dari senior",
+    "Masih kesulitan berbelanja",
+    "Bersiap pulang ke negaranya"
+   ],
+   "a": 0,
+   "why": "今は、新しく来た後輩に私が町を案内しています = sekarang saya yang mengantar junior baru (後輩, kōhai) berkeliling kota."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Baca memo: 「田中さんへ　コピー機の紙がなくなりそうです。倉庫から紙を3箱持ってきて、コピー機の横に置いてください。倉庫のかぎは私の机の引き出しに入っています。山本」 Di mana kunci gudang?",
+   "opts": [
+    "Di laci meja Yamamoto",
+    "Di samping mesin fotokopi",
+    "Di dalam gudang",
+    "Dibawa oleh Yamamoto"
+   ],
+   "a": 0,
+   "why": "倉庫のかぎ (sōko no kagi) = kunci gudang; 私の机の引き出し (hikidashi) = laci meja saya (Yamamoto)."
+  },
+  {
+   "t": "mc",
+   "lv": "lv4",
+   "q": "Baca jadwal: 「工場行きバス　7:10　7:40　8:10（工場まで25分）」 Andi harus sampai di pabrik sebelum pukul 8.00. Bus paling akhir yang bisa ia naiki pukul berapa?",
+   "opts": [
+    "7.10",
+    "7.40",
+    "8.10",
+    "7.35"
+   ],
+   "a": 0,
+   "why": "7:10 + 25 menit = 7:35 (tepat waktu). 7:40 + 25 menit = 8:05 (terlambat)."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv4",
+   "lines": [
+    [
+     "女",
+     "山田さん、明日の会議の資料、もうコピーしましたか。"
+    ],
+    [
+     "男",
+     "まだです。今から20部コピーします。"
+    ],
+    [
+     "女",
+     "あ、出席する人が3人増えたので、23部お願いします。"
+    ],
+    [
+     "男",
+     "わかりました。"
+    ]
+   ],
+   "q": "Berapa rangkap dokumen yang akan difotokopi laki-laki itu?",
+   "opts": [
+    "23 rangkap",
+    "20 rangkap",
+    "3 rangkap",
+    "26 rangkap"
+   ],
+   "a": 0,
+   "why": "20部 rencana awal, lalu 3人増えた → 23部 (nijūsan-bu)."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv4",
+   "lines": [
+    [
+     "客",
+     "このシャツ、Mサイズはありますか。"
+    ],
+    [
+     "店員",
+     "すみません、Mは今ないんです。Lなら青と白がありますが。"
+    ],
+    [
+     "客",
+     "じゃあ、Lの白をください。"
+    ]
+   ],
+   "q": "Kemeja apa yang dibeli?",
+   "opts": [
+    "Ukuran L warna putih",
+    "Ukuran M warna putih",
+    "Ukuran L warna biru",
+    "Ukuran M warna biru"
+   ],
+   "a": 0,
+   "why": "Mは今ないんです = ukuran M sedang kosong; Lの白をください = minta yang L putih."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv4",
+   "lines": [
+    [
+     "班長",
+     "グエンさん、この箱を倉庫に運んでから、昼ご飯にしてください。あ、その前に手袋を新しいのに替えてね。"
+    ],
+    [
+     "グエン",
+     "はい、わかりました。"
+    ]
+   ],
+   "q": "Apa yang dilakukan Nguyen pertama kali?",
+   "opts": [
+    "Mengganti sarung tangan dengan yang baru",
+    "Mengangkut kotak ke gudang",
+    "Makan siang",
+    "Membersihkan gudang"
+   ],
+   "a": 0,
+   "why": "その前に (sono mae ni) = sebelum itu → ganti sarung tangan (手袋, tebukuro) dulu, lalu angkut kotak, lalu makan siang."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv4",
+   "lines": [
+    [
+     "女",
+     "もしもし、田中です。電車が止まっていて、30分ぐらい遅れそうです。"
+    ],
+    [
+     "男",
+     "わかりました。会議は10時からですから、間に合いますね。"
+    ],
+    [
+     "女",
+     "はい、たぶん9時50分ごろ着きます。"
+    ]
+   ],
+   "q": "Kira-kira pukul berapa perempuan itu tiba?",
+   "opts": [
+    "Pukul 9.50",
+    "Pukul 10.00",
+    "Pukul 9.30",
+    "Pukul 10.30"
+   ],
+   "a": 0,
+   "why": "9時50分ごろ着きます (kuji gojuppun goro tsukimasu) = tiba sekitar pukul 9.50."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv4",
+   "lines": [
+    [
+     "男",
+     "すみません、市役所へ行きたいんですが、何番のバスですか。"
+    ],
+    [
+     "女",
+     "3番のバスです。でも、今の時間は道が込んでいるので、地下鉄のほうが早いですよ。"
+    ],
+    [
+     "男",
+     "そうですか。じゃあ、地下鉄で行きます。"
+    ]
+   ],
+   "q": "Laki-laki itu pergi ke balai kota naik apa?",
+   "opts": [
+    "Kereta bawah tanah",
+    "Bus nomor 3",
+    "Jalan kaki",
+    "Taksi"
+   ],
+   "a": 0,
+   "why": "地下鉄のほうが早い = kereta bawah tanah (chikatetsu) lebih cepat; じゃあ、地下鉄で行きます."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv4",
+   "lines": [
+    [
+     "医者",
+     "薬は一日三回、食事の後に飲んでください。今日はおふろに入らないでくださいね。"
+    ],
+    [
+     "患者",
+     "シャワーもだめですか。"
+    ],
+    [
+     "医者",
+     "シャワーなら大丈夫です。"
+    ]
+   ],
+   "q": "Apa yang boleh dilakukan pasien hari ini?",
+   "opts": [
+    "Mandi dengan shower",
+    "Berendam di ofuro",
+    "Minum obat sebelum makan",
+    "Minum obat dua kali sehari"
+   ],
+   "a": 0,
+   "why": "おふろに入らないで = jangan berendam; シャワーなら大丈夫 = kalau shower tidak apa-apa. Obat 3 kali sehari setelah makan."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv4",
+   "lines": [
+    [
+     "先輩",
+     "ごみは分けて出してね。ペットボトルはキャップを取って、中を洗ってから、この青い袋に入れて。"
+    ],
+    [
+     "後輩",
+     "キャップはどうしますか。"
+    ],
+    [
+     "先輩",
+     "キャップは燃えないごみだから、黄色い袋ね。"
+    ]
+   ],
+   "q": "Botol PET dimasukkan ke mana?",
+   "opts": [
+    "Kantong biru, setelah tutupnya dilepas dan dicuci",
+    "Kantong kuning bersama tutupnya",
+    "Kantong biru bersama tutupnya, tanpa dicuci",
+    "Kantong kuning, setelah dicuci"
+   ],
+   "a": 0,
+   "why": "ペットボトル → キャップを取って、洗ってから青い袋. キャップ → 黄色い袋 (kantong kuning)."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv4",
+   "lines": [
+    [
+     "部長",
+     "皆さん、来週の月曜日は工場見学があるので、いつもより30分早く、8時に集まってください。場所は正門の前です。"
+    ]
+   ],
+   "q": "Senin depan berkumpul pukul berapa dan di mana?",
+   "opts": [
+    "Pukul 8 di depan gerbang utama",
+    "Pukul 8.30 di depan gerbang utama",
+    "Pukul 8 di kantin",
+    "Pukul 7.30 di dalam pabrik"
+   ],
+   "a": 0,
+   "why": "8時に集まって = berkumpul pukul 8; 正門の前 (seimon no mae) = di depan gerbang utama."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv4",
+   "lines": [
+    [
+     "店長",
+     "上野さん、今日は最初に店の前を掃除して、それからテーブルをふいてください。レジは私がやります。"
+    ],
+    [
+     "上野",
+     "はい。お皿洗いはどうしますか。"
+    ],
+    [
+     "店長",
+     "それは夜のアルバイトの人がやるから、いいですよ。"
+    ]
+   ],
+   "q": "Apa yang dilakukan Ueno pertama kali?",
+   "opts": [
+    "Membersihkan bagian depan toko",
+    "Mengelap meja",
+    "Menjaga kasir",
+    "Mencuci piring"
+   ],
+   "a": 0,
+   "why": "最初に店の前を掃除して = pertama bersihkan depan toko; それから = setelah itu mengelap meja."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv4",
+   "lines": [
+    [
+     "女",
+     "土曜日、映画に行かない？"
+    ],
+    [
+     "男",
+     "土曜日はアルバイトがあるんだ。日曜日の午後ならいいよ。"
+    ],
+    [
+     "女",
+     "じゃあ、日曜日の2時に駅で会おう。"
+    ]
+   ],
+   "q": "Kapan dan di mana mereka bertemu?",
+   "opts": [
+    "Minggu pukul 2 di stasiun",
+    "Sabtu pukul 2 di stasiun",
+    "Minggu pukul 2 di bioskop",
+    "Minggu pagi di stasiun"
+   ],
+   "a": 0,
+   "why": "日曜日の2時に駅で会おう = bertemu hari Minggu pukul 2 di stasiun."
   }
  ]
 }
