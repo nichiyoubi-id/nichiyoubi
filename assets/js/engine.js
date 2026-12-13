@@ -12,7 +12,7 @@ window.Engine = (function () {
     if (!x.rr || !window.JR) return { rr: false };
     const q = String(x.q || '');
     const oneKana = (x.opts || []).length && (x.opts || []).every(o => /^[\u3041-\u30ff]$/.test(o));
-    const noR = x.noR != null ? x.noR : (t === 'kanji' || /dibaca|cara (mem)?baca|membaca|bacaan|bunyi apa|romaji/i.test(q) || (/[＿_]/.test(q) && oneKana));
+    const noR = x.noR != null ? x.noR : (t === 'kanji' || /dibaca|cara (mem)?baca|membaca|bacaan|bunyi apa|romaji/i.test(q));
     const noRo = x.noRo != null ? x.noRo : ((/untuk\s*(bunyi|[“"'‘「])|yang benar untuk|ditulis|tulisan|huruf .* untuk|lengkapi/i.test(q) || /[“"‘][a-z]+[”"’]/i.test(q)) && (x.opts || []).every(KANA_ONLY));
     return { rr: true, noR, noRo };
   }

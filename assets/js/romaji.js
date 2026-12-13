@@ -120,6 +120,13 @@ window.JR = (function () {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const RUN = /[0-9]*[\u3041-\u30ff\u3005\u4e00-\u9fff「『（＿][\u3041-\u30ff\u3005\u4e00-\u9fff々〜～ー・。、？！「」『』（）＿0-9]*(?: +[0-9]*[\u3041-\u30ff\u3005\u4e00-\u9fff「『＿][\u3041-\u30ff\u3005\u4e00-\u9fff々〜～ー・。、？！「」『』（）＿0-9]*)*/g;
   /* teks → HTML: setiap kalimat Jepang diberi romaji di belakangnya (dilewati jika romaji sudah tertulis) */
+  /* romaji sudah tertulis tepat setelah teks Jepang? cocokkan per kata, bukan awalan kata lain ("を objek" bukan "o") */
+  function startsWithReading(after, r) {
+    const nr = norm(r); if (!nr) return false;
+    let acc = '', i = 0;
+    for (; i < after.length && acc.length < nr.length; i++) acc += norm(after[i]);
+    return acc === nr && !/[A-Za-zāīūēō]/.test(after[i] || '');
+  }
   function annotate(text, o = {}) {
     const s = String(text ?? ''), ctx = o.particle != null ? o.particle : PCTX.test(s);
     let out = '', last = 0;
@@ -133,7 +140,7 @@ window.JR = (function () {
       const core = run.replace(/^[「『（]+|[」』）。、？！]+$/g, '');
       const r = label ? '' : romajiOf(core, ctx || /[A-Za-z]\s*$/.test(s.slice(0, at)));
       const after = s.slice(last, last + 40).replace(/^[\s(（"“]+/, '');
-      const already = r && norm(after).startsWith(norm(r)) && norm(r).length > 0;
+      const already = r && startsWithReading(after, r);
       out += esc(run) + (r && !already ? `<span class="rmj rr"> (${esc(r)})</span>` : '');
     });
     return out + esc(s.slice(last));
