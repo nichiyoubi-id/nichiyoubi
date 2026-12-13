@@ -482,7 +482,7 @@ let bankF = { lv: 'all', t: 'all', trk: 'all' };
 V.ujian = () => {
   const hist = S().exams, pool = bankPool();
   if (bankF.lv !== 'all' && bankF.lv !== 'lv6') bankF.trk = 'all';
-  const n = pool.filter(bankMatch).length;
+  const n = pool.filter(q => bankMatch(q)).length;
   /* jumlah per pilihan dihitung dari filter lain, supaya angka yang tertulis = soal yang benar-benar ada */
   const cntWith = (k, v) => pool.filter(q => bankMatch(q, Object.assign({}, bankF, { [k]: v }))).length;
   const opt = (k, v, label) => { const c = cntWith(k, v); return `<option value="${v}" ${bankF[k] === v ? 'selected' : ''} ${c || v === 'all' ? '' : 'disabled'}>${esc(label)} (${c})</option>`; };
