@@ -851,6 +851,6 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPromp
   } catch (err) {
     $('#view').innerHTML = `<div class="card"><h2>Materi gagal dimuat</h2><p class="mute">${esc(err.message)}</p><p class="small">Jika kamu membuka <code>index.html</code> langsung dari komputer, browser memblokir pembacaan file JSON. Jalankan <code>python -m http.server</code> di folder proyek lalu buka <code>http://localhost:8000</code>. Di GitHub Pages / Cloudflare Pages ini berjalan otomatis.</p></div>`;
   }
-  try { if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (_) { }
+  try { if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) { const had = !!navigator.serviceWorker.controller; let once = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !once) { once = true; location.reload(); } }); navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}); } } catch (_) { }
 })();
 }
