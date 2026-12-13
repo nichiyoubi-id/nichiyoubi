@@ -79,19 +79,19 @@ const isRR = id => D.modLevel[id] === 'lv2' && !!window.JR;
 const TJ = (id, s) => isRR(id) ? JR.annotate(s) : esc(s);
 /* Penulisan materi per baris (Tujuan, Pola (1)(2)…, Catatan, Latihan mandiri). Baru untuk Bab 1–5; tambah id modul di sini untuk bab lain. */
 const FMT_MODS = new Set(['lv2-bab01']);
-const LBL = 'Tujuan|Pola|Catatan|Contoh|Latihan mandiri|Perhatikan|Tips|Soal \\d+|Pilihan|Jawaban|Cara baca|Arti';
+const LBL = 'Tujuan|Pola \\d+|Pola|Catatan|Contoh|Latihan mandiri|Perhatikan|Tips|Soal \\d+|Pilihan|Jawaban|Cara baca|Arti';
 const SUB = /^(Pilihan|Jawaban|Cara baca|Arti)$/;
 function fmtSec(h) {
   return h.split(new RegExp(`\\s*(?=(?:${LBL}):|\\(\\d+\\))`)).filter(x => x.trim()).map(x => {
     let m = x.match(/^\((\d+)\)\s*([\s\S]*)$/);
     if (m) { const k = m[2].search(/\s=\s/); return `<p class="fi">(${m[1]}) ${k < 0 ? m[2] : m[2].slice(0, k) + ' =<br>' + m[2].slice(k).replace(/^\s=\s+/, '')}</p>`; }
     m = x.match(new RegExp(`^(${LBL}):\\s*([\\s\\S]*)$`));
-    if (m) return m[1] === 'Pola' && !m[2].trim() ? `<p class="fl"><b>Pola:</b></p>` : `<p${SUB.test(m[1]) ? ' class="fs"' : /^Soal/.test(m[1]) ? ' class="fq"' : ''}><b>${m[1]}:</b> ${m[2]}</p>`;
+    if (m) return m[1] === 'Pola' && !m[2].trim() ? `<p class="fl"><b>Pola:</b></p>` : `<p${SUB.test(m[1]) ? ' class="fs"' : /^(Soal|Pola \d)/.test(m[1]) ? ' class="fq"' : ''}><b>${m[1]}:</b> ${m[2]}</p>`;
     return `<p>${x}</p>`;
   }).join('');
 }
-/* kartu contoh soal (berisi "Soal 1:") sudah menulis romaji sendiri, jadi tidak diberi romaji otomatis */
-const secBody = (id, p) => FMT_MODS.has(id) ? `<div class="mute jp-mix fmt">${fmtSec(/(^|\s)Soal 1:/.test(p) ? esc(p) : TJ(id, p))}</div>` : `<p class="mute jp-mix">${TJ(id, p)}</p>`;
+/* kartu contoh soal ("Soal 1:") dan contoh kalimat ("Cara baca:") sudah menulis romaji sendiri, jadi tidak diberi romaji otomatis */
+const secBody = (id, p) => FMT_MODS.has(id) ? `<div class="mute jp-mix fmt">${fmtSec(/(^|\s)(Soal 1|Cara baca):/.test(p) ? esc(p) : TJ(id, p))}</div>` : `<p class="mute jp-mix">${TJ(id, p)}</p>`;
 const goalBody = (id, g) => FMT_MODS.has(id) ? esc(g).split(/\s*(?=Bab \d+:)/).filter(Boolean).join('<br>') : esc(g);
 const rrq = (m, list) => isRR(m.id) ? list.map(q => Object.assign({}, q, { rr: true })) : list;
 const modQs = m => m.locked ? [] : rrq(m, [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || []), ...(m.kanaRows ? kanaQuiz(m, m.randomCount || (m.quiz ? 5 : 10)) : [])]);
