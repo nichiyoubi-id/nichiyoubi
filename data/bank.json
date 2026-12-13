@@ -1,5 +1,5 @@
 {
- "note": "Soal orisinal NICHIYOUBI untuk Exam Center: percakapan Level 2 dan Level 6, latihan JLPT N5 (Level 3) dan N4 (Level 4). Susunan soal N4 mengikuti pembagian bagian ujian JLPT N4 (kosakata, tata bahasa, membaca, mendengar), tetapi semua kalimat dan soal ditulis sendiri tanpa menyalin buku atau soal ujian. Bukan soal resmi JLPT/JFT-Basic/ujian keterampilan.",
+ "note": "Soal orisinal NICHIYOUBI untuk Exam Center: percakapan Level 2 dan Level 6, latihan JLPT N5 (Level 3) dan N4 (Level 4). Susunan soal N5 dan N4 mengikuti pembagian bagian ujian JLPT (kosakata, tata bahasa, membaca, mendengar), tetapi semua kalimat dan soal ditulis sendiri tanpa menyalin buku atau soal ujian. Bukan soal resmi JLPT/JFT-Basic/ujian keterampilan.",
  "questions": [
   {
    "t": "dialog",
@@ -1501,7 +1501,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Apa arti 「あした 休みます。」?",
    "opts": [
     "Besok saya libur (tidak masuk)",
@@ -1514,7 +1514,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Apa maksud 「この へやで たばこを すわないで ください。」?",
    "opts": [
     "Jangan merokok di ruangan ini",
@@ -1527,7 +1527,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Apa arti 「てを あらって ください。」?",
    "opts": [
     "Tolong cuci tangan",
@@ -1540,7 +1540,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Bahasa Jepang untuk \"Saya ingin bekerja di Jepang.\"",
    "opts": [
     "日本で はたらきたいです。",
@@ -1553,7 +1553,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Apa arti 「きのうは さむかったです。」?",
    "opts": [
     "Kemarin dingin",
@@ -1566,7 +1566,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Apa maksud 「いっしょに ひるごはんを たべませんか。」?",
    "opts": [
     "Mengajak makan siang bersama",
@@ -1579,7 +1579,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Apa yang harus dilakukan? 「ここに 名前を 書いて ください。」",
    "opts": [
     "Menulis nama di sini",
@@ -1592,7 +1592,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Kapan dokumen difotokopi? 「かいぎの 前に しりょうを コピーします。」",
    "opts": [
     "Sebelum rapat",
@@ -1605,7 +1605,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Kapan B pergi ke gym? 「しごとの あとで ジムへ 行きます。」",
    "opts": [
     "Setelah kerja",
@@ -1618,7 +1618,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Berapa apel yang diminta? 「りんごを みっつ ください。」",
    "opts": [
     "3 buah",
@@ -1631,7 +1631,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Apa arti 「おととい」?",
    "opts": [
     "Dua hari yang lalu",
@@ -1644,7 +1644,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Apa arti 「らいしゅう」?",
    "opts": [
     "Minggu depan",
@@ -1657,7 +1657,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Apa arti 「あの 人は だれですか。」?",
    "opts": [
     "Siapa orang itu?",
@@ -1670,7 +1670,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Di mana kuncinya? 「つくえの 上に かぎが あります。」",
    "opts": [
     "Di atas meja",
@@ -1683,7 +1683,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Apa arti 「やまださんは じむしょに います。」?",
    "opts": [
     "Yamada ada di kantor",
@@ -1696,7 +1696,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Apa maksud 「もう いちど ゆっくり 言って ください。」?",
    "opts": [
     "Tolong ulangi sekali lagi pelan-pelan",
@@ -1709,7 +1709,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Bahasa Jepang untuk \"Mari istirahat sebentar.\"",
    "opts": [
     "すこし やすみましょう。",
@@ -1722,7 +1722,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Bagaimana tas ini? 「この かばんは 高いですが、 じょうぶです。」",
    "opts": [
     "Mahal tapi kuat",
@@ -1735,7 +1735,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Mengapa B pulang cepat? 「あたまが いたいですから、 きょうは はやく かえります。」",
    "opts": [
     "Karena sakit kepala",
@@ -1748,7 +1748,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Apa yang ditanyakan? 「バスと でんしゃと どちらが はやいですか。」",
    "opts": [
     "Mana yang lebih cepat, bus atau kereta",
@@ -1761,7 +1761,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Petunjuk jalan: 「この みちを まっすぐ 行って、 二つ目の かどを 右に まがって ください。」",
    "opts": [
     "Lurus, lalu belok kanan di tikungan kedua",
@@ -1774,7 +1774,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Bagaimana kamarnya? 「わたしの へやは せまいですが、 あかるいです。」",
    "opts": [
     "Sempit tapi terang",
@@ -1787,7 +1787,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Bahasa Jepang untuk \"Saya tidak suka ikan.\"",
    "opts": [
     "さかなが すきじゃ ありません。",
@@ -1800,7 +1800,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "「もう ひるごはんを たべましたか。」「いいえ、 まだです。」 Apa maksud jawaban B?",
    "opts": [
     "B belum makan siang",
@@ -1813,7 +1813,7 @@
   },
   {
    "t": "mc",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Apa arti 「しごとは 9じから 6じまでです。」?",
    "opts": [
     "Kerja mulai pukul 9 dan selesai pukul 6",
@@ -1826,7 +1826,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「会社」",
    "opts": [
     "かいしゃ",
@@ -1839,7 +1839,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「食べます」",
    "opts": [
     "たべます",
@@ -1852,7 +1852,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「水」",
    "opts": [
     "みず",
@@ -1865,7 +1865,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「先生」",
    "opts": [
     "せんせい",
@@ -1878,7 +1878,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「電車」",
    "opts": [
     "でんしゃ",
@@ -1891,7 +1891,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「休み」",
    "opts": [
     "やすみ",
@@ -1904,7 +1904,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「毎日」",
    "opts": [
     "まいにち",
@@ -1917,7 +1917,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「午後」",
    "opts": [
     "ごご",
@@ -1930,7 +1930,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「右」",
    "opts": [
     "みぎ",
@@ -1943,7 +1943,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「入口」",
    "opts": [
     "いりぐち",
@@ -1956,7 +1956,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「来週」",
    "opts": [
     "らいしゅう",
@@ -1969,7 +1969,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「天気」",
    "opts": [
     "てんき",
@@ -1982,7 +1982,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「名前」",
    "opts": [
     "なまえ",
@@ -1995,7 +1995,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「外国」",
    "opts": [
     "がいこく",
@@ -2008,7 +2008,7 @@
   },
   {
    "t": "kanji",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Cara baca 「半分」",
    "opts": [
     "はんぶん",
@@ -2021,7 +2021,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "わたしは まいあさ 6じ＿＿ おきます。 (Saya bangun pukul 6 setiap pagi.)",
    "opts": [
     "に",
@@ -2034,7 +2034,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "こうじょう＿＿ はたらいて います。 (Saya bekerja di pabrik.)",
    "opts": [
     "で",
@@ -2047,7 +2047,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "バス＿＿ えきへ 行きます。 (Saya pergi ke stasiun naik bus.)",
    "opts": [
     "で",
@@ -2060,7 +2060,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "ともだち＿＿ えいがを 見ました。 (Saya menonton film bersama teman.)",
    "opts": [
     "と",
@@ -2073,7 +2073,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "つくえの 上に パソコンが ＿＿。 (Ada komputer di atas meja.)",
    "opts": [
     "あります",
@@ -2086,7 +2086,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "にわに ねこが ＿＿。 (Ada kucing di halaman.)",
    "opts": [
     "います",
@@ -2099,7 +2099,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "すみません、 しおを ＿＿ ください。 (Maaf, tolong ambilkan garam.)",
    "opts": [
     "とって",
@@ -2112,7 +2112,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "いま あめが ＿＿ います。 (Sekarang sedang hujan.)",
    "opts": [
     "ふって",
@@ -2125,7 +2125,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "この みせの ラーメンは ＿＿ おいしいです。 (Ramen di toko ini sangat enak.)",
    "opts": [
     "とても",
@@ -2138,7 +2138,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "きのう デパートへ 行きましたが、 なにも ＿＿。 (Kemarin saya ke department store, tapi tidak membeli apa pun.)",
    "opts": [
     "かいませんでした",
@@ -2151,7 +2151,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "日本語の べんきょうは ＿＿ ですか。 (Bagaimana belajar bahasa Jepangnya?)",
    "opts": [
     "どう",
@@ -2164,7 +2164,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "あついですね。 まどを ＿＿ましょうか。 (Panas ya. Bagaimana kalau saya buka jendelanya?)",
    "opts": [
     "あけ",
@@ -2177,7 +2177,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "えきまで あるいて 10ぷん＿＿ です。 (Ke stasiun sekitar 10 menit jalan kaki.)",
    "opts": [
     "ぐらい",
@@ -2190,7 +2190,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "わたしは 日本語が ＿＿ わかります。 (Saya sedikit mengerti bahasa Jepang.)",
    "opts": [
     "すこし",
@@ -2203,7 +2203,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "この かさは ＿＿の ですか。 (Payung ini milik siapa?)",
    "opts": [
     "だれ",
@@ -2216,7 +2216,7 @@
   },
   {
    "t": "fill",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "しゅくだいを して＿＿、 テレビを 見ます。 (Setelah mengerjakan PR, saya menonton TV.)",
    "opts": [
     "から",
@@ -2229,7 +2229,7 @@
   },
   {
    "t": "order",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Susun: \"Saya makan roti setiap pagi.\"",
    "tiles": [
     "わたしは",
@@ -2241,7 +2241,7 @@
   },
   {
    "t": "order",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Susun: \"Kantor ada di sebelah stasiun.\"",
    "tiles": [
     "かいしゃは",
@@ -2253,7 +2253,7 @@
   },
   {
    "t": "order",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Susun: \"Tolong tunggu sebentar di sini.\"",
    "tiles": [
     "ここで",
@@ -2265,7 +2265,7 @@
   },
   {
    "t": "order",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Susun: \"Saya ingin minum air dingin.\"",
    "tiles": [
     "つめたい",
@@ -2276,7 +2276,7 @@
   },
   {
    "t": "order",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Susun: \"Ini sepatu baru.\"",
    "tiles": [
     "これは",
@@ -2287,7 +2287,7 @@
   },
   {
    "t": "order",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Susun: \"Berapa harga kamus itu?\"",
    "tiles": [
     "その",
@@ -2298,7 +2298,7 @@
   },
   {
    "t": "order",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Susun: \"Baiklah, mari mulai bekerja.\"",
    "tiles": [
     "では、",
@@ -2309,7 +2309,7 @@
   },
   {
    "t": "order",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Susun: \"Saya sedang belajar bahasa Jepang.\"",
    "tiles": [
     "わたしは",
@@ -2321,7 +2321,7 @@
   },
   {
    "t": "order",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Susun: \"Toiletnya ada di lantai dua.\"",
    "tiles": [
     "トイレは",
@@ -2332,7 +2332,7 @@
   },
   {
    "t": "order",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Susun: \"Saya tidak minum minuman beralkohol.\"",
    "tiles": [
     "わたしは",
@@ -2343,7 +2343,7 @@
   },
   {
    "t": "order",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Susun: \"Tolong matikan lampu sebelum pulang.\"",
    "tiles": [
     "かえる",
@@ -2356,7 +2356,7 @@
   },
   {
    "t": "order",
-   "lv": "lv3",
+   "lv": "lv4",
    "q": "Susun: \"Bahasa Jepang sulit, tapi menarik.\"",
    "tiles": [
     "日本語は",
@@ -2367,7 +2367,7 @@
   },
   {
    "t": "dialog",
-   "lv": "lv3",
+   "lv": "lv4",
    "lines": [
     [
      "A",
@@ -2390,7 +2390,7 @@
   },
   {
    "t": "dialog",
-   "lv": "lv3",
+   "lv": "lv4",
    "lines": [
     [
      "A",
@@ -2421,7 +2421,7 @@
   },
   {
    "t": "dialog",
-   "lv": "lv3",
+   "lv": "lv4",
    "lines": [
     [
      "A",
@@ -2444,7 +2444,7 @@
   },
   {
    "t": "dialog",
-   "lv": "lv3",
+   "lv": "lv4",
    "lines": [
     [
      "A",
@@ -2467,7 +2467,7 @@
   },
   {
    "t": "dialog",
-   "lv": "lv3",
+   "lv": "lv4",
    "lines": [
     [
      "A",
@@ -2490,7 +2490,7 @@
   },
   {
    "t": "dialog",
-   "lv": "lv3",
+   "lv": "lv4",
    "lines": [
     [
      "A",
@@ -2513,7 +2513,7 @@
   },
   {
    "t": "dialog",
-   "lv": "lv3",
+   "lv": "lv4",
    "lines": [
     [
      "A",
@@ -2540,7 +2540,7 @@
   },
   {
    "t": "dialog",
-   "lv": "lv3",
+   "lv": "lv4",
    "lines": [
     [
      "A",
@@ -2563,7 +2563,7 @@
   },
   {
    "t": "dialog",
-   "lv": "lv3",
+   "lv": "lv4",
    "lines": [
     [
      "A",
@@ -2586,7 +2586,7 @@
   },
   {
    "t": "dialog",
-   "lv": "lv3",
+   "lv": "lv4",
    "lines": [
     [
      "A",
@@ -2617,7 +2617,7 @@
   },
   {
    "t": "dialog",
-   "lv": "lv3",
+   "lv": "lv4",
    "lines": [
     [
      "店員",
@@ -2640,7 +2640,7 @@
   },
   {
    "t": "dialog",
-   "lv": "lv3",
+   "lv": "lv4",
    "lines": [
     [
      "A",
@@ -3700,6 +3700,1593 @@
    ],
    "a": 0,
    "why": "日曜日の2時に駅で会おう = bertemu hari Minggu pukul 2 di stasiun."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「外」 dalam kalimat: きょうは 外で あそびましょう。",
+   "opts": [
+    "そと",
+    "うち",
+    "よこ",
+    "した"
+   ],
+   "a": 0,
+   "why": "外 = そと (soto), artinya luar."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「電車」 dalam kalimat: まいあさ 電車で がっこうへ いきます。",
+   "opts": [
+    "でんしゃ",
+    "でんしや",
+    "てんしゃ",
+    "でんじゃ"
+   ],
+   "a": 0,
+   "why": "電車 = でんしゃ (densha), artinya kereta listrik."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「白い」 dalam kalimat: 白い くつを かいました。",
+   "opts": [
+    "しろい",
+    "くろい",
+    "あおい",
+    "あかい"
+   ],
+   "a": 0,
+   "why": "白い = しろい (shiroi), artinya putih."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「後ろ」 dalam kalimat: ドアの 後ろに かさが あります。",
+   "opts": [
+    "うしろ",
+    "まえ",
+    "となり",
+    "うえ"
+   ],
+   "a": 0,
+   "why": "後ろ = うしろ (ushiro), artinya belakang."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「天気」 dalam kalimat: あしたの 天気は いいでしょう。",
+   "opts": [
+    "てんき",
+    "でんき",
+    "てんぎ",
+    "でんぎ"
+   ],
+   "a": 0,
+   "why": "天気 = てんき (tenki), artinya cuaca. でんき (denki) = listrik/lampu."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「先生」 dalam kalimat: 先生、しつもんが あります。",
+   "opts": [
+    "せんせい",
+    "せんせ",
+    "せいせん",
+    "せんぜい"
+   ],
+   "a": 0,
+   "why": "先生 = せんせい (sensei), artinya guru."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「長い」 dalam kalimat: この みちは とても 長いです。",
+   "opts": [
+    "ながい",
+    "たかい",
+    "ひろい",
+    "とおい"
+   ],
+   "a": 0,
+   "why": "長い = ながい (nagai), artinya panjang."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「午後」 dalam kalimat: 午後 3じに あいましょう。",
+   "opts": [
+    "ごご",
+    "ごぜん",
+    "ごうご",
+    "ここ"
+   ],
+   "a": 0,
+   "why": "午後 = ごご (gogo), artinya siang/sore (p.m.). 午前 = ごぜん (gozen) = pagi (a.m.)."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「七日」 dalam kalimat: 七日に くにへ かえります。",
+   "opts": [
+    "なのか",
+    "なぬか",
+    "しちにち",
+    "ななか"
+   ],
+   "a": 0,
+   "why": "七日 = なのか (nanoka), artinya tanggal 7 / tujuh hari."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「右」 dalam kalimat: つぎの かどを 右へ まがって ください。",
+   "opts": [
+    "みぎ",
+    "ひだり",
+    "うえ",
+    "よこ"
+   ],
+   "a": 0,
+   "why": "右 = みぎ (migi), artinya kanan. 左 = ひだり (hidari) = kiri."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「来週」 dalam kalimat: 来週 テストが あります。",
+   "opts": [
+    "らいしゅう",
+    "こんしゅう",
+    "せんしゅう",
+    "らいげつ"
+   ],
+   "a": 0,
+   "why": "来週 = らいしゅう (raishū), artinya minggu depan."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「友だち」 dalam kalimat: 友だちと えいがを みました。",
+   "opts": [
+    "ともだち",
+    "とおだち",
+    "ともたち",
+    "どもだち"
+   ],
+   "a": 0,
+   "why": "友だち = ともだち (tomodachi), artinya teman."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「雨」 dalam kalimat: 雨が ふって いますから、かさを もって いきます。",
+   "opts": [
+    "あめ",
+    "ゆき",
+    "あま",
+    "かぜ"
+   ],
+   "a": 0,
+   "why": "雨 = あめ (ame), artinya hujan."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「半分」 dalam kalimat: ケーキを 半分 たべました。",
+   "opts": [
+    "はんぶん",
+    "はんふん",
+    "はんぷん",
+    "ばんぶん"
+   ],
+   "a": 0,
+   "why": "半分 = はんぶん (hanbun), artinya setengah."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「大きい」 dalam kalimat: 大きい かばんですね。",
+   "opts": [
+    "おおきい",
+    "おきい",
+    "だいきい",
+    "おうきい"
+   ],
+   "a": 0,
+   "why": "大きい = おおきい (ōkii), artinya besar."
+  },
+  {
+   "t": "kanji",
+   "lv": "lv3",
+   "q": "Cara baca 「毎日」 dalam kalimat: 毎日 にほんごを べんきょうします。",
+   "opts": [
+    "まいにち",
+    "まいあさ",
+    "まいばん",
+    "まいしゅう"
+   ],
+   "a": 0,
+   "why": "毎日 = まいにち (mainichi), artinya setiap hari."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Tulisan yang tepat untuk kata bergaris: 「かわ」で さかなを つりました。",
+   "opts": [
+    "川",
+    "山",
+    "田",
+    "竹"
+   ],
+   "a": 0,
+   "why": "かわ (kawa) = 川, artinya sungai."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Tulisan yang tepat untuk kata bergaris: あの 「たかい」 ビルは なんですか。",
+   "opts": [
+    "高い",
+    "古い",
+    "長い",
+    "安い"
+   ],
+   "a": 0,
+   "why": "たかい (takai) = 高い, artinya tinggi/mahal."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Tulisan yang tepat untuk kata bergaris: よる 「てれび」を みます。",
+   "opts": [
+    "テレビ",
+    "テレピ",
+    "デレビ",
+    "テルビ"
+   ],
+   "a": 0,
+   "why": "てれび (terebi) = テレビ, artinya televisi."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Tulisan yang tepat untuk kata bergaris: あさ 「こーひー」を のみます。",
+   "opts": [
+    "コーヒー",
+    "コーヒイ",
+    "ユーヒー",
+    "コーピー"
+   ],
+   "a": 0,
+   "why": "こーひー (kōhī) = コーヒー, artinya kopi. Bunyi panjang dalam katakana ditulis dengan ー."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Tulisan yang tepat untuk kata bergaris: あしたは 「やすみ」の ひです。",
+   "opts": [
+    "休み",
+    "体み",
+    "木み",
+    "本み"
+   ],
+   "a": 0,
+   "why": "やすみ (yasumi) = 休み, artinya libur. Hati-hati, 体 (からだ, karada) = badan."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Tulisan yang tepat untuk kata bergaris: 「みみ」が いたいです。",
+   "opts": [
+    "耳",
+    "目",
+    "自",
+    "首"
+   ],
+   "a": 0,
+   "why": "みみ (mimi) = 耳, artinya telinga. 目 (め, me) = mata."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Tulisan yang tepat untuk kata bergaris: 「でぐち」は あちらです。",
+   "opts": [
+    "出口",
+    "山口",
+    "出日",
+    "入口"
+   ],
+   "a": 0,
+   "why": "でぐち (deguchi) = 出口, artinya pintu keluar. 入口 (いりぐち, iriguchi) = pintu masuk."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Tulisan yang tepat untuk kata bergaris: 「くるま」で いきます。",
+   "opts": [
+    "車",
+    "東",
+    "軍",
+    "単"
+   ],
+   "a": 0,
+   "why": "くるま (kuruma) = 車, artinya mobil."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Tulisan yang tepat untuk kata bergaris: ここに 「なまえ」を かいて ください。",
+   "opts": [
+    "名前",
+    "名先",
+    "各前",
+    "名削"
+   ],
+   "a": 0,
+   "why": "なまえ (namae) = 名前, artinya nama."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Tulisan yang tepat untuk kata bergaris: パンやで 「ぱん」を かいました。",
+   "opts": [
+    "パン",
+    "バン",
+    "パソ",
+    "ハン"
+   ],
+   "a": 0,
+   "why": "ぱん (pan) = パン, artinya roti. Perhatikan tanda ﾟ (p) dan ﾞ (b)."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "さむいですから、まどを ＿＿ ください。",
+   "opts": [
+    "しめて",
+    "あけて",
+    "つけて",
+    "けして"
+   ],
+   "a": 0,
+   "why": "しめて ください (shimete kudasai) = tolong tutup. Karena dingin, jendela ditutup."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "へやが くらいですね。でんきを ＿＿ましょう。",
+   "opts": [
+    "つけ",
+    "けし",
+    "しめ",
+    "かけ"
+   ],
+   "a": 0,
+   "why": "でんきを つけましょう (denki o tsukemashō) = mari nyalakan lampu. けす (kesu) = mematikan."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "きのう ＿＿で にくと やさいを かいました。",
+   "opts": [
+    "スーパー",
+    "ポスト",
+    "プール",
+    "エレベーター"
+   ],
+   "a": 0,
+   "why": "スーパー (sūpā) = supermarket, tempat membeli daging dan sayur."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "あついですね。＿＿ みずが のみたいです。",
+   "opts": [
+    "つめたい",
+    "あたたかい",
+    "あまい",
+    "おもい"
+   ],
+   "a": 0,
+   "why": "つめたい (tsumetai) = dingin (untuk benda/minuman)."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "しゅくだいが おわりませんでした。＿＿、あした します。",
+   "opts": [
+    "だから",
+    "でも",
+    "それから",
+    "まだ"
+   ],
+   "a": 0,
+   "why": "だから (dakara) = karena itu."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "わたしの いえは えきから ＿＿です。あるいて 3ぷんです。",
+   "opts": [
+    "ちかい",
+    "とおい",
+    "ひろい",
+    "せまい"
+   ],
+   "a": 0,
+   "why": "ちかい (chikai) = dekat. Jalan kaki 3 menit berarti dekat."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "びょういんで くすりを ＿＿。",
+   "opts": [
+    "もらいました",
+    "あげました",
+    "かしました",
+    "おしえました"
+   ],
+   "a": 0,
+   "why": "もらいました (moraimashita) = menerima/mendapat."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "としょかんで ほんを 3＿＿ かりました。",
+   "opts": [
+    "さつ",
+    "まい",
+    "ほん",
+    "だい"
+   ],
+   "a": 0,
+   "why": "さつ (satsu) = satuan untuk buku. まい untuk benda tipis, ほん untuk benda panjang, だい untuk mesin/kendaraan."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "シャツを ＿＿から、でかけます。",
+   "opts": [
+    "きて",
+    "はいて",
+    "かぶって",
+    "かけて"
+   ],
+   "a": 0,
+   "why": "シャツを きる (kiru) = memakai kemeja. はく untuk celana/sepatu, かぶる untuk topi, かける untuk kacamata."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "にちようびは ＿＿ですから、いえで ゆっくり します。",
+   "opts": [
+    "ひま",
+    "げんき",
+    "じょうず",
+    "きれい"
+   ],
+   "a": 0,
+   "why": "ひま (hima) = senggang/tidak sibuk."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "えいがは 7じに ＿＿、9じに おわります。",
+   "opts": [
+    "はじまって",
+    "はじめて",
+    "つくって",
+    "でて"
+   ],
+   "a": 0,
+   "why": "はじまる (hajimaru) = dimulai (sesuatu mulai sendiri). はじめる (hajimeru) = memulai sesuatu."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "この りんごは ひとつ 100＿＿です。",
+   "opts": [
+    "えん",
+    "こ",
+    "ほん",
+    "まい"
+   ],
+   "a": 0,
+   "why": "えん (en) = yen, satuan uang Jepang."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「あには ぎんこうで はたらいて います。」",
+   "opts": [
+    "あには ぎんこういんです。",
+    "あには ぎんこうへ いきます。",
+    "あには ぎんこうの ちかくに すんで います。",
+    "あには ぎんこうが すきです。"
+   ],
+   "a": 0,
+   "why": "ぎんこうで はたらく = bekerja di bank = ぎんこういん (ginkōin, pegawai bank)."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「きのうは さむくなかったです。」",
+   "opts": [
+    "きのうは あたたかかったです。",
+    "きのうは さむかったです。",
+    "きのうは つめたかったです。",
+    "きのうは あめでした。"
+   ],
+   "a": 0,
+   "why": "さむくなかった = tidak dingin ≈ あたたかかった (atatakakatta) = hangat."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「この みせは あさ 10じから よる 8じまでです。」",
+   "opts": [
+    "この みせは 10じに あいて、8じに しまります。",
+    "この みせは 8じに あいて、10じに しまります。",
+    "この みせは 10じかん あいて います。",
+    "この みせは よる 10じに しまります。"
+   ],
+   "a": 0,
+   "why": "～から～まで = dari ～ sampai ～. あく (aku) = buka, しまる (shimaru) = tutup."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「おととい やまださんに あいました。」",
+   "opts": [
+    "ふつかまえに やまださんに あいました。",
+    "きのう やまださんに あいました。",
+    "みっかまえに やまださんに あいました。",
+    "あさって やまださんに あいます。"
+   ],
+   "a": 0,
+   "why": "おととい (ototoi) = kemarin lusa = ふつかまえ (futsuka mae, dua hari lalu)."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「リーさんは うたが へたです。」",
+   "opts": [
+    "リーさんは うたが じょうずじゃ ありません。",
+    "リーさんは うたが すきじゃ ありません。",
+    "リーさんは うたが じょうずです。",
+    "リーさんは よく うたを うたいます。"
+   ],
+   "a": 0,
+   "why": "へた (heta) = tidak pandai = じょうずじゃ ありません."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「ここは しょくどうです。」",
+   "opts": [
+    "ここで ごはんを たべます。",
+    "ここで ほんを かります。",
+    "ここで くすりを かいます。",
+    "ここで ねます。"
+   ],
+   "a": 0,
+   "why": "しょくどう (shokudō) = kantin/ruang makan, tempat makan."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "わたし＿＿ がくせいです。",
+   "opts": [
+    "は",
+    "を",
+    "に",
+    "で"
+   ],
+   "a": 0,
+   "why": "は (wa) menandai topik kalimat."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "としょかん＿＿ べんきょうします。",
+   "opts": [
+    "で",
+    "に",
+    "を",
+    "へ"
+   ],
+   "a": 0,
+   "why": "で (de) = tempat terjadinya kegiatan."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "まいばん 10じ＿＿ ねます。",
+   "opts": [
+    "に",
+    "で",
+    "を",
+    "が"
+   ],
+   "a": 0,
+   "why": "に (ni) dipakai untuk waktu yang pasti, seperti jam."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "この かばんは だれ＿＿ですか。",
+   "opts": [
+    "の",
+    "が",
+    "に",
+    "を"
+   ],
+   "a": 0,
+   "why": "だれの (dare no) = milik siapa."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "「なにを のみますか。」「おちゃ＿＿ おねがいします。」",
+   "opts": [
+    "を",
+    "が",
+    "で",
+    "に"
+   ],
+   "a": 0,
+   "why": "～を おねがいします = minta ～."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "にほんごは すこし わかります＿＿、かんじは わかりません。",
+   "opts": [
+    "が",
+    "から",
+    "と",
+    "ので"
+   ],
+   "a": 0,
+   "why": "が (ga) di akhir anak kalimat = tetapi."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "きのうは あめ＿＿。",
+   "opts": [
+    "でした",
+    "だったです",
+    "でしたです",
+    "かったです"
+   ],
+   "a": 0,
+   "why": "Bentuk lampau kata benda: あめでした (ame deshita) = (kemarin) hujan."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "この ラーメンは やす＿＿ おいしいです。",
+   "opts": [
+    "くて",
+    "いで",
+    "かったで",
+    "いくて"
+   ],
+   "a": 0,
+   "why": "Menyambung kata sifat-i: やすい → やすくて (yasukute) = murah dan ～."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "しずか＿＿ へやで ほんを よみます。",
+   "opts": [
+    "な",
+    "の",
+    "に",
+    "で"
+   ],
+   "a": 0,
+   "why": "Kata sifat-na sebelum kata benda memakai な: しずかな へや (shizuka na heya)."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "いっしょに こうえんへ ＿＿か。",
+   "opts": [
+    "いきません",
+    "いきました",
+    "いって",
+    "いきたい"
+   ],
+   "a": 0,
+   "why": "～ませんか (masen ka) = mengajak: maukah ～ bersama?"
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "ここで しゃしんを とっ＿＿ いいですか。",
+   "opts": [
+    "ても",
+    "て",
+    "たり",
+    "たら"
+   ],
+   "a": 0,
+   "why": "～ても いいですか (temo ii desu ka) = bolehkah ～?"
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "ごはんを ＿＿から、さんぽします。",
+   "opts": [
+    "たべて",
+    "たべた",
+    "たべる",
+    "たべます"
+   ],
+   "a": 0,
+   "why": "～てから (te kara) = setelah ～."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "あたらしい パソコンが ほしい＿＿、おかねが ありません。",
+   "opts": [
+    "ですが",
+    "ですから",
+    "ですと",
+    "ですか"
+   ],
+   "a": 0,
+   "why": "～ですが (desu ga) = ～, tetapi ～."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "あした テストが あります＿＿、きょうは はやく ねます。",
+   "opts": [
+    "から",
+    "が",
+    "けど",
+    "のに"
+   ],
+   "a": 0,
+   "why": "～から (kara) = karena ～."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "「どうして きのう こなかったんですか。」「あたまが いたかった＿＿。」",
+   "opts": [
+    "からです",
+    "まえです",
+    "あとです",
+    "ときです"
+   ],
+   "a": 0,
+   "why": "Menjawab どうして (kenapa) dengan ～からです (kara desu) = karena ～."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "まだ しゅくだいを して いません。これから ＿＿。",
+   "opts": [
+    "します",
+    "しました",
+    "して いました",
+    "しませんでした"
+   ],
+   "a": 0,
+   "why": "これから (kore kara) = mulai sekarang/sebentar lagi, jadi memakai bentuk ～ます."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "へやに だれ＿＿ いません。",
+   "opts": [
+    "も",
+    "が",
+    "か",
+    "を"
+   ],
+   "a": 0,
+   "why": "だれも ～ません (dare mo ～masen) = tidak ada seorang pun."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "「すみません、トイレは どこ＿＿か。」",
+   "opts": [
+    "です",
+    "だ",
+    "で",
+    "に"
+   ],
+   "a": 0,
+   "why": "どこですか (doko desu ka) = di mana?"
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "えきまで あるいて 10ぷん＿＿ かかります。",
+   "opts": [
+    "ぐらい",
+    "ごろ",
+    "まで",
+    "しか"
+   ],
+   "a": 0,
+   "why": "ぐらい (gurai) = kira-kira (lama/jumlah). ごろ (goro) hanya untuk titik waktu, misalnya 3じごろ."
+  },
+  {
+   "t": "order",
+   "lv": "lv3",
+   "q": "Susun: \"Saya pergi ke perpustakaan naik sepeda.\"",
+   "tiles": [
+    "わたしは",
+    "じてんしゃで",
+    "としょかんへ",
+    "いきます。"
+   ],
+   "why": "わたしは じてんしゃで としょかんへ いきます。 (Watashi wa jitensha de toshokan e ikimasu.)"
+  },
+  {
+   "t": "order",
+   "lv": "lv3",
+   "q": "Susun: \"Di atas meja ada dua buah apel.\"",
+   "tiles": [
+    "つくえの",
+    "うえに",
+    "りんごが",
+    "ふたつ",
+    "あります。"
+   ],
+   "why": "つくえの うえに りんごが ふたつ あります。 (Tsukue no ue ni ringo ga futatsu arimasu.)"
+  },
+  {
+   "t": "order",
+   "lv": "lv3",
+   "q": "Susun: \"Kemarin saya membeli tas di toko itu.\"",
+   "tiles": [
+    "きのう",
+    "あの",
+    "みせで",
+    "かばんを",
+    "かいました。"
+   ],
+   "why": "きのう あの みせで かばんを かいました。 (Kinō ano mise de kaban o kaimashita.)"
+  },
+  {
+   "t": "order",
+   "lv": "lv3",
+   "q": "Susun: \"Saya ingin makan sushi di Jepang.\"",
+   "tiles": [
+    "にほんで",
+    "すしを",
+    "たべたい",
+    "です。"
+   ],
+   "why": "にほんで すしを たべたいです。 (Nihon de sushi o tabetai desu.)"
+  },
+  {
+   "t": "order",
+   "lv": "lv3",
+   "q": "Susun: \"Tolong tulis nama di sini.\"",
+   "tiles": [
+    "ここに",
+    "なまえを",
+    "かいて",
+    "ください。"
+   ],
+   "why": "ここに なまえを かいて ください。 (Koko ni namae o kaite kudasai.)"
+  },
+  {
+   "t": "order",
+   "lv": "lv3",
+   "q": "Susun: \"Adik perempuan saya lebih tinggi daripada saya.\"",
+   "tiles": [
+    "いもうとは",
+    "わたし",
+    "より",
+    "せが",
+    "たかいです。"
+   ],
+   "why": "いもうとは わたしより せが たかいです。 (Imōto wa watashi yori se ga takai desu.) ～より = daripada ～."
+  },
+  {
+   "t": "order",
+   "lv": "lv3",
+   "q": "Susun: \"Sebelum tidur, saya membaca buku.\"",
+   "tiles": [
+    "ねる",
+    "まえに",
+    "ほんを",
+    "よみます。"
+   ],
+   "why": "ねる まえに ほんを よみます。 (Neru mae ni hon o yomimasu.) ～まえに = sebelum ～."
+  },
+  {
+   "t": "order",
+   "lv": "lv3",
+   "q": "Susun: \"Hari Minggu saya bermain bulu tangkis dengan teman.\"",
+   "tiles": [
+    "にちようびに",
+    "ともだちと",
+    "バドミントンを",
+    "しました。"
+   ],
+   "why": "にちようびに ともだちと バドミントンを しました。 (Nichiyōbi ni tomodachi to badominton o shimashita.)"
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "（Karangan Ani）わたしは まいしゅう どようびに プールへ いきます。プールは いえから とおくないです。＿＿、あるいて いきます。",
+   "opts": [
+    "ですから",
+    "でも",
+    "それに",
+    "じゃあ"
+   ],
+   "a": 0,
+   "why": "ですから (desu kara) = oleh karena itu. Kolam renangnya tidak jauh, karena itu Ani jalan kaki."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "（Karangan Budi）にほんに きて、はじめて ゆきを ＿＿。とても きれいでした。",
+   "opts": [
+    "みました",
+    "みます",
+    "みたいです",
+    "みて います"
+   ],
+   "a": 0,
+   "why": "Ceritanya sudah terjadi (きれいでした), jadi memakai bentuk lampau みました (mimashita)."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "（Karangan Siti）わたしの へやは ちいさいです。でも、まど＿＿ ひろいですから、あかるいです。",
+   "opts": [
+    "が",
+    "を",
+    "に",
+    "で"
+   ],
+   "a": 0,
+   "why": "Pola ～は ～が (kata sifat): へやは ちいさいですが、まどが ひろい = jendelanya lebar."
+  },
+  {
+   "t": "fill",
+   "lv": "lv3",
+   "q": "（Karangan Rudi）らいげつ ともだちと きょうとへ いきます。きょうとで ふるい おてらを ＿＿。",
+   "opts": [
+    "みたいです",
+    "みたかったです",
+    "みせたいです",
+    "みて いました"
+   ],
+   "a": 0,
+   "why": "Rencana bulan depan, jadi keinginan sekarang: みたいです (mitai desu) = ingin melihat."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Baca memo: 「やまださんへ　あしたの かいぎは 2じから 3じに なりました。ばしょは 3がいの へやです。　たなか」 Rapat besok pukul berapa dan di mana?",
+   "opts": [
+    "Pukul 3, ruang di lantai 3",
+    "Pukul 2, ruang di lantai 3",
+    "Pukul 3, ruang di lantai 2",
+    "Pukul 2, ruang di lantai 2"
+   ],
+   "a": 0,
+   "why": "2じから 3じに なりました = diubah dari pukul 2 menjadi pukul 3. 3がい (sangai) = lantai 3."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Baca: 「わたしは まいあさ 6じに おきます。かおを あらって、コーヒーを のみます。それから しんぶんを よんで、7じに いえを でます。」 Apa yang ia lakukan setelah minum kopi?",
+   "opts": [
+    "Membaca koran",
+    "Mencuci muka",
+    "Keluar rumah",
+    "Bangun tidur"
+   ],
+   "a": 0,
+   "why": "それから (sore kara) = setelah itu → しんぶんを よみます (membaca koran)."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Baca pengumuman: 「としょかんの おしらせ　ほんは ひとり 5さつまでです。2しゅうかん かして います。げつようびは やすみです。」 Pernyataan mana yang benar?",
+   "opts": [
+    "Satu orang boleh meminjam sampai 5 buku",
+    "Buku dipinjamkan selama 5 minggu",
+    "Perpustakaan tutup hari Minggu",
+    "Satu orang hanya boleh meminjam 2 buku"
+   ],
+   "a": 0,
+   "why": "ひとり 5さつまで = satu orang sampai 5 buku. 2しゅうかん (nishūkan) = 2 minggu. げつようび = Senin."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Baca: 「きのう わたしは はじめて ひとりで でんしゃに のりました。えきで きっぷを かいましたが、どの でんしゃに のるか わかりませんでした。えきの ひとに ききました。その ひとは とても しんせつでした。」 Kenapa ia bertanya kepada petugas stasiun?",
+   "opts": [
+    "Tidak tahu kereta mana yang harus dinaiki",
+    "Tidak bisa membeli tiket",
+    "Kehilangan tiket",
+    "Ingin tahu harga tiket"
+   ],
+   "a": 0,
+   "why": "どの でんしゃに のるか わかりませんでした = tidak tahu harus naik kereta yang mana."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Baca lagi cerita di atas: 「…えきの ひとに ききました。その ひとは とても しんせつでした。わたしは うれしかったです。」 Bagaimana perasaannya?",
+   "opts": [
+    "Senang karena petugasnya ramah",
+    "Sedih karena tersesat",
+    "Takut naik kereta sendiri",
+    "Marah kepada petugas"
+   ],
+   "a": 0,
+   "why": "しんせつ (shinsetsu) = ramah/baik hati. うれしかった (ureshikatta) = senang."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Baca: 「わたしの まちには ちいさい こうえんが あります。こうえんには きが たくさん あって、なつも すずしいです。わたしは にちようびの あさ、いぬと こうえんを さんぽします。」 Kapan ia berjalan-jalan di taman?",
+   "opts": [
+    "Minggu pagi",
+    "Setiap pagi",
+    "Minggu sore",
+    "Hanya pada musim panas"
+   ],
+   "a": 0,
+   "why": "にちようびの あさ (nichiyōbi no asa) = Minggu pagi."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Baca menu: 「カレー 600えん／ラーメン 550えん／サラダ 200えん／ジュース 150えん」 Kamu punya 800 yen dan ingin makan kare serta membeli minuman. Apa yang kamu beli?",
+   "opts": [
+    "Kare dan jus",
+    "Kare dan salad",
+    "Kare, salad, dan jus",
+    "Ramen dan jus"
+   ],
+   "a": 0,
+   "why": "カレー 600 + ジュース 150 = 750 yen. Salad bukan minuman, dan kare + salad + jus = 950 yen (uangnya kurang)."
+  },
+  {
+   "t": "mc",
+   "lv": "lv3",
+   "q": "Baca jadwal: 「スポーツセンター　プール 9:00〜12:00（どようびは 9:00〜15:00）／テニス 13:00〜17:00／にちようびは やすみ」 Kamu ingin berenang hari Sabtu pukul 2 siang. Bisa?",
+   "opts": [
+    "Bisa, karena hari Sabtu kolam buka sampai pukul 3",
+    "Tidak bisa, karena kolam hanya buka pagi hari",
+    "Tidak bisa, karena hari Sabtu libur",
+    "Bisa, karena kolam buka sampai pukul 5"
+   ],
+   "a": 0,
+   "why": "どようびは 9:00〜15:00 = hari Sabtu kolam buka sampai pukul 15.00. Yang libur hari Minggu (にちようび)."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "女",
+     "すみません、ノートを 2さつと ボールペンを 1ぽん ください。"
+    ],
+    [
+     "店員",
+     "はい。ボールペンは くろと あかが ありますが。"
+    ],
+    [
+     "女",
+     "じゃあ、あかを ください。"
+    ]
+   ],
+   "q": "Apa yang dibeli perempuan itu?",
+   "opts": [
+    "Dua buku tulis dan satu pulpen merah",
+    "Satu buku tulis dan dua pulpen merah",
+    "Dua buku tulis dan satu pulpen hitam",
+    "Dua buku tulis, pulpen hitam, dan pulpen merah"
+   ],
+   "a": 0,
+   "why": "ノートを 2さつ (dua buku tulis), ボールペンを 1ぽん, warna あか (merah)."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "先生",
+     "きょうの しゅくだいは 15ページと 16ページです。17ページは らいしゅう します。あしたの あさ、だして ください。"
+    ]
+   ],
+   "q": "Halaman berapa PR hari ini?",
+   "opts": [
+    "Halaman 15 dan 16",
+    "Halaman 15 saja",
+    "Halaman 16 dan 17",
+    "Halaman 15 sampai 17"
+   ],
+   "a": 0,
+   "why": "しゅくだいは 15ページと 16ページ. Halaman 17 dikerjakan minggu depan (らいしゅう)."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "男",
+     "あした、なんじに あいましょうか。"
+    ],
+    [
+     "女",
+     "10じは どうですか。"
+    ],
+    [
+     "男",
+     "10じは ちょっと…。11じは どうですか。"
+    ],
+    [
+     "女",
+     "いいですよ。じゃあ、11じに えきの まえで。"
+    ]
+   ],
+   "q": "Mereka bertemu pukul berapa dan di mana?",
+   "opts": [
+    "Pukul 11 di depan stasiun",
+    "Pukul 10 di depan stasiun",
+    "Pukul 11 di dalam stasiun",
+    "Pukul 10 di depan sekolah"
+   ],
+   "a": 0,
+   "why": "10じは ちょっと… = pukul 10 kurang bisa. Akhirnya 11じに えきの まえで."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "母",
+     "かいものに いって くれる？ たまごと ぎゅうにゅう。あ、たまごは まだ あるね。ぎゅうにゅうだけ おねがい。"
+    ],
+    [
+     "子",
+     "うん、わかった。"
+    ]
+   ],
+   "q": "Apa yang dibeli anak itu?",
+   "opts": [
+    "Susu saja",
+    "Telur saja",
+    "Telur dan susu",
+    "Telur, susu, dan roti"
+   ],
+   "a": 0,
+   "why": "たまごは まだ ある = telur masih ada. ぎゅうにゅうだけ (gyūnyū dake) = susu saja."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "男",
+     "この てがみを だして きて ください。それから、コピーを 10まい おねがいします。"
+    ],
+    [
+     "女",
+     "はい。どちらを さきに しますか。"
+    ],
+    [
+     "男",
+     "コピーを さきに して ください。"
+    ]
+   ],
+   "q": "Apa yang dikerjakan perempuan itu pertama kali?",
+   "opts": [
+    "Memfotokopi 10 lembar",
+    "Mengirim surat",
+    "Menulis surat",
+    "Memfotokopi surat"
+   ],
+   "a": 0,
+   "why": "コピーを さきに (saki ni) = fotokopi lebih dulu, baru mengirim surat."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "女",
+     "あした ピクニックに いきますね。なにを もって いきますか。"
+    ],
+    [
+     "男",
+     "おべんとうと のみものです。かさは いりません。"
+    ],
+    [
+     "女",
+     "わかりました。"
+    ]
+   ],
+   "q": "Apa yang dibawa besok?",
+   "opts": [
+    "Bekal makan dan minuman",
+    "Bekal makan, minuman, dan payung",
+    "Payung saja",
+    "Minuman dan payung"
+   ],
+   "a": 0,
+   "why": "おべんとうと のみもの = bekal dan minuman. かさは いりません = payung tidak perlu."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "男",
+     "すみません、この バスは びょういんへ いきますか。"
+    ],
+    [
+     "女",
+     "いいえ、いきません。3ばんの バスに のって ください。"
+    ],
+    [
+     "男",
+     "3ばんですね。ありがとうございます。"
+    ]
+   ],
+   "q": "Laki-laki itu naik bus nomor berapa?",
+   "opts": [
+    "Nomor 3",
+    "Bus yang sedang ia tanyakan",
+    "Nomor 2",
+    "Nomor 8"
+   ],
+   "a": 0,
+   "why": "3ばんの バスに のって ください = silakan naik bus nomor 3."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "女",
+     "すみません、ゆうびんきょくは どこですか。"
+    ],
+    [
+     "男",
+     "あの ぎんこうの となりですよ。"
+    ],
+    [
+     "女",
+     "ありがとうございます。"
+    ]
+   ],
+   "q": "Kantor pos ada di mana?",
+   "opts": [
+    "Di sebelah bank",
+    "Di depan bank",
+    "Di belakang bank",
+    "Di dalam bank"
+   ],
+   "a": 0,
+   "why": "ぎんこうの となり (ginkō no tonari) = di sebelah bank."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "男",
+     "きのうの ばんごはんは なにを たべましたか。"
+    ],
+    [
+     "女",
+     "さかなを たべたかったですが、みせが やすみでした。それで、うちで カレーを つくりました。"
+    ]
+   ],
+   "q": "Apa yang dimakan perempuan itu tadi malam?",
+   "opts": [
+    "Kare buatan sendiri",
+    "Ikan di restoran",
+    "Kare di restoran",
+    "Ikan buatan sendiri"
+   ],
+   "a": 0,
+   "why": "みせが やすみ = tokonya tutup. うちで カレーを つくりました = membuat kare di rumah."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "女",
+     "なつやすみは どこへ いきましたか。"
+    ],
+    [
+     "男",
+     "やまへ いきたかったですが、あめでしたから、どこも いきませんでした。うちで えいがを みました。"
+    ]
+   ],
+   "q": "Apa yang dilakukan laki-laki itu saat libur musim panas?",
+   "opts": [
+    "Menonton film di rumah",
+    "Pergi ke gunung",
+    "Menonton di bioskop",
+    "Pergi ke laut"
+   ],
+   "a": 0,
+   "why": "どこも いきませんでした = tidak pergi ke mana pun. うちで えいがを みました = menonton film di rumah."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "男",
+     "その くつ、いくらでしたか。"
+    ],
+    [
+     "女",
+     "いつもは 3000えんですが、きょうは 1500えんでした。"
+    ]
+   ],
+   "q": "Berapa harga sepatu yang dibeli hari ini?",
+   "opts": [
+    "1.500 yen",
+    "3.000 yen",
+    "4.500 yen",
+    "1.300 yen"
+   ],
+   "a": 0,
+   "why": "いつもは 3000えん (biasanya), きょうは 1500えん (hari ini)."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "女",
+     "おにいさんは なにを して いますか。"
+    ],
+    [
+     "男",
+     "あには だいがくせいです。らいねん、せんせいに なります。"
+    ]
+   ],
+   "q": "Apa kegiatan kakak laki-laki sekarang?",
+   "opts": [
+    "Mahasiswa",
+    "Guru",
+    "Pegawai kantor",
+    "Dokter"
+   ],
+   "a": 0,
+   "why": "あには だいがくせい = kakak mahasiswa. Guru baru tahun depan (らいねん)."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "男",
+     "まいにち なんじかん ねますか。"
+    ],
+    [
+     "女",
+     "いつもは 7じかんですが、きのうは しごとが おおくて、5じかん ねました。"
+    ]
+   ],
+   "q": "Kemarin perempuan itu tidur berapa jam?",
+   "opts": [
+    "5 jam",
+    "7 jam",
+    "6 jam",
+    "12 jam"
+   ],
+   "a": 0,
+   "why": "きのうは 5じかん ねました. 7 jam adalah kebiasaannya."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "ナレーター",
+     "ともだちの いえに はいります。なんと いいますか。"
+    ]
+   ],
+   "q": "Apa yang kamu katakan?",
+   "opts": [
+    "おじゃまします。",
+    "いってきます。",
+    "おかえりなさい。",
+    "ごちそうさまでした。"
+   ],
+   "a": 0,
+   "why": "おじゃまします (ojama shimasu) = diucapkan saat masuk ke rumah orang lain."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "ナレーター",
+     "ごはんを たべる まえです。なんと いいますか。"
+    ]
+   ],
+   "q": "Apa yang kamu katakan?",
+   "opts": [
+    "いただきます。",
+    "ごちそうさまでした。",
+    "おやすみなさい。",
+    "はじめまして。"
+   ],
+   "a": 0,
+   "why": "いただきます (itadakimasu) = diucapkan sebelum makan. ごちそうさまでした = sesudah makan."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "ナレーター",
+     "ともだちの ペンを つかいたいです。なんと いいますか。"
+    ]
+   ],
+   "q": "Apa yang kamu katakan?",
+   "opts": [
+    "ペンを かして ください。",
+    "ペンを かりて ください。",
+    "ペンを あげて ください。",
+    "ペンを かいましょう。"
+   ],
+   "a": 0,
+   "why": "かして ください (kashite kudasai) = tolong pinjamkan. かりる = meminjam (dari orang lain), jadi かりて ください salah arah."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "ナレーター",
+     "せんせいの へやから でます。なんと いいますか。"
+    ]
+   ],
+   "q": "Apa yang kamu katakan?",
+   "opts": [
+    "しつれいしました。",
+    "おじゃまします。",
+    "いらっしゃいませ。",
+    "いってらっしゃい。"
+   ],
+   "a": 0,
+   "why": "しつれいしました (shitsurei shimashita) = diucapkan saat keluar dari ruangan guru/atasan."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "A",
+     "はじめまして。どうぞ よろしく。"
+    ]
+   ],
+   "q": "Jawaban yang tepat?",
+   "opts": [
+    "こちらこそ、どうぞ よろしく。",
+    "おかげさまで。",
+    "いいえ、どういたしまして。",
+    "では、また。"
+   ],
+   "a": 0,
+   "why": "こちらこそ (kochira koso) = saya juga (senang berkenalan)."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "A",
+     "いってきます。"
+    ]
+   ],
+   "q": "Jawaban yang tepat?",
+   "opts": [
+    "いってらっしゃい。",
+    "ただいま。",
+    "おかえりなさい。",
+    "いってきます。"
+   ],
+   "a": 0,
+   "why": "いってきます (saya berangkat) dijawab いってらっしゃい (hati-hati di jalan)."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "A",
+     "すみません、いま なんじですか。"
+    ]
+   ],
+   "q": "Jawaban yang tepat?",
+   "opts": [
+    "3じ はんです。",
+    "3じかんです。",
+    "3がつです。",
+    "3ばんです。"
+   ],
+   "a": 0,
+   "why": "なんじ (nanji) = jam berapa → 3じ はん (pukul 3.30). 3じかん = 3 jam (lama waktu)."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "A",
+     "これ、どうぞ。おみやげです。"
+    ]
+   ],
+   "q": "Jawaban yang tepat?",
+   "opts": [
+    "わあ、ありがとうございます。",
+    "どういたしまして。",
+    "おみやげです。",
+    "いってらっしゃい。"
+   ],
+   "a": 0,
+   "why": "Saat menerima oleh-oleh (おみやげ), ucapkan terima kasih."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "A",
+     "しゅうまつは なにを しましたか。"
+    ]
+   ],
+   "q": "Jawaban yang tepat?",
+   "opts": [
+    "かぞくと かいものに いきました。",
+    "らいしゅう いきます。",
+    "はい、しました。",
+    "しゅうまつです。"
+   ],
+   "a": 0,
+   "why": "Pertanyaan なにを しましたか dijawab dengan kegiatannya."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv3",
+   "lines": [
+    [
+     "A",
+     "バスで いきますか、ちかてつで いきますか。"
+    ]
+   ],
+   "q": "Jawaban yang tepat?",
+   "opts": [
+    "ちかてつで いきます。",
+    "はい、いきます。",
+    "バスですか。",
+    "いいえ、いきません。"
+   ],
+   "a": 0,
+   "why": "Pertanyaan pilihan (A ですか、B ですか) dijawab dengan salah satu pilihan, bukan はい/いいえ."
   }
  ]
 }
