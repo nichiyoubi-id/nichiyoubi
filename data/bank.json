@@ -1,0 +1,1503 @@
+{
+ "note": "Soal percakapan orisinal NICHIYOUBI untuk Exam Center. Bukan soal resmi JLPT/JFT-Basic/ujian keterampilan.",
+ "questions": [
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "はじめまして。 ワヤンです。"
+    ],
+    [
+     "B",
+     "はじめまして。 たなかです。 よろしく おねがいします。"
+    ]
+   ],
+   "q": "Apa yang sedang dilakukan kedua orang ini?",
+   "opts": [
+    "Berkenalan untuk pertama kali",
+    "Berpamitan pulang",
+    "Meminta maaf",
+    "Memesan makanan"
+   ],
+   "a": 0,
+   "why": "はじめまして dipakai saat pertama kali bertemu."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "おくには どちらですか。"
+    ],
+    [
+     "B",
+     "インドネシアです。"
+    ]
+   ],
+   "q": "Dari mana B berasal?",
+   "opts": [
+    "Indonesia",
+    "Jepang",
+    "Vietnam",
+    "Filipina"
+   ],
+   "a": 0,
+   "why": "おくには どちらですか = Anda dari negara mana? Jawabannya インドネシア."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "いま なんじですか。"
+    ],
+    [
+     "B",
+     "しちじ はんです。"
+    ]
+   ],
+   "q": "Sekarang pukul berapa?",
+   "opts": [
+    "Pukul 7.30",
+    "Pukul 7.00",
+    "Pukul 4.30",
+    "Pukul 8.30"
+   ],
+   "a": 0,
+   "why": "しちじ = pukul 7, はん = setengah, jadi pukul 7.30."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "あしたは なんようびですか。"
+    ],
+    [
+     "B",
+     "どようびです。"
+    ]
+   ],
+   "q": "Besok hari apa?",
+   "opts": [
+    "Sabtu",
+    "Minggu",
+    "Jumat",
+    "Senin"
+   ],
+   "a": 0,
+   "why": "どようび = hari Sabtu."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "これは いくらですか。"
+    ],
+    [
+     "B",
+     "さんびゃく えんです。"
+    ]
+   ],
+   "q": "Berapa harganya?",
+   "opts": [
+    "300 yen",
+    "30 yen",
+    "3.000 yen",
+    "130 yen"
+   ],
+   "a": 0,
+   "why": "さんびゃく = 300."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "トイレは どこですか。"
+    ],
+    [
+     "B",
+     "あそこです。 エレベーターの となりです。"
+    ]
+   ],
+   "q": "Di mana toiletnya?",
+   "opts": [
+    "Di sebelah lift",
+    "Di depan stasiun",
+    "Di lantai dua",
+    "Di dalam kamar"
+   ],
+   "a": 0,
+   "why": "エレベーターの となり = di sebelah lift."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "まいあさ なんじに おきますか。"
+    ],
+    [
+     "B",
+     "ごじに おきます。"
+    ]
+   ],
+   "q": "B bangun pukul berapa setiap pagi?",
+   "opts": [
+    "Pukul 5",
+    "Pukul 9",
+    "Pukul 4",
+    "Pukul 7"
+   ],
+   "a": 0,
+   "why": "ごじ = pukul 5. おきます = bangun."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "きのう なにを しましたか。"
+    ],
+    [
+     "B",
+     "ともだちと かいものに いきました。"
+    ]
+   ],
+   "q": "Apa yang dilakukan B kemarin?",
+   "opts": [
+    "Belanja dengan teman",
+    "Bekerja lembur",
+    "Belajar di rumah",
+    "Pergi ke rumah sakit"
+   ],
+   "a": 0,
+   "why": "かいものに いきました = pergi berbelanja."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "ひるごはんは なにを たべますか。"
+    ],
+    [
+     "B",
+     "おべんとうを たべます。"
+    ]
+   ],
+   "q": "Apa yang dimakan B saat makan siang?",
+   "opts": [
+    "Bekal (bento)",
+    "Roti",
+    "Ramen",
+    "Tidak makan"
+   ],
+   "a": 0,
+   "why": "おべんとう = bekal atau nasi kotak."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "すみません。 もう いちど おねがいします。"
+    ],
+    [
+     "B",
+     "はい。 あしたは くじからです。"
+    ]
+   ],
+   "q": "Apa yang diminta A?",
+   "opts": [
+    "Agar B mengulang ucapannya",
+    "Agar B datang lebih awal",
+    "Agar B membawa helm",
+    "Agar B pulang"
+   ],
+   "a": 0,
+   "why": "もう いちど おねがいします = tolong ulangi sekali lagi."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "おさきに しつれいします。"
+    ],
+    [
+     "B",
+     "おつかれさまでした。"
+    ]
+   ],
+   "q": "Kapan percakapan ini biasanya terjadi?",
+   "opts": [
+    "Saat pulang kerja lebih dulu",
+    "Saat mulai makan",
+    "Saat bertemu pertama kali",
+    "Saat meminta maaf karena terlambat"
+   ],
+   "a": 0,
+   "why": "おさきに しつれいします = permisi, saya pulang duluan."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "にほんごが わかりますか。"
+    ],
+    [
+     "B",
+     "すこし わかります。"
+    ]
+   ],
+   "q": "Seberapa paham B bahasa Jepang?",
+   "opts": [
+    "Sedikit paham",
+    "Sangat lancar",
+    "Sama sekali tidak paham",
+    "Hanya bisa menulis"
+   ],
+   "a": 0,
+   "why": "すこし = sedikit."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "しゅうまつは なにを しますか。"
+    ],
+    [
+     "B",
+     "へやで にほんごを べんきょうします。"
+    ]
+   ],
+   "q": "Apa rencana B di akhir pekan?",
+   "opts": [
+    "Belajar bahasa Jepang di kamar",
+    "Bekerja di pabrik",
+    "Pulang ke Indonesia",
+    "Bermain sepak bola"
+   ],
+   "a": 0,
+   "why": "へやで = di kamar, べんきょうします = belajar."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "たんじょうびは いつですか。"
+    ],
+    [
+     "B",
+     "はちがつ とおかです。"
+    ]
+   ],
+   "q": "Kapan ulang tahun B?",
+   "opts": [
+    "10 Agustus",
+    "8 Oktober",
+    "18 Agustus",
+    "8 April"
+   ],
+   "a": 0,
+   "why": "はちがつ = Agustus, とおか = tanggal 10."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "すみません。 えきは どちらですか。"
+    ],
+    [
+     "B",
+     "まっすぐ いって、 みぎです。"
+    ]
+   ],
+   "q": "Bagaimana cara ke stasiun?",
+   "opts": [
+    "Jalan lurus, lalu di kanan",
+    "Belok kiri, lalu lurus",
+    "Naik bus",
+    "Di belakang gedung ini"
+   ],
+   "a": 0,
+   "why": "まっすぐ = lurus, みぎ = kanan."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "ごかぞくは なんにんですか。"
+    ],
+    [
+     "B",
+     "よにんです。 ちちと ははと あにと わたしです。"
+    ]
+   ],
+   "q": "Berapa orang anggota keluarga B?",
+   "opts": [
+    "Empat orang",
+    "Tiga orang",
+    "Lima orang",
+    "Dua orang"
+   ],
+   "a": 0,
+   "why": "よにん = empat orang."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "かいしゃは なんじからですか。"
+    ],
+    [
+     "B",
+     "はちじからです。 ごじまでです。"
+    ]
+   ],
+   "q": "Jam kerja B dari pukul berapa sampai pukul berapa?",
+   "opts": [
+    "Pukul 8 sampai 5",
+    "Pukul 9 sampai 5",
+    "Pukul 8 sampai 4",
+    "Pukul 7 sampai 3"
+   ],
+   "a": 0,
+   "why": "はちじから = mulai pukul 8, ごじまで = sampai pukul 5."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv2",
+   "lines": [
+    [
+     "A",
+     "コーヒーと おちゃと どちらが いいですか。"
+    ],
+    [
+     "B",
+     "おちゃを おねがいします。"
+    ]
+   ],
+   "q": "Apa yang dipilih B?",
+   "opts": [
+    "Teh",
+    "Kopi",
+    "Air putih",
+    "Jus"
+   ],
+   "a": 0,
+   "why": "おちゃを おねがいします = tolong tehnya."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "班長",
+     "あぶないですから、 ヘルメットを かぶって ください。"
+    ],
+    [
+     "B",
+     "はい、 わかりました。"
+    ]
+   ],
+   "q": "Apa yang diminta ketua regu?",
+   "opts": [
+    "Memakai helm",
+    "Melepas sarung tangan",
+    "Istirahat",
+    "Membersihkan tangga"
+   ],
+   "a": 0,
+   "why": "ヘルメットを かぶって ください = tolong pakai helm."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "A",
+     "この しざいを にかいへ はこんで ください。"
+    ],
+    [
+     "B",
+     "はい。 ふたりで はこびます。"
+    ]
+   ],
+   "q": "Ke mana material harus diangkut?",
+   "opts": [
+    "Ke lantai dua",
+    "Ke gudang",
+    "Ke truk",
+    "Ke lantai satu"
+   ],
+   "a": 0,
+   "why": "にかいへ = ke lantai dua."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "B",
+     "すみません。 あしばが ぐらぐらしています。"
+    ],
+    [
+     "班長",
+     "わかった。 つかわないで ください。 すぐ みます。"
+    ]
+   ],
+   "q": "Apa masalah yang dilaporkan B?",
+   "opts": [
+    "Perancah goyang",
+    "Helm hilang",
+    "Crane rusak",
+    "Ada orang terluka"
+   ],
+   "a": 0,
+   "why": "あしば = perancah, ぐらぐら = goyang. Ketua regu melarang memakainya."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "A",
+     "クレーンが うごきます。 したに はいらないで ください。"
+    ],
+    [
+     "B",
+     "はい。"
+    ]
+   ],
+   "q": "Apa larangannya?",
+   "opts": [
+    "Jangan masuk ke bawah crane",
+    "Jangan bicara",
+    "Jangan menyalakan mesin",
+    "Jangan memakai helm"
+   ],
+   "a": 0,
+   "why": "したに はいらないで ください = jangan masuk ke bawah."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "B",
+     "てを けがしました。"
+    ],
+    [
+     "班長",
+     "すぐ じむしょへ いって ください。 てあてを します。"
+    ]
+   ],
+   "q": "Apa yang harus dilakukan B?",
+   "opts": [
+    "Pergi ke kantor untuk diobati",
+    "Terus bekerja",
+    "Pulang ke asrama",
+    "Menelepon keluarga"
+   ],
+   "a": 0,
+   "why": "じむしょへ いって = pergi ke kantor; てあて = pertolongan pertama."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "A",
+     "あしたの ちょうれいは なんじですか。"
+    ],
+    [
+     "B",
+     "はちじ じゅうごふんです。 おくれないで ください。"
+    ]
+   ],
+   "q": "Apel pagi besok pukul berapa?",
+   "opts": [
+    "Pukul 8.15",
+    "Pukul 8.50",
+    "Pukul 7.15",
+    "Pukul 9.15"
+   ],
+   "a": 0,
+   "why": "はちじ じゅうごふん = pukul 8 lewat 15 menit."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "B",
+     "すみません。 この せいひん、 きずが あります。"
+    ],
+    [
+     "班長",
+     "ふりょうひんですね。 あの はこに いれて ください。"
+    ]
+   ],
+   "q": "Apa yang harus dilakukan dengan produk itu?",
+   "opts": [
+    "Dimasukkan ke kotak produk cacat",
+    "Dikirim ke pelanggan",
+    "Dicuci",
+    "Diperbaiki sendiri"
+   ],
+   "a": 0,
+   "why": "きず = goresan; ふりょうひん = produk cacat, dimasukkan ke kotak khusus."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "B",
+     "きかいが とまりました。"
+    ],
+    [
+     "班長",
+     "でんげんを きって、 まって ください。 わたしが みます。"
+    ]
+   ],
+   "q": "Apa yang diminta ketua regu?",
+   "opts": [
+    "Mematikan listrik lalu menunggu",
+    "Memperbaiki mesin sendiri",
+    "Menyalakan mesin lagi",
+    "Pulang lebih awal"
+   ],
+   "a": 0,
+   "why": "でんげんを きって = matikan listrik; まって ください = tolong tunggu."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "A",
+     "きょうは ざんぎょうが ありますか。"
+    ],
+    [
+     "B",
+     "はい、 いちじかん あります。"
+    ]
+   ],
+   "q": "Berapa lama lembur hari ini?",
+   "opts": [
+    "Satu jam",
+    "Dua jam",
+    "Tidak ada lembur",
+    "Setengah jam"
+   ],
+   "a": 0,
+   "why": "いちじかん = satu jam."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "班長",
+     "しごとの まえに きかいを てんけんして ください。"
+    ],
+    [
+     "B",
+     "はい。 チェックひょうに かきます。"
+    ]
+   ],
+   "q": "Kapan mesin harus dicek?",
+   "opts": [
+    "Sebelum mulai bekerja",
+    "Setelah pulang",
+    "Saat istirahat makan",
+    "Seminggu sekali"
+   ],
+   "a": 0,
+   "why": "しごとの まえに = sebelum bekerja; てんけん = pengecekan."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "A",
+     "この ぶひんの すんぽうを はかって ください。"
+    ],
+    [
+     "B",
+     "はい。 ノギスを つかいます。"
+    ]
+   ],
+   "q": "Apa yang diminta A?",
+   "opts": [
+    "Mengukur dimensi komponen",
+    "Mengecat komponen",
+    "Membuang komponen",
+    "Menghitung stok"
+   ],
+   "a": 0,
+   "why": "すんぽうを はかって = ukur dimensinya."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "B",
+     "すみません。 てぶくろが やぶれました。"
+    ],
+    [
+     "班長",
+     "あたらしいのを つかって ください。 たなに あります。"
+    ]
+   ],
+   "q": "Di mana sarung tangan baru?",
+   "opts": [
+    "Di rak",
+    "Di loker B",
+    "Di kantor",
+    "Di mesin"
+   ],
+   "a": 0,
+   "why": "たなに あります = ada di rak."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "班長",
+     "さぎょうの まえに てを あらって、 しょうどくして ください。"
+    ],
+    [
+     "B",
+     "はい、 わかりました。"
+    ]
+   ],
+   "q": "Apa yang harus dilakukan sebelum bekerja?",
+   "opts": [
+    "Mencuci tangan lalu disinfeksi",
+    "Makan siang",
+    "Memakai jam tangan",
+    "Membuka masker"
+   ],
+   "a": 0,
+   "why": "てを あらって = cuci tangan; しょうどく = disinfeksi."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "B",
+     "れいぞうこの おんどが ごどです。"
+    ],
+    [
+     "班長",
+     "たかいですね。 すぐ ほうこくして ください。"
+    ]
+   ],
+   "q": "Mengapa ketua regu meminta laporan?",
+   "opts": [
+    "Suhu kulkas terlalu tinggi",
+    "Kulkas terlalu dingin",
+    "Kulkasnya kosong",
+    "Pintunya rusak"
+   ],
+   "a": 0,
+   "why": "たかい = tinggi. Suhu 5 derajat dianggap terlalu tinggi di tempat ini."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "A",
+     "かみのけが はいらないように、 ぼうしを かぶって ください。"
+    ],
+    [
+     "B",
+     "はい。"
+    ]
+   ],
+   "q": "Mengapa harus memakai penutup kepala?",
+   "opts": [
+    "Agar rambut tidak masuk ke produk",
+    "Agar tidak kepanasan",
+    "Agar terlihat rapi",
+    "Karena hujan"
+   ],
+   "a": 0,
+   "why": "かみのけが はいらないように = supaya rambut tidak masuk."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "B",
+     "この たまご、 きげんが きれています。"
+    ],
+    [
+     "班長",
+     "つかわないで ください。 はいきします。"
+    ]
+   ],
+   "q": "Apa yang dilakukan dengan telur itu?",
+   "opts": [
+    "Dibuang",
+    "Dimasak segera",
+    "Dijual murah",
+    "Disimpan di freezer"
+   ],
+   "a": 0,
+   "why": "きげんが きれています = sudah kedaluwarsa; はいき = dibuang."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "A",
+     "ゆかが ぬれて いますから、 きを つけて ください。"
+    ],
+    [
+     "B",
+     "はい。 ゆっくり あるきます。"
+    ]
+   ],
+   "q": "Mengapa B harus berhati-hati?",
+   "opts": [
+    "Lantainya basah",
+    "Ada pisau di meja",
+    "Mesinnya panas",
+    "Ada tamu datang"
+   ],
+   "a": 0,
+   "why": "ゆかが ぬれて います = lantainya basah."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "班長",
+     "ざいりょうを けいりょうして、 きろくして ください。"
+    ],
+    [
+     "B",
+     "はい。 グラムで かきます。"
+    ]
+   ],
+   "q": "Apa yang harus dicatat B?",
+   "opts": [
+    "Berat bahan",
+    "Nama pelanggan",
+    "Jam pulang",
+    "Harga produk"
+   ],
+   "a": 0,
+   "why": "けいりょう = penimbangan; きろく = catatan."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "A",
+     "この はしごを つかっても いいですか。"
+    ],
+    [
+     "班長",
+     "だめです。 こわれていますから、 あたらしいのを つかって ください。"
+    ]
+   ],
+   "q": "Mengapa tangga itu tidak boleh dipakai?",
+   "opts": [
+    "Tangganya rusak",
+    "Tangganya terlalu pendek",
+    "Sedang dipakai orang lain",
+    "Belum dibersihkan"
+   ],
+   "a": 0,
+   "why": "こわれています = rusak."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "班長",
+     "たかい ところでは あんぜんたいを つけて ください。"
+    ],
+    [
+     "B",
+     "はい、 つけました。"
+    ]
+   ],
+   "q": "Apa yang wajib dipakai di tempat tinggi?",
+   "opts": [
+    "Harnes (sabuk pengaman)",
+    "Masker",
+    "Sarung tangan karet",
+    "Topi biasa"
+   ],
+   "a": 0,
+   "why": "あんぜんたい = harnes atau sabuk pengaman."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "A",
+     "きょうは あめですから、 そとの しごとは ちゅうしです。"
+    ],
+    [
+     "B",
+     "わかりました。 なかで かたづけを します。"
+    ]
+   ],
+   "q": "Mengapa pekerjaan di luar dihentikan?",
+   "opts": [
+    "Karena hujan",
+    "Karena hari libur",
+    "Karena alatnya rusak",
+    "Karena ada inspeksi"
+   ],
+   "a": 0,
+   "why": "あめ = hujan; ちゅうし = dibatalkan atau dihentikan."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "B",
+     "すみません。 この てっきんは どこに おきますか。"
+    ],
+    [
+     "班長",
+     "あそこの あおい シートの うえに おいて ください。"
+    ]
+   ],
+   "q": "Di mana besi tulangan harus ditaruh?",
+   "opts": [
+    "Di atas terpal biru",
+    "Di dalam truk",
+    "Di lantai dua",
+    "Di samping crane"
+   ],
+   "a": 0,
+   "why": "あおい シートの うえ = di atas terpal biru."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "A",
+     "クレーンの あいずは だれが しますか。"
+    ],
+    [
+     "班長",
+     "やまださんが します。 ほかの ひとは しないで ください。"
+    ]
+   ],
+   "q": "Siapa yang memberi aba-aba crane?",
+   "opts": [
+    "Yamada",
+    "Semua pekerja",
+    "Ketua regu",
+    "Operator truk"
+   ],
+   "a": 0,
+   "why": "やまださんが します = Yamada yang melakukannya; orang lain dilarang."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "B",
+     "あたまが いたいです。 すこし やすんでも いいですか。"
+    ],
+    [
+     "班長",
+     "いいですよ。 みずを のんで、 かげで やすんで ください。"
+    ]
+   ],
+   "q": "Apa saran ketua regu?",
+   "opts": [
+    "Minum air dan istirahat di tempat teduh",
+    "Pulang ke asrama",
+    "Terus bekerja pelan-pelan",
+    "Pergi ke kantor polisi"
+   ],
+   "a": 0,
+   "why": "みずを のんで = minum air; かげで やすんで = istirahat di tempat teduh."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "班長",
+     "しごとの あとで どうぐを かたづけて ください。"
+    ],
+    [
+     "B",
+     "はい。 そうこに もどします。"
+    ]
+   ],
+   "q": "Ke mana B mengembalikan alat?",
+   "opts": [
+    "Ke gudang",
+    "Ke mobil",
+    "Ke asrama",
+    "Ke kantor pusat"
+   ],
+   "a": 0,
+   "why": "そうこ = gudang; もどします = mengembalikan."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "A",
+     "この ちいき は たちいりきんしです。"
+    ],
+    [
+     "B",
+     "すみません。 しりませんでした。"
+    ]
+   ],
+   "q": "Apa arti たちいりきんし?",
+   "opts": [
+    "Dilarang masuk",
+    "Tempat istirahat",
+    "Pintu keluar",
+    "Area parkir"
+   ],
+   "a": 0,
+   "why": "たちいりきんし = dilarang masuk."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "konstruksi",
+   "lines": [
+    [
+     "班長",
+     "コンクリートを うつのは あしたの ごぜんです。"
+    ],
+    [
+     "B",
+     "なんじからですか。"
+    ],
+    [
+     "班長",
+     "くじからです。"
+    ]
+   ],
+   "q": "Kapan pengecoran beton dimulai?",
+   "opts": [
+    "Besok pukul 9 pagi",
+    "Hari ini pukul 9",
+    "Besok pukul 2 siang",
+    "Lusa pukul 9"
+   ],
+   "a": 0,
+   "why": "あしたの ごぜん くじ = besok pukul 9 pagi."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "班長",
+     "きょうは にばんの ラインで はたらいて ください。"
+    ],
+    [
+     "B",
+     "はい。 にばんですね。"
+    ]
+   ],
+   "q": "Di lini nomor berapa B bekerja hari ini?",
+   "opts": [
+    "Nomor dua",
+    "Nomor satu",
+    "Nomor tiga",
+    "Nomor sepuluh"
+   ],
+   "a": 0,
+   "why": "にばん = nomor dua."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "B",
+     "この ぶひんの ざいこが すくないです。"
+    ],
+    [
+     "班長",
+     "わかりました。 あした ちゅうもんします。"
+    ]
+   ],
+   "q": "Apa yang dilaporkan B?",
+   "opts": [
+    "Stok komponen sedikit",
+    "Komponen rusak",
+    "Mesin berbunyi aneh",
+    "Ada orang terluka"
+   ],
+   "a": 0,
+   "why": "ざいこが すくない = stoknya sedikit."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "A",
+     "ようせつの ときは めがねを かけて ください。"
+    ],
+    [
+     "B",
+     "はい。 ほごめがねですね。"
+    ]
+   ],
+   "q": "Apa yang harus dipakai saat mengelas?",
+   "opts": [
+    "Kacamata pelindung",
+    "Topi",
+    "Sepatu karet",
+    "Jaket tebal"
+   ],
+   "a": 0,
+   "why": "ほごめがね = kacamata pelindung."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "B",
+     "きかいから へんな おとが します。"
+    ],
+    [
+     "班長",
+     "すぐ とめて ください。 わたしが しらべます。"
+    ]
+   ],
+   "q": "Mengapa mesin harus dihentikan?",
+   "opts": [
+    "Mesin mengeluarkan suara aneh",
+    "Shift sudah selesai",
+    "Listrik padam",
+    "Produk sudah cukup"
+   ],
+   "a": 0,
+   "why": "へんな おと = suara aneh."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "班長",
+     "つかった どうぐは きまった ばしょに もどして ください。"
+    ],
+    [
+     "B",
+     "はい。 せいとんですね。"
+    ]
+   ],
+   "q": "Langkah 5S apa yang dimaksud?",
+   "opts": [
+    "Seiton (menata)",
+    "Seiri (memilah)",
+    "Seisou (membersihkan)",
+    "Shitsuke (disiplin)"
+   ],
+   "a": 0,
+   "why": "Mengembalikan alat ke tempatnya = せいとん."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "A",
+     "こうたいは なんじですか。"
+    ],
+    [
+     "B",
+     "よる じゅうじです。 つぎの ひとに ほうこくしてから かえります。"
+    ]
+   ],
+   "q": "Apa yang dilakukan B sebelum pulang?",
+   "opts": [
+    "Melapor ke orang shift berikutnya",
+    "Membersihkan toilet",
+    "Makan malam",
+    "Mengisi bensin"
+   ],
+   "a": 0,
+   "why": "つぎの ひとに ほうこくしてから = setelah melapor ke orang berikutnya."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "B",
+     "ずめんが よく わかりません。"
+    ],
+    [
+     "先輩",
+     "いっしょに みましょう。 ここが ながさです。"
+    ]
+   ],
+   "q": "Apa masalah B?",
+   "opts": [
+    "Tidak paham gambar teknik",
+    "Tidak punya alat ukur",
+    "Terlambat datang",
+    "Lupa memakai helm"
+   ],
+   "a": 0,
+   "why": "ずめん = gambar teknik; わかりません = tidak paham."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "班長",
+     "あかい スイッチは きんきゅうていしです。"
+    ],
+    [
+     "B",
+     "あぶない ときに おしますね。"
+    ]
+   ],
+   "q": "Kapan sakelar merah ditekan?",
+   "opts": [
+    "Saat berbahaya (berhenti darurat)",
+    "Saat mulai bekerja",
+    "Saat istirahat",
+    "Saat pulang"
+   ],
+   "a": 0,
+   "why": "きんきゅうていし = berhenti darurat."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "manufaktur",
+   "lines": [
+    [
+     "A",
+     "きょう ざんぎょうできますか。"
+    ],
+    [
+     "B",
+     "すみません。 きょうは びょういんに いきますから、 できません。"
+    ]
+   ],
+   "q": "Mengapa B tidak bisa lembur?",
+   "opts": [
+    "Akan pergi ke rumah sakit",
+    "Sedang sakit kepala",
+    "Ada tamu dari Indonesia",
+    "Tidak suka lembur"
+   ],
+   "a": 0,
+   "why": "びょういんに いきますから = karena akan pergi ke rumah sakit."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "班長",
+     "にくと やさいは べつの まないたを つかって ください。"
+    ],
+    [
+     "B",
+     "はい。 あかいのは にく ようですね。"
+    ]
+   ],
+   "q": "Mengapa talenan dibedakan?",
+   "opts": [
+    "Daging dan sayur memakai talenan berbeda",
+    "Talenan merah rusak",
+    "Untuk menghemat waktu",
+    "Karena talenan habis"
+   ],
+   "a": 0,
+   "why": "べつの まないた = talenan yang berbeda."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "A",
+     "にくは なかまで よく かねつして ください。"
+    ],
+    [
+     "B",
+     "はい。 おんどけいで はかります。"
+    ]
+   ],
+   "q": "Bagaimana B memastikan daging matang?",
+   "opts": [
+    "Mengukur dengan termometer",
+    "Mencicipinya",
+    "Melihat warnanya saja",
+    "Bertanya ke teman"
+   ],
+   "a": 0,
+   "why": "おんどけい = termometer."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "B",
+     "せいひんの なかに プラスチックが ありました。"
+    ],
+    [
+     "班長",
+     "いぶつですね。 ラインを とめて ください。"
+    ]
+   ],
+   "q": "Apa yang ditemukan B?",
+   "opts": [
+    "Plastik di dalam produk",
+    "Rambut di lantai",
+    "Telur pecah",
+    "Pisau hilang"
+   ],
+   "a": 0,
+   "why": "いぶつ = benda asing; プラスチック = plastik."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "班長",
+     "さぎょうちゅうは とけいや ゆびわを はずして ください。"
+    ],
+    [
+     "B",
+     "はい。 ロッカーに いれます。"
+    ]
+   ],
+   "q": "Apa yang harus dilepas selama bekerja?",
+   "opts": [
+    "Jam tangan dan cincin",
+    "Sepatu",
+    "Masker",
+    "Seragam"
+   ],
+   "a": 0,
+   "why": "とけい = jam; ゆびわ = cincin."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "A",
+     "れいとうこの おんどは なんどですか。"
+    ],
+    [
+     "B",
+     "マイナス にじゅうどです。"
+    ]
+   ],
+   "q": "Berapa suhu freezer?",
+   "opts": [
+    "Minus 20 derajat",
+    "20 derajat",
+    "Minus 2 derajat",
+    "Minus 12 derajat"
+   ],
+   "a": 0,
+   "why": "マイナス にじゅうど = minus 20 derajat."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "B",
+     "すみません。 ねつが あります。"
+    ],
+    [
+     "班長",
+     "きょうは こうじょうに はいらないで、 うちで やすんで ください。"
+    ]
+   ],
+   "q": "Mengapa B tidak boleh masuk pabrik?",
+   "opts": [
+    "Karena demam",
+    "Karena terlambat",
+    "Karena lupa seragam",
+    "Karena hari libur"
+   ],
+   "a": 0,
+   "why": "ねつが あります = demam. Pekerja sakit tidak boleh masuk area produksi."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "班長",
+     "おんどは いちじかんごとに きろくして ください。"
+    ],
+    [
+     "B",
+     "はい。 このシートに かきます。"
+    ]
+   ],
+   "q": "Seberapa sering suhu dicatat?",
+   "opts": [
+    "Setiap satu jam",
+    "Setiap pagi",
+    "Sekali seminggu",
+    "Setiap 10 menit"
+   ],
+   "a": 0,
+   "why": "いちじかんごとに = setiap satu jam."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "A",
+     "ほうそうの まえに おもさを かくにんして ください。"
+    ],
+    [
+     "B",
+     "はい。 ひゃく グラムですね。"
+    ]
+   ],
+   "q": "Berapa berat yang harus dicek B?",
+   "opts": [
+    "100 gram",
+    "10 gram",
+    "1.000 gram",
+    "150 gram"
+   ],
+   "a": 0,
+   "why": "ひゃく グラム = 100 gram."
+  },
+  {
+   "t": "dialog",
+   "lv": "lv6",
+   "trk": "makanan",
+   "lines": [
+    [
+     "B",
+     "この ぎゅうにゅう、 きげんが きょうまでです。"
+    ],
+    [
+     "班長",
+     "きょう つかって ください。 あしたは はいきです。"
+    ]
+   ],
+   "q": "Apa yang dilakukan dengan susu itu?",
+   "opts": [
+    "Dipakai hari ini",
+    "Dibuang sekarang",
+    "Dibekukan",
+    "Dikembalikan ke toko"
+   ],
+   "a": 0,
+   "why": "きょう つかって = pakai hari ini; besok dibuang."
+  }
+ ]
+}

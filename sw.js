@@ -1,9 +1,9 @@
 /* NICHIYOUBI service worker — cache aplikasi agar bisa dibuka offline.
    Data JSON: network-first (selalu coba versi terbaru), fallback ke cache. */
-const CACHE = 'nichiyoubi-v0.7.1-2';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/css/style.css', 'assets/css/theme-4a.css', 'assets/js/config.js', 'assets/vendor/supabase-2.119.2.js', 'assets/js/store.js', 'assets/js/auth.js', 'assets/js/core.js', 'assets/js/engine.js', 'assets/js/app.js', 'assets/js/imjapan.js',
+const CACHE = 'nichiyoubi-v0.8.0-1';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/css/style.css', 'assets/css/theme-4a.css', 'assets/js/config.js', 'assets/vendor/supabase-2.119.2.js', 'assets/js/store.js', 'assets/js/auth.js', 'assets/js/core.js', 'assets/js/romaji.js', 'assets/js/engine.js', 'assets/js/app.js', 'assets/js/imjapan.js',
   'assets/icons/icon-192-v2.png', 'assets/icons/icon-512-v2.png', 'assets/icons/apple-touch-icon-v2.png', 'assets/icons/maskable-512-v2.png',
-  'data/config.json', 'data/levels.json', 'data/curriculum.json', 'data/sources.json', 'data/regulations.json', 'data/fields.json', 'data/news.json', 'data/readiness.json', 'data/catalog.json', 'data/strokes.json', 'data/jobs.json', 'data/imjapan.json',
+  'data/config.json', 'data/levels.json', 'data/curriculum.json', 'data/sources.json', 'data/regulations.json', 'data/fields.json', 'data/news.json', 'data/readiness.json', 'data/catalog.json', 'data/strokes.json', 'data/jobs.json', 'data/imjapan.json', 'data/flashcards.json', 'data/bank.json',
   'data/lessons/level0.json', 'data/modules/lv1.json', 'data/modules/bahasa.json', 'data/modules/karier.json', 'data/modules/makanan.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

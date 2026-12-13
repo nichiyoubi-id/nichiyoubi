@@ -37,9 +37,15 @@ window.N = (function () {
     D.catalog = D.catalog.modules;
     const files = await Promise.all(['data/lessons/level0.json', 'data/modules/lv1.json', 'data/modules/bahasa.json', 'data/modules/karier.json', 'data/modules/makanan.json'].map(get));
     files.forEach(f => (f.lessons || f.modules).forEach(m => { D.mods[m.id] = m; }));
+    if (window.JR) Object.values(D.mods).forEach(m => JR.learnModule(m));
+    /* tambahan v0.8: dek flashcard orisinal + bank percakapan Exam Center (tidak wajib; situs tetap jalan bila gagal dimuat) */
+    const opt = f => get(f).catch(e => { console.warn(e); return null; });
+    const [fc, bank] = await Promise.all([opt('data/flashcards.json'), opt('data/bank.json')]);
+    D.decks = (fc && fc.decks) || []; D.bank = (bank && bank.questions) || [];
+    D.decks.forEach(d => { D.mods[d.id] = d; if (window.JR) JR.learnModule(d); });
     D.catalog.forEach(meta => { if (!D.mods[meta.id]) D.mods[meta.id] = Object.assign({ premium: true, locked: true }, meta); });
     D.levels.levels.forEach(L => {
-      const all = [...L.modules, ...(L.tracks ? Object.values(L.tracks).flatMap(t => t.modules) : [])];
+      const all = [...L.modules, ...(L.bonus || []), ...(L.tracks ? Object.values(L.tracks).flatMap(t => t.modules) : [])];
       all.forEach(id => { if (!D.mods[id]) console.warn('Modul hilang:', id); D.modLevel[id] = L.id; });
     });
   }

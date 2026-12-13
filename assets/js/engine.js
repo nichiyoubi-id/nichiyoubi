@@ -5,8 +5,22 @@ window.Engine = (function () {
   const TYPE = { mc: 'Pilihan ganda', kanji: 'Membaca kanji', fill: 'Melengkapi', order: 'Susun kalimat', dialog: 'Percakapan' };
   let Q = null;
 
+  /* Romaji otomatis (Level 2): q.rr = true. Soal yang menguji cara baca tidak diberi romaji
+     di pertanyaan (noR) atau di pilihan (noRo); cara bacanya tetap muncul di pembahasan. */
+  const KANA_ONLY = s => /^[\u3041-\u30ff\u3005\u4e00-\u9fffー〜～・＿ 　。、？！]+$/.test(String(s));
+  function rrFlags(x, t) {
+    if (!x.rr || !window.JR) return { rr: false };
+    const q = String(x.q || '');
+    const oneKana = (x.opts || []).length && (x.opts || []).every(o => /^[\u3041-\u30ff]$/.test(o));
+    const noR = x.noR != null ? x.noR : (t === 'kanji' || /dibaca|cara (mem)?baca|membaca|bacaan|bunyi apa|romaji/i.test(q) || (/[＿_]/.test(q) && oneKana));
+    const noRo = x.noRo != null ? x.noRo : ((/untuk\s*(bunyi|[“"'‘「])|yang benar untuk|ditulis|tulisan|huruf .* untuk|lengkapi/i.test(q) || /[“"‘][a-z]+[”"’]/i.test(q)) && (x.opts || []).every(KANA_ONLY));
+    return { rr: true, noR, noRo };
+  }
+  const TQ = (q, s) => q.rr && !q.noR ? JR.annotate(s) : esc(s);
+  const TO = (q, s) => q.rr && !q.noRo ? JR.stack(s, /[＿_]/.test(q.q || '') || /partikel/i.test(q.q || '')) : esc(s);
   function norm(x) {
     const t = x.t || 'mc';
+    x = Object.assign({}, x, rrFlags(x, t));
     if (t === 'order') { const perm = shuffle(x.tiles.map((_, i) => i)); if (perm.every((v, i) => v === i) && perm.length > 1) perm.reverse(); return Object.assign({}, x, { t, perm }); }
     const order = shuffle(x.opts.map((_, i) => i));
     return Object.assign({}, x, { t, opts: order.map(i => x.opts[i]), a: order.indexOf(x.a) });
@@ -16,11 +30,11 @@ window.Engine = (function () {
   function qHTML(q, i) {
     const head = `<div class="qh"><span class="chip">${TYPE[q.t]}</span><span class="tiny">${i + 1} / ${Q.qs.length}</span></div>`;
     let body = '';
-    if (q.t === 'dialog') body += `<div class="dlg"><button type="button" class="btn ghost sm" data-act="playdlg" data-q="${i}">${ic('sound', 16)}Putar percakapan</button><details><summary class="tiny">Lihat teks</summary>${q.lines.map(([s, l]) => `<p class="jp"><b>${esc(s)}</b>：${esc(l)}</p>`).join('')}</details></div>`;
-    const qt = q.t === 'fill' ? esc(q.q).replace(/＿+/, '<span class="blank">＿＿</span>') : esc(q.q);
+    if (q.t === 'dialog') body += `<div class="dlg"><button type="button" class="btn ghost sm" data-act="playdlg" data-q="${i}">${ic('sound', 16)}Putar percakapan</button><details><summary class="tiny">Lihat teks</summary>${q.lines.map(([s, l]) => `<p class="jp"><b>${esc(s)}</b>：${TQ(q, l)}</p>`).join('')}</details></div>`;
+    const qt = q.t === 'fill' ? TQ(q, q.q).replace(/＿+/, '<span class="blank">＿＿</span>') : TQ(q, q.q);
     body += `<div class="qt jp">${qt}</div>`;
-    if (q.t === 'order') body += `<div class="ordans" data-q="${i}" aria-label="Jawabanmu"><span class="tiny ph">Ketuk potongan di bawah sesuai urutan</span></div><div class="pool" data-q="${i}">${q.perm.map(k => `<button type="button" class="tile jp" data-act="tile" data-q="${i}" data-k="${k}">${esc(q.tiles[k])}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button type="button" class="btn ghost sm" data-act="resetorder" data-q="${i}">Ulang</button>${Q.mode === 'learn' ? `<button type="button" class="btn sm" data-act="checkorder" data-q="${i}">Cek jawaban</button>` : ''}</div>`;
-    else body += `<div class="opts">${q.opts.map((o, j) => `<button type="button" class="jp" data-act="ans" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div>`;
+    if (q.t === 'order') body += `<div class="ordans" data-q="${i}" aria-label="Jawabanmu"><span class="tiny ph">Ketuk potongan di bawah sesuai urutan</span></div><div class="pool" data-q="${i}">${q.perm.map(k => `<button type="button" class="tile jp" data-act="tile" data-q="${i}" data-k="${k}">${TO(q, q.tiles[k])}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button type="button" class="btn ghost sm" data-act="resetorder" data-q="${i}">Ulang</button>${Q.mode === 'learn' ? `<button type="button" class="btn sm" data-act="checkorder" data-q="${i}">Cek jawaban</button>` : ''}</div>`;
+    else body += `<div class="opts">${q.opts.map((o, j) => `<button type="button" class="jp" data-act="ans" data-q="${i}" data-o="${j}">${TO(q, o)}</button>`).join('')}</div>`;
     return `<div class="q" data-q="${i}">${head}${body}<div class="why" hidden></div></div>`;
   }
   function render() {
@@ -32,7 +46,8 @@ window.Engine = (function () {
     else box.querySelectorAll('.opts button').forEach((b, j) => { b.disabled = true; b.classList.remove('sel'); if (j === q.a) b.classList.add('ok'); else if (j === ans) b.classList.add('no'); });
     const d = box.querySelector('details'); if (d) d.open = true;
     const w = box.querySelector('.why'); w.hidden = false;
-    w.textContent = (good ? '✓ Benar. ' : ans == null || (Array.isArray(ans) && !ans.length) ? 'Tidak dijawab. ' : '✗ Kurang tepat. ') + (q.t === 'order' ? 'Jawaban: ' : '') + q.why;
+    const pre = (good ? '✓ Benar. ' : ans == null || (Array.isArray(ans) && !ans.length) ? 'Tidak dijawab. ' : '✗ Kurang tepat. ') + (q.t === 'order' ? 'Jawaban: ' : '');
+    w.innerHTML = esc(pre) + (q.rr ? JR.annotate(q.why || '') : esc(q.why || ''));
     Q.done[i] = true;
   }
   function finish() {
@@ -61,7 +76,7 @@ window.Engine = (function () {
   function drawOrder(i) {
     const q = Q.qs[i], ans = Q.ans[i] || [];
     const a = Q.box.querySelector(`.ordans[data-q="${i}"]`);
-    a.innerHTML = ans.length ? ans.map((k, n) => `<button type="button" class="tile jp on" data-act="untile" data-q="${i}" data-n="${n}">${esc(q.tiles[k])}</button>`).join('') : '<span class="tiny ph">Ketuk potongan di bawah sesuai urutan</span>';
+    a.innerHTML = ans.length ? ans.map((k, n) => `<button type="button" class="tile jp on" data-act="untile" data-q="${i}" data-n="${n}">${TO(q, q.tiles[k])}</button>`).join('') : '<span class="tiny ph">Ketuk potongan di bawah sesuai urutan</span>';
     Q.box.querySelectorAll(`.pool[data-q="${i}"] .tile`).forEach(b => b.hidden = ans.includes(+b.dataset.k));
   }
   function allDone() { return Q.qs.every((_, i) => Q.done[i]); }

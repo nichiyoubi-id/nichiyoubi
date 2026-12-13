@@ -7,6 +7,16 @@ window.Auth = (function () {
   const subs = [];
   const emit = () => subs.forEach(f => { try { f(st); } catch (e) { console.error(e); } });
   const redirect = () => C.siteUrl || (location.origin + location.pathname);
+  /* Tautan reset dari email: ?type=recovery&token_hash=...  (template email Supabase yang baru).
+     Token TIDAK langsung dipakai saat halaman dibuka (pemindai tautan di aplikasi email bisa "membuka" tautan duluan),
+     tetapi baru diverifikasi ketika pengguna menekan "Simpan kata sandi". */
+  const qs = new URLSearchParams(location.search);
+  let recoveryToken = qs.get('type') === 'recovery' && qs.get('token_hash') ? qs.get('token_hash') : null;
+  const linkErr = (() => {
+    const h = new URLSearchParams((location.hash || '').replace(/^#/, '').replace(/^[^?&=]*[?&]/, ''));
+    const code = qs.get('error_code') || h.get('error_code') || qs.get('error') || h.get('error');
+    return code ? (/expired|otp_expired/i.test(code + (qs.get('error_description') || h.get('error_description') || '')) ? 'Tautan atur ulang sudah kedaluwarsa atau sudah pernah dipakai. Minta tautan baru di bawah.' : 'Tautan dari email tidak bisa dipakai. Minta tautan baru di bawah.') : null;
+  })();
 
   const ERR = [
     [/invalid login credentials/i, 'Email atau kata sandi salah.'],
@@ -17,7 +27,10 @@ window.Auth = (function () {
     [/rate limit|too many/i, 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.'],
     [/kode tidak ditemukan/i, 'Kode tidak ditemukan. Periksa penulisannya.'],
     [/kode sudah dipakai/i, 'Kode ini sudah dipakai akun lain.'],
-    [/failed to fetch|network/i, 'Tidak bisa terhubung ke server. Periksa koneksi internet.']
+    [/failed to fetch|network/i, 'Tidak bisa terhubung ke server. Periksa koneksi internet.'],
+    [/code verifier|both auth code and code verifier|invalid flow state|flow_state/i, 'Tautan dibuka di browser yang berbeda dari tempat kamu meminta reset. Minta tautan baru, lalu buka tautannya dari browser yang sama, atau gunakan tautan terbaru di email.'],
+    [/otp_expired|token has expired|expired|invalid.*token/i, 'Tautan atur ulang sudah kedaluwarsa atau sudah pernah dipakai. Minta tautan baru di menu Lupa kata sandi.'],
+    [/same.*password|different from the old/i, 'Kata sandi baru harus berbeda dari kata sandi lama.']
   ];
   const tr = e => { const m = (e && (e.message || e.error_description)) || String(e); const hit = ERR.find(([r]) => r.test(m)); return hit ? hit[1] : m; };
 
@@ -29,7 +42,7 @@ window.Auth = (function () {
   async function loadPremium() {
     const { data, error } = await sb.from('premium_modules').select('id, body').order('sort');
     if (error) throw error;
-    (data || []).forEach(r => { N.D.mods[r.id] = Object.assign({ premium: true }, r.body, { locked: false }); });
+    (data || []).forEach(r => { N.D.mods[r.id] = Object.assign({ premium: true }, r.body, { locked: false }); if (window.JR) JR.learnModule(N.D.mods[r.id]); });
     st.premiumLoaded = (data || []).length > 0;
   }
   const hasData = d => d && (Object.keys(d.lessons || {}).length || Object.keys(d.checks || {}).length || (d.exams || []).length || Object.keys(d.notes || {}).length);
@@ -65,6 +78,7 @@ window.Auth = (function () {
     st.ready = true; emit();
   }
   function init() {
+    if (recoveryToken || linkErr) st.recovery = !!recoveryToken;
     if (!C.supabaseUrl || !C.supabaseAnonKey) { st.ready = true; return; }
     if (!window.supabase || !window.supabase.createClient) { st.ready = true; st.msg = 'Pustaka login gagal dimuat.'; return; }
     try {
@@ -73,10 +87,17 @@ window.Auth = (function () {
     } catch (e) { st.ready = true; st.msg = tr(e); return; }
     // Jangan memanggil Supabase langsung di dalam callback ini (bisa macet) — tunda dengan setTimeout.
     sb.auth.onAuthStateChange((ev, session) => {
-      if (ev === 'PASSWORD_RECOVERY') { st.recovery = true; if (location.hash !== '#akun') location.hash = 'akun'; }
+      if (ev === 'PASSWORD_RECOVERY') { st.recovery = true; if (location.hash !== '#reset') location.hash = 'reset'; }
       if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'USER_UPDATED' || ev === 'INITIAL_SESSION') setTimeout(() => refresh(session), 0);
     });
-    if (/[?&](code|error)=/.test(location.search)) setTimeout(() => history.replaceState(null, '', location.pathname + (location.hash || '#akun')), 1500);
+    if (qs.has('code') && !recoveryToken) sb.auth.getSession().then(({ data }) => {
+      if (data && data.session) return;
+      st.msg = 'Tautan dari email tidak bisa dipakai di browser ini (biasanya karena dibuka dari aplikasi email, bukan dari browser tempat kamu memintanya). Minta tautan baru di bawah.';
+      if (location.hash !== '#reset') location.hash = 'reset'; emit();
+    });
+    if (recoveryToken) { st.recovery = true; history.replaceState(null, '', location.pathname + '#reset'); }
+    else if (linkErr) { st.msg = linkErr; history.replaceState(null, '', location.pathname + '#reset'); }
+    else if (/[?&](code|error)=/.test(location.search)) setTimeout(() => history.replaceState(null, '', location.pathname + (location.hash || '#akun')), 1500);
     Store.onSave(() => { if (paused || !st.user) return; clearTimeout(pushT); pushT = setTimeout(push, 2500); });
   }
   async function run(fn, okMsg) {
@@ -92,7 +113,13 @@ window.Auth = (function () {
     signIn: (email, password) => run(async () => { must(await sb.auth.signInWithPassword({ email, password })); return 'Berhasil masuk.'; }),
     signOut: () => run(async () => { await push(); must(await sb.auth.signOut()); return 'Kamu sudah keluar.'; }),
     resetPassword: email => run(async () => { must(await sb.auth.resetPasswordForEmail(email, { redirectTo: redirect() })); return 'Jika email terdaftar, tautan atur ulang kata sandi sudah dikirim.'; }),
-    updatePassword: password => run(async () => { must(await sb.auth.updateUser({ password })); st.recovery = false; return 'Kata sandi baru tersimpan.'; }),
+    updatePassword: password => run(async () => {
+      if (recoveryToken) { must(await sb.auth.verifyOtp({ token_hash: recoveryToken, type: 'recovery' })); recoveryToken = null; }
+      const { data } = await sb.auth.getSession();
+      if (!data.session) throw new Error('Sesi atur ulang tidak ditemukan. Minta tautan baru di menu Lupa kata sandi, lalu buka tautan terbaru di email.');
+      must(await sb.auth.updateUser({ password })); st.recovery = false; st.msg = null; return 'Kata sandi baru tersimpan. Kamu sudah masuk.';
+    }),
+    cancelRecovery: () => { recoveryToken = null; st.recovery = false; st.msg = null; emit(); },
     redeem: code => run(async () => {
       const r = must(await sb.rpc('redeem_code', { p_code: String(code || '').slice(0, 40) }));
       const fail = { tidak_ditemukan: 'Kode tidak ditemukan. Periksa penulisannya.', sudah_dipakai: 'Kode ini sudah dipakai akun lain.', terlalu_banyak: 'Terlalu banyak percobaan kode yang salah. Coba lagi dalam 1 jam.' };

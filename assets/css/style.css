@@ -373,3 +373,9 @@ ul.plain{margin:6px 0 0;padding-left:18px}ul.plain li{margin-bottom:6px}
 .jsonarea{font-family:ui-monospace,Consolas,monospace;font-size:13px;min-height:320px}
 details.card>summary{cursor:pointer;list-style:none}details.card>summary::-webkit-details-marker{display:none}
 @media (max-width:640px){.imhero .row.between{flex-direction:column;align-items:stretch}.imhero .btn.big{align-self:stretch}.imtbl th{width:48%}.imbanner{align-items:flex-start}}
+/* v0.8.0: tombol donasi di bar atas (HP) */
+.topdon{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+/* v0.8.0: romaji otomatis Level 2 */
+.rr{font-family:system-ui,sans-serif;font-size:.78em;color:var(--mute,#8aa0b8);font-weight:400;letter-spacing:0}
+.rr2{display:block;font-family:system-ui,sans-serif;font-size:.72em;color:var(--mute,#8aa0b8);font-weight:400;line-height:1.2;margin-top:2px}
+.fcex{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line,#ddd);text-align:center}.fcex .jp{font-size:16px}

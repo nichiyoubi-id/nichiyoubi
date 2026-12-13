@@ -90,6 +90,15 @@ Materi premium (Level 3, 4, 6, 7, 8) TIDAK ada di folder ini — isinya ada di d
 
 Di hosting HTTPS (GitHub/Cloudflare Pages), NICHIYOUBI bisa dipasang ke layar utama dan dibuka offline. Ini web app, bukan aplikasi Play Store/App Store. Saat merilis versi baru, ubah `CACHE` di `sw.js` agar pengguna mendapat file terbaru.
 
+## Perubahan v0.8.0
+
+- Tombol **Donasi** di bilah atas dan di halaman Donasi tersambung ke halaman Lynk (`donate.lynkUrl` di `assets/js/config.js`).
+- Romaji otomatis (`assets/js/romaji.js`) di materi dan soal Level 2. Soal yang menguji cara baca kanji tetap tanpa romaji agar tidak membocorkan jawaban.
+- Lupa kata sandi: halaman `#reset` untuk membuat sandi baru, pesan jelas bila tautan kedaluwarsa. Perlu pengaturan email dan URL di Supabase (lihat PANDUAN pemasangan).
+- Bank Latihan Exam Center: soal dibuat dari kosakata dan kalimat semua modul yang terbuka, ditambah `data/bank.json` (percakapan orisinal). Jumlah soal per level, bidang, dan tipe dihitung nyata; pilihan tanpa soal dinonaktifkan.
+- Flashcard tambahan: `data/flashcards.json` (10 dek, 220 kartu dengan contoh kalimat).
+- Level 2 punya bagian **Bab 1–25 (Premium)** (`bonus` di `data/levels.json`). Isinya ada di database Supabase, bukan di folder ini. Bagian ini tidak dihitung dalam progres Level 2.
+
 ## Status pengembangan (v0.6.0)
 
 - [x] Roadmap 8 level + cabang jalur + trek spesialisasi, progres per level & keseluruhan
@@ -124,7 +133,7 @@ Hanya pasang lowongan dari lembaga penempatan resmi. NICHIYOUBI tidak menerima l
 
 ## Donasi
 
-Atur di `assets/js/config.js` → `donate`: pesan, daftar tautan (`links`), dan gambar QRIS opsional (`qris: 'assets/img/qris.png'`, unggah gambarnya ke folder itu). Kosongkan `links` dan `qris` untuk menyembunyikan semua tombol donasi.
+Atur di `assets/js/config.js` → `donate`: `lynkUrl` (halaman donasi Lynk), pesan, daftar tautan (`links`), dan gambar QRIS opsional (`qris: 'assets/img/qris.png'`, unggah gambarnya ke folder itu). Kosongkan `links` dan `qris` untuk menyembunyikan semua tombol donasi.
 
 ## Lisensi pihak ketiga
 

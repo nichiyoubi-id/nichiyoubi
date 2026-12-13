@@ -46,6 +46,8 @@ function modRow(id) {
   return `<li><a href="#mod-${id}"><span class="st ${st}" style="--p:25%">${stIcon(st)}</span><span class="lt"><b>${esc(m.title)}</b><br><span class="tiny jp">${esc(m.jp)}<span class="rmj"> · ${esc(m.romaji)}</span> · ${esc(m.estimate)}</span></span><span class="chip ${st}">${st === 'done' ? 'Selesai' + (s.score != null ? ' · ' + esc(s.score) + '%' : '') : st === 'prog' ? 'Dibuka' : 'Belum'}</span></a></li>`;
 }
 const modList = ids => `<ul class="lessons">${ids.map(modRow).join('')}</ul>`;
+/* materi tambahan sebuah level (mis. Bab 1–25 premium di Level 2); tidak dihitung dalam progres level */
+const bonusBlock = L => L && L.bonus && L.bonus.some(id => D.mods[id]) ? `<div class="card" style="margin-top:12px"><div class="row between"><h3>${esc(L.bonusTitle || 'Materi tambahan')}</h3>${L.bonus.some(locked) ? `<span class="chip prem">${ic('lock', 12)}Premium</span>` : ''}</div>${L.bonusNote ? `<p class="tiny">${esc(L.bonusNote)}</p>` : ''}${modList(L.bonus.filter(id => D.mods[id]))}</div>` : '';
 function checkList(items) {
   return `<ul class="check">${items.map(c => `<li><label><input type="checkbox" data-act="check" data-k="${c.key}" data-i="${c.i}" ${Store.check(c.key, c.i) ? 'checked' : ''}><span>${esc(c.t)}</span></label></li>`).join('')}</ul>`;
 }
@@ -72,19 +74,104 @@ function kanaQuiz(m, n = 10) {
       : { t: 'mc', q: `Huruf ${m.script} untuk bunyi "${r}"?`, opts: [k, ...wrong.map(w => w[0])], a: 0, why: `"${r}" ditulis ${k}.` };
   });
 }
-const modQs = m => m.locked ? [] : [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || []), ...(m.kanaRows ? kanaQuiz(m, m.randomCount || (m.quiz ? 5 : 10)) : [])];
+/* Level 2 (Bahasa Jepang Dasar): semua teks Jepang diberi romaji otomatis (assets/js/romaji.js) */
+const isRR = id => D.modLevel[id] === 'lv2' && !!window.JR;
+const TJ = (id, s) => isRR(id) ? JR.annotate(s) : esc(s);
+const rrq = (m, list) => isRR(m.id) ? list.map(q => Object.assign({}, q, { rr: true })) : list;
+const modQs = m => m.locked ? [] : rrq(m, [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || []), ...(m.kanaRows ? kanaQuiz(m, m.randomCount || (m.quiz ? 5 : 10)) : [])]);
 function levelPool(L) {
   if (L.branches) return S().path ? L.branches[S().path].eval.slice() : [];
   return levelMods(L).flatMap(id => D.mods[id] ? modQs(D.mods[id]) : []);
 }
-function bankPool() {
-  const out = [];
-  D.levels.levels.forEach(L => {
-    const ids = [...L.modules, ...(L.tracks ? Object.values(L.tracks).flatMap(t => t.modules) : [])];
-    ids.forEach(id => { const m = D.mods[id]; if (m && !m.locked) [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || [])].forEach(q => out.push(Object.assign({ lv: L.id, mod: id, trk: m.track || '' }, q))); });
+/* ---------- bank soal Exam Center ----------
+   Sumber: soal modul yang terbuka + soal buatan otomatis dari kosakata/kalimat modul dan dek flashcard
+   + data/bank.json (percakapan orisinal). Jumlah yang tampil selalu jumlah soal yang benar-benar ada. */
+const trkOf = id => { const L = level('lv6'); if (!L || !L.tracks) return ''; const e = Object.entries(L.tracks).find(([, t]) => t.modules.includes(id)); return e ? e[0] : (D.mods[id] && D.mods[id].track) || ''; };
+const cleanArti = a => String(a || '').split(' — ')[0].replace(/\s*\([^)]*\)\s*$/, '').replace(/[.。]$/, '').trim();
+const NO_GEN = new Set(['l0-tulisan']);
+/* pilihan pengecoh yang mirip: ubah tanda tenten, panjang vokal, atau っ (contoh かいしゃ → がいしゃ, かいじゃ, かしゃ) */
+const DAK = { か: 'が', き: 'ぎ', く: 'ぐ', け: 'げ', こ: 'ご', さ: 'ざ', し: 'じ', す: 'ず', せ: 'ぜ', そ: 'ぞ', た: 'だ', ち: 'ぢ', つ: 'づ', て: 'で', と: 'ど', は: 'ば', ひ: 'び', ふ: 'ぶ', へ: 'べ', ほ: 'ぼ' };
+const UNDAK = Object.fromEntries(Object.entries(DAK).map(([a, b]) => [b, a]));
+function kanaNear(k) {
+  const stemEnd = /ます$|ました$|ません$/.test(k) ? k.search(/ま(す|した|せん)$/) : k.length, out = new Set();
+  for (let i = 0; i < stemEnd; i++) {
+    const c = k[i], sw = DAK[c] || UNDAK[c];
+    if (sw && sw !== 'ぢ' && sw !== 'づ') out.add(k.slice(0, i) + sw + k.slice(i + 1));
+    if (c === 'う' && i > 0) out.add(k.slice(0, i) + k.slice(i + 1));
+    if (c === 'っ') out.add(k.slice(0, i) + k.slice(i + 1));
+    if (/[ょゅ]/.test(c)) out.add(k.slice(0, i + 1) + 'う' + k.slice(i + 1));
+  }
+  if (stemEnd > 1 && /[かきくけこさしすせそたちつてとぱぴぷぺぽ]/.test(k[1]) && k[0] !== 'っ' && !/っ/.test(k)) out.add(k[0] + 'っ' + k.slice(1));
+  out.delete(k); return [...out];
+}
+const dot = x => /[.?!。？！]$/.test(x) ? x : x + '.';
+const FUNC_CHUNK = /^(ください|です|います|します|あります|ます)[。？！]?$/;
+function genFrom(items, lv, trk, mod, pools) {
+  const out = [], JP = /[ぁ-ヿ一-鿿]/, KJ = /[々一-鿿]/;
+  const pick = (arr, ans, n = 3) => shuffle(arr.filter(x => x && x !== ans)).filter((x, i, a) => a.indexOf(x) === i).slice(0, n);
+  const mk = (q, ans, wrong, extra) => wrong.length < 3 ? null : Object.assign({ t: 'mc', q, opts: [ans, ...wrong], a: 0, lv, trk, mod, gen: true }, extra);
+  items.forEach(it => {
+    const arti = cleanArti(it.arti); if (!it.jp || !arti || arti.length > 45 || !JP.test(it.jp) || /\//.test(it.jp)) return;
+    const sent = / /.test(it.jp.trim()) || /。$/.test(it.jp);
+    const P = sent ? pools.sent : pools.word;
+    const q1 = mk(`Apa arti 「${it.jp}」?`, arti, pick(P.map(x => x.arti), arti), { why: `${it.jp} (${it.romaji || ''}) = ${dot(arti)}` });
+    if (q1) out.push(q1);
+    if (!sent) {
+      const q2 = mk(`Bahasa Jepang untuk "${arti}" adalah…`, it.jp, pick(P.filter(x => x.arti !== arti).map(x => x.jp), it.jp), { why: `${arti} = ${it.jp} (${it.romaji || ''}).` });
+      if (q2) out.push(q2);
+      if (KJ.test(it.jp) && it.kana && it.kana !== it.jp && !/[々一-鿿]/.test(it.kana)) {
+        const near = kanaNear(it.kana), sim = pools.kanji.map(x => x.kana).filter(k => k !== it.kana && Math.abs(k.length - it.kana.length) <= 1);
+        const q3 = mk(`Cara baca 「${it.jp}」`, it.kana, [...pick(near, it.kana), ...pick(sim, it.kana)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3), { t: 'kanji', why: `${it.jp} = ${it.kana} (${it.romaji || ''}), artinya ${dot(arti)}` });
+        if (q3) out.push(q3);
+      }
+    }
+  });
+  /* kalimat contoh → melengkapi & susun kalimat */
+  const sents = [];
+  items.forEach(it => { const arti = cleanArti(it.arti); if (it.ex && it.ex.jp) sents.push({ jp: it.ex.jp, arti: cleanArti(it.ex.arti) }); else if (it.jp && / /.test(it.jp.trim()) && arti) sents.push({ jp: it.jp, arti }); });
+  sents.forEach(se => {
+    const ch = se.jp.trim().split(/ +/); if (ch.length < 2) return;
+    let bi = ch.length - 1; if (FUNC_CHUNK.test(ch[bi]) && bi > 0) bi--;
+    const tail = ch[bi].replace(/[。？！]$/, ''), end = ch[bi].slice(tail.length);
+    if (tail.length < 2) return;
+    const cand = pools.tails.filter(t => t !== tail && t.length >= 2 && !FUNC_CHUNK.test(t));
+    const wrong = shuffle(cand.filter(t => t.slice(-2) === tail.slice(-2))).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
+    const wrong2 = wrong.length < 3 ? [...wrong, ...shuffle(cand.filter(t => !wrong.includes(t) && t.slice(-1) === tail.slice(-1))).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3 - wrong.length)] : wrong;
+    const qtxt = [...ch.slice(0, bi), '＿＿' + end, ...ch.slice(bi + 1)].join(' ');
+    if (wrong2.length === 3) out.push({ t: 'fill', q: `${qtxt} (${se.arti})`, opts: [tail, ...wrong2], a: 0, lv, trk, mod, gen: true, why: `${se.jp} = ${dot(se.arti)}` });
+    if (ch.length >= 3 && ch.length <= 7) out.push({ t: 'order', q: `Susun: "${se.arti}"`, tiles: ch, lv, trk, mod, gen: true, why: `${se.jp} = ${dot(se.arti)}` });
   });
   return out;
 }
+let BANK = null;
+function bankPool() {
+  if (BANK && BANK.key === bankKey()) return BANK.list;
+  const out = [], groups = [];
+  D.levels.levels.forEach(L => {
+    const ids = [...L.modules, ...(L.bonus || []), ...(L.tracks ? Object.values(L.tracks).flatMap(t => t.modules) : [])];
+    ids.forEach(id => { const m = D.mods[id]; if (!m || m.locked) return; const trk = trkOf(id);
+      [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || [])].forEach(q => out.push(Object.assign({ lv: L.id, mod: id, trk }, q, L.id === 'lv2' ? { rr: true } : {})));
+      if (m.items && !NO_GEN.has(id)) groups.push([L.id, trk, id, m.items]); });
+  });
+  (D.decks || []).forEach(d => groups.push([d.level, d.track || '', d.id, d.items]));
+  const all = groups.flatMap(g => g[3]).filter(it => it.jp && cleanArti(it.arti));
+  const tailsOf = list => list.flatMap(it => [it.ex && it.ex.jp, / /.test(String(it.jp).trim()) ? it.jp : ''].filter(Boolean)).flatMap(j => { const c = j.trim().split(/ +/); return c.slice(1).map(x => x.replace(/[。？！]$/, '')); });
+  const byLv = {};
+  groups.forEach(([lv, trk, id, items]) => { const k = lv + '|' + trk; (byLv[k] = byLv[k] || []).push(...items); });
+  groups.forEach(([lv, trk, id, items]) => {
+    const own = byLv[lv + '|' + trk], src = own.length >= 8 ? own : all;
+    const isSent = x => / /.test(String(x.jp).trim()) || /。$/.test(x.jp);
+    const pools = { word: src.filter(x => !isSent(x)), sent: src.filter(isSent), kanji: src.filter(x => /[々一-鿿]/.test(x.jp) && x.kana && !/[々一-鿿 ]/.test(x.kana)), tails: tailsOf(all) };
+    if (pools.word.length < 4) pools.word = all.filter(x => !isSent(x));
+    if (pools.sent.length < 4) pools.sent = all.filter(isSent);
+    if (pools.kanji.length < 4) pools.kanji = all.filter(x => /[々一-鿿]/.test(x.jp) && x.kana && !/[々一-鿿 ]/.test(x.kana));
+    genFrom(items, lv, trk, id, pools).forEach(q => out.push(lv === 'lv2' ? Object.assign(q, { rr: true }) : q));
+  });
+  (D.bank || []).forEach(q => out.push(Object.assign({ mod: '' }, q, q.lv === 'lv2' ? { rr: true } : {})));
+  BANK = { key: bankKey(), list: out };
+  return out;
+}
+const bankKey = () => Object.keys(D.mods).filter(k => !D.mods[k].locked).length + '|' + (D.decks || []).length + '|' + (D.bank || []).length;
 
 
 /* ---------- urutan menulis (書き順) — data KanjiVG, CC BY-SA 3.0 ---------- */
@@ -164,7 +251,11 @@ function fcDecks() {
   const out = [];
   D.levels.levels.forEach(L => {
     const groups = L.tracks ? Object.entries(L.tracks).map(([k, t]) => [`Level ${L.no} · ${t.title}`, t.modules]) : [[`Level ${L.no} · ${L.title}`, L.modules]];
+    if (L.bonus) groups.push([`Level ${L.no} · ${L.bonusTitle || 'Materi tambahan'}`, L.bonus]);
     groups.forEach(([name, ids]) => { const ms = ids.map(id => D.mods[id]).filter(m => m && (m.locked ? (m.counts && m.counts.items) : (m.items && m.items.length))); if (ms.length) out.push([name, ms]); });
+    /* dek tambahan (data/flashcards.json) untuk level/bidang ini */
+    const extra = (D.decks || []).filter(d => d.level === L.id);
+    if (extra.length) out.push([`Level ${L.no} · Kartu tambahan`, extra]);
   });
   return out;
 }
@@ -178,11 +269,11 @@ function fcStart(id, only) {
 }
 function fcCard() {
   const m = D.mods[FC.id], n = m.items.length, known = m.items.filter((_, i) => fcKnown(FC.id, i)).length;
-  if (FC.i >= FC.order.length) return `<div class="card fcdone"><div class="score">${known}/${n}</div><p>${known === n ? 'Semua kartu sudah hafal. お疲れ様でした！' : `Putaran selesai. Masih ${n - known} kartu belum hafal.`}</p><div class="row" style="justify-content:center">${known < n ? '<button class="btn pri" data-act="fcagain" data-v="1">Ulangi yang belum hafal</button>' : ''}<button class="btn" data-act="fcagain" data-v="0">Ulangi semua (acak)</button><a class="btn ghost" href="#mod-${FC.id}">Kembali ke modul</a></div></div>`;
+  if (FC.i >= FC.order.length) return `<div class="card fcdone"><div class="score">${known}/${n}</div><p>${known === n ? 'Semua kartu sudah hafal. お疲れ様でした！' : `Putaran selesai. Masih ${n - known} kartu belum hafal.`}</p><div class="row" style="justify-content:center">${known < n ? '<button class="btn pri" data-act="fcagain" data-v="1">Ulangi yang belum hafal</button>' : ''}<button class="btn" data-act="fcagain" data-v="0">Ulangi semua (acak)</button><a class="btn ghost" href="${m.deck ? '#flashcard' : '#mod-' + FC.id}">${m.deck ? 'Kembali ke daftar dek' : 'Kembali ke modul'}</a></div></div>`;
   const it = m.items[FC.order[FC.i]], k = fcKnown(FC.id, FC.order[FC.i]);
   const jpFace = `<div class="fcjp jp">${esc(it.jp)}</div>`;
   const idFace = `<div class="fcid">${esc(it.arti)}</div>`;
-  const back = `<div class="fcjp jp sm">${it.furi ? furi(it.furi) : esc(it.jp)}</div>${it.kana !== it.jp ? `<div class="jp mute">${esc(it.kana)}</div>` : ''}<div class="mute rmj">${esc(it.romaji)} · ${esc(it.baca)}</div><div class="fcid" style="margin-top:8px">${esc(it.arti)}</div>`;
+  const back = `<div class="fcjp jp sm">${it.furi ? furi(it.furi) : esc(it.jp)}</div>${it.kana !== it.jp ? `<div class="jp mute">${esc(it.kana)}</div>` : ''}<div class="mute rmj">${esc(it.romaji)} · ${esc(it.baca)}</div><div class="fcid" style="margin-top:8px">${esc(it.arti)}</div>${it.ex ? `<div class="fcex"><div class="jp">${furi(it.ex.furi)}</div><div class="tiny mute rmj">${esc(it.ex.romaji)}</div><div class="tiny">${esc(it.ex.arti)}</div></div>` : ''}`;
   return `<div class="fcmeta tiny"><span>Kartu ${FC.i + 1} dari ${FC.order.length}${FC.only ? ' (yang belum hafal)' : ''}</span><span>${known}/${n} hafal</span></div>${bar(Math.round(FC.i / FC.order.length * 100))}
     <button type="button" class="fc ${FC.flip ? 'flipped' : ''}" data-act="fcflip" aria-label="Balik kartu">${FC.flip ? back : (FC.rev ? idFace : jpFace)}<span class="fchint tiny">${FC.flip ? (k ? 'Sudah ditandai hafal' : '') : 'Ketuk untuk melihat jawaban'}</span></button>
     <div class="row fcbtns"><button class="btn" data-act="fcmark" data-v="0">✗ Belum hafal</button><button class="btn" data-act="say" data-t="${esc(String(it.kana).split(' / ')[0])}" aria-label="Dengarkan">${ic('sound', 16)}</button><button class="btn pri" data-act="fcmark" data-v="1">✓ Sudah hafal</button></div>`;
@@ -193,7 +284,7 @@ V.fc = id => {
   if (!m.items || !m.items.length) return V.notfound();
   if (FC.id !== id) fcStart(id, false);
   Store.markStudy();
-  return `${head({ crumb: `<a href="#flashcard">Flashcard</a> / <a href="#mod-${id}">${esc(m.title)}</a>`, jp: m.jp, kana: m.kana, romaji: m.romaji, title: 'Flashcard · ' + (m.title.split(': ')[1] || m.title) })}
+  return `${head({ crumb: m.deck ? `<a href="#flashcard">Flashcard</a>` : `<a href="#flashcard">Flashcard</a> / <a href="#mod-${id}">${esc(m.title)}</a>`, jp: m.jp, kana: m.kana, romaji: m.romaji, title: 'Flashcard · ' + (m.title.split(': ')[1] || m.title) })}
   <div class="row" style="margin:12px 0 4px"><button class="btn ghost sm" data-act="fcrev">${FC.rev ? 'Depan: Bahasa Jepang' : 'Depan: Bahasa Indonesia'}</button><button class="btn ghost sm" data-act="fcagain" data-v="0">Acak ulang</button><button class="btn ghost sm" data-act="fcreset">Reset hafalan</button></div>
   <p class="tiny" style="margin-bottom:10px">Spasi = balik kartu · → sudah hafal · ← belum hafal</p>
   <div id="fcbox">${fcCard()}</div>${foot()}`;
@@ -302,6 +393,7 @@ V.level = id => {
   <div class="grid g2" style="margin-top:18px;align-items:start"><div class="card"><div class="tiny">Tujuan pembelajaran</div><p>${esc(L.goal)}</p></div><div class="card"><div class="tiny">Syarat lanjut ke level berikutnya</div><p>${esc(L.unlock)}</p></div></div>
   ${choose}
   ${P2.mods.length ? `<section class="sec"><h2 class="h20">Modul (${P2.mods.filter(m => modState(m) === 'done').length}/${P2.mods.length})</h2><div class="card">${modList(P2.mods)}</div></section>` : ''}
+  ${bonusBlock(L)}
   ${P2.checks.length ? `<section class="sec"><h2 class="h20">Checklist</h2><div class="card">${checkList(P2.checks)}</div></section>` : ''}
   <section class="sec"><h2 class="h20">Evaluasi level</h2><div class="card row between"><div><p class="small mute">${L.branches ? '6 soal tentang jalur pilihanmu' : '10 soal acak dari semua modul level ini'} · lulus ≥${D.levels.passScore}%</p><p>${best != null ? `Skor terbaik: <b>${esc(best)}%</b> ${best >= D.levels.passScore ? '<span class="chip done">Lulus</span>' : ''}` : 'Belum pernah dicoba.'}</p></div><a class="btn pri" href="#eval-${L.id}" ${P2.need ? 'aria-disabled="true" data-act="needchoice"' : ''}>${ic('pen', 18)}Mulai evaluasi</a></div></section>
   <div class="row" style="margin-top:22px">${prev ? `<a class="btn" href="#level-${prev.id}">← Level ${prev.no}</a>` : ''}${next ? `<a class="btn" href="#level-${next.id}">Level ${next.no} →</a>` : ''}</div>${foot()}`;
@@ -318,9 +410,10 @@ V.eval = id => {
 
 V.mod = id => {
   const m = D.mods[id]; if (!m) return V.notfound();
+  if (m.deck) return V.fc(id);
   if (m.locked) return paywall(m);
   Store.touchLesson(id);
-  const L = level(D.modLevel[id]); const ids = L ? (L.tracks ? L.tracks[m.track || trackOf() || 'konstruksi'].modules : L.modules) : [id];
+  const L = level(D.modLevel[id]); const ids = L ? ((L.bonus || []).includes(id) ? L.bonus : L.tracks ? L.tracks[m.track || trackOf() || 'konstruksi'].modules : L.modules) : [id];
   const i = ids.indexOf(id), prev = ids[i - 1], next = ids[i + 1], s = Store.lesson(id);
   const kgrid = (rows, cls = '') => `<div class="kgrid ${cls}">${rows.map(c => c ? `<button type="button" data-act="say" data-t="${esc(c[0])}"><b class="jp">${esc(c[0])}</b><small>${esc(c[1])}</small></button>` : '<span></span>').join('')}</div>`;
   const qs = () => modQs(m);
@@ -328,11 +421,11 @@ V.mod = id => {
   return `${head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title })}
   <div class="row" style="margin:12px 0 8px"><span class="chip">${esc(m.estimate)}</span><span class="chip ${s && s.status === 'done' ? 'done' : 'prog'}">${s && s.status === 'done' ? 'Selesai' : 'Sedang dipelajari'}</span></div>
   ${m.goal ? `<p class="lead2"><b>Tujuan:</b> ${esc(m.goal)}</p>` : ''}${m.credit ? `<p class="tiny">${esc(m.credit)}</p>` : ''}
-  <div class="secs" style="margin-top:14px">${(m.sections || []).map(x => { const t = TAG[x.tag || 'tip']; return `<div class="card"><div class="row between"><h3>${esc(x.h)}</h3><span class="chip ${t[1]}">${t[0]}</span></div><p class="mute jp-mix">${esc(x.p)}</p>${srcLinks(x.src)}</div>`; }).join('')}</div>
+  <div class="secs" style="margin-top:14px">${(m.sections || []).map(x => { const t = TAG[x.tag || 'tip']; return `<div class="card"><div class="row between"><h3>${TJ(id, x.h)}</h3><span class="chip ${t[1]}">${t[0]}</span></div><p class="mute jp-mix">${TJ(id, x.p)}</p>${srcLinks(x.src)}</div>`; }).join('')}</div>
   ${m.kanaRows ? `<section class="sec"><h2>Tabel ${esc(m.script)}</h2><p class="tiny" style="margin-bottom:10px">Ketuk huruf untuk mendengarkan (suara sintetis perangkat, bukan rekaman resmi).</p>${kgrid(m.kanaRows.flat())}<h3 style="margin:22px 0 10px">Tenten ゛ & maru ゜</h3>${kgrid(m.kanaExtra.flat())}<h3 style="margin:22px 0 10px">Gabungan (yōon)</h3>${kgrid(m.kanaYoon, 'yo')}</section>` : ''}
   ${m.kanaRows && D.strokes ? strokeSection(m, id) : ''}
-  ${m.writing ? `<section class="sec"><h2>Latihan menulis</h2><p class="tiny" style="margin-bottom:8px">Tulis setiap huruf di kertas minimal 5 kali sambil mengucapkannya. Centang baris yang sudah dilatih.</p><div class="card"><div class="tiny" id="wcount">${m.writing.filter((_, k) => Store.check('w-' + id, k)).length} dari ${m.writing.length} baris dilatih</div><ul class="check">${m.writing.map((w, k) => `<li><label><input type="checkbox" data-act="wcheck" data-k="w-${id}" data-i="${k}" data-len="${m.writing.length}" ${Store.check('w-' + id, k) ? 'checked' : ''}><span class="jp" style="font-size:20px;letter-spacing:.12em">${esc(w)}</span></label></li>`).join('')}</ul></div></section>` : ''}
-  ${m.items ? `<section class="sec"><div class="row between"><h2>${m.kind === 'kana' ? 'Contoh kata' : 'Kosakata & contoh kalimat'}</h2><span class="row small"><a class="btn sm" href="#fc-${id}">${ic('cards', 16)}Flashcard</a><button class="btn ghost sm" data-act="togfuri">${S().settings.furi ? 'Sembunyikan' : 'Tampilkan'} furigana</button><button class="btn ghost sm" data-act="togromaji">${S().settings.romaji ? 'Sembunyikan' : 'Tampilkan'} romaji</button></span></div><div class="vocab">${m.items.map(it => `<div class="vc"><div><div class="w jp">${it.furi ? furi(it.furi) : esc(it.jp)}</div>${!it.furi && it.kana !== it.jp ? `<div class="jp mute small">${esc(it.kana)}</div>` : ''}</div><button type="button" class="say" data-act="say" data-t="${esc(String(it.kana).split(' / ')[0])}" aria-label="Dengarkan">${ic('sound', 18)}</button><div class="meta"><span class="rmj">Romaji: <b>${esc(it.romaji)}</b> · Cara baca: <b>${esc(it.baca)}</b><br></span>Arti: <b>${esc(it.arti)}</b></div></div>`).join('')}</div></section>` : ''}
+  ${m.writing ? `<section class="sec"><h2>Latihan menulis</h2><p class="tiny" style="margin-bottom:8px">Tulis setiap huruf di kertas minimal 5 kali sambil mengucapkannya. Centang baris yang sudah dilatih.</p><div class="card"><div class="tiny" id="wcount">${m.writing.filter((_, k) => Store.check('w-' + id, k)).length} dari ${m.writing.length} baris dilatih</div><ul class="check">${m.writing.map((w, k) => `<li><label><input type="checkbox" data-act="wcheck" data-k="w-${id}" data-i="${k}" data-len="${m.writing.length}" ${Store.check('w-' + id, k) ? 'checked' : ''}><span class="jp" style="font-size:20px;letter-spacing:.12em">${esc(w)}</span>${isRR(id) ? `<span class="rmj rr" style="display:block;letter-spacing:.04em">${esc(JR.perKana(w))}</span>` : ''}</label></li>`).join('')}</ul></div></section>` : ''}
+  ${m.items ? `<section class="sec"><div class="row between"><h2>${m.kind === 'kana' ? 'Contoh kata' : 'Kosakata & contoh kalimat'}</h2><span class="row small"><a class="btn sm" href="#fc-${id}">${ic('cards', 16)}Flashcard</a><button class="btn ghost sm" data-act="togfuri">${S().settings.furi ? 'Sembunyikan' : 'Tampilkan'} furigana</button><button class="btn ghost sm" data-act="togromaji">${S().settings.romaji ? 'Sembunyikan' : 'Tampilkan'} romaji</button></span></div><div class="vocab">${m.items.map(it => `<div class="vc"><div><div class="w jp">${it.furi ? furi(it.furi) : esc(it.jp)}</div>${!it.furi && it.kana !== it.jp ? `<div class="jp mute small">${esc(it.kana)}</div>` : ''}</div><button type="button" class="say" data-act="say" data-t="${esc(String(it.kana).split(' / ')[0])}" aria-label="Dengarkan">${ic('sound', 18)}</button><div class="meta"><span class="rmj">Romaji: <b>${esc(it.romaji)}</b> · Cara baca: <b>${esc(it.baca)}</b><br></span>Arti: <b>${TJ(id, it.arti)}</b></div></div>`).join('')}</div></section>` : ''}
   <section class="sec"><h2>Latihan</h2><p class="tiny" style="margin-bottom:12px">Skor ≥70% menandai modul selesai. Soal orisinal NICHIYOUBI.</p><div id="quiz"></div></section>
   <section class="sec"><h2 class="h20">Catatan pribadi</h2><textarea class="inp note-in" data-note="${id}" placeholder="Tulis istilah dari tempat kerjamu, hal yang sulit, atau pertanyaan untuk senpai…">${esc(Store.note(id))}</textarea><p class="tiny">Tersimpan otomatis di perangkat ini.</p></section>
   <div class="row" style="margin-top:24px">${prev ? `<a class="btn" href="#mod-${prev}">← ${esc(D.mods[prev].title)}</a>` : ''}${next ? `<a class="btn" href="#mod-${next}">${esc(D.mods[next].title)} →</a>` : ''}
@@ -343,7 +436,7 @@ V.belajar = () => {
   const p = S().path;
   return `${head({ jp: '日本語', kana: 'にほんご', romaji: 'nihongo', title: 'Bahasa Jepang', sub: 'Level 2–4 roadmap. Setiap sertifikat punya fungsi berbeda — tidak semuanya wajib untuk setiap jalur.' })}
   <section class="sec"><h2 class="h20">Fungsi sertifikat untuk jalurmu</h2><div class="card"><table class="stack"><thead><tr><th>Sertifikat</th><th>Ikusei Shuro</th><th>Tokutei Ginou</th></tr></thead><tbody>${D.curriculum.levels.filter(c => c.id !== 'L0').map(c => `<tr><td><b>${esc(c.title)}</b></td><td>${esc(c.requiredFor.ikusei)}</td><td>${esc(c.requiredFor.ssw)}</td></tr>`).join('')}</tbody></table>${srcLinks(['kagawa', 'mhlw-shimane', 'jft'])}<p class="tiny" style="margin-top:6px">Ini ringkasan aturan resmi. Isi materi bahasa di bawah adalah rekomendasi belajar NICHIYOUBI.${p ? '' : ' Pilih jalur di Level 5 untuk melihat jalurmu disorot.'}</p></div></section>
-  ${['lv2', 'lv3', 'lv4'].map(lid => { const L = level(lid), pc = levelPct(L); return `<section class="sec"><div class="row between"><h2>Level ${L.no} · ${esc(L.title)}</h2><a class="small" href="#level-${lid}">Checklist & evaluasi →</a></div><div class="card"><div class="row" style="margin-bottom:8px">${chipSt(levelStatus(L), pc)}${L.starter ? '<span class="chip impl">Paket awal</span>' : ''}</div>${bar(pc)}${modList(L.modules)}</div></section>`; }).join('')}
+  ${['lv2', 'lv3', 'lv4'].map(lid => { const L = level(lid), pc = levelPct(L); return `<section class="sec"><div class="row between"><h2>Level ${L.no} · ${esc(L.title)}</h2><a class="small" href="#level-${lid}">Checklist & evaluasi →</a></div><div class="card"><div class="row" style="margin-bottom:8px">${chipSt(levelStatus(L), pc)}${L.starter ? '<span class="chip impl">Paket awal</span>' : ''}</div>${bar(pc)}${modList(L.modules)}</div>${bonusBlock(L)}</section>`; }).join('')}
   ${foot()}`;
 };
 
@@ -378,7 +471,7 @@ let simFilter = 'semua';
 V.simulasi = () => {
   const pool = bankPool().filter(q => q.t === 'dialog');
   const groups = { semua: 'Semua', kerja: 'Konstruksi & pabrik', umum: 'Sehari-hari & wawancara' };
-  const pick = () => shuffle(pool.filter(q => simFilter === 'semua' || (simFilter === 'kerja' ? D.modLevel[q.mod] === 'lv6' || q.mod === 'n4-instruksi' : D.modLevel[q.mod] !== 'lv6' && q.mod !== 'n4-instruksi'))).slice(0, 8);
+  const pick = () => shuffle(pool.filter(q => simFilter === 'semua' || (simFilter === 'kerja' ? q.lv === 'lv6' || q.mod === 'n4-instruksi' : q.lv !== 'lv6' && q.mod !== 'n4-instruksi'))).slice(0, 8);
   setTimeout(() => Engine.start($('#simq'), pick(), { regen: pick }));
   return `${head({ jp: '職場シミュレーション', kana: 'しょくば シミュレーション', romaji: 'shokuba shimyurēshon', title: 'Simulasi Tempat Kerja', sub: `Latihan memahami percakapan nyata: menerima instruksi, bertanya, melapor kerusakan, kondisi tidak aman, dan wawancara. ${pool.length} percakapan tersedia.` })}
   <div class="row" style="margin:16px 0">${Object.entries(groups).map(([k, v]) => `<button class="btn ${simFilter === k ? 'pri' : ''} sm" data-act="simf" data-v="${k}">${v}</button>`).join('')}</div>
@@ -388,20 +481,35 @@ V.simulasi = () => {
 let bankF = { lv: 'all', t: 'all', trk: 'all' };
 V.ujian = () => {
   const hist = S().exams, pool = bankPool();
-  const cnt = () => pool.filter(bankMatch).length;
+  if (bankF.lv !== 'all' && bankF.lv !== 'lv6') bankF.trk = 'all';
+  const n = pool.filter(bankMatch).length;
+  /* jumlah per pilihan dihitung dari filter lain, supaya angka yang tertulis = soal yang benar-benar ada */
+  const cntWith = (k, v) => pool.filter(q => bankMatch(q, Object.assign({}, bankF, { [k]: v }))).length;
+  const opt = (k, v, label) => { const c = cntWith(k, v); return `<option value="${v}" ${bankF[k] === v ? 'selected' : ''} ${c || v === 'all' ? '' : 'disabled'}>${esc(label)} (${c})</option>`; };
+  const trkOn = bankF.lv === 'all' || bankF.lv === 'lv6';
+  const lockedEx = D.catalog.filter(c => locked(c.id)).reduce((a, c) => a + ((c.counts && c.counts.ex) || 0), 0);
+  const nPrac = Math.min(10, n), nSim = Math.min(15, n), simMin = Math.max(3, Math.round(nSim * 40 / 60));
   return `${head({ jp: '試験センター', kana: 'しけん センター', romaji: 'shiken sentā', title: 'Exam Center', sub: `Bank latihan berisi ${pool.length} soal orisinal NICHIYOUBI dalam 5 tipe. Bukan soal resmi JLPT/JFT-Basic/ujian keterampilan.` })}
   <section class="sec card"><h2 class="h20">Bank latihan</h2>
-    <div class="grid g2" style="gap:10px"><label class="tiny">Level<select class="inp" data-act="bankf" data-k="lv"><option value="all">Semua level</option>${D.levels.levels.filter(L => !L.branches).map(L => `<option value="${L.id}" ${bankF.lv === L.id ? 'selected' : ''}>Level ${L.no} · ${esc(L.title)}</option>`).join('')}</select></label>
-    <label class="tiny">Bidang (Level 6)<select class="inp" data-act="bankf" data-k="trk"><option value="all">Semua</option>${Object.entries(level('lv6').tracks).map(([k, t]) => `<option value="${k}" ${bankF.trk === k ? 'selected' : ''}>${esc(t.title)}</option>`).join('')}</select></label>
-    <label class="tiny">Tipe soal<select class="inp" data-act="bankf" data-k="t"><option value="all">Semua tipe</option>${Object.entries(Engine.TYPE).map(([k, v]) => `<option value="${k}" ${bankF.t === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div>
-    ${D.catalog.some(c => locked(c.id)) ? `<p class="tiny" style="margin-top:8px">${ic('lock', 12)} Soal dari modul premium belum termasuk. <a href="#akun">Aktivasi</a> untuk menambah ${D.catalog.reduce((a, c) => a + ((c.counts && c.counts.ex) || 0), 0)} soal.</p>` : ''}
-    <p class="small mute" style="margin:10px 0">${cnt()} soal cocok dengan filter. Latihan berisi maksimal 10 soal acak dengan pembahasan langsung.</p>
-    <div class="row"><button class="btn pri" data-act="bank">${ic('play', 18)}Mulai latihan</button><button class="btn" data-act="sim">${ic('pen', 18)}Simulasi ujian 15 soal · 10 menit</button></div>
+    <div class="grid g2" style="gap:10px"><label class="tiny">Level<select class="inp" data-act="bankf" data-k="lv">${opt('lv', 'all', 'Semua level')}${D.levels.levels.filter(L => !L.branches).map(L => opt('lv', L.id, `Level ${L.no} · ${L.title}`)).join('')}</select></label>
+    <label class="tiny">Bidang (Level 6)<select class="inp" data-act="bankf" data-k="trk" ${trkOn ? '' : 'disabled'}>${opt('trk', 'all', 'Semua')}${Object.entries(level('lv6').tracks).map(([k, t]) => opt('trk', k, t.title)).join('')}</select></label>
+    <label class="tiny">Tipe soal<select class="inp" data-act="bankf" data-k="t">${opt('t', 'all', 'Semua tipe')}${Object.entries(Engine.TYPE).map(([k, v]) => opt('t', k, v)).join('')}</select></label></div>
+    ${trkOn ? '' : '<p class="tiny" style="margin-top:6px">Pilihan bidang hanya berlaku untuk Level 6 atau Semua level.</p>'}
+    ${lockedEx ? `<p class="tiny" style="margin-top:8px">${ic('lock', 12)} Soal dari modul premium belum termasuk. <a href="#akun">Aktivasi</a> untuk menambah sekitar ${lockedEx} soal.</p>` : ''}
+    <p class="small mute" style="margin:10px 0">${n ? `<b>${n} soal</b> cocok dengan filter ini. Latihan berisi ${nPrac} soal acak dengan pembahasan langsung.${n < 15 ? ` Simulasi memakai ${nSim} soal karena hanya itu yang tersedia untuk filter ini.` : ''}` : 'Belum ada soal untuk kombinasi ini. Ganti level, bidang, atau tipe soal.'}</p>
+    <div class="row"><button class="btn pri" data-act="bank" ${n ? '' : 'disabled'}>${ic('play', 18)}Mulai latihan (${nPrac} soal)</button><button class="btn" data-act="sim" ${n ? '' : 'disabled'}>${ic('pen', 18)}Simulasi ujian ${nSim} soal · ${simMin} menit</button></div>
     <div id="timerBox"></div><div id="bankq" style="margin-top:16px"></div></section>
   <section class="sec"><h2 class="h20">Riwayat simulasi</h2>${hist.length ? `<table class="stack"><thead><tr><th>Tanggal</th><th>Tes</th><th>Skor</th><th>Durasi</th></tr></thead><tbody>${hist.map(h => `<tr><td>${fmtDate(h.at)}</td><td>${esc(h.name)}</td><td>${esc(h.score)}% (${esc(h.total)} soal)</td><td>${esc(Math.floor(h.secs / 60))}m ${esc(h.secs % 60)}d</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Belum ada riwayat. Mulai simulasi pertamamu.</div>'}</section>${foot()}`;
 };
-const bankMatch = q => (bankF.lv === 'all' || q.lv === bankF.lv) && (bankF.t === 'all' || q.t === bankF.t) && (bankF.trk === 'all' || q.trk === bankF.trk);
-function bankSet(n) { return shuffle(bankPool().filter(bankMatch)).slice(0, n); }
+const bankMatch = (q, f = bankF) => (f.lv === 'all' || q.lv === f.lv) && (f.t === 'all' || q.t === f.t) && (f.trk === 'all' || q.trk === f.trk);
+/* ambil n soal acak; usahakan tipe dan modul bervariasi, dan jangan dua soal dari kosakata yang sama */
+function bankSet(n) {
+  const list = shuffle(bankPool().filter(q => bankMatch(q))), seen = new Set(), out = [];
+  const keyOf = q => q.gen ? (q.why || '').split(' = ')[0] + '|' + q.t : Math.random();
+  list.forEach(q => { const k = keyOf(q); if (out.length < n && !seen.has(k)) { seen.add(k); out.push(q); } });
+  list.forEach(q => { if (out.length < n && !out.includes(q)) out.push(q); });
+  return out;
+}
 
 V.kesiapan = () => {
   const R = D.readiness; let tot = 0, done = 0; const gaps = [];
@@ -440,7 +548,7 @@ V.progres = () => {
   const st = S(), Ld = Object.keys(st.lessons).filter(k => st.lessons[k].status === 'done' && D.mods[k]).length;
   return `${head({ jp: '進捗', kana: 'しんちょく', romaji: 'shinchoku', title: 'Progres & Data', sub: 'Tanpa akun. Progres disimpan di browser perangkat ini; gunakan ekspor/impor untuk pindah perangkat.' })}
   ${Store.available() ? '' : '<div class="note red" style="margin-top:16px">Penyimpanan browser tidak tersedia (mode privat?). Progres hanya bertahan selama halaman terbuka.</div>'}
-  <div class="stats" style="margin-top:22px"><div class="stat"><b>${overallPct()}%</b><span class="tiny">Progres keseluruhan</span></div><div class="stat"><b>${Ld}/${Object.keys(D.mods).length}</b><span class="tiny">Modul selesai</span></div><div class="stat"><b>${Object.keys(st.days).length}</b><span class="tiny">Hari belajar</span></div><div class="stat"><b>${st.exams.length}</b><span class="tiny">Simulasi ujian</span></div></div>
+  <div class="stats" style="margin-top:22px"><div class="stat"><b>${overallPct()}%</b><span class="tiny">Progres keseluruhan</span></div><div class="stat"><b>${Ld}/${Object.keys(D.mods).filter(k => !D.mods[k].deck).length}</b><span class="tiny">Modul selesai</span></div><div class="stat"><b>${Object.keys(st.days).length}</b><span class="tiny">Hari belajar</span></div><div class="stat"><b>${st.exams.length}</b><span class="tiny">Simulasi ujian</span></div></div>
   <section class="sec card"><h2 class="h20">Progres per level</h2>${D.levels.levels.map(L => { const p = levelPct(L); return `<a class="lvrow" href="#level-${L.id}"><span>Level ${L.no} · ${esc(L.title)}</span>${bar(p)}<b>${p}%</b></a>`; }).join('')}</section>
   <section class="sec grid g2" style="align-items:start">
     <div class="card"><h2 class="h20">Ekspor progres</h2><p class="small mute">Salin kode dan simpan, atau unduh sebagai file.</p><textarea class="inp" id="expTxt" readonly>${esc(Store.exportText())}</textarea><div class="row" style="margin-top:10px"><button class="btn pri" data-act="copy">Salin kode</button><button class="btn" data-act="download">${ic('download', 16)}Unduh .json</button></div></div>
@@ -467,6 +575,20 @@ function paywall(m, Lv) {
   <p class="tiny" style="margin-top:12px">Level 1, 2, 5, dan modul anti-penipuan tetap gratis tanpa akun.</p></div>${foot()}`;
 }
 let authTab = 'masuk';
+function newPwForm(intro, msg) {
+  return `${intro}<div class="card sec auth"><h2 class="h20">Buat kata sandi baru</h2><p class="small mute">Tulis kata sandi baru untuk akunmu, lalu tekan Simpan. Setelah tersimpan kamu langsung masuk.</p><form id="fNewpw" class="stackf"><label class="tiny">Kata sandi baru (min. 8 karakter, huruf + angka)<input class="inp" type="password" name="pw" minlength="8" autocomplete="new-password" required></label><label class="tiny">Ulangi kata sandi baru<input class="inp" type="password" name="pw2" minlength="8" autocomplete="new-password" required></label><button class="btn pri" type="submit" ${Auth.state.busy ? 'disabled' : ''}>Simpan kata sandi</button></form>${msg}<p class="tiny" style="margin-top:10px">Tautan tidak bisa dipakai? <a href="#akun" data-act="cancelrec">Minta tautan baru</a>.</p></div>${foot()}`;
+}
+/* Halaman tujuan tautan "atur ulang kata sandi" dari email */
+V.reset = () => {
+  const A = Auth.state;
+  const intro = head({ jp: 'パスワード再設定', kana: 'パスワードさいせってい', romaji: 'pasuwādo saisettei', title: 'Atur Ulang Kata Sandi' });
+  const msg = '<p id="authMsg" class="authmsg" role="status" aria-live="polite"></p>';
+  if (!A.configured) return `${intro}<div class="card sec"><p class="small mute">Login belum aktif di versi ini.</p></div>${foot()}`;
+  if (A.recovery) return newPwForm(intro, msg);
+  if (!A.ready) return `${intro}<p class="loading">Memeriksa tautan…</p>`;
+  if (A.user) return `${intro}<div class="card sec"><p>Kamu sudah masuk sebagai <b>${esc(A.user.email)}</b>. Kata sandi bisa diganti di bawah.</p><form id="fNewpw" class="stackf"><label class="tiny">Kata sandi baru<input class="inp" type="password" name="pw" minlength="8" autocomplete="new-password" required></label><label class="tiny">Ulangi kata sandi baru<input class="inp" type="password" name="pw2" minlength="8" autocomplete="new-password" required></label><button class="btn pri" type="submit">Simpan kata sandi</button></form>${msg}</div>${foot()}`;
+  return `${intro}<div class="card sec auth">${A.msg ? `<p class="authmsg err">${esc(A.msg)}</p>` : '<p class="small mute">Halaman ini dibuka dari tautan di email atur ulang kata sandi. Tautannya tidak ditemukan atau sudah dipakai.</p>'}<h2 class="h20">Minta tautan baru</h2><form id="fReset" class="stackf"><label class="tiny">Email<input class="inp" type="email" name="email" autocomplete="email" required></label><button class="btn pri" type="submit">Kirim tautan atur ulang</button></form>${msg}<p class="tiny" style="margin-top:10px">Buka tautan dari email yang <b>paling baru</b>. Tautan lama otomatis tidak berlaku setelah kamu meminta yang baru.</p></div>${foot()}`;
+};
 const fmtTime = t => { if (!t) return '—'; const d = new Date(t), p2 = n => String(n).padStart(2, '0'); return `${fmtDate(`${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`)} ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
 V.akun = () => {
   const A = Auth.state;
@@ -474,7 +596,7 @@ V.akun = () => {
   const msg = '<p id="authMsg" class="authmsg" role="status" aria-live="polite"></p>';
   if (!A.configured) return `${intro}<div class="card sec"><h2 class="h20">Login belum aktif di versi ini</h2><p class="small mute">${A.msg ? esc(A.msg) + ' ' : ''}Fitur akun berjalan di website NICHIYOUBI yang di-hosting pemiliknya (mis. GitHub Pages) setelah Supabase dikonfigurasi. Di penampil Claude, login tidak tersedia.</p>${Auth.buyUrl() ? `<a class="btn" href="${escUrl(Auth.buyUrl())}" target="_blank" rel="noopener">Info pembelian</a>` : ''}</div>${foot()}`;
   if (!A.ready) return `${intro}<p class="loading">Memeriksa sesi…</p>`;
-  if (A.recovery) return `${intro}<div class="card sec auth"><h2 class="h20">Buat kata sandi baru</h2><form id="fNewpw" class="stackf"><label class="tiny">Kata sandi baru<input class="inp" type="password" name="pw" minlength="8" autocomplete="new-password" required></label><button class="btn pri" type="submit">Simpan kata sandi</button></form>${msg}</div>${foot()}`;
+  if (A.recovery) return newPwForm(intro, msg);
   if (!A.user) {
     const tabs = { masuk: 'Masuk', daftar: 'Daftar', lupa: 'Lupa kata sandi' };
     const form = authTab === 'lupa' ? `<form id="fReset" class="stackf"><label class="tiny">Email<input class="inp" type="email" name="email" autocomplete="email" required></label><button class="btn pri" type="submit">Kirim tautan atur ulang</button></form>`
@@ -495,18 +617,21 @@ V.akun = () => {
 
 /* ---------- donasi ---------- */
 const DON = () => (window.NCY_CONFIG && window.NCY_CONFIG.donate) || {};
-const donateOn = () => { const d = DON(); return !!((d.links || []).some(l => l && l.url) || d.qris); };
+/* tombol donasi: produk donasi Lynk (jika diisi) lalu tautan lain */
+const donLinks = () => { const d = DON(), lk = d.lynkUrl || d.lynkProfile; return [lk ? { label: 'Donasi lewat Lynk.id', url: lk, lynk: true } : null].concat(d.links || []).filter(l => l && l.url); };
+const donateOn = () => { const d = DON(); return !!(donLinks().length || d.qris); };
 function donateStrip() {
   if (!donateOn() || (location.hash || '').slice(1) === 'donasi') return '';
   return `<aside class="donstrip"><span>${ic('heart', 18)}</span><div><b>Dukung NICHIYOUBI</b><span class="tiny">Donasi seikhlasnya membantu pengembangan materi baru.</span></div><a class="btn sm" href="#donasi">Donasi</a></aside>`;
 }
 V.donasi = () => {
-  const d = DON(), links = (d.links || []).filter(l => l && l.url);
+  const d = DON(), links = donLinks();
   const intro = head({ jp: '応援', kana: 'おうえん', romaji: 'ōen', title: 'Donasi Seikhlasnya', sub: esc(d.message || '') });
   if (!donateOn()) return `${intro}<div class="empty sec">Donasi belum dibuka saat ini.</div>${foot()}`;
   return `${intro}<div class="grid g2 sec" style="align-items:start">
     <div class="card doncard"><div class="row" style="gap:10px">${ic('heart', 26)}<h2 class="h20" style="margin:0">Pilih cara mendukung</h2></div>
-      <div class="donbtns">${links.map(l => `<a class="btn pri" href="${escUrl(l.url)}" target="_blank" rel="noopener">${esc(l.label || 'Donasi')} ${ic('arrow', 16)}</a>`).join('')}</div>
+      <div class="donbtns">${links.map((l, i) => `<a class="btn ${i ? '' : 'pri'}" href="${escUrl(l.url)}" target="_blank" rel="noopener">${esc(l.label || 'Donasi')} ${ic('arrow', 16)}</a>`).join('')}</div>
+      ${links.some(l => l.lynk) ? `<ol class="steps small" style="margin-top:12px"><li>Tekan <b>Donasi lewat Lynk.id</b>. Halaman Lynk terbuka di tab baru.</li><li>${d.lynkUrl ? 'Isi nominal seikhlasnya' : 'Pilih produk <b>Donasi NICHIYOUBI</b>, lalu isi nominal seikhlasnya'}.</li><li>Bayar dengan QRIS, e-wallet, atau transfer bank yang tersedia di Lynk.</li></ol>` : ''}
       ${d.qris ? `<figure class="qris"><img src="${esc(d.qris)}" alt="Kode QRIS donasi NICHIYOUBI" loading="lazy"><figcaption class="tiny">Pindai dengan aplikasi bank atau e-wallet. Periksa nama penerima sebelum membayar.</figcaption></figure>` : ''}
     </div>
     <div class="card"><h2 class="h20">Perlu diketahui</h2><ul class="plain">
@@ -578,6 +703,9 @@ function installUI() {
 function applySettings() { document.body.classList.toggle('nofuri', !S().settings.furi); document.body.classList.toggle('noromaji', !S().settings.romaji); }
 function render() {
   let h = location.hash.slice(1) || 'home';
+  /* Tautan email Supabase yang gagal/kedaluwarsa menaruh error di hash (#error=...&error_code=otp_expired).
+     Dulu ini jatuh ke "Halaman tidak ditemukan". Sekarang diarahkan ke halaman atur ulang kata sandi. */
+  if (/(^|&)(error|error_code|access_token|type)=/.test(h)) { history.replaceState(null, '', location.pathname + '#reset'); h = 'reset'; }
   if (h.startsWith('lesson-')) { location.replace('#mod-' + h.slice(7)); return; }
   if (h.startsWith('node-')) { location.replace('#roadmap'); return; }
   if (h === 'persiapan') { location.replace('#level-lv7'); return; }
@@ -627,7 +755,9 @@ document.addEventListener('click', e => {
   else if (a === 'sim') {
     const name = 'Simulasi ' + (bankF.trk !== 'all' ? level('lv6').tracks[bankF.trk].title : bankF.lv === 'all' ? 'semua level' : 'Level ' + level(bankF.lv).no);
     $('#timerBox').innerHTML = `<div class="row between" style="margin-top:14px"><b>${esc(name)}</b><span class="timer" id="timer">10:00</span></div>`;
-    Engine.start($('#bankq'), bankSet(15), { mode: 'exam', limit: 600, regen: () => bankSet(15), onDone: (sc, pass, secs) => { Store.addExam({ at: new Date().toISOString(), name, score: sc, total: 15, secs }); return 'Tersimpan di riwayat.'; } });
+    const qs = bankSet(15), limit = Math.max(180, Math.round(qs.length * 40 / 60) * 60);
+    $('#timer').textContent = `${Math.floor(limit / 60)}:00`;
+    Engine.start($('#bankq'), qs, { mode: 'exam', limit, regen: () => bankSet(15), onDone: (sc, pass, secs) => { Store.addExam({ at: new Date().toISOString(), name, score: sc, total: qs.length, secs }); return 'Tersimpan di riwayat.'; } });
     $('#bankq').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   else if (a === 'stroke') svOpen(b.dataset.ch, b.dataset.s, b.dataset.m);
@@ -644,6 +774,7 @@ document.addEventListener('click', e => {
   else if (a === 'fcreset') { const m = D.mods[FC.id]; m.items.forEach((_, i) => Store.toggleCheck('fc-' + FC.id, i, false)); fcStart(FC.id, false); toast('Hafalan direset'); fcRedraw(); }
   else if (a === 'copyjob') { const u = location.href; try { navigator.clipboard.writeText(u).then(() => toast('Tautan disalin'), () => toast(u)); } catch (_) { toast(u); } }
   else if (a === 'authtab') { authTab = b.dataset.v; rerender(); }
+  else if (a === 'cancelrec') { e.preventDefault(); authTab = 'lupa'; Auth.cancelRecovery(); location.hash = 'akun'; }
   else if (a === 'logout') authDo(Auth.signOut());
   else if (a === 'syncnow') authDo(Auth.syncNow());
   else if (a === 'resolve') { Auth.resolve(b.dataset.v === 'cloud'); toast('Progres dipilih'); rerender(); }
@@ -679,7 +810,7 @@ document.addEventListener('submit', e => {
     if (id === 'fLogin') authDo(Auth.signIn(em, pw));
     if (id === 'fSignup') authDo(Auth.signUp(em, pw));
     if (id === 'fReset') authDo(Auth.resetPassword(em));
-    if (id === 'fNewpw') authDo(Auth.updatePassword(pw)).then(r => { if (!r.error) rerender(); });
+    if (id === 'fNewpw') { const pw2 = f.pw2 ? f.pw2.value : pw; if (pw2 !== pw) { authDo(Promise.resolve({ error: 'Kedua kata sandi tidak sama.' })); return; } authDo(Auth.updatePassword(pw)).then(r => { if (!r.error) { location.hash = 'akun'; rerender(); } }); }
     if (id === 'fRedeem') authDo(Auth.redeem(String(f.get('code') || '')));
     return;
   }

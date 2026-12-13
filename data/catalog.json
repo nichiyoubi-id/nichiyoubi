@@ -497,6 +497,81 @@
         "items": 12,
         "ex": 7
       }
+    },
+    {
+      "id": "lv2-bab01",
+      "title": "Bab 1–5: Hari Pertama di Tempat Kerja",
+      "jp": "初めての職場",
+      "kana": "はじめての しょくば",
+      "romaji": "hajimete no shokuba",
+      "estimate": "3–4 jam",
+      "kind": "vocab",
+      "goal": "Bab 1: Memperkenalkan diri dan menanyakan identitas. Bab 2: Menyebutkan lokasi dan menanyakan tempat. Bab 3: Menyatakan keberadaan benda dan makhluk hidup. Bab 4: Menunjuk benda dan menyatakan kepemilikan. Bab 5: Menyebut waktu dan kegiatan harian.",
+      "level": "lv2",
+      "counts": {
+        "items": 40,
+        "ex": 20
+      }
+    },
+    {
+      "id": "lv2-bab06",
+      "title": "Bab 6–10: Rutinitas dan Tugas Harian",
+      "jp": "毎日の仕事",
+      "kana": "まいにちの しごと",
+      "romaji": "mainichi no shigoto",
+      "estimate": "3–4 jam",
+      "kind": "vocab",
+      "goal": "Bab 6: Menggunakan partikel を, で, dan と. Bab 7: Menyatakan perpindahan, sarana, dan teman pergi. Bab 8: Menyatakan alat, bahasa, dan memberi sesuatu. Bab 9: Menghitung benda dan menyatakan seberapa sering. Bab 10: Menyatakan kesukaan, kemampuan, dan pemahaman.",
+      "level": "lv2",
+      "counts": {
+        "items": 40,
+        "ex": 20
+      }
+    },
+    {
+      "id": "lv2-bab11",
+      "title": "Bab 11–15: Instruksi dan Laporan Kerja",
+      "jp": "指示と報告",
+      "kana": "しじと ほうこく",
+      "romaji": "shiji to houkoku",
+      "estimate": "3–4 jam",
+      "kind": "vocab",
+      "goal": "Bab 11: Mendeskripsikan benda dan orang. Bab 12: Membandingkan dan berbicara tentang masa lalu. Bab 13: Memakai bentuk て untuk instruksi dan rangkaian tindakan. Bab 14: Membuat kalimat lebih panjang dan natural. Bab 15: Menyatakan ingin memiliki atau melakukan sesuatu.",
+      "level": "lv2",
+      "counts": {
+        "items": 40,
+        "ex": 21
+      }
+    },
+    {
+      "id": "lv2-bab16",
+      "title": "Bab 16–20: Aturan, Keterampilan, dan Pengalaman Kerja",
+      "jp": "安全のルール",
+      "kana": "あんぜんの ルール",
+      "romaji": "anzen no ruuru",
+      "estimate": "3–4 jam",
+      "kind": "vocab",
+      "goal": "Bab 16: Meminta izin dan memahami larangan. Bab 17: Menyatakan tidak melakukan dan meminta jangan. Bab 18: Menyatakan bisa dan kemampuan. Bab 19: Memahami gaya informal antarteman. Bab 20: Membicarakan pengalaman dan contoh kegiatan.",
+      "level": "lv2",
+      "counts": {
+        "items": 40,
+        "ex": 20
+      }
+    },
+    {
+      "id": "lv2-bab21",
+      "title": "Bab 21–25: Komunikasi dengan Atasan dan Rekan",
+      "jp": "職場の会話",
+      "kana": "しょくばの かいわ",
+      "romaji": "shokuba no kaiwa",
+      "estimate": "3–4 jam",
+      "kind": "vocab",
+      "goal": "Bab 21: Memahami pola seperti \"orang yang bekerja di Jepang\". Bab 22: Menyatakan pendapat, dugaan, dan menyampaikan ucapan orang. Bab 23: Memahami あげる, もらう, くれる dan bantuan. Bab 24: Menyatakan \"ketika\" dan hubungan sebab-akibat yang umum. Bab 25: Memakai kondisi たら dan menggabungkan materi dasar.",
+      "level": "lv2",
+      "counts": {
+        "items": 40,
+        "ex": 20
+      }
     }
   ]
 }

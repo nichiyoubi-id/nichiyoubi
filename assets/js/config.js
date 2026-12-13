@@ -8,6 +8,9 @@
 window.NCY_CONFIG = {
   supabaseUrl: 'https://aavjhgouxzoggjprwfrl.supabase.co',
   supabaseAnonKey: 'sb_publishable_nHiFTQlIP75ydc5pp8raSA_QL0i2wMv',
+  /* Alamat utama website. Dipakai untuk tautan di email (konfirmasi akun, atur ulang kata sandi).
+     Harus sama dengan "Site URL" di Supabase → Authentication → URL Configuration. */
+  siteUrl: 'https://nichiyoubi.my.id/',
   buyUrl: 'https://lynk.id/atfinasandrian/p9gzryq00p12',
   productName: 'NICHIYOUBI Premium',
   /* Nomor WhatsApp admin untuk pertanyaan/keluhan (format 62..., tanpa + dan spasi). Kosongkan untuk menyembunyikan. */
@@ -25,9 +28,11 @@ window.NCY_CONFIG = {
      qris : path gambar QRIS milikmu, mis. 'assets/img/qris.png' (unggah gambarnya ke folder itu). */
   donate: {
     message: 'Materi dasar NICHIYOUBI gratis untuk semua. Jika bermanfaat, kamu bisa mendukung pengembangan materi dengan donasi seikhlasnya.',
-    links: [
-      { label: 'Dukung lewat Lynk.id', url: 'https://lynk.id/atfinasandrian' }
-    ],
+    /* lynkUrl: tautan PRODUK donasi di Lynk.id (jenis produk "Bantuan"/dukungan), BUKAN tautan profil.
+       Contoh bentuknya: 'https://lynk.id/atfinasandrian/xxxxxxxx'. Selama masih kosong, tombol membuka profil Lynk. */
+    lynkUrl: 'https://lynk.id/atfinasandrian/s/emxld7o71pm9',
+    lynkProfile: 'https://lynk.id/atfinasandrian',
+    links: [],
     qris: ''
   }
 };
