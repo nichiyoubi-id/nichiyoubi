@@ -77,6 +77,20 @@ function kanaQuiz(m, n = 10) {
 /* Level 2 (Bahasa Jepang Dasar): semua teks Jepang diberi romaji otomatis (assets/js/romaji.js) */
 const isRR = id => D.modLevel[id] === 'lv2' && !!window.JR;
 const TJ = (id, s) => isRR(id) ? JR.annotate(s) : esc(s);
+/* Penulisan materi per baris (Tujuan, Pola (1)(2)…, Catatan, Latihan mandiri). Baru untuk Bab 1–5; tambah id modul di sini untuk bab lain. */
+const FMT_MODS = new Set(['lv2-bab01']);
+const LBL = 'Tujuan|Pola|Catatan|Contoh|Latihan mandiri|Perhatikan|Tips';
+function fmtSec(h) {
+  return h.split(new RegExp(`\\s*(?=(?:${LBL}):|\\(\\d+\\))`)).filter(x => x.trim()).map(x => {
+    let m = x.match(/^\((\d+)\)\s*([\s\S]*)$/);
+    if (m) { const k = m[2].search(/\s=\s/); return `<p class="fi">(${m[1]}) ${k < 0 ? m[2] : m[2].slice(0, k) + ' =<br>' + m[2].slice(k).replace(/^\s=\s+/, '')}</p>`; }
+    m = x.match(new RegExp(`^(${LBL}):\\s*([\\s\\S]*)$`));
+    if (m) return m[1] === 'Pola' && !m[2].trim() ? `<p class="fl"><b>Pola:</b></p>` : `<p><b>${m[1]}:</b> ${m[2]}</p>`;
+    return `<p>${x}</p>`;
+  }).join('');
+}
+const secBody = (id, p) => FMT_MODS.has(id) ? `<div class="mute jp-mix fmt">${fmtSec(TJ(id, p))}</div>` : `<p class="mute jp-mix">${TJ(id, p)}</p>`;
+const goalBody = (id, g) => FMT_MODS.has(id) ? esc(g).split(/\s*(?=Bab \d+:)/).filter(Boolean).join('<br>') : esc(g);
 const rrq = (m, list) => isRR(m.id) ? list.map(q => Object.assign({}, q, { rr: true })) : list;
 const modQs = m => m.locked ? [] : rrq(m, [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || []), ...(m.kanaRows ? kanaQuiz(m, m.randomCount || (m.quiz ? 5 : 10)) : [])]);
 function levelPool(L) {
@@ -420,8 +434,8 @@ V.mod = id => {
   setTimeout(() => { const b = $('#quiz'); if (b) Engine.start(b, qs(), { regen: qs, next: next ? '#mod-' + next : (L ? '#level-' + L.id : '#belajar'), onDone: sc => { if (sc >= 70) { Store.finishLesson(id, sc); return 'Modul ditandai selesai.'; } return ''; } }); });
   return `${head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title })}
   <div class="row" style="margin:12px 0 8px"><span class="chip">${esc(m.estimate)}</span><span class="chip ${s && s.status === 'done' ? 'done' : 'prog'}">${s && s.status === 'done' ? 'Selesai' : 'Sedang dipelajari'}</span></div>
-  ${m.goal ? `<p class="lead2"><b>Tujuan:</b> ${esc(m.goal)}</p>` : ''}${m.credit ? `<p class="tiny">${esc(m.credit)}</p>` : ''}
-  <div class="secs" style="margin-top:14px">${(m.sections || []).map(x => { const t = TAG[x.tag || 'tip']; return `<div class="card"><div class="row between"><h3>${TJ(id, x.h)}</h3><span class="chip ${t[1]}">${t[0]}</span></div><p class="mute jp-mix">${TJ(id, x.p)}</p>${srcLinks(x.src)}</div>`; }).join('')}</div>
+  ${m.goal ? `<p class="lead2"><b>Tujuan:</b>${FMT_MODS.has(id) ? '<br>' : ' '}${goalBody(id, m.goal)}</p>` : ''}${m.credit ? `<p class="tiny">${esc(m.credit)}</p>` : ''}
+  <div class="secs" style="margin-top:14px">${(m.sections || []).map(x => { const t = TAG[x.tag || 'tip']; return `<div class="card"><div class="row between"><h3>${TJ(id, x.h)}</h3><span class="chip ${t[1]}">${t[0]}</span></div>${secBody(id, x.p)}${srcLinks(x.src)}</div>`; }).join('')}</div>
   ${m.kanaRows ? `<section class="sec"><h2>Tabel ${esc(m.script)}</h2><p class="tiny" style="margin-bottom:10px">Ketuk huruf untuk mendengarkan (suara sintetis perangkat, bukan rekaman resmi).</p>${kgrid(m.kanaRows.flat())}<h3 style="margin:22px 0 10px">Tenten ゛ & maru ゜</h3>${kgrid(m.kanaExtra.flat())}<h3 style="margin:22px 0 10px">Gabungan (yōon)</h3>${kgrid(m.kanaYoon, 'yo')}</section>` : ''}
   ${m.kanaRows && D.strokes ? strokeSection(m, id) : ''}
   ${m.writing ? `<section class="sec"><h2>Latihan menulis</h2><p class="tiny" style="margin-bottom:8px">Tulis setiap huruf di kertas minimal 5 kali sambil mengucapkannya. Centang baris yang sudah dilatih.</p><div class="card"><div class="tiny" id="wcount">${m.writing.filter((_, k) => Store.check('w-' + id, k)).length} dari ${m.writing.length} baris dilatih</div><ul class="check">${m.writing.map((w, k) => `<li><label><input type="checkbox" data-act="wcheck" data-k="w-${id}" data-i="${k}" data-len="${m.writing.length}" ${Store.check('w-' + id, k) ? 'checked' : ''}><span class="jp" style="font-size:20px;letter-spacing:.12em">${esc(w)}</span>${isRR(id) ? `<span class="rmj rr" style="display:block;letter-spacing:.04em">${esc(JR.perKana(w))}</span>` : ''}</label></li>`).join('')}</ul></div></section>` : ''}
