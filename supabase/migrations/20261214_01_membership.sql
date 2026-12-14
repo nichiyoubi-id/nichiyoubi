@@ -47,9 +47,17 @@ insert into public.plans (id, name_id, name_en, duration_months, price_amount, p
   ('six_months', 'Premium 6 Bulan', 'Premium 6 Months', 6,    90000,  'IDR', false, 2, 'https://lynk.id/atfinasandrian/erxyo529dk4q/checkout'),
   ('lifetime',   'Premium Lifetime','Premium Lifetime', null, 120000, 'IDR', false, 3, 'https://lynk.id/atfinasandrian/pj4gpzn2e1om/checkout')
 on conflict (id) do nothing;  -- paket mulai NONAKTIF sampai tautan Lynk terpasang dan diuji
--- Harga dengan kode referral = harga resmi dikurangi Rp5.000. Tautan produk Lynk-nya diisi admin setelah produk dibuat.
+-- Harga dengan kode referral = harga resmi dikurangi Rp5.000, lewat produk Lynk tersembunyi terpisah
+-- "(Kode Referral)" (dibuat 14 Des 2026, harga 24.000 / 85.000 / 115.000). Admin bisa mengubahnya di Kelola Premium.
 update public.plans set referral_price_amount = price_amount - 5000
  where id in ('monthly','six_months','lifetime') and referral_price_amount is null and price_amount > 5000;
+update public.plans p set lynk_checkout_url_referral = v.url
+  from (values
+    ('monthly',    'https://lynk.id/atfinasandrian/2eg6njpjp75o/checkout'),
+    ('six_months', 'https://lynk.id/atfinasandrian/9wm9qdnnx917/checkout'),
+    ('lifetime',   'https://lynk.id/atfinasandrian/94mzw3j9131j/checkout')
+  ) as v(id, url)
+ where p.id = v.id and p.lynk_checkout_url_referral is null;
 
 -- ---------- 2. Hak akses: satu baris per pengguna (sumber kebenaran) ----------
 alter table public.entitlements add column if not exists plan_id       text references public.plans(id);

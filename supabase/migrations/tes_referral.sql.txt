@@ -6,6 +6,7 @@ insert into auth.users(id,email,email_confirmed_at) values
 create or replace function pg_temp.as_user(u uuid) returns void language sql as $$ select set_config('request.jwt.claim.sub', u::text, false) $$;
 
 select 'R0 harga referral awal = '||string_agg(id||':'||price_amount||'->'||referral_price_amount||' siap '||referral_ready, ', ' order by sort) from plans;
+select 'R0b tautan referral beda dari biasa = '||bool_and(lynk_checkout_url_referral is distinct from lynk_checkout_url)||' semua terisi '||bool_and(lynk_checkout_url_referral is not null) from plans;
 
 -- bukan admin tidak bisa membuat kode
 select pg_temp.as_user('55555555-5555-5555-5555-555555555555'); set role authenticated;
@@ -21,6 +22,8 @@ do $$ begin perform public.admin_referral_save('KENJI','Kenji',null,'persen',150
 select public.admin_referral_save('KENJI','Kenji',null,'nominal',3000,true,null);
 do $$ begin perform public.admin_update_plan_referral('monthly', 29000, null); raise notice 'GAGAL R4'; exception when others then raise notice 'R4 harga referral >= harga resmi ditolak: %', sqlerrm; end $$;
 do $$ begin perform public.admin_update_plan_referral('monthly', 24000, 'https://lynk.id/atfinasandrian/xxx'); raise notice 'GAGAL R5'; exception when others then raise notice 'R5 tautan referral sama dengan produk biasa ditolak: %', sqlerrm; end $$;
+-- kosongkan tautan referral bulanan untuk menguji keadaan "belum tersedia"
+select public.admin_update_plan_referral('monthly', 24000, null);
 reset role;
 
 -- pembeli: kode benar tapi produk referral belum dipasang
