@@ -79,13 +79,16 @@ const isRR = id => D.modLevel[id] === 'lv2' && !!window.JR;
 const TJ = (id, s) => isRR(id) ? JR.annotate(s) : esc(s);
 /* Penulisan materi per baris (Tujuan, Pola (1)(2)…, Catatan, Latihan mandiri) untuk Bab 1–25. */
 const FMT_MODS = new Set(['lv2-bab01', 'lv2-bab06', 'lv2-bab11', 'lv2-bab16', 'lv2-bab21']);
-const LBL = 'Tujuan|Pola \\d+|Pola|Catatan|Contoh|Latihan mandiri|Perhatikan|Tips|Soal \\d+|Pilihan|Jawaban|Cara baca|Arti';
-const SUB = /^(Pilihan|Jawaban|Cara baca|Arti)$/;
+const LBL = 'Tujuan|Pola \\d+|Pola|Catatan|Contoh|Latihan mandiri|Perhatikan|Tips|Soal \\d+|Pilihan|Jawaban|Cara baca|Romaji|Arti';
+const SUB = /^(Pilihan|Jawaban|Cara baca|Romaji|Arti)$/;
 function fmtSec(h) {
   return h.split(new RegExp(`\\s*(?=(?:${LBL}):|\\(\\d+\\))`)).filter(x => x.trim()).reduce((a, x) => { const l = a[a.length - 1]; if (l && /^\(\d+\)\s*$/.test(l)) a[a.length - 1] = l + ' ' + x; else a.push(x); return a; }, []).map(x => {
     let m = x.match(/^\((\d+)\)\s*([\s\S]*)$/);
     if (m) { const k = m[2].search(/\s=\s/); return `<p class="fi">(${m[1]}) ${k < 0 ? m[2] : m[2].slice(0, k) + ' =<br>' + m[2].slice(k).replace(/^\s=\s+/, '')}</p>`; }
     m = x.match(new RegExp(`^(${LBL}):\\s*([\\s\\S]*)$`));
+    /* contoh kalimat: kanji, lalu cara baca (kana) di baris bawahnya, lalu romaji di baris bawahnya lagi */
+    const rb = m && m[1] === 'Cara baca' && m[2].match(/^([\s\S]*?)\s*\(([^()]*[a-zāīūēō][^()]*)\)\s*$/);
+    if (rb) return `<p class="fs"><b>Cara baca:</b> ${rb[1]}</p><p class="fs"><b>Romaji:</b> ${rb[2]}</p>`;
     if (m) return m[1] === 'Pola' && !m[2].trim() ? `<p class="fl"><b>Pola:</b></p>` : `<p${SUB.test(m[1]) ? ' class="fs"' : /^(Soal|Pola \d)/.test(m[1]) ? ' class="fq"' : ''}><b>${m[1]}:</b> ${m[2]}</p>`;
     return `<p>${x}</p>`;
   }).join('');
