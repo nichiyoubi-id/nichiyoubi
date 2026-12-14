@@ -35,10 +35,11 @@ create table if not exists public.plan_display_prices (
   primary key (plan_id, currency)
 );
 
-insert into public.plans (id, name_id, name_en, duration_months, price_amount, price_currency, active, sort) values
-  ('monthly',    'Premium Bulanan', 'Premium Monthly',  1,    29000,  'IDR', false, 1),
-  ('six_months', 'Premium 6 Bulan', 'Premium 6 Months', 6,    90000,  'IDR', false, 2),
-  ('lifetime',   'Premium Lifetime','Premium Lifetime', null, 120000, 'IDR', false, 3)
+-- Tautan checkout = produk tersembunyi di Lynk (dibuat 14 Des 2026). Bukan rahasia.
+insert into public.plans (id, name_id, name_en, duration_months, price_amount, price_currency, active, sort, lynk_checkout_url) values
+  ('monthly',    'Premium Bulanan', 'Premium Monthly',  1,    29000,  'IDR', false, 1, 'https://lynk.id/atfinasandrian/e43no90lykpd/checkout'),
+  ('six_months', 'Premium 6 Bulan', 'Premium 6 Months', 6,    90000,  'IDR', false, 2, 'https://lynk.id/atfinasandrian/erxyo529dk4q/checkout'),
+  ('lifetime',   'Premium Lifetime','Premium Lifetime', null, 120000, 'IDR', false, 3, 'https://lynk.id/atfinasandrian/pj4gpzn2e1om/checkout')
 on conflict (id) do nothing;  -- paket mulai NONAKTIF sampai tautan Lynk terpasang dan diuji
 
 -- ---------- 2. Hak akses: satu baris per pengguna (sumber kebenaran) ----------
