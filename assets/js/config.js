@@ -23,12 +23,12 @@ window.NCY_CONFIG = {
      Akses tetap diverifikasi di database (entitlements + RLS), bukan oleh tombol ini. */
   imPremium: { purchaseEnabled: false, buyUrl: '', priceLabel: '' },
 
-  /* Donasi seikhlasnya. Kosongkan links DAN qris untuk menyembunyikan semua tombol donasi.
-     links: tombol ke halaman donasi (mis. Saweria, Trakteer, produk "donasi" di Lynk.id).
+  /* Dukung Kami (dukungan sukarela). Kosongkan links DAN qris untuk menyembunyikan semua tombol dukungan.
+     links: tombol ke halaman dukungan (mis. Saweria, Trakteer, produk "Dukung Kami" di Lynk.id).
      qris : path gambar QRIS milikmu, mis. 'assets/img/qris.png' (unggah gambarnya ke folder itu). */
   donate: {
-    message: 'Materi dasar NICHIYOUBI gratis untuk semua. Jika bermanfaat, kamu bisa mendukung pengembangan materi dengan donasi seikhlasnya.',
-    /* lynkUrl: tautan PRODUK donasi di Lynk.id (jenis produk "Bantuan"/dukungan), BUKAN tautan profil.
+    message: 'Materi dasar NICHIYOUBI gratis untuk semua. Jika bermanfaat, kamu bisa ikut mendukung pengembangan materi dengan dukungan seikhlasnya.',
+    /* lynkUrl: tautan PRODUK dukungan di Lynk.id (jenis produk "Bantuan"/dukungan), BUKAN tautan profil.
        Contoh bentuknya: 'https://lynk.id/atfinasandrian/xxxxxxxx'. Selama masih kosong, tombol membuka profil Lynk. */
     lynkUrl: 'https://lynk.id/atfinasandrian/s/emxld7o71pm9',
     lynkProfile: 'https://lynk.id/atfinasandrian',

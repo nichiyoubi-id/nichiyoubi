@@ -9,7 +9,7 @@ const NAV = [
   { g: 'Jalur & bidang' }, { h: 'ikusei', t: 'Ikusei Shuro', i: 'leaf' }, { h: 'ssw', t: 'Tokutei Ginou', i: 'badge' }, { h: 'bidang', t: 'Bidang & Spesialisasi', i: 'helmet' }, { h: 'karier', t: 'Japan Career · Lowongan', i: 'brief' },
   { g: 'Latihan' }, { h: 'flashcard', t: 'Flashcard Kotoba', i: 'cards' }, { h: 'ujian', t: 'Exam Center', i: 'pen' }, { h: 'simulasi', t: 'Simulasi Kerja', i: 'chat' }, { h: 'kesiapan', t: 'Career Readiness', i: 'gauge' },
   { g: 'Milik saya' }, { h: 'akun', t: 'Akun & Premium', i: 'user' }, { h: 'catatan', t: 'Target & Catatan', i: 'note' }, { h: 'progres', t: 'Progres & Data', i: 'chart' },
-  { g: 'Info' }, { h: 'sumber', t: 'Sumber Resmi', i: 'link' }, { h: 'donasi', t: 'Donasi Seikhlasnya', i: 'heart' }
+  { g: 'Info' }, { h: 'sumber', t: 'Sumber Resmi', i: 'link' }, { h: 'dukung', t: 'Dukung Kami', i: 'heart' }
 ];
 function drawNav(cur) {
   const top = cur.split('-')[0];
@@ -647,30 +647,30 @@ V.akun = () => {
   </div>${A.entitled ? msg : ''}${foot()}`;
 };
 
-/* ---------- donasi ---------- */
+/* ---------- dukung kami (dukungan sukarela) ---------- */
 const DON = () => (window.NCY_CONFIG && window.NCY_CONFIG.donate) || {};
-/* tombol donasi: produk donasi Lynk (jika diisi) lalu tautan lain */
-const donLinks = () => { const d = DON(), lk = d.lynkUrl || d.lynkProfile; return [lk ? { label: 'Donasi lewat Lynk.id', url: lk, lynk: true } : null].concat(d.links || []).filter(l => l && l.url); };
+/* tombol dukungan: produk dukungan Lynk (jika diisi) lalu tautan lain */
+const donLinks = () => { const d = DON(), lk = d.lynkUrl || d.lynkProfile; return [lk ? { label: 'Dukung lewat Lynk.id', url: lk, lynk: true } : null].concat(d.links || []).filter(l => l && l.url); };
 const donateOn = () => { const d = DON(); return !!(donLinks().length || d.qris); };
 function donateStrip() {
-  if (!donateOn() || (location.hash || '').slice(1) === 'donasi') return '';
-  return `<aside class="donstrip"><span>${ic('heart', 18)}</span><div><b>Dukung NICHIYOUBI</b><span class="tiny">Donasi seikhlasnya membantu pengembangan materi baru.</span></div><a class="btn sm" href="#donasi">Donasi</a></aside>`;
+  if (!donateOn() || (location.hash || '').slice(1) === 'dukung') return '';
+  return `<aside class="donstrip"><span>${ic('heart', 18)}</span><div><b>Dukung NICHIYOUBI</b><span class="tiny">Dukungan seikhlasnya membantu pengembangan materi baru.</span></div><a class="btn sm" href="#dukung">Dukung Kami</a></aside>`;
 }
-V.donasi = () => {
+V.dukung = () => {
   const d = DON(), links = donLinks();
-  const intro = head({ jp: '応援', kana: 'おうえん', romaji: 'ōen', title: 'Donasi Seikhlasnya', sub: esc(d.message || '') });
-  if (!donateOn()) return `${intro}<div class="empty sec">Donasi belum dibuka saat ini.</div>${foot()}`;
+  const intro = head({ jp: '応援', kana: 'おうえん', romaji: 'ōen', title: 'Dukung Kami', sub: esc(d.message || '') });
+  if (!donateOn()) return `${intro}<div class="empty sec">Halaman dukungan belum dibuka saat ini.</div>${foot()}`;
   return `${intro}<div class="grid g2 sec" style="align-items:start">
     <div class="card doncard"><div class="row" style="gap:10px">${ic('heart', 26)}<h2 class="h20" style="margin:0">Pilih cara mendukung</h2></div>
-      <div class="donbtns">${links.map((l, i) => `<a class="btn ${i ? '' : 'pri'}" href="${escUrl(l.url)}" target="_blank" rel="noopener">${esc(l.label || 'Donasi')} ${ic('arrow', 16)}</a>`).join('')}</div>
-      ${links.some(l => l.lynk) ? `<ol class="steps small" style="margin-top:12px"><li>Tekan <b>Donasi lewat Lynk.id</b>. Halaman Lynk terbuka di tab baru.</li><li>${d.lynkUrl ? 'Isi nominal seikhlasnya' : 'Pilih produk <b>Donasi NICHIYOUBI</b>, lalu isi nominal seikhlasnya'}.</li><li>Bayar dengan QRIS, e-wallet, atau transfer bank yang tersedia di Lynk.</li></ol>` : ''}
-      ${d.qris ? `<figure class="qris"><img src="${esc(d.qris)}" alt="Kode QRIS donasi NICHIYOUBI" loading="lazy"><figcaption class="tiny">Pindai dengan aplikasi bank atau e-wallet. Periksa nama penerima sebelum membayar.</figcaption></figure>` : ''}
+      <div class="donbtns">${links.map((l, i) => `<a class="btn ${i ? '' : 'pri'}" href="${escUrl(l.url)}" target="_blank" rel="noopener">${esc(l.label || 'Dukung Kami')} ${ic('arrow', 16)}</a>`).join('')}</div>
+      ${links.some(l => l.lynk) ? `<ol class="steps small" style="margin-top:12px"><li>Tekan <b>Dukung lewat Lynk.id</b>. Halaman Lynk terbuka di tab baru.</li><li>${d.lynkUrl ? 'Isi nominal seikhlasnya' : 'Pilih produk <b>Dukung Kami</b>, lalu isi nominal seikhlasnya'}.</li><li>Bayar dengan QRIS, e-wallet, atau transfer bank yang tersedia di Lynk.</li></ol>` : ''}
+      ${d.qris ? `<figure class="qris"><img src="${esc(d.qris)}" alt="Kode QRIS dukungan untuk NICHIYOUBI" loading="lazy"><figcaption class="tiny">Pindai dengan aplikasi bank atau e-wallet. Periksa nama penerima sebelum membayar.</figcaption></figure>` : ''}
     </div>
     <div class="card"><h2 class="h20">Perlu diketahui</h2><ul class="plain">
-      <li>Donasi bersifat sukarela, berapa pun nominalnya.</li>
-      <li>Donasi <b>tidak</b> membuka materi premium dan tidak memengaruhi lowongan, seleksi, atau keberangkatan apa pun.</li>
+      <li>Dukungan bersifat sukarela, berapa pun nominalnya.</li>
+      <li>Dukungan <b>tidak</b> membuka materi premium dan tidak memengaruhi lowongan, seleksi, atau keberangkatan apa pun.</li>
       <li>Untuk materi premium, gunakan kode aktivasi di menu <a href="#akun">Akun & Premium</a>.</li>
-      <li>Kirim hanya lewat tautan resmi di halaman ini. NICHIYOUBI tidak pernah meminta donasi lewat pesan pribadi.</li></ul>
+      <li>Kirim hanya lewat tautan resmi di halaman ini. NICHIYOUBI tidak pernah meminta dukungan dana lewat pesan pribadi.</li></ul>
       <p class="small" style="margin-top:10px">Terima kasih — どうもありがとうございます。</p></div>
   </div>${foot()}`;
 };
@@ -741,6 +741,7 @@ function render() {
   if (h.startsWith('lesson-')) { location.replace('#mod-' + h.slice(7)); return; }
   if (h.startsWith('node-')) { location.replace('#roadmap'); return; }
   if (h === 'persiapan') { location.replace('#level-lv7'); return; }
+  if (h === 'donasi') { location.replace('#dukung'); return; } // tautan lama
   Engine.stop(); svClear(); $('#sv')?.remove();
   let html;
   if ((h === 'im' || h.startsWith('im-')) && window.IM) html = IM.route(h) || V.notfound();
