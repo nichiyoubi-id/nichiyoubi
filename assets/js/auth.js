@@ -2,7 +2,7 @@
    Bergantung pada config.js, pustaka supabase (assets/vendor), store.js, core.js. */
 window.Auth = (function () {
   const C = window.NCY_CONFIG || {};
-  const st = { configured: false, ready: false, user: null, entitled: false, membership: null, plans: [], orders: [], premiumLoaded: false, recovery: false, syncAt: null, syncErr: null, conflict: null, msg: null, busy: false };
+  const st = { configured: false, ready: false, user: null, entitled: false, membership: null, plans: [], orders: [], admin: false, premiumLoaded: false, recovery: false, syncAt: null, syncErr: null, conflict: null, msg: null, busy: false };
   let sb = null, pushT = null, paused = true, expT = null;
   const subs = [];
   const emit = () => subs.forEach(f => { try { f(st); } catch (e) { console.error(e); } });
@@ -23,6 +23,10 @@ window.Auth = (function () {
     [/email_belum_verifikasi/i, 'Konfirmasi emailmu dulu lewat tautan yang kami kirim, lalu coba lagi.'],
     [/paket_tidak_tersedia/i, 'Paket ini sedang tidak tersedia. Muat ulang halaman, lalu coba lagi.'],
     [/sudah_lifetime/i, 'Akunmu sudah Premium Lifetime, jadi tidak perlu membeli lagi.'],
+    [/bukan_admin/i, 'Hanya admin yang bisa melakukan ini.'],
+    [/alasan_wajib/i, 'Tulis alasannya dulu. Alasan disimpan di catatan admin.'],
+    [/tautan_lynk_wajib/i, 'Isi tautan checkout Lynk sebelum paket diaktifkan.'],
+    [/pembayaran_tidak_perlu_cek/i, 'Pembayaran ini sudah tidak menunggu pemeriksaan.'],
     [/terlalu_banyak/i, 'Terlalu banyak pesanan dalam 1 jam. Coba lagi nanti.'],
     [/invalid login credentials/i, 'Email atau kata sandi salah.'],
     [/email not confirmed/i, 'Email belum dikonfirmasi. Buka tautan konfirmasi di kotak masuk emailmu.'],
@@ -98,6 +102,11 @@ window.Auth = (function () {
     const { data, error } = await sb.from('orders').select('id, plan_name, amount, currency, status, created_at, pay_by, paid_at, result').order('created_at', { ascending: false }).limit(5);
     st.orders = error ? [] : (data || []);
   }
+  async function loadAdmin() {
+    if (!st.user) { st.admin = false; return; }
+    const { data, error } = await sb.rpc('is_site_admin');
+    st.admin = !error && data === true;
+  }
   const waiting = () => st.orders.some(o => o.status === 'pending' && new Date(o.pay_by) > new Date());
   async function recheck() { if (!sb) return; const { data } = await sb.auth.getSession(); await refresh(data.session); }
   async function refresh(session) {
@@ -108,9 +117,10 @@ window.Auth = (function () {
         await loadMembership();
         if (st.entitled) await loadPremium(); else restoreCatalog();
         await loadOrders();
+        await loadAdmin().catch(() => { st.admin = false; });
         await pull();
       } catch (e) { st.msg = tr(e); }
-    } else { restoreCatalog(); st.orders = []; }
+    } else { restoreCatalog(); st.orders = []; st.admin = false; }
     await loadPlans().catch(() => { st.plans = []; });
     st.ready = true; emit();
   }
@@ -198,6 +208,24 @@ window.Auth = (function () {
       if (o.status === 'pending') return 'Pembayaran belum diterima sistem. Jika kamu baru saja membayar, tunggu sebentar lalu cek lagi.';
       return 'Pesanan ini sudah kedaluwarsa. Pilih paket lagi untuk membuat pesanan baru.';
     }),
+    /* Halaman Kelola Premium. Semua fungsi ini dicek lagi di server (hanya admin, tercatat di admin_audit). */
+    admin: {
+      load: async () => {
+        const q = await Promise.allSettled([
+          sb.rpc('admin_membership_stats'),
+          sb.from('plans').select('id, name_id, duration_months, price_amount, price_currency, active, sort, lynk_checkout_url, updated_at').order('sort'),
+          sb.from('purchases').select('ref_id, customer_email, grand_total, currency, items, paid_at, process_error, created_at').eq('process_status', 'perlu_cek').order('created_at', { ascending: false }).limit(30),
+          sb.from('orders').select('id, plan_name, amount, currency, status, created_at, paid_at, result').order('created_at', { ascending: false }).limit(20)
+        ]);
+        let err = null;
+        const val = i => { const r = q[i]; if (r.status === 'fulfilled' && !r.value.error) return r.value.data; err = tr(r.status === 'fulfilled' ? r.value.error : r.reason); return null; };
+        return { stats: val(0) || {}, plans: val(1) || [], review: val(2) || [], orders: val(3) || [], err };
+      },
+      updatePlan: (id, price, active, url) => run(async () => { must(await sb.rpc('admin_update_plan', { p_id: id, p_price: price, p_active: active, p_checkout_url: url || null })); await loadPlans(); return 'Paket tersimpan.'; }),
+      reapply: (ref, order, reason) => run(async () => 'Hasil: ' + must(await sb.rpc('admin_reapply_payment', { p_ref: ref, p_order: order, p_reason: reason }))),
+      findUser: email => run(async () => must(await sb.rpc('admin_find_user', { p_email: email }))),
+      setAccess: (uid, plan, expires, reason) => run(async () => { must(await sb.rpc('admin_set_access', { p_user: uid, p_plan: plan, p_expires: expires, p_reason: reason })); return 'Akses diperbarui.'; })
+    },
     syncNow: () => run(async () => { paused = false; await push(); return 'Progres tersinkron.'; }),
     resolve: useCloud => { if (!st.conflict) return; paused = true; if (useCloud) Store.replace(st.conflict.remote); st.conflict = null; paused = false; push(); emit(); },
     client: () => sb,

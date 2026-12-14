@@ -18,7 +18,7 @@ function drawNav(cur) {
   if (top === 'im') { const im = { 'im-step': 'im-roadmap', 'im-tracker': 'im-roadmap', 'im-mod': 'im-latihan' }; const k = Object.keys(im).find(p => cur === p || cur.startsWith(p + '-')); active = k ? im[k] : (NAV.some(n => n.h === cur) ? cur : (/^im-(mtk|bank|sim|gabungan|jepang|fisik|wawancara|kurikulum|evaluasi)/.test(cur) ? 'im-latihan' : 'im')); }
   if (top === 'mod' && /^mod-im-/.test(cur)) active = 'im-latihan';
   if (top === 'mod') { const lv = D.modLevel[cur.slice(4)]; active = ['lv2', 'lv3', 'lv4'].includes(lv) ? 'belajar' : lv === 'lv6' ? 'bidang' : 'roadmap'; }
-  const navList = window.IM && IM.isAdmin() ? NAV.concat([{ h: 'im-admin', t: 'Admin IM Japan', i: 'gear' }]) : NAV;
+  const navList = (window.IM && IM.isAdmin() ? NAV.concat([{ h: 'im-admin', t: 'Admin IM Japan', i: 'gear' }]) : NAV).concat(Auth.state.admin ? [{ h: 'kelola-premium', t: 'Kelola Premium', i: 'gear' }] : []);
   $('#nav').innerHTML = navList.map(n => n.g ? `<div class="navgrp">${n.g}</div>` : `<a href="#${n.h}" class="${n.h === active ? 'on' : ''}">${ic(n.i)}<span>${n.t}</span></a>`).join('');
   const tabs = [['home', 'Beranda', 'home'], ['roadmap', 'Roadmap', 'map'], ['belajar', 'Belajar', 'book'], ['kesiapan', 'Kesiapan', 'gauge']];
   $('#tabbar').innerHTML = tabs.map(([h, t, i]) => `<a href="#${h}" class="${h === active ? 'on' : ''}">${ic(i, 22)}${t}</a>`).join('') + `<button type="button" data-act="menu">${ic('menu', 22)}Menu</button>`;
@@ -653,6 +653,66 @@ V.premium = () => {
     <div class="card sec"><h2 class="h20">Cara kerja</h2><ol class="steps"><li>Pilih paket. Kamu dibawa ke halaman pembayaran Lynk.id untuk paket itu.</li><li>Bayar dengan metode yang tersedia di Lynk.</li><li>Premium aktif otomatis di akunmu setelah Lynk mengonfirmasi pembayaran ke sistem kami. Halaman "berhasil" di browser saja tidak mengaktifkan Premium.</li><li>Kembali ke situs ini. Jika status belum berubah, tekan <b>Cek status pembayaran</b>.</li></ol>
     <p class="tiny">Harga dalam rupiah dan dibayar sekali. Premium membuka semua modul di Level 3, 4, 6, 7, dan 8. Materi gratis tetap gratis.${ADMIN_WA() ? ` Ada kendala? <a href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya mau bertanya tentang pembelian Premium.'))}" target="_blank" rel="noopener">Tanya admin lewat WhatsApp</a>.` : ''}</p></div>${foot()}`;
 };
+/* ---------- Kelola Premium (khusus admin; server menolak selain admin) ---------- */
+const ADM = { data: null, loading: false, user: null };
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+V['kelola-premium'] = () => {
+  const A = Auth.state;
+  const intro = head({ jp: '管理', kana: 'かんり', romaji: 'kanri', title: 'Kelola Premium', sub: 'Khusus admin. Setiap perubahan dicatat di server bersama nama admin dan alasannya.' });
+  const msg = '<p id="authMsg" class="authmsg" role="status" aria-live="polite"></p>';
+  if (A.configured && !A.ready) return `${intro}<p class="loading">Memeriksa sesi…</p>`;
+  if (!A.user || !A.admin) return `${intro}<div class="card sec"><p class="small mute">Halaman ini khusus admin. <a href="#akun">Masuk</a> dengan akun admin.</p></div>${foot()}`;
+  if (!ADM.data) { if (!ADM.loading) { ADM.loading = true; Auth.admin.load().then(d => { ADM.data = d; ADM.loading = false; rerender(); }); } return `${intro}<p class="loading">Memuat data…</p>`; }
+  const d = ADM.data, st = d.stats || {};
+  const tile = (n, t) => `<div class="card stat"><b>${esc(String(n == null ? '—' : n))}</b><span class="tiny">${t}</span></div>`;
+  const stats = `<div class="grid g3 sec admstats">${tile(st.users, 'Pengguna')}${tile(st.trial, 'Trial aktif')}${tile(st.premium, 'Premium aktif')}${tile(st.lifetime, 'Lifetime')}${tile(st.orders_pending, 'Pesanan menunggu bayar')}${tile(st.orders_paid_30d, 'Pesanan lunas (30 hari)')}${tile(st.revenue_idr_30d == null ? null : money(st.revenue_idr_30d, 'IDR'), 'Pemasukan (30 hari)')}${tile(st.payments_need_review, 'Pembayaran perlu dicek')}${tile(st.webhooks_rejected_7d, 'Webhook ditolak (7 hari)')}</div>`;
+  const plans = `<div class="card sec"><h2 class="h20">Paket & harga</h2><p class="tiny">Harga di sini yang tampil di situs dan dipakai untuk pesanan baru. Pesanan yang sudah dibuat tetap memakai harganya sendiri. <b>Ubah juga harga produk yang sama di Lynk.id.</b> Jika harga di sini lebih tinggi dari di Lynk, pembayaran akan tertahan untuk dicek; jika lebih rendah, pembeli membayar lebih mahal dari yang tampil.</p>
+    ${d.plans.map(p => `<form class="stackf admplan" data-adm="fPlan" data-id="${esc(p.id)}"><b>${esc(p.name_id)}</b> <span class="tiny">${p.duration_months == null ? 'Lifetime' : p.duration_months + ' bulan'} · ${p.price_currency}</span>
+      <label class="tiny">Harga (${esc(p.price_currency)})<input class="inp" type="number" name="price" min="1" step="1" value="${esc(String(p.price_amount))}" required></label>
+      <label class="tiny">Tautan checkout Lynk<input class="inp" type="url" name="url" pattern="https://lynk\\.id/.+" value="${esc(p.lynk_checkout_url || '')}" placeholder="https://lynk.id/…/checkout"></label>
+      <label class="tiny row" style="gap:8px"><input type="checkbox" name="active" ${p.active ? 'checked' : ''}> Tampil dan bisa dibeli</label>
+      <button class="btn sm" type="submit">Simpan ${esc(p.name_id)}</button></form>`).join('<hr>')}</div>`;
+  const review = `<div class="card sec"><h2 class="h20">Pembayaran perlu dicek (${d.review.length})</h2>${d.review.length ? '<p class="tiny">Pembayaran sah dari Lynk yang belum bisa dipasangkan otomatis ke pesanan (misalnya nominal kurang atau pembeli tidak lewat halaman paket). Periksa dulu, lalu sambungkan ke pesanan yang benar.</p>' : '<p class="small mute">Tidak ada.</p>'}
+    ${d.review.map(r => `<form class="stackf admrev" data-adm="fReapply" data-ref="${esc(r.ref_id)}"><span class="small"><b>${esc(r.ref_id)}</b> · ${money(r.grand_total, r.currency || 'IDR')} · ${esc(r.customer_email || 'tanpa email')}</span><span class="tiny">${esc(String(r.items || '').slice(0, 160))}</span><span class="tiny">Catatan: ${esc(r.process_error || '—')}</span>
+      <label class="tiny">ID pesanan tujuan<input class="inp" name="order" required placeholder="xxxxxxxx-xxxx-…"></label><label class="tiny">Alasan<input class="inp" name="reason" required maxlength="200"></label><button class="btn sm" type="submit">Sambungkan & terapkan</button></form>`).join('<hr>')}</div>`;
+  const orders = `<div class="card sec"><h2 class="h20">Pesanan terbaru</h2>${d.orders.length ? `<ul class="orders">${d.orders.map(o => `<li><span><b>${esc(o.plan_name)}</b> · ${money(o.amount, o.currency)}<br><span class="tiny">${fmtTime(o.created_at)} · <code>${esc(o.id)}</code>${o.result ? ' · ' + esc(o.result) : ''}</span></span><span class="chip ${o.status === 'paid' ? 'done' : ''}">${esc(o.status)}</span></li>`).join('')}</ul>` : '<p class="small mute">Belum ada pesanan.</p>'}</div>`;
+  const u = ADM.user;
+  const userBox = !u ? '' : u.none ? `<p class="small mute">Tidak ada akun dengan email ${esc(u.email)}.</p>` : `<div class="note card" style="margin-top:10px"><p class="small" style="margin:0"><b>${esc(u.email)}</b> · daftar ${fmtTime(u.created_at)} · email ${u.email_confirmed ? 'terkonfirmasi' : 'belum dikonfirmasi'}${u.trial_used ? ' · trial sudah dipakai' : ''}</p>
+      <p class="small">Akses: ${u.active ? `aktif (${esc(u.source || '')}${u.plan_id ? ', ' + esc(u.plan_id) : ''}) ${u.expires_at ? 'sampai ' + fmtTime(u.expires_at) : 'tanpa batas'}` : 'tidak aktif'}</p>
+      ${(u.orders || []).length ? `<ul class="orders">${u.orders.map(o => `<li><span>${esc(o.plan)} · ${money(o.amount, o.currency)}<br><span class="tiny">${fmtTime(o.created_at)} · <code>${esc(o.id)}</code></span></span><span class="chip">${esc(o.status)}</span></li>`).join('')}</ul>` : '<p class="tiny">Belum ada pesanan.</p>'}
+      <form class="stackf" data-adm="fAccess" data-uid="${esc(u.id)}" style="margin-top:10px"><b class="small">Ubah akses secara manual</b>
+        <label class="tiny">Paket<select class="inp" name="plan">${d.plans.map(p => `<option value="${esc(p.id)}">${esc(p.name_id)}</option>`).join('')}</select></label>
+        <label class="tiny">Berlaku sampai (tanggal WIB)<input class="inp" type="date" name="until"></label>
+        <label class="tiny row" style="gap:8px"><input type="checkbox" name="life"> Tanpa batas waktu</label>
+        <label class="tiny">Alasan<input class="inp" name="reason" required maxlength="200"></label>
+        <button class="btn sm" type="submit">Simpan akses</button></form></div>`;
+  const find = `<div class="card sec auth"><h2 class="h20">Cari pengguna</h2><form class="stackf" data-adm="fFindUser"><label class="tiny">Email akun<input class="inp" type="email" name="email" required value="${u ? esc(u.email) : ''}"></label><button class="btn sm" type="submit">Cari</button></form>${userBox}</div>`;
+  return `${intro}${d.err ? `<p class="authmsg err">Sebagian data gagal dimuat: ${esc(d.err)}</p>` : ''}${msg}<div class="row sec"><button class="btn sm" data-act="admreload">${ic('cloud', 16)}Muat ulang data</button></div>${stats}${review}${plans}${find}${orders}${foot()}`;
+};
+async function admSubmit(id, f, form) {
+  const fail = t => authDo(Promise.resolve({ error: t }));
+  const txt = k => String(f.get(k) || '').trim();
+  let r;
+  if (id === 'fPlan') {
+    const price = Number(txt('price')), url = txt('url');
+    if (!Number.isInteger(price) || price <= 0) return fail('Harga harus angka bulat lebih dari 0.');
+    if (url && !/^https:\/\/lynk\.id\/[A-Za-z0-9_./-]+$/.test(url)) return fail('Tautan checkout harus berupa tautan lynk.id.');
+    r = await authDo(Auth.admin.updatePlan(form.dataset.id, price, f.get('active') === 'on', url));
+  } else if (id === 'fReapply') {
+    if (!UUID_RE.test(txt('order'))) return fail('ID pesanan tidak valid. Salin dari daftar pesanan.');
+    r = await authDo(Auth.admin.reapply(form.dataset.ref, txt('order'), txt('reason')));
+  } else if (id === 'fFindUser') {
+    r = await Auth.admin.findUser(txt('email'));
+    if (r.error) return authDo(Promise.resolve(r));
+    ADM.user = r.data || { none: true, email: txt('email') }; rerender(); return;
+  } else if (id === 'fAccess') {
+    const life = f.get('life') === 'on', until = txt('until');
+    if (!life && !/^\d{4}-\d{2}-\d{2}$/.test(until)) return fail('Isi tanggal berakhir, atau centang Tanpa batas waktu.');
+    r = await authDo(Auth.admin.setAccess(form.dataset.uid, txt('plan'), life ? null : new Date(until + 'T23:59:59+07:00').toISOString(), txt('reason')));
+    if (!r.error && ADM.user && ADM.user.email) { const u = await Auth.admin.findUser(ADM.user.email); if (!u.error) ADM.user = u.data; }
+  }
+  if (r && !r.error) { ADM.data = null; rerender(); }
+}
 V.akun = () => {
   const A = Auth.state;
   const intro = head({ jp: 'アカウント', kana: 'アカウント', romaji: 'akaunto', title: 'Akun & Premium', sub: 'Akun hanya dibutuhkan untuk materi premium dan sinkron progres antar perangkat. Materi gratis tetap bisa dipakai tanpa akun.' });
@@ -844,6 +904,7 @@ document.addEventListener('click', e => {
   else if (a === 'starttrial') authDo(Auth.startTrial());
   else if (a === 'buyplan') buyPlan(b.dataset.v);
   else if (a === 'checkpay') authDo(Auth.checkPayment());
+  else if (a === 'admreload') { ADM.data = null; rerender(); }
   else if (a === 'resolve') { Auth.resolve(b.dataset.v === 'cloud'); toast('Progres dipilih'); rerender(); }
   else if (a === 'cleartarget') { Store.set('target', null); toast('Target dihapus'); rerender(); }
   else if (a === 'install' && deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(() => { deferredPrompt = null; installUI(); }); }
@@ -879,6 +940,8 @@ async function authDo(p) { const r = await p; const el = $('#authMsg'); const t 
 document.addEventListener('submit', e => {
   if (window.IM && IM.submit(e)) return;
   const id = e.target.id; const f = new FormData(e.target);
+  const adm = e.target.dataset && e.target.dataset.adm;
+  if (adm && ['fPlan', 'fReapply', 'fFindUser', 'fAccess'].includes(adm)) { e.preventDefault(); admSubmit(adm, f, e.target); return; }
   if (['fLogin', 'fSignup', 'fReset', 'fNewpw', 'fRedeem'].includes(id)) {
     e.preventDefault();
     const em = String(f.get('email') || '').trim(), pw = String(f.get('pw') || '');
@@ -902,8 +965,9 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPromp
     D.curriculum = await (await fetch('data/curriculum.json', { cache: 'no-cache' })).json();
     let sig = '';
     Auth.onChange(A => {
+      if (!A.admin) { ADM.data = null; ADM.user = null; }
       if (A.user) { let pl = null; try { pl = sessionStorage.getItem('ncy_plan'); sessionStorage.removeItem('ncy_plan'); } catch (_) { } if (pl && location.hash === '#akun') { location.hash = 'premium'; return; } }
-      const k = [A.ready, A.user && A.user.id, A.entitled, A.premiumLoaded, !!A.conflict, A.recovery, A.msg, (A.plans || []).length, (A.orders || []).map(o => o.id + o.status).join(','), A.membership && A.membership.expires_at].join('|');
+      const k = [A.ready, A.user && A.user.id, A.entitled, A.premiumLoaded, !!A.conflict, A.recovery, A.msg, (A.plans || []).length, (A.orders || []).map(o => o.id + o.status).join(','), A.membership && A.membership.expires_at, A.admin].join('|');
       if (k !== sig) { sig = k; const typing = document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName) && !document.activeElement.closest('.auth'); if (!typing) rerender(); }
       else { const el = $('#syncStatus'); if (el && !A.conflict) el.textContent = A.syncErr ? 'Gagal sinkron: ' + A.syncErr : 'Progres tersinkron: ' + fmtTime(A.syncAt); }
     });

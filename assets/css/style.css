@@ -386,3 +386,7 @@ details.card>summary{cursor:pointer;list-style:none}details.card>summary::-webki
 .plan .price{font-size:28px;font-weight:700;margin:2px 0;letter-spacing:-.01em}
 .orders{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
 .orders li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+/* Kelola Premium (admin) */
+.admstats .stat{display:flex;flex-direction:column;gap:4px;padding:14px 16px}
+.admstats .stat b{font-size:22px}
+.admplan,.admrev{padding:6px 0}

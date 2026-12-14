@@ -416,8 +416,25 @@ begin
     'webhooks_rejected_7d', (select count(*) from public.webhook_events where not signature_ok and received_at > now() - interval '7 days'));
 end $$;
 
+-- Cari satu pengguna berdasarkan email (untuk membantu pembeli yang Premium-nya belum aktif). Hanya admin.
+create or replace function public.admin_find_user(p_email text) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare u record; e public.entitlements%rowtype;
+begin
+  perform public._require_admin();
+  select id, email, created_at, email_confirmed_at into u from auth.users where lower(email) = lower(trim(coalesce(p_email,''))) limit 1;
+  if u.id is null then return null; end if;
+  select * into e from public.entitlements where user_id = u.id;
+  return jsonb_build_object('id', u.id, 'email', u.email, 'created_at', u.created_at, 'email_confirmed', u.email_confirmed_at is not null,
+    'plan_id', e.plan_id, 'source', e.source, 'expires_at', e.expires_at,
+    'active', e.user_id is not null and (e.expires_at is null or e.expires_at > now()),
+    'trial_used', exists (select 1 from public.trials t where t.user_id = u.id),
+    'orders', (select coalesce(jsonb_agg(jsonb_build_object('id', o.id, 'plan', o.plan_name, 'amount', o.amount, 'currency', o.currency, 'status', o.status, 'created_at', o.created_at, 'result', o.result) order by o.created_at desc), '[]'::jsonb)
+               from (select * from public.orders where user_id = u.id order by created_at desc limit 10) o));
+end $$;
+
 do $$ declare f text; begin
-  foreach f in array array['admin_update_plan(text,bigint,boolean,text,text,text)','admin_set_access(uuid,text,timestamptz,text)','admin_reapply_payment(text,uuid,text)','admin_membership_stats()'] loop
+  foreach f in array array['admin_update_plan(text,bigint,boolean,text,text,text)','admin_set_access(uuid,text,timestamptz,text)','admin_reapply_payment(text,uuid,text)','admin_membership_stats()','admin_find_user(text)'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
