@@ -2,8 +2,8 @@
    Bergantung pada config.js, pustaka supabase (assets/vendor), store.js, core.js. */
 window.Auth = (function () {
   const C = window.NCY_CONFIG || {};
-  const st = { configured: false, ready: false, user: null, entitled: false, premiumLoaded: false, recovery: false, syncAt: null, syncErr: null, conflict: null, msg: null, busy: false };
-  let sb = null, pushT = null, paused = true;
+  const st = { configured: false, ready: false, user: null, entitled: false, membership: null, premiumLoaded: false, recovery: false, syncAt: null, syncErr: null, conflict: null, msg: null, busy: false };
+  let sb = null, pushT = null, paused = true, expT = null;
   const subs = [];
   const emit = () => subs.forEach(f => { try { f(st); } catch (e) { console.error(e); } });
   const redirect = () => C.siteUrl || (location.origin + location.pathname);
@@ -63,14 +63,31 @@ window.Auth = (function () {
     if (error) { st.syncErr = tr(error); } else { st.syncAt = now; st.syncErr = null; }
     emit();
   }
+  /* Status keanggotaan dihitung server (RPC my_membership). Jam perangkat tidak dipakai untuk memutuskan akses:
+     server tetap menolak materi premium setelah masa aktif habis, ini hanya supaya tampilan ikut berubah. */
+  async function loadMembership() {
+    const { data, error } = await sb.rpc('my_membership');
+    if (error) {
+      if (!/my_membership|function|schema cache|PGRST202/i.test(error.message || '')) throw error;
+      // Database belum diperbarui: pakai cara lama (ada baris hak akses = premium).
+      const r = await sb.from('entitlements').select('product').eq('user_id', st.user.id).maybeSingle();
+      if (r.error) throw r.error;
+      st.entitled = !!r.data; return;
+    }
+    st.membership = data || null;
+    st.entitled = !!data && (data.status === 'trial' || data.status === 'premium');
+    if (st.entitled && data.expires_at) {
+      const left = new Date(data.expires_at).getTime() - new Date(data.server_now || Date.now()).getTime();
+      if (left > 0) expT = setTimeout(recheck, Math.min(left + 2000, 2073600000));
+    }
+  }
+  async function recheck() { if (!sb) return; const { data } = await sb.auth.getSession(); await refresh(data.session); }
   async function refresh(session) {
     st.user = session ? session.user : null;
-    st.entitled = false; st.conflict = null; paused = true;
+    st.entitled = false; st.membership = null; st.conflict = null; paused = true; clearTimeout(expT);
     if (st.user) {
       try {
-        const { data, error } = await sb.from('entitlements').select('product').eq('user_id', st.user.id).maybeSingle();
-        if (error) throw error;
-        st.entitled = !!data;
+        await loadMembership();
         if (st.entitled) await loadPremium(); else restoreCatalog();
         await pull();
       } catch (e) { st.msg = tr(e); }
@@ -98,6 +115,12 @@ window.Auth = (function () {
     if (recoveryToken) { st.recovery = true; history.replaceState(null, '', location.pathname + '#reset'); }
     else if (linkErr) { st.msg = linkErr; history.replaceState(null, '', location.pathname + '#reset'); }
     else if (/[?&](code|error)=/.test(location.search)) setTimeout(() => history.replaceState(null, '', location.pathname + (location.hash || '#akun')), 1500);
+    // Saat aplikasi dibuka lagi setelah lama di latar belakang, cek ulang status (misalnya trial sudah habis).
+    let hiddenAt = 0;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { hiddenAt = Date.now(); return; }
+      if (st.user && hiddenAt && Date.now() - hiddenAt > 600000) recheck();
+    });
     Store.onSave(() => { if (paused || !st.user) return; clearTimeout(pushT); pushT = setTimeout(push, 2500); });
   }
   async function run(fn, okMsg) {
@@ -127,6 +150,14 @@ window.Auth = (function () {
       if (r !== 'aktif' && r !== 'sudah_aktif') throw new Error('Aktivasi gagal. Coba lagi.');
       const { data } = await sb.auth.getSession(); await refresh(data.session);
       return r === 'sudah_aktif' ? 'Akunmu sudah aktif sebelumnya.' : 'Aktivasi berhasil. Semua materi premium terbuka.';
+    }),
+    startTrial: () => run(async () => {
+      const r = must(await sb.rpc('start_trial'));
+      const fail = { sudah_pernah: 'Trial gratis hanya bisa dipakai sekali per akun.', tidak_tersedia: 'Trial tidak tersedia untuk akun ini.', email_belum_verifikasi: 'Konfirmasi emailmu dulu lewat tautan yang kami kirim, lalu coba lagi.' };
+      if (fail[r]) throw new Error(fail[r]);
+      if (r !== 'aktif') throw new Error('Trial gagal dimulai. Coba lagi.');
+      await recheck();
+      return 'Trial 14 hari dimulai. Semua materi premium terbuka.';
     }),
     syncNow: () => run(async () => { paused = false; await push(); return 'Progres tersinkron.'; }),
     resolve: useCloud => { if (!st.conflict) return; paused = true; if (useCloud) Store.replace(st.conflict.remote); st.conflict = null; paused = false; push(); emit(); },

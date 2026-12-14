@@ -605,6 +605,22 @@ V.reset = () => {
   if (A.user) return `${intro}<div class="card sec"><p>Kamu sudah masuk sebagai <b>${esc(A.user.email)}</b>. Kata sandi bisa diganti di bawah.</p><form id="fNewpw" class="stackf"><label class="tiny">Kata sandi baru<input class="inp" type="password" name="pw" minlength="8" autocomplete="new-password" required></label><label class="tiny">Ulangi kata sandi baru<input class="inp" type="password" name="pw2" minlength="8" autocomplete="new-password" required></label><button class="btn pri" type="submit">Simpan kata sandi</button></form>${msg}</div>${foot()}`;
   return `${intro}<div class="card sec auth">${A.msg ? `<p class="authmsg err">${esc(A.msg)}</p>` : '<p class="small mute">Halaman ini dibuka dari tautan di email atur ulang kata sandi. Tautannya tidak ditemukan atau sudah dipakai.</p>'}<h2 class="h20">Minta tautan baru</h2><form id="fReset" class="stackf"><label class="tiny">Email<input class="inp" type="email" name="email" autocomplete="email" required></label><button class="btn pri" type="submit">Kirim tautan atur ulang</button></form>${msg}<p class="tiny" style="margin-top:10px">Buka tautan dari email yang <b>paling baru</b>. Tautan lama otomatis tidak berlaku setelah kamu meminta yang baru.</p></div>${foot()}`;
 };
+/* Status keanggotaan dari server (Auth.state.membership). Jika database belum diperbarui, membership kosong
+   dan tampilan kembali ke cara lama (Premium aktif / Akun gratis). */
+const daysLeft = (end, now) => Math.max(0, Math.ceil((new Date(end) - new Date(now || Date.now())) / 86400000));
+function memberChip(A) {
+  const m = A.membership;
+  if (!A.entitled) return `<span class="chip">Akun gratis</span>${m && m.trial_used ? ' <span class="tiny">Trial sudah dipakai.</span>' : ''}`;
+  if (!m || m.lifetime || !m.expires_at) return `<span class="chip done">${ic('check', 12)} ${esc(m && m.plan_name ? m.plan_name : Auth.productName())} aktif${m && m.lifetime && m.plan_id ? ' · selamanya' : ''}</span>`;
+  const d = daysLeft(m.expires_at, m.server_now);
+  const what = m.status === 'trial' ? 'Trial gratis' : (m.plan_name || Auth.productName());
+  return `<span class="chip done">${ic('check', 12)} ${esc(what)} aktif</span> <span class="tiny">sampai ${fmtTime(m.expires_at)} (${d} hari lagi)</span>`;
+}
+function trialCard(A) {
+  const m = A.membership;
+  if (!m || !m.trial_available) return m && !m.trial_used && !m.email_confirmed ? '<div class="card note"><p class="small">Konfirmasi emailmu lewat tautan yang kami kirim untuk bisa mencoba Premium gratis 14 hari.</p></div>' : '';
+  return `<div class="card"><h2 class="h20">Coba Premium gratis 14 hari</h2><p class="small mute">Semua materi premium terbuka selama 14 hari. Sekali per akun, tanpa pembayaran, dan berhenti sendiri setelah 14 hari.</p><button class="btn pri" data-act="starttrial" ${A.busy ? 'disabled' : ''}>Mulai trial gratis</button></div>`;
+}
 const fmtTime = t => { if (!t) return '—'; const d = new Date(t), p2 = n => String(n).padStart(2, '0'); return `${fmtDate(`${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`)} ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
 V.akun = () => {
   const A = Auth.state;
@@ -623,11 +639,11 @@ V.akun = () => {
   const conflict = A.conflict ? `<div class="card note" style="margin-top:16px"><b>Ada dua versi progres.</b><p class="small">Di akun (cloud): diperbarui ${fmtTime(A.conflict.remoteAt)}. Di perangkat ini: diperbarui ${fmtTime(A.conflict.localAt)}. Pilih yang dipakai — versi lain akan ditimpa.</p><div class="row"><button class="btn pri sm" data-act="resolve" data-v="cloud">Pakai progres di akun</button><button class="btn sm" data-act="resolve" data-v="local">Pakai progres perangkat ini</button></div></div>` : '';
   return `${intro}${conflict}<div class="grid g2 sec" style="align-items:start">
     <div class="card"><div class="tiny">Masuk sebagai</div><h2 class="h20" style="word-break:break-all">${esc(A.user.email)}</h2>
-      <p>${A.entitled ? `<span class="chip done">${ic('check', 12)} ${esc(Auth.productName())} aktif</span>` : '<span class="chip">Akun gratis</span>'}</p>
+      <p>${memberChip(A)}</p>
       <p class="small mute" id="syncStatus">${A.conflict ? 'Sinkron dijeda sampai kamu memilih versi progres.' : A.syncErr ? 'Gagal sinkron: ' + esc(A.syncErr) : 'Progres tersinkron: ' + fmtTime(A.syncAt)}</p>
       <div class="row"><button class="btn sm" data-act="syncnow" ${A.conflict ? 'disabled' : ''}>${ic('cloud', 16)}Sinkron sekarang</button><button class="btn ghost sm" data-act="logout">Keluar</button></div></div>
     ${A.entitled ? `<div class="card"><h2 class="h20">Materi premium terbuka</h2><p class="small mute">${D.catalog.length} modul di Level 3, 4, 6, 7, dan 8 sekarang bisa dipelajari.</p><a class="btn pri" href="${nextAction().href}">Lanjutkan belajar</a></div>`
-      : `<div class="card auth"><h2 class="h20">Aktivasi Premium</h2><form id="fRedeem" class="stackf"><label class="tiny">Kode aktivasi<input class="inp code" name="code" placeholder="NCY-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" required></label><button class="btn pri" type="submit">Aktifkan</button></form>${msg}${Auth.buyUrl() ? `<p class="tiny">Belum membeli? <a href="${escUrl(Auth.buyUrl())}" target="_blank" rel="noopener">Beli di sini</a>. Setelah membayar dengan email ini, muat ulang halaman: Premium aktif otomatis.</p>` : ''}${ADMIN_WA() ? `<p class="tiny">Sudah membeli tapi belum aktif (misalnya memakai email lain saat membayar)? <a href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya sudah membeli Premium tapi belum aktif. Email akun saya: ' + A.user.email))}" target="_blank" rel="noopener">Hubungi admin lewat WhatsApp</a>.</p>` : ''}</div>`}
+      : `${trialCard(A)}<div class="card auth"><h2 class="h20">Aktivasi Premium</h2><form id="fRedeem" class="stackf"><label class="tiny">Kode aktivasi<input class="inp code" name="code" placeholder="NCY-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" required></label><button class="btn pri" type="submit">Aktifkan</button></form>${msg}${Auth.buyUrl() ? `<p class="tiny">Belum membeli? <a href="${escUrl(Auth.buyUrl())}" target="_blank" rel="noopener">Beli di sini</a>. Setelah membayar dengan email ini, muat ulang halaman: Premium aktif otomatis.</p>` : ''}${ADMIN_WA() ? `<p class="tiny">Sudah membeli tapi belum aktif (misalnya memakai email lain saat membayar)? <a href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya sudah membeli Premium tapi belum aktif. Email akun saya: ' + A.user.email))}" target="_blank" rel="noopener">Hubungi admin lewat WhatsApp</a>.</p>` : ''}</div>`}
   </div>${A.entitled ? msg : ''}${foot()}`;
 };
 
@@ -793,6 +809,7 @@ document.addEventListener('click', e => {
   else if (a === 'cancelrec') { e.preventDefault(); authTab = 'lupa'; Auth.cancelRecovery(); location.hash = 'akun'; }
   else if (a === 'logout') authDo(Auth.signOut());
   else if (a === 'syncnow') authDo(Auth.syncNow());
+  else if (a === 'starttrial') authDo(Auth.startTrial());
   else if (a === 'resolve') { Auth.resolve(b.dataset.v === 'cloud'); toast('Progres dipilih'); rerender(); }
   else if (a === 'cleartarget') { Store.set('target', null); toast('Target dihapus'); rerender(); }
   else if (a === 'install' && deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(() => { deferredPrompt = null; installUI(); }); }

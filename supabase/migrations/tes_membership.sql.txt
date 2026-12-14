@@ -1,0 +1,90 @@
+\set ON_ERROR_STOP 1
+-- data uji
+insert into auth.users(id,email,email_confirmed_at) values
+ ('11111111-1111-1111-1111-111111111111','a@x.id',now()),
+ ('22222222-2222-2222-2222-222222222222','b@x.id',null),
+ ('33333333-3333-3333-3333-333333333333','c@x.id',now()),
+ ('44444444-4444-4444-4444-444444444444','d@x.id',now());
+insert into public.premium_modules(id,level,sort,body) values ('m1','lv3',1,'{}') on conflict do nothing;
+update public.plans set active=true, lynk_checkout_url='https://lynk.id/atfinasandrian/xxx' ;
+create or replace function pg_temp.as_user(u uuid) returns void language sql as $$ select set_config('request.jwt.claim.sub', u::text, false) $$;
+
+-- T: Free tidak bisa baca premium
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+set role authenticated;
+select 'T15 free baca premium = '||count(*) from premium_modules;
+-- T2 trial
+select 'T2 trial = '||public.start_trial();
+select 'T2 trial lagi = '||public.start_trial();
+select 'T2 baca premium = '||count(*) from premium_modules;
+select 'T2 status = '||(public.my_membership()->>'status');
+reset role;
+-- T: email belum verifikasi
+select pg_temp.as_user('22222222-2222-2222-2222-222222222222'); set role authenticated;
+select 'T1 tanpa verifikasi = '||public.start_trial();
+reset role;
+-- T3 trial habis
+update entitlements set expires_at=now()-interval '1 second' where user_id='11111111-1111-1111-1111-111111111111';
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111'); set role authenticated;
+select 'T3 setelah trial habis baca premium = '||(select count(*) from premium_modules)||', status '||(public.my_membership()->>'status');
+-- order bulanan
+select public.create_order('monthly') as o1 \gset
+select 'T4 order = '||(:'o1'::jsonb->>'checkout_url');
+reset role;
+-- harga tidak bisa diubah klien
+set role authenticated;
+do $$ begin update orders set amount=1; raise notice 'T orders update (rls) rows ok'; exception when others then raise notice 'T orders update ditolak: %', sqlerrm; end $$;
+reset role;
+-- T6 webhook valid -> aktif
+set role service_role;
+select 'T6 bayar = '||public.apply_lynk_payment('REF1','M1',29000,((:'o1')::jsonb->>'order_id')::uuid,'a@x.id','A','08','Premium Bulanan','2026-12-14',null);
+select 'T8 duplikat = '||public.apply_lynk_payment('REF1','M1',29000,((:'o1')::jsonb->>'order_id')::uuid,'a@x.id','A','08','Premium Bulanan','2026-12-14',null);
+select 'T dobel bayar order sama = '||public.apply_lynk_payment('REF2','M2',29000,((:'o1')::jsonb->>'order_id')::uuid,'a@x.id','A','08','x','x',null);
+reset role;
+select 'T6 expires (WIB) = '||to_char(expires_at at time zone 'Asia/Jakarta','YYYY-MM-DD') ||' plan '||plan_id from entitlements where user_id='11111111-1111-1111-1111-111111111111';
+-- T13 perpanjang: sisa waktu dipertahankan
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111'); set role authenticated;
+select public.create_order('six_months') as o2 \gset
+reset role; set role service_role;
+select 'T13 perpanjang = '||public.apply_lynk_payment('REF3','M3',90000,((:'o2')::jsonb->>'order_id')::uuid,'a@x.id','A','08','x','x',null);
+reset role;
+select 'T13 expires = '||to_char(expires_at at time zone 'Asia/Jakarta','YYYY-MM-DD') from entitlements where user_id='11111111-1111-1111-1111-111111111111';
+-- T12 beli saat trial (user C)
+select pg_temp.as_user('33333333-3333-3333-3333-333333333333'); set role authenticated;
+select 'T12 trial C = '||public.start_trial();
+select public.create_order('monthly') as o3 \gset
+reset role;
+select 'T12 akhir trial = '||to_char(expires_at at time zone 'Asia/Jakarta','YYYY-MM-DD') from entitlements where user_id='33333333-3333-3333-3333-333333333333';
+set role service_role;
+select 'T12 bayar saat trial = '||public.apply_lynk_payment('REF4','M4',29000,((:'o3')::jsonb->>'order_id')::uuid,'c@x.id','C','08','x','x',null);
+reset role;
+select 'T12 setelah = '||to_char(expires_at at time zone 'Asia/Jakarta','YYYY-MM-DD')||' source '||source from entitlements where user_id='33333333-3333-3333-3333-333333333333';
+-- Lifetime (user D) + kurang bayar
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444'); set role authenticated;
+select public.create_order('lifetime') as o4 \gset
+reset role; set role service_role;
+select 'T kurang bayar = '||public.apply_lynk_payment('REF5','M5',100,((:'o4')::jsonb->>'order_id')::uuid,'d@x.id','D','08','x','x',null);
+reset role;
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444'); set role authenticated;
+select public.create_order('lifetime') as o5 \gset
+reset role; set role service_role;
+select 'T5 lifetime = '||public.apply_lynk_payment('REF6','M6',120000,((:'o5')::jsonb->>'order_id')::uuid,'d@x.id','D','08','x','x',null);
+reset role;
+select 'T14 lifetime expires null = '||(expires_at is null) from entitlements where user_id='44444444-4444-4444-4444-444444444444';
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444'); set role authenticated;
+do $$ begin perform public.create_order('monthly'); exception when others then raise notice 'T lifetime beli bulanan ditolak: %', sqlerrm; end $$;
+select 'T D baca premium = '||count(*) from premium_modules;
+-- RLS: pengguna lain tidak bisa melihat order orang lain
+select 'T order terlihat = '||count(*) from orders;
+reset role;
+-- order tidak dikenal
+set role service_role;
+select 'T order tak dikenal = '||public.apply_lynk_payment('REF7','M7',29000,gen_random_uuid(),'z@x.id','Z','08','x','x',null);
+reset role;
+-- nominal order kebal ubah
+do $$ begin update orders set amount=1 where status='paid'; exception when others then raise notice 'T ubah nominal order: %', sqlerrm; end $$;
+-- kalender: 31 Jan + 1 bulan
+select 'T kalender = '||to_char(public._add_months('2027-01-31 10:00+07',1) at time zone 'Asia/Jakarta','YYYY-MM-DD HH24:MI');
+select 'T expire_stale = '||public.expire_stale_orders();
+select kind, plan_id, to_expires is null as lifetime from membership_events order by id;
+select ref_id, process_status, process_error from purchases order by ref_id;
