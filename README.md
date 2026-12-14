@@ -92,7 +92,7 @@ Di hosting HTTPS (GitHub/Cloudflare Pages), NICHIYOUBI bisa dipasang ke layar ut
 
 ## Perubahan v0.8.0
 
-- Tombol **Donasi** di bilah atas dan di halaman Donasi tersambung ke halaman Lynk (`donate.lynkUrl` di `assets/js/config.js`).
+- Tombol **Dukung Kami** di bilah atas dan di halaman Dukung Kami (`#dukung`) tersambung ke produk dukungan di Lynk (`donate.lynkUrl` di `assets/js/config.js`). Tautan lama `#donasi` diarahkan ke `#dukung`.
 - Romaji otomatis (`assets/js/romaji.js`) di materi dan soal Level 2. Soal yang menguji cara baca kanji tetap tanpa romaji agar tidak membocorkan jawaban.
 - Lupa kata sandi: halaman `#reset` untuk membuat sandi baru, pesan jelas bila tautan kedaluwarsa. Perlu pengaturan email dan URL di Supabase (lihat PANDUAN pemasangan).
 - Bank Latihan Exam Center: soal dibuat dari kosakata dan kalimat semua modul yang terbuka, ditambah `data/bank.json` (percakapan orisinal). Jumlah soal per level, bidang, dan tipe dihitung nyata; pilihan tanpa soal dinonaktifkan.
@@ -131,9 +131,9 @@ Di hosting HTTPS (GitHub/Cloudflare Pages), NICHIYOUBI bisa dipasang ke layar ut
 
 Hanya pasang lowongan dari lembaga penempatan resmi. NICHIYOUBI tidak menerima lamaran dan tidak memungut biaya.
 
-## Donasi
+## Dukung Kami
 
-Atur di `assets/js/config.js` → `donate`: `lynkUrl` (halaman donasi Lynk), pesan, daftar tautan (`links`), dan gambar QRIS opsional (`qris: 'assets/img/qris.png'`, unggah gambarnya ke folder itu). Kosongkan `links` dan `qris` untuk menyembunyikan semua tombol donasi.
+Atur di `assets/js/config.js` → `donate`: `lynkUrl` (produk "Dukung Kami" di Lynk), pesan, daftar tautan (`links`), dan gambar QRIS opsional (`qris: 'assets/img/qris.png'`, unggah gambarnya ke folder itu). Kosongkan `links` dan `qris` untuk menyembunyikan semua tombol dukungan.
 
 ## Lisensi pihak ketiga
 
@@ -151,3 +151,5 @@ Halaman `#im` (menu **IM Japan · Panduan**). Isi:
 - **Pembelian:** dimatikan (`config.js` → `imPremium.purchaseEnabled: false`), harga belum ditentukan.
 
 Tanpa SQL IM Japan dijalankan, semua halaman gratis tetap berjalan; modul Premium tampil sebagai preview terkunci.
+
+> Catatan keamanan: judul produk dukungan di Lynk sengaja **tidak** memuat kata "NICHIYOUBI", supaya webhook tidak pernah menganggapnya pembelian Premium.

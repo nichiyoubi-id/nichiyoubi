@@ -436,7 +436,7 @@ body[data-page=home] .main :is(.card,.ringbox){color-scheme:light}
   .main .gaps + .tiny + .btn{width:100%;justify-content:center}
 }
 
-/* ---------- Akun, Target, Progres, Sumber, Donasi (revisi S1, prioritas HP) ---------- */
+/* ---------- Akun, Target, Progres, Sumber, Dukung Kami (revisi S1, prioritas HP) ---------- */
 .main .lvrow{color:var(--ink)}
 .main .lvrow span{color:var(--nv1);font-weight:500}
 .main .lvrow b{color:var(--cyt)}
