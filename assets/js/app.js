@@ -81,15 +81,20 @@ const TJ = (id, s) => isRR(id) ? JR.annotate(s) : esc(s);
 const FMT_MODS = new Set(['lv2-bab01', 'lv2-bab06', 'lv2-bab11', 'lv2-bab16', 'lv2-bab21']);
 const LBL = 'Tujuan|Pola \\d+|Pola|Catatan|Contoh|Latihan mandiri|Perhatikan|Tips|Soal \\d+|Pilihan|Jawaban|Cara baca|Romaji|Arti';
 const SUB = /^(Pilihan|Jawaban|Cara baca|Romaji|Arti)$/;
+/* baris Cara baca / Romaji / Arti: label di kolom selebar sama sehingga titik duanya lurus ke bawah */
+const SL = (l, v) => `<p class="fs${/^Kalimat/.test(l) ? " fk" : ""}"><b>${l}</b><b>:</b><span>${v}</span></p>`;
 function fmtSec(h) {
+  const ks = /(^|\s)Cara baca:/.test(h); /* kartu contoh kalimat: baris kalimat Jepang juga diberi label */
   return h.split(new RegExp(`\\s*(?=(?:${LBL}):|\\(\\d+\\))`)).filter(x => x.trim()).reduce((a, x) => { const l = a[a.length - 1]; if (l && /^\(\d+\)\s*$/.test(l)) a[a.length - 1] = l + ' ' + x; else a.push(x); return a; }, []).map(x => {
     let m = x.match(/^\((\d+)\)\s*([\s\S]*)$/);
+    if (m && ks) return SL(`Kalimat ${m[1]}`, m[2]);
     if (m) { const k = m[2].search(/\s=\s/); return `<p class="fi">(${m[1]}) ${k < 0 ? m[2] : m[2].slice(0, k) + ' =<br>' + m[2].slice(k).replace(/^\s=\s+/, '')}</p>`; }
     m = x.match(new RegExp(`^(${LBL}):\\s*([\\s\\S]*)$`));
     /* contoh kalimat: kanji, lalu cara baca (kana) di baris bawahnya, lalu romaji di baris bawahnya lagi */
     const rb = m && m[1] === 'Cara baca' && m[2].match(/^([\s\S]*?)\s*\(([^()]*[a-zāīūēō][^()]*)\)\s*$/);
-    if (rb) return `<p class="fs"><b>Cara baca:</b> ${rb[1]}</p><p class="fs"><b>Romaji:</b> ${rb[2]}</p>`;
-    if (m) return m[1] === 'Pola' && !m[2].trim() ? `<p class="fl"><b>Pola:</b></p>` : `<p${SUB.test(m[1]) ? ' class="fs"' : /^(Soal|Pola \d)/.test(m[1]) ? ' class="fq"' : ''}><b>${m[1]}:</b> ${m[2]}</p>`;
+    if (rb) return SL('Cara baca', rb[1]) + SL('Romaji', rb[2]);
+    if (m && SUB.test(m[1])) return SL(m[1], m[2]);
+    if (m) return m[1] === 'Pola' && !m[2].trim() ? `<p class="fl"><b>Pola:</b></p>` : `<p${/^(Soal|Pola \d)/.test(m[1]) ? ' class="fq"' : ''}><b>${m[1]}:</b> ${m[2]}</p>`;
     return `<p>${x}</p>`;
   }).join('');
 }
