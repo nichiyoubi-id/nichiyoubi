@@ -587,7 +587,7 @@ function paywall(m, Lv) {
   <div class="card premcard sec"><div class="row" style="gap:12px">${ic('lock', 28)}<div><h2 class="h20" style="margin:0">Materi ${esc(Auth.productName())}</h2><p class="small mute">${m ? `${esc(m.estimate)} · ${(m.counts && m.counts.items) || 0} kosakata/kalimat · ${(m.counts && m.counts.ex) || 0} soal latihan` : 'Evaluasi level ini memakai soal dari modul premium.'}</p></div></div>
   ${m && m.goal ? `<p style="margin-top:12px"><b>Yang kamu pelajari:</b> ${esc(m.goal)}</p>` : ''}
   <div class="tiny" style="margin-top:14px">Premium membuka</div><ul class="planned" style="margin:8px 0 14px">${prem.map(x => `<li>Level ${x.no} · ${esc(x.title)}</li>`).join('')}<li>${nMods} modul · ${nEx} soal tambahan</li><li>Sinkron progres antar perangkat</li></ul>
-  <div class="row">${cta}${Auth.buyUrl() ? `<a class="btn" href="${escUrl(Auth.buyUrl())}" target="_blank" rel="noopener">Beli Premium</a>` : ''}</div>
+  <div class="row">${cta}${buyLink('btn')}</div>
   <p class="tiny" style="margin-top:12px">Level 1, 2, 5, dan modul anti-penipuan tetap gratis tanpa akun.</p></div>${foot()}`;
 }
 let authTab = 'masuk';
@@ -622,6 +622,37 @@ function trialCard(A) {
   return `<div class="card"><h2 class="h20">Coba Premium gratis 14 hari</h2><p class="small mute">Semua materi premium terbuka selama 14 hari. Sekali per akun, tanpa pembayaran, dan berhenti sendiri setelah 14 hari.</p><button class="btn pri" data-act="starttrial" ${A.busy ? 'disabled' : ''}>Mulai trial gratis</button></div>`;
 }
 const fmtTime = t => { if (!t) return '—'; const d = new Date(t), p2 = n => String(n).padStart(2, '0'); return `${fmtDate(`${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`)} ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+/* ---------- beli Premium: paket & harga dari database (tabel plans), bukan dari kode ---------- */
+const shopOn = () => Auth.state.configured && (Auth.state.plans || []).length > 0;
+const money = (a, c) => c === 'IDR' ? 'Rp' + Number(a).toLocaleString('id-ID') : c === 'JPY' ? '¥' + Number(a).toLocaleString('ja-JP') : (c || '') + ' ' + Number(a).toLocaleString('en-US');
+/* Tombol beli: halaman pilih paket jika paket sudah aktif; jika belum, tautan Lynk lama dari config.js */
+const buyLink = (cls, label) => shopOn() ? `<a class="${cls}" href="#premium">${label || 'Beli Premium'}</a>`
+  : Auth.buyUrl() ? `<a class="${cls}" href="${escUrl(Auth.buyUrl())}" target="_blank" rel="noopener">${label || 'Beli Premium'}</a>` : '';
+const planLen = p => p.duration_months == null ? 'Sekali bayar, berlaku tanpa batas waktu selama NICHIYOUBI berjalan.' : `Masa aktif ${p.duration_months} bulan. Tidak diperpanjang otomatis.`;
+const orderOpen = o => o.status === 'pending' && new Date(o.pay_by) > new Date();
+function ordersCard(A) {
+  if (!A.user || !(A.orders || []).length) return '';
+  const lab = o => o.status === 'paid' ? `<span class="chip done">${ic('check', 12)} Lunas</span>` : orderOpen(o) ? '<span class="chip">Menunggu pembayaran</span>' : o.status === 'failed' ? '<span class="chip">Gagal</span>' : '<span class="chip">Kedaluwarsa</span>';
+  const wait = A.orders.some(orderOpen);
+  return `<div class="card sec"><h2 class="h20">Pesananmu</h2><ul class="orders">${A.orders.map(o => `<li><span><b>${esc(o.plan_name)}</b> · ${money(o.amount, o.currency)}<br><span class="tiny">${fmtTime(o.created_at)}</span></span>${lab(o)}</li>`).join('')}</ul>
+    ${wait ? `<div class="row" style="margin-top:10px"><button class="btn sm" data-act="checkpay" ${A.busy ? 'disabled' : ''}>${ic('cloud', 16)}Cek status pembayaran</button></div><p class="tiny" style="margin-top:8px">Pesanan yang belum dibayar berlaku 24 jam. Setelah itu, pilih paket lagi untuk membuat pesanan baru.</p>` : ''}</div>`;
+}
+V.premium = () => {
+  const A = Auth.state;
+  const intro = head({ jp: 'プレミアム', kana: 'プレミアム', romaji: 'puremiamu', title: 'Pilih Paket Premium', sub: 'Pilih paket, lalu bayar di Lynk.id. Premium aktif otomatis di akunmu setelah pembayaran terverifikasi.' });
+  const msg = '<p id="authMsg" class="authmsg" role="status" aria-live="polite"></p>';
+  if (A.configured && !A.ready) return `${intro}<p class="loading">Memuat paket…</p>`;
+  if (!shopOn()) return `${intro}<div class="card sec"><p class="small mute">Pemilihan paket di halaman ini belum dibuka.</p><div class="row">${buyLink('btn pri')}<a class="btn ghost" href="#akun">Akun & Premium</a></div></div>${foot()}`;
+  const m = A.membership, life = !!(m && m.lifetime);
+  const who = A.user ? `<div class="card note sec"><p class="small" style="margin:0">Masuk sebagai <b>${esc(A.user.email)}</b>. ${memberChip(A)}</p>${A.entitled && m && m.expires_at ? '<p class="tiny" style="margin:6px 0 0">Jika kamu membeli lagi sebelum masa aktif habis, sisa waktumu tetap dihitung.</p>' : ''}</div>`
+    : `<div class="card note sec"><p class="small" style="margin:0">Masuk atau daftar dulu sebelum memilih paket, supaya pembayaran langsung tersambung ke akunmu. <a href="#akun">Masuk / Daftar</a></p></div>`;
+  if (life) return `${intro}${who}<div class="card sec"><h2 class="h20">Kamu sudah Premium Lifetime</h2><p class="small mute">Tidak perlu membeli paket lagi.</p><a class="btn pri" href="${nextAction().href}">Lanjutkan belajar</a></div>${ordersCard(A)}${foot()}`;
+  const cards = A.plans.map(p => `<div class="card plan"><h2 class="h20">${esc(p.name_id)}</h2><p class="price">${money(p.price_amount, p.price_currency)}</p><p class="small mute">${planLen(p)}${p.duration_months > 1 ? `<br>Setara ${money(Math.round(p.price_amount / p.duration_months), p.price_currency)} per bulan.` : ''}</p><button class="btn pri" data-act="buyplan" data-v="${esc(p.id)}" ${A.busy ? 'disabled' : ''}>Pilih paket ini</button></div>`).join('');
+  return `${intro}${who}<div class="grid g3 sec plans">${cards}</div>${msg}
+    ${ordersCard(A)}
+    <div class="card sec"><h2 class="h20">Cara kerja</h2><ol class="steps"><li>Pilih paket. Kamu dibawa ke halaman pembayaran Lynk.id untuk paket itu.</li><li>Bayar dengan metode yang tersedia di Lynk.</li><li>Premium aktif otomatis di akunmu setelah Lynk mengonfirmasi pembayaran ke sistem kami. Halaman "berhasil" di browser saja tidak mengaktifkan Premium.</li><li>Kembali ke situs ini. Jika status belum berubah, tekan <b>Cek status pembayaran</b>.</li></ol>
+    <p class="tiny">Harga dalam rupiah dan dibayar sekali. Premium membuka semua modul di Level 3, 4, 6, 7, dan 8. Materi gratis tetap gratis.${ADMIN_WA() ? ` Ada kendala? <a href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya mau bertanya tentang pembelian Premium.'))}" target="_blank" rel="noopener">Tanya admin lewat WhatsApp</a>.` : ''}</p></div>${foot()}`;
+};
 V.akun = () => {
   const A = Auth.state;
   const intro = head({ jp: 'アカウント', kana: 'アカウント', romaji: 'akaunto', title: 'Akun & Premium', sub: 'Akun hanya dibutuhkan untuk materi premium dan sinkron progres antar perangkat. Materi gratis tetap bisa dipakai tanpa akun.' });
@@ -633,8 +664,8 @@ V.akun = () => {
     const tabs = { masuk: 'Masuk', daftar: 'Daftar', lupa: 'Lupa kata sandi' };
     const form = authTab === 'lupa' ? `<form id="fReset" class="stackf"><label class="tiny">Email<input class="inp" type="email" name="email" autocomplete="email" required></label><button class="btn pri" type="submit">Kirim tautan atur ulang</button></form>`
       : `<form id="${authTab === 'daftar' ? 'fSignup' : 'fLogin'}" class="stackf"><label class="tiny">Email<input class="inp" type="email" name="email" autocomplete="email" required></label><label class="tiny">Kata sandi${authTab === 'daftar' ? ' (min. 8 karakter, huruf + angka)' : ''}<input class="inp" type="password" name="pw" minlength="${authTab === 'daftar' ? 8 : 6}" autocomplete="${authTab === 'daftar' ? 'new-password' : 'current-password'}" required></label><button class="btn pri" type="submit" ${A.busy ? 'disabled' : ''}>${authTab === 'daftar' ? 'Buat akun' : 'Masuk'}</button></form>`;
-    return `${intro}<div class="grid g2 sec" style="align-items:start"><div class="card auth"><div class="tabs">${Object.entries(tabs).map(([k, v]) => `<button type="button" class="${authTab === k ? 'on' : ''}" data-act="authtab" data-v="${k}">${v}</button>`).join('')}</div>${form}${msg}${authTab === 'daftar' ? '<p class="tiny">Daftar dengan <b>email yang sama</b> seperti saat membeli di Lynk.id: Premium aktif otomatis. Punya kode aktivasi? Masuk, lalu masukkan kodenya.</p>' : ''}</div>
-      <div class="card"><h2 class="h20">Cara mendapatkan Premium</h2><ol class="steps"><li>Beli ${esc(Auth.productName())} di Lynk.id. Ingat <b>email</b> yang kamu isi saat membayar.</li><li>Daftar di halaman ini dengan <b>email yang sama</b>. Premium aktif otomatis, tanpa menunggu kode.</li><li>Punya kode aktivasi (NCY-XXXX-XXXX-XXXX)? Masuk, lalu masukkan kodenya di halaman ini.</li></ol>${Auth.buyUrl() ? `<a class="btn" href="${escUrl(Auth.buyUrl())}" target="_blank" rel="noopener">Beli Premium</a>` : ''}${ADMIN_WA() ? `<a class="btn ghost" href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya mau bertanya tentang Premium.'))}" target="_blank" rel="noopener">Tanya Admin (WhatsApp)</a>` : ''}<p class="tiny" style="margin-top:10px">Progres yang sudah ada di perangkat ini akan ditawarkan untuk disimpan ke akunmu.</p></div></div>${foot()}`;
+    return `${intro}<div class="grid g2 sec" style="align-items:start"><div class="card auth"><div class="tabs">${Object.entries(tabs).map(([k, v]) => `<button type="button" class="${authTab === k ? 'on' : ''}" data-act="authtab" data-v="${k}">${v}</button>`).join('')}</div>${form}${msg}${authTab === 'daftar' ? (shopOn() ? '<p class="tiny">Pernah membeli Premium di Lynk.id sebelumnya? Daftar dengan <b>email yang sama</b>: Premium aktif otomatis. Punya kode aktivasi? Masuk, lalu masukkan kodenya.</p>' : '<p class="tiny">Daftar dengan <b>email yang sama</b> seperti saat membeli di Lynk.id: Premium aktif otomatis. Punya kode aktivasi? Masuk, lalu masukkan kodenya.</p>') : ''}</div>
+      <div class="card"><h2 class="h20">Cara mendapatkan Premium</h2>${shopOn() ? '<ol class="steps"><li>Masuk atau daftar di halaman ini.</li><li>Pilih paket di halaman Premium, lalu bayar di Lynk.id.</li><li>Premium aktif otomatis di akunmu setelah pembayaran terverifikasi.</li><li>Punya kode aktivasi (NCY-XXXX-XXXX-XXXX)? Masuk, lalu masukkan kodenya di halaman ini.</li></ol>' : `<ol class="steps"><li>Beli ${esc(Auth.productName())} di Lynk.id. Ingat <b>email</b> yang kamu isi saat membayar.</li><li>Daftar di halaman ini dengan <b>email yang sama</b>. Premium aktif otomatis, tanpa menunggu kode.</li><li>Punya kode aktivasi (NCY-XXXX-XXXX-XXXX)? Masuk, lalu masukkan kodenya di halaman ini.</li></ol>`}${buyLink('btn', shopOn() ? 'Lihat paket Premium' : 'Beli Premium')}${ADMIN_WA() ? `<a class="btn ghost" href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya mau bertanya tentang Premium.'))}" target="_blank" rel="noopener">Tanya Admin (WhatsApp)</a>` : ''}<p class="tiny" style="margin-top:10px">Progres yang sudah ada di perangkat ini akan ditawarkan untuk disimpan ke akunmu.</p></div></div>${foot()}`;
   }
   const conflict = A.conflict ? `<div class="card note" style="margin-top:16px"><b>Ada dua versi progres.</b><p class="small">Di akun (cloud): diperbarui ${fmtTime(A.conflict.remoteAt)}. Di perangkat ini: diperbarui ${fmtTime(A.conflict.localAt)}. Pilih yang dipakai — versi lain akan ditimpa.</p><div class="row"><button class="btn pri sm" data-act="resolve" data-v="cloud">Pakai progres di akun</button><button class="btn sm" data-act="resolve" data-v="local">Pakai progres perangkat ini</button></div></div>` : '';
   return `${intro}${conflict}<div class="grid g2 sec" style="align-items:start">
@@ -642,9 +673,9 @@ V.akun = () => {
       <p>${memberChip(A)}</p>
       <p class="small mute" id="syncStatus">${A.conflict ? 'Sinkron dijeda sampai kamu memilih versi progres.' : A.syncErr ? 'Gagal sinkron: ' + esc(A.syncErr) : 'Progres tersinkron: ' + fmtTime(A.syncAt)}</p>
       <div class="row"><button class="btn sm" data-act="syncnow" ${A.conflict ? 'disabled' : ''}>${ic('cloud', 16)}Sinkron sekarang</button><button class="btn ghost sm" data-act="logout">Keluar</button></div></div>
-    ${A.entitled ? `<div class="card"><h2 class="h20">Materi premium terbuka</h2><p class="small mute">${D.catalog.length} modul di Level 3, 4, 6, 7, dan 8 sekarang bisa dipelajari.</p><a class="btn pri" href="${nextAction().href}">Lanjutkan belajar</a></div>`
-      : `${trialCard(A)}<div class="card auth"><h2 class="h20">Aktivasi Premium</h2><form id="fRedeem" class="stackf"><label class="tiny">Kode aktivasi<input class="inp code" name="code" placeholder="NCY-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" required></label><button class="btn pri" type="submit">Aktifkan</button></form>${msg}${Auth.buyUrl() ? `<p class="tiny">Belum membeli? <a href="${escUrl(Auth.buyUrl())}" target="_blank" rel="noopener">Beli di sini</a>. Setelah membayar dengan email ini, muat ulang halaman: Premium aktif otomatis.</p>` : ''}${ADMIN_WA() ? `<p class="tiny">Sudah membeli tapi belum aktif (misalnya memakai email lain saat membayar)? <a href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya sudah membeli Premium tapi belum aktif. Email akun saya: ' + A.user.email))}" target="_blank" rel="noopener">Hubungi admin lewat WhatsApp</a>.</p>` : ''}</div>`}
-  </div>${A.entitled ? msg : ''}${foot()}`;
+    ${A.entitled ? `<div class="card"><h2 class="h20">Materi premium terbuka</h2><p class="small mute">${D.catalog.length} modul di Level 3, 4, 6, 7, dan 8 sekarang bisa dipelajari.</p><div class="row"><a class="btn pri" href="${nextAction().href}">Lanjutkan belajar</a>${shopOn() && !(A.membership && A.membership.lifetime) ? '<a class="btn" href="#premium">Perpanjang atau ganti paket</a>' : ''}</div></div>`
+      : `${trialCard(A)}<div class="card auth"><h2 class="h20">Aktivasi Premium</h2><form id="fRedeem" class="stackf"><label class="tiny">Kode aktivasi<input class="inp code" name="code" placeholder="NCY-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" required></label><button class="btn pri" type="submit">Aktifkan</button></form>${msg}${shopOn() ? '<p class="tiny">Belum membeli? <a href="#premium">Pilih paket Premium</a>. Premium aktif otomatis setelah pembayaran terverifikasi.</p>' : Auth.buyUrl() ? `<p class="tiny">Belum membeli? <a href="${escUrl(Auth.buyUrl())}" target="_blank" rel="noopener">Beli di sini</a>. Setelah membayar dengan email ini, muat ulang halaman: Premium aktif otomatis.</p>` : ''}${ADMIN_WA() ? `<p class="tiny">Sudah membeli tapi belum aktif (misalnya memakai email lain saat membayar)? <a href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya sudah membeli Premium tapi belum aktif. Email akun saya: ' + A.user.email))}" target="_blank" rel="noopener">Hubungi admin lewat WhatsApp</a>.</p>` : ''}</div>`}
+  </div>${A.entitled ? msg : ''}${ordersCard(A)}${foot()}`;
 };
 
 /* ---------- dukung kami (dukungan sukarela) ---------- */
@@ -811,6 +842,8 @@ document.addEventListener('click', e => {
   else if (a === 'logout') authDo(Auth.signOut());
   else if (a === 'syncnow') authDo(Auth.syncNow());
   else if (a === 'starttrial') authDo(Auth.startTrial());
+  else if (a === 'buyplan') buyPlan(b.dataset.v);
+  else if (a === 'checkpay') authDo(Auth.checkPayment());
   else if (a === 'resolve') { Auth.resolve(b.dataset.v === 'cloud'); toast('Progres dipilih'); rerender(); }
   else if (a === 'cleartarget') { Store.set('target', null); toast('Target dihapus'); rerender(); }
   else if (a === 'install' && deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(() => { deferredPrompt = null; installUI(); }); }
@@ -834,6 +867,14 @@ document.addEventListener('change', e => {
 });
 let noteT;
 document.addEventListener('input', e => { const t = e.target; if (window.IM && IM.input(t)) return; if (t.dataset.act === 'jobq') { jobF.q = t.value; clearTimeout(noteT); noteT = setTimeout(() => { rerender(); const i = document.querySelector('[data-act=jobq]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 350); return; } if (t.dataset.note != null) { clearTimeout(noteT); noteT = setTimeout(() => { Store.setNote(t.dataset.note, t.value); toast('Catatan tersimpan'); }, 700); } });
+/* Pilih paket: server membuat pesanan dan tautan checkout Lynk; browser hanya diarahkan ke sana. */
+async function buyPlan(id) {
+  if (!Auth.state.user) { try { sessionStorage.setItem('ncy_plan', id); } catch (_) { } toast('Masuk atau daftar dulu, lalu pilih paketnya lagi.'); location.hash = 'akun'; return; }
+  const r = await Auth.createOrder(id);
+  if (r.error) { const el = $('#authMsg'); if (el) { el.textContent = r.error; el.className = 'authmsg err'; } toast(r.error); return; }
+  toast('Membuka halaman pembayaran Lynk…');
+  location.href = r.data;
+}
 async function authDo(p) { const r = await p; const el = $('#authMsg'); const t = r.error || r.data || ''; if (el) { el.textContent = t; el.className = 'authmsg ' + (r.error ? 'err' : 'ok'); } toast(t); return r; }
 document.addEventListener('submit', e => {
   if (window.IM && IM.submit(e)) return;
@@ -861,7 +902,8 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPromp
     D.curriculum = await (await fetch('data/curriculum.json', { cache: 'no-cache' })).json();
     let sig = '';
     Auth.onChange(A => {
-      const k = [A.ready, A.user && A.user.id, A.entitled, A.premiumLoaded, !!A.conflict, A.recovery, A.msg].join('|');
+      if (A.user) { let pl = null; try { pl = sessionStorage.getItem('ncy_plan'); sessionStorage.removeItem('ncy_plan'); } catch (_) { } if (pl && location.hash === '#akun') { location.hash = 'premium'; return; } }
+      const k = [A.ready, A.user && A.user.id, A.entitled, A.premiumLoaded, !!A.conflict, A.recovery, A.msg, (A.plans || []).length, (A.orders || []).map(o => o.id + o.status).join(','), A.membership && A.membership.expires_at].join('|');
       if (k !== sig) { sig = k; const typing = document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName) && !document.activeElement.closest('.auth'); if (!typing) rerender(); }
       else { const el = $('#syncStatus'); if (el && !A.conflict) el.textContent = A.syncErr ? 'Gagal sinkron: ' + A.syncErr : 'Progres tersinkron: ' + fmtTime(A.syncAt); }
     });

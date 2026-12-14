@@ -2,7 +2,7 @@
    Bergantung pada config.js, pustaka supabase (assets/vendor), store.js, core.js. */
 window.Auth = (function () {
   const C = window.NCY_CONFIG || {};
-  const st = { configured: false, ready: false, user: null, entitled: false, membership: null, premiumLoaded: false, recovery: false, syncAt: null, syncErr: null, conflict: null, msg: null, busy: false };
+  const st = { configured: false, ready: false, user: null, entitled: false, membership: null, plans: [], orders: [], premiumLoaded: false, recovery: false, syncAt: null, syncErr: null, conflict: null, msg: null, busy: false };
   let sb = null, pushT = null, paused = true, expT = null;
   const subs = [];
   const emit = () => subs.forEach(f => { try { f(st); } catch (e) { console.error(e); } });
@@ -19,6 +19,11 @@ window.Auth = (function () {
   })();
 
   const ERR = [
+    [/harus_login/i, 'Masuk atau daftar dulu supaya pembayaran tersambung ke akunmu.'],
+    [/email_belum_verifikasi/i, 'Konfirmasi emailmu dulu lewat tautan yang kami kirim, lalu coba lagi.'],
+    [/paket_tidak_tersedia/i, 'Paket ini sedang tidak tersedia. Muat ulang halaman, lalu coba lagi.'],
+    [/sudah_lifetime/i, 'Akunmu sudah Premium Lifetime, jadi tidak perlu membeli lagi.'],
+    [/terlalu_banyak/i, 'Terlalu banyak pesanan dalam 1 jam. Coba lagi nanti.'],
     [/invalid login credentials/i, 'Email atau kata sandi salah.'],
     [/email not confirmed/i, 'Email belum dikonfirmasi. Buka tautan konfirmasi di kotak masuk emailmu.'],
     [/already registered|already been registered/i, 'Email ini sudah terdaftar. Silakan masuk.'],
@@ -81,6 +86,19 @@ window.Auth = (function () {
       if (left > 0) expT = setTimeout(recheck, Math.min(left + 2000, 2073600000));
     }
   }
+  /* Paket aktif dibaca dari database (harga tidak ditulis di kode). Jika tabel belum ada, daftar kosong
+     dan situs memakai cara beli lama (tautan Lynk di config.js). */
+  async function loadPlans() {
+    const { data, error } = await sb.from('plans').select('id, name_id, name_en, duration_months, price_amount, price_currency, sort').eq('active', true).order('sort');
+    st.plans = error ? [] : (data || []);
+  }
+  /* Pesanan milik pengguna sendiri (dibatasi RLS). Statusnya diubah server setelah Lynk mengonfirmasi pembayaran. */
+  async function loadOrders() {
+    if (!st.user) { st.orders = []; return; }
+    const { data, error } = await sb.from('orders').select('id, plan_name, amount, currency, status, created_at, pay_by, paid_at, result').order('created_at', { ascending: false }).limit(5);
+    st.orders = error ? [] : (data || []);
+  }
+  const waiting = () => st.orders.some(o => o.status === 'pending' && new Date(o.pay_by) > new Date());
   async function recheck() { if (!sb) return; const { data } = await sb.auth.getSession(); await refresh(data.session); }
   async function refresh(session) {
     st.user = session ? session.user : null;
@@ -89,9 +107,11 @@ window.Auth = (function () {
       try {
         await loadMembership();
         if (st.entitled) await loadPremium(); else restoreCatalog();
+        await loadOrders();
         await pull();
       } catch (e) { st.msg = tr(e); }
-    } else restoreCatalog();
+    } else { restoreCatalog(); st.orders = []; }
+    await loadPlans().catch(() => { st.plans = []; });
     st.ready = true; emit();
   }
   function init() {
@@ -119,7 +139,8 @@ window.Auth = (function () {
     let hiddenAt = 0;
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { hiddenAt = Date.now(); return; }
-      if (st.user && hiddenAt && Date.now() - hiddenAt > 600000) recheck();
+      // Kembali dari halaman pembayaran: cek ulang lebih cepat selama ada pesanan yang menunggu.
+      if (st.user && hiddenAt && Date.now() - hiddenAt > (waiting() ? 15000 : 600000)) recheck();
     });
     Store.onSave(() => { if (paused || !st.user) return; clearTimeout(pushT); pushT = setTimeout(push, 2500); });
   }
@@ -158,6 +179,24 @@ window.Auth = (function () {
       if (r !== 'aktif') throw new Error('Trial gagal dimulai. Coba lagi.');
       await recheck();
       return 'Trial 14 hari dimulai. Semua materi premium terbuka.';
+    }),
+    /* Membuat pesanan di server lalu mengembalikan tautan checkout Lynk. Harga, paket, dan kode pesanan ditentukan server.
+       Halaman sukses di browser TIDAK mengaktifkan Premium: yang mengaktifkan hanya konfirmasi Lynk ke server. */
+    createOrder: plan => run(async () => {
+      if (!st.user) throw new Error('harus_login');
+      const d = must(await sb.rpc('create_order', { p_plan: String(plan || '').slice(0, 32) }));
+      const url = d && d.checkout_url;
+      if (!url || !/^https:\/\/lynk\.id\/[A-Za-z0-9_./-]+\?[^#\s]*utm_content=[0-9a-f-]{36}$/i.test(url)) throw new Error('Tautan pembayaran tidak valid. Hubungi admin.');
+      await loadOrders();
+      return url;
+    }),
+    checkPayment: () => run(async () => {
+      await recheck();
+      const o = st.orders[0];
+      if (!o) return 'Belum ada pesanan.';
+      if (o.status === 'paid') return 'Pembayaran sudah diterima. ' + (st.entitled ? 'Premium aktif.' : 'Hubungi admin jika Premium belum aktif.');
+      if (o.status === 'pending') return 'Pembayaran belum diterima sistem. Jika kamu baru saja membayar, tunggu sebentar lalu cek lagi.';
+      return 'Pesanan ini sudah kedaluwarsa. Pilih paket lagi untuk membuat pesanan baru.';
     }),
     syncNow: () => run(async () => { paused = false; await push(); return 'Progres tersinkron.'; }),
     resolve: useCloud => { if (!st.conflict) return; paused = true; if (useCloud) Store.replace(st.conflict.remote); st.conflict = null; paused = false; push(); emit(); },

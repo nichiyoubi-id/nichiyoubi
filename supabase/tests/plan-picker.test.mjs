@@ -1,0 +1,32 @@
+import fs from 'node:fs'; import vm from 'node:vm'; import assert from 'node:assert';
+const src = fs.readFileSync(new URL('../../assets/js/app.js', import.meta.url),'utf8');
+const block = src.slice(src.indexOf('/* ---------- beli Premium'), src.indexOf('V.akun = () => {'));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mk = (A, buyUrl='https://lynk.id/old') => { const ctx = { Auth:{state:A, buyUrl:()=>buyUrl}, V:{}, esc, escUrl:esc, ic:()=>'', head:o=>`<h1>${o.title}</h1>`, foot:()=>'', memberChip:()=>'[chip]', nextAction:()=>({href:'#x'}), fmtTime:t=>t, ADMIN_WA:()=>'628', waAdmin:()=>'https://wa.me/628', Number, Math, Date }; vm.createContext(ctx); vm.runInContext(block + ';this.out={shopOn,money,buyLink,ordersCard};', ctx); return ctx; };
+const plans=[{id:'monthly',name_id:'Premium Bulanan',duration_months:1,price_amount:29000,price_currency:'IDR'},{id:'six_months',name_id:'Premium 6 Bulan',duration_months:6,price_amount:90000,price_currency:'IDR'},{id:'lifetime',name_id:'Premium Lifetime',duration_months:null,price_amount:120000,price_currency:'IDR'}];
+// 1. no plans -> legacy link
+let c = mk({configured:true,ready:true,plans:[],orders:[]});
+let h = c.V.premium(); assert(h.includes('belum dibuka') && h.includes('https://lynk.id/old'), 'legacy');
+assert(c.out.buyLink('btn').includes('target="_blank"'));
+// 2. guest with plans
+c = mk({configured:true,ready:true,plans,orders:[]});
+h = c.V.premium();
+assert(h.includes('Rp29.000') && h.includes('Rp90.000') && h.includes('Rp120.000'), 'prices '+h);
+assert(h.includes('Setara Rp15.000 per bulan'), 'per month');
+assert((h.match(/data-act="buyplan"/g)||[]).length===3);
+assert(h.includes('Masuk atau daftar dulu'));
+assert(!/diskon|hemat|terbatas|hanya hari ini|populer/i.test(h), 'no pressure words');
+assert(c.out.buyLink('btn').includes('href="#premium"'));
+// 3. lifetime user
+c = mk({configured:true,ready:true,plans,user:{email:'a@b.c'},entitled:true,membership:{lifetime:true},orders:[]});
+h = c.V.premium(); assert(h.includes('sudah Premium Lifetime') && !h.includes('buyplan'));
+// 4. monthly member + orders
+const fut = new Date(Date.now()+3600e3).toISOString(), past = new Date(Date.now()-3600e3).toISOString();
+c = mk({configured:true,ready:true,plans,user:{email:'a@b.c'},entitled:true,membership:{expires_at:fut},orders:[{id:'1',plan_name:'Premium Bulanan',amount:29000,currency:'IDR',status:'pending',pay_by:fut,created_at:'t'},{id:'2',plan_name:'Premium Bulanan',amount:29000,currency:'IDR',status:'paid',pay_by:past,created_at:'t'},{id:'3',plan_name:'Premium 6 Bulan',amount:90000,currency:'IDR',status:'pending',pay_by:past,created_at:'t'}]});
+h = c.V.premium();
+assert(h.includes('sisa waktumu tetap dihitung'));
+assert(h.includes('Menunggu pembayaran') && h.includes('Lunas') && h.includes('Kedaluwarsa') && h.includes('Cek status pembayaran'));
+// 5. html escaping of plan names
+c = mk({configured:true,ready:true,plans:[{id:'x',name_id:'<img onerror=1>',duration_months:1,price_amount:1,price_currency:'IDR'}],orders:[]});
+assert(!c.V.premium().includes('<img'), 'escaped');
+console.log('picker: all passed');

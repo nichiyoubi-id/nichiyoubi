@@ -380,3 +380,9 @@ details.card>summary{cursor:pointer;list-style:none}details.card>summary::-webki
 .rr{font-family:system-ui,sans-serif;font-size:.78em;color:var(--mute,#8aa0b8);font-weight:400;letter-spacing:0}
 .rr2{display:block;font-family:system-ui,sans-serif;font-size:.72em;color:var(--mute,#8aa0b8);font-weight:400;line-height:1.2;margin-top:2px}
 .fcex{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line,#ddd);text-align:center}.fcex .jp{font-size:16px}
+/* Halaman pilih paket Premium */
+.plans .plan{display:flex;flex-direction:column;gap:6px}
+.plans .plan .btn{margin-top:auto;align-self:flex-start}
+.plan .price{font-size:28px;font-weight:700;margin:2px 0;letter-spacing:-.01em}
+.orders{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.orders li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
