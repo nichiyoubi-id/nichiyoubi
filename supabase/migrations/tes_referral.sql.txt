@@ -1,0 +1,100 @@
+\set ON_ERROR_STOP 1
+-- Uji kode referral kreator. Dijalankan SETELAH tes_membership dan tes_admin (admin = 4444…).
+insert into auth.users(id,email,email_confirmed_at) values
+ ('55555555-5555-5555-5555-555555555555','e@x.id',now()),
+ ('66666666-6666-6666-6666-666666666666','f@x.id',now()) on conflict do nothing;
+create or replace function pg_temp.as_user(u uuid) returns void language sql as $$ select set_config('request.jwt.claim.sub', u::text, false) $$;
+
+select 'R0 harga referral awal = '||string_agg(id||':'||price_amount||'->'||referral_price_amount||' siap '||referral_ready, ', ' order by sort) from plans;
+
+-- bukan admin tidak bisa membuat kode
+select pg_temp.as_user('55555555-5555-5555-5555-555555555555'); set role authenticated;
+do $$ begin perform public.admin_referral_save('YUKI','Yuki',null,'persen',20,true,null); raise notice 'GAGAL R1'; exception when others then raise notice 'R1 bukan admin buat kode ditolak: %', sqlerrm; end $$;
+select 'R1b bukan admin baca kode = '||count(*) from referral_codes;
+reset role;
+
+-- admin membuat kode (komisi 20% sesuai keputusan awal promosi)
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444'); set role authenticated;
+select public.admin_referral_save(' yuki2026 ','Yuki (Tokyo)','@yuki_ig','persen',20,true,'kreator Jepang');
+do $$ begin perform public.admin_referral_save('A B','x',null,'persen',20,true,null); raise notice 'GAGAL R2'; exception when others then raise notice 'R2 format kode salah ditolak: %', sqlerrm; end $$;
+do $$ begin perform public.admin_referral_save('KENJI','Kenji',null,'persen',150,true,null); raise notice 'GAGAL R3'; exception when others then raise notice 'R3 komisi >100%% ditolak: %', sqlerrm; end $$;
+select public.admin_referral_save('KENJI','Kenji',null,'nominal',3000,true,null);
+do $$ begin perform public.admin_update_plan_referral('monthly', 29000, null); raise notice 'GAGAL R4'; exception when others then raise notice 'R4 harga referral >= harga resmi ditolak: %', sqlerrm; end $$;
+do $$ begin perform public.admin_update_plan_referral('monthly', 24000, 'https://lynk.id/atfinasandrian/xxx'); raise notice 'GAGAL R5'; exception when others then raise notice 'R5 tautan referral sama dengan produk biasa ditolak: %', sqlerrm; end $$;
+reset role;
+
+-- pembeli: kode benar tapi produk referral belum dipasang
+select pg_temp.as_user('55555555-5555-5555-5555-555555555555'); set role authenticated;
+select 'R6 cek kode = '||public.check_referral(' yuki2026 ')::text;
+select 'R6b cek kode salah = '||public.check_referral('NGAWUR')::text;
+do $$ begin perform public.create_order('monthly','YUKI2026'); raise notice 'GAGAL R7'; exception when others then raise notice 'R7 referral belum tersedia: %', sqlerrm; end $$;
+do $$ begin perform public.create_order('monthly','NGAWUR'); raise notice 'GAGAL R8'; exception when others then raise notice 'R8 kode tidak valid: %', sqlerrm; end $$;
+reset role;
+set role anon;
+select 'R6c anon cek kode = '||(public.check_referral('YUKI2026')->>'valid');
+do $$ begin perform 1 from referral_codes; raise notice 'R6d anon baca tabel kode: boleh?'; exception when others then raise notice 'R6d anon baca tabel kode ditolak: %', sqlerrm; end $$;
+reset role;
+
+-- admin memasang produk Lynk referral untuk paket bulanan
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444'); set role authenticated;
+select public.admin_update_plan_referral('monthly', 24000, 'https://lynk.id/atfinasandrian/refbulanan/checkout');
+reset role;
+
+-- pembeli memakai kode -> order Rp24.000 di produk referral
+select pg_temp.as_user('55555555-5555-5555-5555-555555555555'); set role authenticated;
+select public.create_order('monthly','yuki2026') as r1 \gset
+select 'R9 order = '||(:'r1'::jsonb->>'amount')||' dari '||(:'r1'::jsonb->>'list_price')||' potong '||(:'r1'::jsonb->>'discount')||' kode '||(:'r1'::jsonb->>'referral_code');
+select 'R9 url = '||(:'r1'::jsonb->>'checkout_url');
+select 'R10 order sama dipakai lagi = '||((public.create_order('monthly','YUKI2026')->>'order_id') = (:'r1'::jsonb->>'order_id'));
+select 'R10b tanpa kode = order baru '||((public.create_order('monthly')->>'order_id') <> (:'r1'::jsonb->>'order_id'))||' nominal '||(public.create_order('monthly')->>'amount');
+do $$ begin update orders set referral_code = null; raise notice 'R11 update dari klien tanpa efek (RLS)'; exception when others then raise notice 'R11 ditolak: %', sqlerrm; end $$;
+select 'R11b pembeli baca komisi = '||count(*) from referral_commissions;
+reset role;
+do $$ begin update orders set referral_code = 'KENJI' where referral_code = 'YUKI2026'; raise notice 'GAGAL R12'; exception when others then raise notice 'R12 kode di order tidak bisa diganti: %', sqlerrm; end $$;
+
+-- webhook: bayar Rp24.000 untuk order referral -> aktif + komisi 20% = 4.800
+set role service_role;
+select 'R13 bayar = '||public.apply_lynk_payment('RREF1','RM1',24000,(:'r1'::jsonb->>'order_id')::uuid,'e@x.id','E','08','Premium NICHIYOUBI Bulanan (Kode Referral)','2026-12-14',null);
+reset role;
+select 'R13b komisi = '||code||' '||amount_paid||' -> '||commission_amount||' '||status from referral_commissions where order_id = (:'r1'::jsonb->>'order_id')::uuid;
+select 'R13c akses = '||plan_id||' sampai '||to_char(expires_at at time zone 'Asia/Jakarta','YYYY-MM-DD') from entitlements where user_id='55555555-5555-5555-5555-555555555555';
+
+-- pembeli tanpa kode yang memakai tautan produk referral (bayar 24.000 untuk order 29.000) -> perlu_cek, tanpa komisi
+select pg_temp.as_user('66666666-6666-6666-6666-666666666666'); set role authenticated;
+select public.create_order('monthly') as r2 \gset
+reset role;
+set role service_role;
+select 'R14 kurang bayar = '||public.apply_lynk_payment('RREF2','RM2',24000,(:'r2'::jsonb->>'order_id')::uuid,'f@x.id','F','08','Premium NICHIYOUBI Bulanan (Kode Referral)','2026-12-14',null);
+reset role;
+select 'R14b komisi tercatat = '||count(*) from referral_commissions where order_id = (:'r2'::jsonb->>'order_id')::uuid;
+
+-- komisi nominal
+select pg_temp.as_user('66666666-6666-6666-6666-666666666666'); set role authenticated;
+select public.create_order('monthly','KENJI') as r3 \gset
+reset role;
+set role service_role;
+select 'R15 bayar KENJI = '||public.apply_lynk_payment('RREF3','RM3',24000,(:'r3'::jsonb->>'order_id')::uuid,'f@x.id','F','08','Premium NICHIYOUBI Bulanan (Kode Referral)','2026-12-14',null);
+reset role;
+
+-- admin: ubah tarif tidak mengubah komisi yang sudah tercatat; ringkasan; tandai dibayar
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444'); set role authenticated;
+select public.admin_referral_save('YUKI2026','Yuki (Tokyo)','@yuki_ig','persen',25,true,'naik tarif');
+select 'R16 komisi lama tetap = '||commission_amount from referral_commissions where code='YUKI2026';
+select 'R17 ringkasan = '||(x->>'code')||' trx '||(x->>'transactions')||' omzet '||(x->>'revenue')||' potongan '||(x->>'discount')||' terutang '||(x->>'owed')||' dibayar '||(x->>'paid') from jsonb_array_elements(public.admin_referral_summary()) x;
+do $$ begin perform public.admin_referral_pay_code('YUKI2026',''); raise notice 'GAGAL R18'; exception when others then raise notice 'R18 tanpa catatan ditolak: %', sqlerrm; end $$;
+select 'R18b dibayar total = '||public.admin_referral_pay_code('yuki2026','transfer Wise 15 Des');
+select public.admin_referral_mark((:'r3'::jsonb->>'order_id')::uuid,'batal','pembeli refund');
+select 'R19 setelah bayar = '||(x->>'code')||' terutang '||(x->>'owed')||' dibayar '||(x->>'paid')||' trx '||(x->>'transactions') from jsonb_array_elements(public.admin_referral_summary()) x;
+select 'R20 stat terutang = '||(public.admin_membership_stats()->>'referral_owed');
+-- nonaktifkan kode
+select public.admin_referral_save('KENJI','Kenji',null,'nominal',3000,false,null);
+reset role;
+select pg_temp.as_user('66666666-6666-6666-6666-666666666666'); set role authenticated;
+select 'R21 kode nonaktif = '||(public.check_referral('KENJI')->>'valid');
+do $$ begin perform public.create_order('monthly','KENJI'); raise notice 'GAGAL R21b'; exception when others then raise notice 'R21b order dengan kode nonaktif ditolak: %', sqlerrm; end $$;
+reset role;
+-- harga resmi diturunkan di bawah harga referral -> ditolak (harga referral harus lebih murah)
+select pg_temp.as_user('44444444-4444-4444-4444-444444444444'); set role authenticated;
+do $$ begin perform public.admin_update_plan('monthly', 20000, true, null); raise notice 'GAGAL R22'; exception when others then raise notice 'R22 harga resmi < harga referral ditolak: %', sqlerrm; end $$;
+reset role;
+select 'R23 audit = '||string_agg(action, ',' order by id) from admin_audit where action like '%referral%' or action like '%komisi%';

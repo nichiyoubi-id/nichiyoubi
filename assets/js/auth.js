@@ -2,8 +2,8 @@
    Bergantung pada config.js, pustaka supabase (assets/vendor), store.js, core.js. */
 window.Auth = (function () {
   const C = window.NCY_CONFIG || {};
-  const st = { configured: false, ready: false, user: null, entitled: false, membership: null, plans: [], orders: [], admin: false, premiumLoaded: false, recovery: false, syncAt: null, syncErr: null, conflict: null, msg: null, busy: false };
-  let sb = null, pushT = null, paused = true, expT = null;
+  const st = { configured: false, ready: false, user: null, entitled: false, membership: null, plans: [], orders: [], admin: false, ref: null, premiumLoaded: false, recovery: false, syncAt: null, syncErr: null, conflict: null, msg: null, busy: false };
+  let sb = null, pushT = null, paused = true, expT = null, refLoaded = false;
   const subs = [];
   const emit = () => subs.forEach(f => { try { f(st); } catch (e) { console.error(e); } });
   const redirect = () => C.siteUrl || (location.origin + location.pathname);
@@ -27,6 +27,15 @@ window.Auth = (function () {
     [/alasan_wajib/i, 'Tulis alasannya dulu. Alasan disimpan di catatan admin.'],
     [/tautan_lynk_wajib/i, 'Isi tautan checkout Lynk sebelum paket diaktifkan.'],
     [/pembayaran_tidak_perlu_cek/i, 'Pembayaran ini sudah tidak menunggu pemeriksaan.'],
+    [/kode_referral_tidak_valid/i, 'Kode referral tidak berlaku. Periksa penulisannya, atau lanjutkan tanpa kode.'],
+    [/referral_belum_tersedia/i, 'Kode referral belum bisa dipakai untuk paket ini. Pilih paket lain atau lanjutkan tanpa kode.'],
+    [/kode_referral_format/i, 'Kode referral hanya boleh huruf A-Z dan angka, 4 sampai 20 karakter.'],
+    [/nama_kreator_wajib/i, 'Isi nama kreator.'],
+    [/komisi_tidak_valid/i, 'Komisi tidak valid. Persen harus 0 sampai 100; nominal tidak boleh negatif.'],
+    [/harga_referral_tidak_valid/i, 'Harga dengan kode harus lebih murah dari harga resmi dan lebih dari 0.'],
+    [/tautan_referral_tidak_valid/i, 'Tautan produk referral harus tautan lynk.id dan berbeda dari produk harga resmi.'],
+    [/plans_harga_referral_lebih_murah/i, 'Harga resmi tidak boleh sama atau di bawah harga dengan kode referral. Ubah dulu harga referral paket ini.'],
+    [/status_komisi_tidak_valid|komisi_tidak_ada/i, 'Komisi ini tidak ditemukan atau statusnya tidak valid.'],
     [/terlalu_banyak/i, 'Terlalu banyak pesanan dalam 1 jam. Coba lagi nanti.'],
     [/invalid login credentials/i, 'Email atau kata sandi salah.'],
     [/email not confirmed/i, 'Email belum dikonfirmasi. Buka tautan konfirmasi di kotak masuk emailmu.'],
@@ -93,8 +102,27 @@ window.Auth = (function () {
   /* Paket aktif dibaca dari database (harga tidak ditulis di kode). Jika tabel belum ada, daftar kosong
      dan situs memakai cara beli lama (tautan Lynk di config.js). */
   async function loadPlans() {
-    const { data, error } = await sb.from('plans').select('id, name_id, name_en, duration_months, price_amount, price_currency, sort').eq('active', true).order('sort');
+    const { data, error } = await sb.from('plans').select('id, name_id, name_en, duration_months, price_amount, price_currency, sort, referral_price_amount, referral_ready').eq('active', true).order('sort');
     st.plans = error ? [] : (data || []);
+  }
+  /* Kode referral kreator. Dibaca dari tautan (?ref=KODE) atau diketik pembeli, lalu dicek ke server.
+     Disimpan di perangkat ini 30 hari. Potongan harga & komisi tetap ditentukan server saat pesanan dibuat. */
+  const REF_KEY = 'ncy_ref', REF_RE = /^[A-Z0-9]{4,20}$/, REF_DAYS = 30;
+  const refStore = v => { try { if (v) localStorage.setItem(REF_KEY, JSON.stringify(v)); else localStorage.removeItem(REF_KEY); } catch (_) { } };
+  async function checkRef(code) {
+    code = String(code || '').trim().toUpperCase();
+    if (!REF_RE.test(code)) throw new Error('kode_referral_format');
+    const d = must(await sb.rpc('check_referral', { p_code: code }));
+    if (!d || d.valid !== true) throw new Error('kode_referral_tidak_valid');
+    return { code: d.code, creator: d.creator };
+  }
+  async function loadRef() {
+    let saved = null; try { saved = JSON.parse(localStorage.getItem(REF_KEY) || 'null'); } catch (_) { }
+    const fromUrl = (qs.get('ref') || '').trim().toUpperCase();
+    const code = REF_RE.test(fromUrl) ? fromUrl : saved && saved.code && Date.now() - (saved.at || 0) < REF_DAYS * 864e5 ? saved.code : null;
+    if (!code) { st.ref = null; refStore(null); return; }
+    try { const r = await checkRef(code); st.ref = r; refStore({ code: r.code, at: saved && saved.code === r.code ? saved.at : Date.now() }); }
+    catch (e) { st.ref = null; refStore(null); if (fromUrl) st.refMsg = tr(e); }
   }
   /* Pesanan milik pengguna sendiri (dibatasi RLS). Statusnya diubah server setelah Lynk mengonfirmasi pembayaran. */
   async function loadOrders() {
@@ -122,6 +150,7 @@ window.Auth = (function () {
       } catch (e) { st.msg = tr(e); }
     } else { restoreCatalog(); st.orders = []; st.admin = false; }
     await loadPlans().catch(() => { st.plans = []; });
+    if (!refLoaded) { refLoaded = true; await loadRef().catch(() => { st.ref = null; }); }
     st.ready = true; emit();
   }
   function init() {
@@ -142,6 +171,7 @@ window.Auth = (function () {
       st.msg = 'Tautan dari email tidak bisa dipakai di browser ini (biasanya karena dibuka dari aplikasi email, bukan dari browser tempat kamu memintanya). Minta tautan baru di bawah.';
       if (location.hash !== '#reset') location.hash = 'reset'; emit();
     });
+    if (qs.has('ref') && !recoveryToken) { const q = new URLSearchParams(location.search); q.delete('ref'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + (location.hash || '#premium')); }
     if (recoveryToken) { st.recovery = true; history.replaceState(null, '', location.pathname + '#reset'); }
     else if (linkErr) { st.msg = linkErr; history.replaceState(null, '', location.pathname + '#reset'); }
     else if (/[?&](code|error)=/.test(location.search)) setTimeout(() => history.replaceState(null, '', location.pathname + (location.hash || '#akun')), 1500);
@@ -192,14 +222,18 @@ window.Auth = (function () {
     }),
     /* Membuat pesanan di server lalu mengembalikan tautan checkout Lynk. Harga, paket, dan kode pesanan ditentukan server.
        Halaman sukses di browser TIDAK mengaktifkan Premium: yang mengaktifkan hanya konfirmasi Lynk ke server. */
-    createOrder: plan => run(async () => {
+    createOrder: (plan, useRef) => run(async () => {
       if (!st.user) throw new Error('harus_login');
-      const d = must(await sb.rpc('create_order', { p_plan: String(plan || '').slice(0, 32) }));
+      let d;
+      try { d = must(await sb.rpc('create_order', { p_plan: String(plan || '').slice(0, 32), p_ref: useRef && st.ref ? st.ref.code : null })); }
+      catch (e) { if (/kode_referral_tidak_valid/.test((e && e.message) || '')) { st.ref = null; refStore(null); } throw e; }
       const url = d && d.checkout_url;
       if (!url || !/^https:\/\/lynk\.id\/[A-Za-z0-9_./-]+\?[^#\s]*utm_content=[0-9a-f-]{36}$/i.test(url)) throw new Error('Tautan pembayaran tidak valid. Hubungi admin.');
       await loadOrders();
       return url;
     }),
+    setRef: code => run(async () => { const r = await checkRef(code); st.ref = r; st.refMsg = null; refStore({ code: r.code, at: Date.now() }); return `Kode ${r.code} dipakai.`; }),
+    clearRef: () => { st.ref = null; st.refMsg = null; refStore(null); emit(); },
     checkPayment: () => run(async () => {
       await recheck();
       const o = st.orders[0];
@@ -213,18 +247,24 @@ window.Auth = (function () {
       load: async () => {
         const q = await Promise.allSettled([
           sb.rpc('admin_membership_stats'),
-          sb.from('plans').select('id, name_id, duration_months, price_amount, price_currency, active, sort, lynk_checkout_url, updated_at').order('sort'),
+          sb.from('plans').select('id, name_id, duration_months, price_amount, price_currency, active, sort, lynk_checkout_url, referral_price_amount, lynk_checkout_url_referral, referral_ready, updated_at').order('sort'),
           sb.from('purchases').select('ref_id, customer_email, grand_total, currency, items, paid_at, process_error, created_at').eq('process_status', 'perlu_cek').order('created_at', { ascending: false }).limit(30),
-          sb.from('orders').select('id, plan_name, amount, currency, status, created_at, paid_at, result').order('created_at', { ascending: false }).limit(20)
+          sb.from('orders').select('id, plan_name, amount, currency, status, created_at, paid_at, result, referral_code').order('created_at', { ascending: false }).limit(20),
+          sb.rpc('admin_referral_summary'),
+          sb.from('referral_commissions').select('order_id, code, plan_id, amount_paid, currency, commission_kind, commission_value, commission_amount, status, created_at, paid_at, paid_note').order('created_at', { ascending: false }).limit(30)
         ]);
         let err = null;
         const val = i => { const r = q[i]; if (r.status === 'fulfilled' && !r.value.error) return r.value.data; err = tr(r.status === 'fulfilled' ? r.value.error : r.reason); return null; };
-        return { stats: val(0) || {}, plans: val(1) || [], review: val(2) || [], orders: val(3) || [], err };
+        return { stats: val(0) || {}, plans: val(1) || [], review: val(2) || [], orders: val(3) || [], refs: val(4) || [], commissions: val(5) || [], err };
       },
       updatePlan: (id, price, active, url) => run(async () => { must(await sb.rpc('admin_update_plan', { p_id: id, p_price: price, p_active: active, p_checkout_url: url || null })); await loadPlans(); return 'Paket tersimpan.'; }),
       reapply: (ref, order, reason) => run(async () => 'Hasil: ' + must(await sb.rpc('admin_reapply_payment', { p_ref: ref, p_order: order, p_reason: reason }))),
       findUser: email => run(async () => must(await sb.rpc('admin_find_user', { p_email: email }))),
-      setAccess: (uid, plan, expires, reason) => run(async () => { must(await sb.rpc('admin_set_access', { p_user: uid, p_plan: plan, p_expires: expires, p_reason: reason })); return 'Akses diperbarui.'; })
+      setAccess: (uid, plan, expires, reason) => run(async () => { must(await sb.rpc('admin_set_access', { p_user: uid, p_plan: plan, p_expires: expires, p_reason: reason })); return 'Akses diperbarui.'; }),
+      saveRef: (code, creator, contact, kind, value, active, note) => run(async () => { must(await sb.rpc('admin_referral_save', { p_code: code, p_creator: creator, p_contact: contact || null, p_kind: kind, p_value: value, p_active: active, p_note: note || null })); return `Kode ${code} tersimpan.`; }),
+      updatePlanReferral: (id, price, url) => run(async () => { must(await sb.rpc('admin_update_plan_referral', { p_id: id, p_price: price, p_checkout_url: url || null })); await loadPlans(); return 'Harga referral tersimpan.'; }),
+      markCommission: (order, status, note) => run(async () => { must(await sb.rpc('admin_referral_mark', { p_order: order, p_status: status, p_note: note })); return 'Status komisi diperbarui.'; }),
+      payCode: (code, note) => run(async () => { const n = must(await sb.rpc('admin_referral_pay_code', { p_code: code, p_note: note })); return `Komisi ${code} ditandai sudah dibayar: Rp${Number(n || 0).toLocaleString('id-ID')}.`; })
     },
     syncNow: () => run(async () => { paused = false; await push(); return 'Progres tersinkron.'; }),
     resolve: useCloud => { if (!st.conflict) return; paused = true; if (useCloud) Store.replace(st.conflict.remote); st.conflict = null; paused = false; push(); emit(); },

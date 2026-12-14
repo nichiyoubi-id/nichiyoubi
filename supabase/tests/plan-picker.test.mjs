@@ -29,4 +29,16 @@ assert(h.includes('Menunggu pembayaran') && h.includes('Lunas') && h.includes('K
 // 5. html escaping of plan names
 c = mk({configured:true,ready:true,plans:[{id:'x',name_id:'<img onerror=1>',duration_months:1,price_amount:1,price_currency:'IDR'}],orders:[]});
 assert(!c.V.premium().includes('<img'), 'escaped');
+// 6. kode referral: harga potongan hanya untuk paket yang siap, harga resmi dicoret, tanpa kata tekanan
+const rplans = plans.map(p => p.id==='monthly' ? {...p, referral_price_amount:24000, referral_ready:true} : {...p, referral_price_amount:p.price_amount-5000, referral_ready:false});
+c = mk({configured:true,ready:true,plans:rplans,orders:[],ref:{code:'YUKI2026',creator:'Yuki <b>'}});
+h = c.V.premium();
+assert(h.includes('<s>Rp29.000</s>') && h.includes('Rp24.000') && h.includes('Potongan Rp5.000 dengan kode YUKI2026'), 'ref price '+h);
+assert(!h.includes('Rp85.000') && h.includes('Rp90.000') && (h.match(/belum berlaku untuk paket ini/g)||[]).length===2, 'not-ready plans keep list price');
+assert(h.includes('Yuki &lt;b&gt;') && h.includes('data-act="clearref"'), 'creator escaped + clear');
+assert(!/terbatas|hanya hari ini|segera|populer|buruan/i.test(h), 'no pressure words with ref');
+// 7. tanpa kode: kolom kode opsional + pesan kode salah
+c = mk({configured:true,ready:true,plans:rplans,orders:[],refMsg:'Kode referral tidak berlaku.'});
+h = c.V.premium();
+assert(h.includes('id="fRef"') && h.includes('Kode referral tidak berlaku.') && !h.includes('<s>'), 'ref form');
 console.log('picker: all passed');

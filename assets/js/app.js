@@ -647,8 +647,12 @@ V.premium = () => {
   const who = A.user ? `<div class="card note sec"><p class="small" style="margin:0">Masuk sebagai <b>${esc(A.user.email)}</b>. ${memberChip(A)}</p>${A.entitled && m && m.expires_at ? '<p class="tiny" style="margin:6px 0 0">Jika kamu membeli lagi sebelum masa aktif habis, sisa waktumu tetap dihitung.</p>' : ''}</div>`
     : `<div class="card note sec"><p class="small" style="margin:0">Masuk atau daftar dulu sebelum memilih paket, supaya pembayaran langsung tersambung ke akunmu. <a href="#akun">Masuk / Daftar</a></p></div>`;
   if (life) return `${intro}${who}<div class="card sec"><h2 class="h20">Kamu sudah Premium Lifetime</h2><p class="small mute">Tidak perlu membeli paket lagi.</p><a class="btn pri" href="${nextAction().href}">Lanjutkan belajar</a></div>${ordersCard(A)}${foot()}`;
-  const cards = A.plans.map(p => `<div class="card plan"><h2 class="h20">${esc(p.name_id)}</h2><p class="price">${money(p.price_amount, p.price_currency)}</p><p class="small mute">${planLen(p)}${p.duration_months > 1 ? `<br>Setara ${money(Math.round(p.price_amount / p.duration_months), p.price_currency)} per bulan.` : ''}</p><button class="btn pri" data-act="buyplan" data-v="${esc(p.id)}" ${A.busy ? 'disabled' : ''}>Pilih paket ini</button></div>`).join('');
-  return `${intro}${who}<div class="grid g3 sec plans">${cards}</div>${msg}
+  const R = A.ref, refOk = p => !!(R && p.referral_ready && p.referral_price_amount > 0 && p.referral_price_amount < p.price_amount);
+  const cards = A.plans.map(p => { const ok = refOk(p), pay = ok ? p.referral_price_amount : p.price_amount;
+    return `<div class="card plan"><h2 class="h20">${esc(p.name_id)}</h2>${ok ? `<p class="tiny was"><s>${money(p.price_amount, p.price_currency)}</s></p>` : ''}<p class="price">${money(pay, p.price_currency)}</p>${ok ? `<p class="tiny ok">Potongan ${money(p.price_amount - pay, p.price_currency)} dengan kode ${esc(R.code)}.</p>` : R ? '<p class="tiny mute">Kode referral belum berlaku untuk paket ini.</p>' : ''}<p class="small mute">${planLen(p)}${p.duration_months > 1 ? `<br>Setara ${money(Math.round(pay / p.duration_months), p.price_currency)} per bulan.` : ''}</p><button class="btn pri" data-act="buyplan" data-v="${esc(p.id)}" ${A.busy ? 'disabled' : ''}>Pilih paket ini</button></div>`; }).join('');
+  const refBox = R ? `<div class="card note sec refbox"><p class="small" style="margin:0">Kode referral <b>${esc(R.code)}</b>${R.creator ? ` dari ${esc(R.creator)}` : ''} dipakai. Harga di bawah sudah termasuk potongannya.</p><button class="btn sm ghost" data-act="clearref" style="margin-top:8px">Hapus kode</button></div>`
+    : `<div class="card sec refbox"><form id="fRef" class="row" style="gap:8px;align-items:flex-end"><label class="tiny" style="flex:1">Punya kode referral? (opsional)<input class="inp code" name="ref" maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="KODE"></label><button class="btn sm" type="submit" ${A.busy ? 'disabled' : ''}>Pakai kode</button></form>${A.refMsg ? `<p class="tiny err">${esc(A.refMsg)}</p>` : ''}</div>`;
+  return `${intro}${who}${refBox}<div class="grid g3 sec plans">${cards}</div>${msg}
     ${ordersCard(A)}
     <div class="card sec"><h2 class="h20">Cara kerja</h2><ol class="steps"><li>Pilih paket. Kamu dibawa ke halaman pembayaran Lynk.id untuk paket itu.</li><li>Bayar dengan metode yang tersedia di Lynk.</li><li>Premium aktif otomatis di akunmu setelah Lynk mengonfirmasi pembayaran ke sistem kami. Halaman "berhasil" di browser saja tidak mengaktifkan Premium.</li><li>Kembali ke situs ini. Jika status belum berubah, tekan <b>Cek status pembayaran</b>.</li></ol>
     <p class="tiny">Harga dalam rupiah dan dibayar sekali. Premium membuka semua modul di Level 3, 4, 6, 7, dan 8. Materi gratis tetap gratis.${ADMIN_WA() ? ` Ada kendala? <a href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya mau bertanya tentang pembelian Premium.'))}" target="_blank" rel="noopener">Tanya admin lewat WhatsApp</a>.` : ''}</p></div>${foot()}`;
@@ -665,7 +669,7 @@ V['kelola-premium'] = () => {
   if (!ADM.data) { if (!ADM.loading) { ADM.loading = true; Auth.admin.load().then(d => { ADM.data = d; ADM.loading = false; rerender(); }); } return `${intro}<p class="loading">Memuat data…</p>`; }
   const d = ADM.data, st = d.stats || {};
   const tile = (n, t) => `<div class="card stat"><b>${esc(String(n == null ? '—' : n))}</b><span class="tiny">${t}</span></div>`;
-  const stats = `<div class="grid g3 sec admstats">${tile(st.users, 'Pengguna')}${tile(st.trial, 'Trial aktif')}${tile(st.premium, 'Premium aktif')}${tile(st.lifetime, 'Lifetime')}${tile(st.orders_pending, 'Pesanan menunggu bayar')}${tile(st.orders_paid_30d, 'Pesanan lunas (30 hari)')}${tile(st.revenue_idr_30d == null ? null : money(st.revenue_idr_30d, 'IDR'), 'Pemasukan (30 hari)')}${tile(st.payments_need_review, 'Pembayaran perlu dicek')}${tile(st.webhooks_rejected_7d, 'Webhook ditolak (7 hari)')}</div>`;
+  const stats = `<div class="grid g3 sec admstats">${tile(st.users, 'Pengguna')}${tile(st.trial, 'Trial aktif')}${tile(st.premium, 'Premium aktif')}${tile(st.lifetime, 'Lifetime')}${tile(st.orders_pending, 'Pesanan menunggu bayar')}${tile(st.orders_paid_30d, 'Pesanan lunas (30 hari)')}${tile(st.revenue_idr_30d == null ? null : money(st.revenue_idr_30d, 'IDR'), 'Pemasukan (30 hari)')}${tile(st.payments_need_review, 'Pembayaran perlu dicek')}${tile(st.webhooks_rejected_7d, 'Webhook ditolak (7 hari)')}${tile(st.referral_owed == null ? null : money(st.referral_owed, 'IDR'), 'Komisi kreator terutang')}</div>`;
   const plans = `<div class="card sec"><h2 class="h20">Paket & harga</h2><p class="tiny">Harga di sini yang tampil di situs dan dipakai untuk pesanan baru. Pesanan yang sudah dibuat tetap memakai harganya sendiri. <b>Ubah juga harga produk yang sama di Lynk.id.</b> Jika harga di sini lebih tinggi dari di Lynk, pembayaran akan tertahan untuk dicek; jika lebih rendah, pembeli membayar lebih mahal dari yang tampil.</p>
     ${d.plans.map(p => `<form class="stackf admplan" data-adm="fPlan" data-id="${esc(p.id)}"><b>${esc(p.name_id)}</b> <span class="tiny">${p.duration_months == null ? 'Lifetime' : p.duration_months + ' bulan'} · ${p.price_currency}</span>
       <label class="tiny">Harga (${esc(p.price_currency)})<input class="inp" type="number" name="price" min="1" step="1" value="${esc(String(p.price_amount))}" required></label>
@@ -675,7 +679,30 @@ V['kelola-premium'] = () => {
   const review = `<div class="card sec"><h2 class="h20">Pembayaran perlu dicek (${d.review.length})</h2>${d.review.length ? '<p class="tiny">Pembayaran sah dari Lynk yang belum bisa dipasangkan otomatis ke pesanan (misalnya nominal kurang atau pembeli tidak lewat halaman paket). Periksa dulu, lalu sambungkan ke pesanan yang benar.</p>' : '<p class="small mute">Tidak ada.</p>'}
     ${d.review.map(r => `<form class="stackf admrev" data-adm="fReapply" data-ref="${esc(r.ref_id)}"><span class="small"><b>${esc(r.ref_id)}</b> · ${money(r.grand_total, r.currency || 'IDR')} · ${esc(r.customer_email || 'tanpa email')}</span><span class="tiny">${esc(String(r.items || '').slice(0, 160))}</span><span class="tiny">Catatan: ${esc(r.process_error || '—')}</span>
       <label class="tiny">ID pesanan tujuan<input class="inp" name="order" required placeholder="xxxxxxxx-xxxx-…"></label><label class="tiny">Alasan<input class="inp" name="reason" required maxlength="200"></label><button class="btn sm" type="submit">Sambungkan & terapkan</button></form>`).join('<hr>')}</div>`;
-  const orders = `<div class="card sec"><h2 class="h20">Pesanan terbaru</h2>${d.orders.length ? `<ul class="orders">${d.orders.map(o => `<li><span><b>${esc(o.plan_name)}</b> · ${money(o.amount, o.currency)}<br><span class="tiny">${fmtTime(o.created_at)} · <code>${esc(o.id)}</code>${o.result ? ' · ' + esc(o.result) : ''}</span></span><span class="chip ${o.status === 'paid' ? 'done' : ''}">${esc(o.status)}</span></li>`).join('')}</ul>` : '<p class="small mute">Belum ada pesanan.</p>'}</div>`;
+  const pct = r => r.kind === 'persen' ? `${Number(r.value)}%` : money(r.value, 'IDR');
+  const refPlans = `<p class="tiny"><b>Harga dengan kode referral.</b> Setiap paket butuh produk tersembunyi TERPISAH di Lynk dengan harga ini (harga resmi dikurangi potongan). Kode baru bisa dipakai pembeli setelah tautan produk referral diisi.</p>
+    ${d.plans.map(p => `<form class="stackf admplan" data-adm="fPlanRef" data-id="${esc(p.id)}"><b class="small">${esc(p.name_id)}: harga dengan kode</b> <span class="tiny">${p.referral_ready ? 'siap dipakai' : 'belum siap (tautan Lynk referral kosong)'}</span>
+      <label class="tiny">Harga dengan kode (${esc(p.price_currency)})<input class="inp" type="number" name="price" min="1" step="1" value="${p.referral_price_amount == null ? '' : esc(String(p.referral_price_amount))}"></label>
+      <label class="tiny">Tautan checkout produk referral di Lynk<input class="inp" type="url" name="url" pattern="https://lynk\\.id/.+" value="${esc(p.lynk_checkout_url_referral || '')}" placeholder="https://lynk.id/…/checkout"></label>
+      <button class="btn sm" type="submit">Simpan harga kode ${esc(p.name_id)}</button></form>`).join('<hr>')}`;
+  const refForm = (r) => `<form class="stackf" data-adm="fRefSave" ${r ? `data-code="${esc(r.code)}"` : ''}>${r ? '' : '<b class="small">Kode baru</b><label class="tiny">Kode (A-Z dan angka, 4–20)<input class="inp code" name="code" required maxlength="20" pattern="[A-Za-z0-9]{4,20}" autocapitalize="characters"></label>'}
+      <label class="tiny">Nama kreator<input class="inp" name="creator" required maxlength="80" value="${r ? esc(r.creator) : ''}"></label>
+      <label class="tiny">Kontak (hanya admin yang melihat)<input class="inp" name="contact" maxlength="200" value="${r && r.contact ? esc(r.contact) : ''}"></label>
+      <div class="row" style="gap:8px"><label class="tiny">Komisi<select class="inp" name="kind"><option value="persen" ${!r || r.kind === 'persen' ? 'selected' : ''}>Persen dari harga dibayar</option><option value="nominal" ${r && r.kind === 'nominal' ? 'selected' : ''}>Nominal tetap (Rp)</option></select></label>
+      <label class="tiny">Nilai<input class="inp" type="number" name="value" min="0" step="any" required value="${r ? esc(String(r.value)) : '20'}"></label></div>
+      <label class="tiny row" style="gap:8px"><input type="checkbox" name="active" ${!r || r.active ? 'checked' : ''}> Aktif (bisa dipakai pembeli)</label>
+      <label class="tiny">Catatan<input class="inp" name="note" maxlength="200" value="${r && r.note ? esc(r.note) : ''}"></label>
+      <button class="btn sm" type="submit">${r ? 'Simpan ' + esc(r.code) : 'Buat kode'}</button></form>`;
+  const refs = d.refs || [], coms = d.commissions || [];
+  const refCard = `<div class="card sec"><h2 class="h20">Kode referral kreator (${refs.length})</h2><p class="tiny">Pembeli yang memakai kode mendapat harga dengan kode di atas. Komisi dihitung dari harga yang benar-benar dibayar, hanya untuk pembayaran yang sudah diverifikasi Lynk. Mengubah tarif hanya berlaku untuk transaksi berikutnya. Transfer komisi ke kreator dilakukan di luar situs; di sini hanya dicatat.</p>
+    ${refs.map(r => `<details class="admref"><summary><b>${esc(r.code)}</b> · ${esc(r.creator)} · ${pct(r)} · ${r.active ? 'aktif' : 'nonaktif'} · ${r.transactions} transaksi · terutang <b>${money(r.owed, 'IDR')}</b> · dibayar ${money(r.paid, 'IDR')}</summary>
+      <p class="tiny">Omzet ${money(r.revenue, 'IDR')} · potongan diberikan ${money(r.discount, 'IDR')}${r.pending_orders ? ` · ${r.pending_orders} pesanan menunggu bayar` : ''}. Tautan untuk kreator: <code>${esc(location.origin + location.pathname)}?ref=${esc(r.code)}</code></p>
+      ${refForm(r)}
+      ${r.owed > 0 ? `<form class="stackf" data-adm="fPayCode" data-code="${esc(r.code)}" style="margin-top:10px"><b class="small">Tandai semua komisi terutang ${esc(r.code)} (${money(r.owed, 'IDR')}) sudah dibayar</b><label class="tiny">Catatan transfer<input class="inp" name="note" required maxlength="200" placeholder="mis. transfer 15 Des"></label><button class="btn sm" type="submit">Tandai sudah dibayar</button></form>` : ''}</details>`).join('')}
+    <hr>${refForm(null)}<hr>${refPlans}</div>`;
+  const comCard = `<div class="card sec"><h2 class="h20">Transaksi dengan kode referral</h2>${coms.length ? `<ul class="orders">${coms.map(c => `<li><span><b>${esc(c.code)}</b> · ${esc(c.plan_id)} · dibayar ${money(c.amount_paid, c.currency)} · komisi <b>${money(c.commission_amount, c.currency)}</b><br><span class="tiny">${fmtTime(c.created_at)} · <code>${esc(c.order_id)}</code>${c.paid_note ? ' · ' + esc(c.paid_note) : ''}</span>
+      <form class="row" data-adm="fCom" data-order="${esc(c.order_id)}" style="gap:6px;margin-top:6px"><select class="inp" name="status">${['belum_dibayar', 'dibayar', 'batal'].map(x => `<option value="${x}" ${c.status === x ? 'selected' : ''}>${x.replace('_', ' ')}</option>`).join('')}</select><input class="inp" name="note" required maxlength="200" placeholder="catatan"><button class="btn sm" type="submit">Ubah</button></form></span><span class="chip ${c.status === 'dibayar' ? 'done' : ''}">${esc(c.status.replace('_', ' '))}</span></li>`).join('')}</ul>` : '<p class="small mute">Belum ada transaksi dengan kode.</p>'}</div>`;
+  const orders = `<div class="card sec"><h2 class="h20">Pesanan terbaru</h2>${d.orders.length ? `<ul class="orders">${d.orders.map(o => `<li><span><b>${esc(o.plan_name)}</b> · ${money(o.amount, o.currency)}<br><span class="tiny">${fmtTime(o.created_at)} · <code>${esc(o.id)}</code>${o.referral_code ? ' · kode ' + esc(o.referral_code) : ''}${o.result ? ' · ' + esc(o.result) : ''}</span></span><span class="chip ${o.status === 'paid' ? 'done' : ''}">${esc(o.status)}</span></li>`).join('')}</ul>` : '<p class="small mute">Belum ada pesanan.</p>'}</div>`;
   const u = ADM.user;
   const userBox = !u ? '' : u.none ? `<p class="small mute">Tidak ada akun dengan email ${esc(u.email)}.</p>` : `<div class="note card" style="margin-top:10px"><p class="small" style="margin:0"><b>${esc(u.email)}</b> · daftar ${fmtTime(u.created_at)} · email ${u.email_confirmed ? 'terkonfirmasi' : 'belum dikonfirmasi'}${u.trial_used ? ' · trial sudah dipakai' : ''}</p>
       <p class="small">Akses: ${u.active ? `aktif (${esc(u.source || '')}${u.plan_id ? ', ' + esc(u.plan_id) : ''}) ${u.expires_at ? 'sampai ' + fmtTime(u.expires_at) : 'tanpa batas'}` : 'tidak aktif'}</p>
@@ -687,7 +714,7 @@ V['kelola-premium'] = () => {
         <label class="tiny">Alasan<input class="inp" name="reason" required maxlength="200"></label>
         <button class="btn sm" type="submit">Simpan akses</button></form></div>`;
   const find = `<div class="card sec auth"><h2 class="h20">Cari pengguna</h2><form class="stackf" data-adm="fFindUser"><label class="tiny">Email akun<input class="inp" type="email" name="email" required value="${u ? esc(u.email) : ''}"></label><button class="btn sm" type="submit">Cari</button></form>${userBox}</div>`;
-  return `${intro}${d.err ? `<p class="authmsg err">Sebagian data gagal dimuat: ${esc(d.err)}</p>` : ''}${msg}<div class="row sec"><button class="btn sm" data-act="admreload">${ic('cloud', 16)}Muat ulang data</button></div>${stats}${review}${plans}${find}${orders}${foot()}`;
+  return `${intro}${d.err ? `<p class="authmsg err">Sebagian data gagal dimuat: ${esc(d.err)}</p>` : ''}${msg}<div class="row sec"><button class="btn sm" data-act="admreload">${ic('cloud', 16)}Muat ulang data</button></div>${stats}${review}${plans}${refCard}${comCard}${find}${orders}${foot()}`;
 };
 async function admSubmit(id, f, form) {
   const fail = t => authDo(Promise.resolve({ error: t }));
@@ -698,6 +725,21 @@ async function admSubmit(id, f, form) {
     if (!Number.isInteger(price) || price <= 0) return fail('Harga harus angka bulat lebih dari 0.');
     if (url && !/^https:\/\/lynk\.id\/[A-Za-z0-9_./-]+$/.test(url)) return fail('Tautan checkout harus berupa tautan lynk.id.');
     r = await authDo(Auth.admin.updatePlan(form.dataset.id, price, f.get('active') === 'on', url));
+  } else if (id === 'fPlanRef') {
+    const raw = txt('price'), price = raw === '' ? null : Number(raw), url = txt('url');
+    if (price !== null && (!Number.isInteger(price) || price <= 0)) return fail('Harga dengan kode harus angka bulat lebih dari 0, atau kosong.');
+    if (url && !/^https:\/\/lynk\.id\/[A-Za-z0-9_./-]+$/.test(url)) return fail('Tautan produk referral harus berupa tautan lynk.id.');
+    r = await authDo(Auth.admin.updatePlanReferral(form.dataset.id, price, url));
+  } else if (id === 'fRefSave') {
+    const code = (form.dataset.code || txt('code')).toUpperCase(), value = Number(txt('value')), kind = txt('kind');
+    if (!/^[A-Z0-9]{4,20}$/.test(code)) return fail('Kode hanya boleh huruf A-Z dan angka, 4 sampai 20 karakter.');
+    if (!Number.isFinite(value) || value < 0 || (kind === 'persen' && value > 100)) return fail('Komisi tidak valid. Persen harus 0 sampai 100.');
+    r = await authDo(Auth.admin.saveRef(code, txt('creator'), txt('contact'), kind, value, f.get('active') === 'on', txt('note')));
+  } else if (id === 'fPayCode') {
+    r = await authDo(Auth.admin.payCode(form.dataset.code, txt('note')));
+  } else if (id === 'fCom') {
+    if (!UUID_RE.test(form.dataset.order || '')) return fail('ID pesanan tidak valid.');
+    r = await authDo(Auth.admin.markCommission(form.dataset.order, txt('status'), txt('note')));
   } else if (id === 'fReapply') {
     if (!UUID_RE.test(txt('order'))) return fail('ID pesanan tidak valid. Salin dari daftar pesanan.');
     r = await authDo(Auth.admin.reapply(form.dataset.ref, txt('order'), txt('reason')));
@@ -903,6 +945,7 @@ document.addEventListener('click', e => {
   else if (a === 'syncnow') authDo(Auth.syncNow());
   else if (a === 'starttrial') authDo(Auth.startTrial());
   else if (a === 'buyplan') buyPlan(b.dataset.v);
+  else if (a === 'clearref') Auth.clearRef();
   else if (a === 'checkpay') authDo(Auth.checkPayment());
   else if (a === 'admreload') { ADM.data = null; rerender(); }
   else if (a === 'resolve') { Auth.resolve(b.dataset.v === 'cloud'); toast('Progres dipilih'); rerender(); }
@@ -931,7 +974,8 @@ document.addEventListener('input', e => { const t = e.target; if (window.IM && I
 /* Pilih paket: server membuat pesanan dan tautan checkout Lynk; browser hanya diarahkan ke sana. */
 async function buyPlan(id) {
   if (!Auth.state.user) { try { sessionStorage.setItem('ncy_plan', id); } catch (_) { } toast('Masuk atau daftar dulu, lalu pilih paketnya lagi.'); location.hash = 'akun'; return; }
-  const r = await Auth.createOrder(id);
+  const p = (Auth.state.plans || []).find(x => x.id === id);
+  const r = await Auth.createOrder(id, !!(Auth.state.ref && p && p.referral_ready));
   if (r.error) { const el = $('#authMsg'); if (el) { el.textContent = r.error; el.className = 'authmsg err'; } toast(r.error); return; }
   toast('Membuka halaman pembayaran Lynk…');
   location.href = r.data;
@@ -941,7 +985,8 @@ document.addEventListener('submit', e => {
   if (window.IM && IM.submit(e)) return;
   const id = e.target.id; const f = new FormData(e.target);
   const adm = e.target.dataset && e.target.dataset.adm;
-  if (adm && ['fPlan', 'fReapply', 'fFindUser', 'fAccess'].includes(adm)) { e.preventDefault(); admSubmit(adm, f, e.target); return; }
+  if (adm && ['fPlan', 'fReapply', 'fFindUser', 'fAccess', 'fPlanRef', 'fRefSave', 'fPayCode', 'fCom'].includes(adm)) { e.preventDefault(); admSubmit(adm, f, e.target); return; }
+  if (id === 'fRef') { e.preventDefault(); authDo(Auth.setRef(String(f.get('ref') || ''))); return; }
   if (['fLogin', 'fSignup', 'fReset', 'fNewpw', 'fRedeem'].includes(id)) {
     e.preventDefault();
     const em = String(f.get('email') || '').trim(), pw = String(f.get('pw') || '');
@@ -967,7 +1012,7 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPromp
     Auth.onChange(A => {
       if (!A.admin) { ADM.data = null; ADM.user = null; }
       if (A.user) { let pl = null; try { pl = sessionStorage.getItem('ncy_plan'); sessionStorage.removeItem('ncy_plan'); } catch (_) { } if (pl && location.hash === '#akun') { location.hash = 'premium'; return; } }
-      const k = [A.ready, A.user && A.user.id, A.entitled, A.premiumLoaded, !!A.conflict, A.recovery, A.msg, (A.plans || []).length, (A.orders || []).map(o => o.id + o.status).join(','), A.membership && A.membership.expires_at, A.admin].join('|');
+      const k = [A.ready, A.user && A.user.id, A.entitled, A.premiumLoaded, !!A.conflict, A.recovery, A.msg, (A.plans || []).length, (A.orders || []).map(o => o.id + o.status).join(','), A.membership && A.membership.expires_at, A.admin, A.ref && A.ref.code, A.refMsg].join('|');
       if (k !== sig) { sig = k; const typing = document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName) && !document.activeElement.closest('.auth'); if (!typing) rerender(); }
       else { const el = $('#syncStatus'); if (el && !A.conflict) el.textContent = A.syncErr ? 'Gagal sinkron: ' + A.syncErr : 'Progres tersinkron: ' + fmtTime(A.syncAt); }
     });

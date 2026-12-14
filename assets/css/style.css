@@ -390,3 +390,9 @@ details.card>summary{cursor:pointer;list-style:none}details.card>summary::-webki
 .admstats .stat{display:flex;flex-direction:column;gap:4px;padding:14px 16px}
 .admstats .stat b{font-size:22px}
 .admplan,.admrev{padding:6px 0}
+/* kode referral */
+.plan .was{margin:0;color:var(--mute,#888)}
+.plan .tiny.ok{color:var(--ok,#1a7f37);margin:2px 0 6px}
+.refbox .tiny.err{color:var(--err,#c62828);margin:6px 0 0}
+.admref{border-top:1px solid var(--line,#e5e5e5);padding:8px 0}
+.admref summary{cursor:pointer;font-size:.9rem}

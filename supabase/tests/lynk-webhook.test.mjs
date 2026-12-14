@@ -17,6 +17,9 @@ assert.equal(m.legacyPremium([{ title: "Akses Premium NICHIYOUBI" }], 10000, K, 
 assert.equal(m.legacyPremium([{ title: "Premium NICHIYOUBI Lifetime" }], 120000, K, 49000), false);
 assert.equal(m.legacyPremium([{ title: "Premium NICHIYOUBI 6 Bulan" }], 90000, K, 49000), false);
 assert.equal(m.isNewPlanTitle("Premium NICHIYOUBI Bulanan"), true);
+assert.equal(m.isNewPlanTitle("Premium NICHIYOUBI Bulanan (Kode Referral)"), true);
+assert.equal(m.isNewPlanTitle("Premium NICHIYOUBI 6 Bulan (Kode Referral)"), true);
+assert.equal(m.legacyPremium([{ title: "Premium NICHIYOUBI Lifetime (Kode Referral)" }], 115000, "premium", 1), false);
 const sig = await m.sha256hex("29000" + "REF1" + "MSG1" + "key");
 assert.equal(sig.length, 64);
 assert.equal(m.safeEqual(sig, sig), true); assert.equal(m.safeEqual(sig, sig.slice(1) + "0"), false);

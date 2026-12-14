@@ -2,7 +2,8 @@
 -- NICHIYOUBI — Membership, Trial 14 hari, Order & Pembayaran Lynk.id
 -- RANCANGAN MIGRASI (Fase 2). BELUM PERNAH DIJALANKAN DI PRODUKSI.
 -- Dijalankan HANYA setelah Andrian setuju. Sifatnya menambah, tidak menghapus:
---   * tabel baru: plans, plan_display_prices, orders, trials, membership_events, webhook_events
+--   * tabel baru: plans, plan_display_prices, orders, trials, membership_events, webhook_events,
+--                 referral_codes, referral_commissions (kode referral kreator & catatan komisi)
 --   * tabel lama diperluas: entitlements (kolom masa aktif), purchases (kolom order/verifikasi)
 --   * baris lama tetap; hak akses lama = tanpa kedaluwarsa (sama seperti sekarang)
 -- Semua waktu disimpan sebagai timestamptz (UTC di server). Tampilan memakai zona waktu pengguna.
@@ -21,8 +22,13 @@ create table if not exists public.plans (
   sort            int not null default 0,
   lynk_checkout_url text check (lynk_checkout_url is null or lynk_checkout_url ~ '^https://lynk\.id/[A-Za-z0-9_./-]+$'),
   lynk_block_id   text,
+  -- Harga dengan kode referral kreator (mis. potongan Rp5.000) = produk tersembunyi TERPISAH di Lynk dengan harga itu.
+  referral_price_amount      bigint check (referral_price_amount is null or referral_price_amount > 0),
+  lynk_checkout_url_referral text check (lynk_checkout_url_referral is null or lynk_checkout_url_referral ~ '^https://lynk\.id/[A-Za-z0-9_./-]+$'),
+  referral_ready  boolean generated always as (referral_price_amount is not null and lynk_checkout_url_referral is not null) stored,
   updated_at      timestamptz not null default now(),
-  updated_by      uuid
+  updated_by      uuid,
+  constraint plans_harga_referral_lebih_murah check (referral_price_amount is null or referral_price_amount < price_amount)
 );
 comment on table public.plans is 'Paket membership. price_amount/price_currency = harga resmi yang ditagih. Diubah lewat admin_update_plan().';
 
@@ -41,6 +47,9 @@ insert into public.plans (id, name_id, name_en, duration_months, price_amount, p
   ('six_months', 'Premium 6 Bulan', 'Premium 6 Months', 6,    90000,  'IDR', false, 2, 'https://lynk.id/atfinasandrian/erxyo529dk4q/checkout'),
   ('lifetime',   'Premium Lifetime','Premium Lifetime', null, 120000, 'IDR', false, 3, 'https://lynk.id/atfinasandrian/pj4gpzn2e1om/checkout')
 on conflict (id) do nothing;  -- paket mulai NONAKTIF sampai tautan Lynk terpasang dan diuji
+-- Harga dengan kode referral = harga resmi dikurangi Rp5.000. Tautan produk Lynk-nya diisi admin setelah produk dibuat.
+update public.plans set referral_price_amount = price_amount - 5000
+ where id in ('monthly','six_months','lifetime') and referral_price_amount is null and price_amount > 5000;
 
 -- ---------- 2. Hak akses: satu baris per pengguna (sumber kebenaran) ----------
 alter table public.entitlements add column if not exists plan_id       text references public.plans(id);
@@ -68,6 +77,24 @@ create table if not exists public.trials (
 alter table public.trials enable row level security;
 
 -- ---------- 4. Order ----------
+-- ---------- Kode referral kreator ----------
+-- Pembeli yang memakai kode membayar harga referral (plans.referral_price_amount).
+-- Kreator mendapat komisi per transaksi yang SUDAH diverifikasi server. Pembayaran komisi ke kreator dilakukan di luar sistem; di sini hanya dicatat.
+create table if not exists public.referral_codes (
+  code             text primary key check (code ~ '^[A-Z0-9]{4,20}$'),
+  creator_name     text not null check (length(trim(creator_name)) between 1 and 80),
+  creator_contact  text check (creator_contact is null or length(creator_contact) <= 200),  -- hanya admin yang bisa membaca
+  commission_kind  text not null default 'persen' check (commission_kind in ('persen','nominal')),
+  commission_value numeric not null default 20 check (commission_value >= 0),               -- awal promosi: 20% dari harga yang dibayar
+  active           boolean not null default true,
+  note             text,
+  created_at       timestamptz not null default now(),
+  created_by       uuid,
+  updated_at       timestamptz not null default now(),
+  constraint referral_persen_wajar check (commission_kind <> 'persen' or commission_value <= 100)
+);
+alter table public.referral_codes enable row level security;
+
 create table if not exists public.orders (
   id                uuid primary key default gen_random_uuid(),
   user_id           uuid references auth.users(id) on delete set null,
@@ -84,6 +111,9 @@ create table if not exists public.orders (
   pay_by            timestamptz not null default now() + interval '24 hours',
   paid_at           timestamptz,
   result            text,                     -- diperpanjang | lifetime | sudah_lifetime | perlu_cek
+  referral_code     text references public.referral_codes(code),
+  list_price        bigint,                   -- harga resmi saat order dibuat (sebelum potongan)
+  discount_amount   bigint not null default 0 check (discount_amount >= 0),
   unique (payment_provider, provider_order_id)
 );
 create index if not exists orders_user_idx on public.orders (user_id, created_at desc);
@@ -95,6 +125,8 @@ create or replace function public.orders_guard() returns trigger language plpgsq
 begin
   if new.amount is distinct from old.amount or new.currency is distinct from old.currency
      or new.plan_id is distinct from old.plan_id or new.created_at is distinct from old.created_at
+     or new.referral_code is distinct from old.referral_code or new.list_price is distinct from old.list_price
+     or new.discount_amount is distinct from old.discount_amount
      or (new.user_id is distinct from old.user_id and new.user_id is not null) then
     raise exception 'order_tidak_boleh_diubah';
   end if;
@@ -216,34 +248,97 @@ begin
   begin return extensions.digest(p, 'sha256'); exception when invalid_schema_name or undefined_function then return public.digest(p, 'sha256'); end;
 end $$;
 
+-- Cek kode referral untuk halaman paket (boleh tanpa login). Hanya menjawab berlaku/tidak dan nama kreator.
+create or replace function public.check_referral(p_code text) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select coalesce((select jsonb_build_object('valid', true, 'code', code, 'creator', creator_name)
+                     from public.referral_codes where code = upper(trim(coalesce(p_code,''))) and active),
+                  jsonb_build_object('valid', false));
+$$;
+revoke all on function public.check_referral(text) from public;
+grant execute on function public.check_referral(text) to anon, authenticated;
+
 -- Membuat order unik untuk pengguna yang login. Harga diambil dari server, bukan dari browser.
-create or replace function public.create_order(p_plan text) returns jsonb
+-- Dengan kode referral yang aktif: nominal order = harga referral dan checkout memakai produk Lynk referral,
+-- sehingga pemeriksaan nominal di webhook (dibayar >= nominal order) tetap berlaku apa adanya.
+drop function if exists public.create_order(text);
+create or replace function public.create_order(p_plan text, p_ref text default null) returns jsonb
 language plpgsql volatile security definer set search_path = public as $$
 declare v_uid uuid := auth.uid(); p public.plans%rowtype; o public.orders%rowtype; v_conf timestamptz;
+        v_code text := nullif(upper(trim(coalesce(p_ref,''))), ''); v_amount bigint; v_url text;
 begin
   if v_uid is null then raise exception 'harus_login'; end if;
   select email_confirmed_at into v_conf from auth.users where id = v_uid;
   if v_conf is null then raise exception 'email_belum_verifikasi'; end if;
   select * into p from public.plans where id = p_plan and active and lynk_checkout_url is not null;
   if not found then raise exception 'paket_tidak_tersedia'; end if;
+  if v_code is not null then
+    if not exists (select 1 from public.referral_codes where code = v_code and active) then raise exception 'kode_referral_tidak_valid'; end if;
+    if not p.referral_ready then raise exception 'referral_belum_tersedia'; end if;
+    v_amount := p.referral_price_amount; v_url := p.lynk_checkout_url_referral;
+  else
+    v_amount := p.price_amount; v_url := p.lynk_checkout_url;
+  end if;
   if exists (select 1 from public.entitlements where user_id = v_uid and expires_at is null) then raise exception 'sudah_lifetime'; end if;
   if (select count(*) from public.orders where user_id = v_uid and created_at > now() - interval '1 hour') >= 10 then raise exception 'terlalu_banyak'; end if;
-  -- pakai lagi order yang masih menunggu untuk paket & harga yang sama
+  -- pakai lagi order yang masih menunggu untuk paket, harga, dan kode yang sama
   select * into o from public.orders where user_id = v_uid and plan_id = p.id and status = 'pending'
-    and amount = p.price_amount and currency = p.price_currency and pay_by > now() + interval '1 hour'
+    and amount = v_amount and currency = p.price_currency and referral_code is not distinct from v_code
+    and pay_by > now() + interval '1 hour'
     order by created_at desc limit 1;
   if not found then
-    insert into public.orders (user_id, plan_id, plan_name, duration_months, amount, currency)
-    values (v_uid, p.id, p.name_id, p.duration_months, p.price_amount, p.price_currency) returning * into o;
-    update public.orders set checkout_url = p.lynk_checkout_url
-      || case when position('?' in p.lynk_checkout_url) > 0 then '&' else '?' end
-      || 'utm_source=nichiyoubi&utm_medium=web&utm_campaign=' || p.id || '&utm_content=' || o.id
+    insert into public.orders (user_id, plan_id, plan_name, duration_months, amount, currency, referral_code, list_price, discount_amount)
+    values (v_uid, p.id, p.name_id, p.duration_months, v_amount, p.price_currency, v_code, p.price_amount, p.price_amount - v_amount) returning * into o;
+    update public.orders set checkout_url = v_url
+      || case when position('?' in v_url) > 0 then '&' else '?' end
+      || 'utm_source=nichiyoubi&utm_medium=web&utm_campaign=' || p.id
+      || case when v_code is not null then '&utm_term=' || v_code else '' end
+      || '&utm_content=' || o.id
     where id = o.id returning * into o;
   end if;
-  return jsonb_build_object('order_id', o.id, 'checkout_url', o.checkout_url, 'amount', o.amount, 'currency', o.currency, 'pay_by', o.pay_by);
+  return jsonb_build_object('order_id', o.id, 'checkout_url', o.checkout_url, 'amount', o.amount, 'currency', o.currency, 'pay_by', o.pay_by,
+                            'list_price', o.list_price, 'discount', o.discount_amount, 'referral_code', o.referral_code);
 end $$;
-revoke all on function public.create_order(text) from public, anon;
-grant execute on function public.create_order(text) to authenticated;
+revoke all on function public.create_order(text, text) from public, anon;
+grant execute on function public.create_order(text, text) to authenticated;
+
+-- Komisi kreator: satu baris per order berkode yang sudah DIBAYAR (diisi trigger, bukan browser).
+-- Komisi dihitung dari nominal yang benar-benar dibayar setelah potongan, dengan tarif kode saat itu (snapshot).
+create table if not exists public.referral_commissions (
+  order_id          uuid primary key references public.orders(id),
+  code              text not null references public.referral_codes(code),
+  plan_id           text not null,
+  amount_paid       bigint not null,
+  currency          char(3) not null default 'IDR',
+  commission_kind   text not null,
+  commission_value  numeric not null,
+  commission_amount bigint not null check (commission_amount >= 0),
+  status            text not null default 'belum_dibayar' check (status in ('belum_dibayar','dibayar','batal')),
+  created_at        timestamptz not null default now(),
+  paid_at           timestamptz,
+  paid_by           uuid,
+  paid_note         text
+);
+create index if not exists referral_commissions_code_idx on public.referral_commissions (code, status);
+alter table public.referral_commissions enable row level security;
+
+create or replace function public.record_referral_commission() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare r public.referral_codes%rowtype;
+begin
+  if new.status = 'paid' and old.status is distinct from 'paid' and new.referral_code is not null then
+    select * into r from public.referral_codes where code = new.referral_code;
+    insert into public.referral_commissions (order_id, code, plan_id, amount_paid, currency, commission_kind, commission_value, commission_amount)
+    values (new.id, new.referral_code, new.plan_id, new.amount, new.currency, r.commission_kind, r.commission_value,
+            case when r.commission_kind = 'persen' then round(new.amount * r.commission_value / 100.0)::bigint
+                 else least(r.commission_value, new.amount)::bigint end)
+    on conflict (order_id) do nothing;
+  end if;
+  return new;
+end $$;
+revoke all on function public.record_referral_commission() from public, anon, authenticated;
+drop trigger if exists orders_referral_commission on public.orders;
+create trigger orders_referral_commission after update of status on public.orders for each row execute function public.record_referral_commission();
 
 -- Inti: menerapkan pembayaran yang SUDAH diverifikasi tanda tangannya (dipanggil Edge Function, service_role).
 -- Idempoten per refId Lynk. Tidak pernah memberi akses berdasarkan redirect browser.
@@ -413,6 +508,7 @@ begin
     'orders_paid_30d', (select count(*) from public.orders where status = 'paid' and paid_at > now() - interval '30 days'),
     'revenue_idr_30d', (select coalesce(sum(amount),0) from public.orders where status = 'paid' and currency = 'IDR' and paid_at > now() - interval '30 days'),
     'payments_need_review', (select count(*) from public.purchases where process_status = 'perlu_cek'),
+    'referral_owed', (select coalesce(sum(commission_amount),0) from public.referral_commissions where status = 'belum_dibayar'),
     'webhooks_rejected_7d', (select count(*) from public.webhook_events where not signature_ok and received_at > now() - interval '7 days'));
 end $$;
 
@@ -433,8 +529,89 @@ begin
                from (select * from public.orders where user_id = u.id order by created_at desc limit 10) o));
 end $$;
 
+-- ---------- Admin: kode referral ----------
+create or replace function public.admin_referral_save(p_code text, p_creator text, p_contact text, p_kind text, p_value numeric, p_active boolean, p_note text)
+returns void language plpgsql volatile security definer set search_path = public as $$
+declare v_admin uuid := public._require_admin(); v_code text := upper(trim(coalesce(p_code,''))); old public.referral_codes%rowtype;
+begin
+  if v_code !~ '^[A-Z0-9]{4,20}$' then raise exception 'kode_referral_format'; end if;
+  if coalesce(trim(p_creator),'') = '' then raise exception 'nama_kreator_wajib'; end if;
+  if coalesce(p_kind,'persen') not in ('persen','nominal') or p_value is null or p_value < 0 or (coalesce(p_kind,'persen') = 'persen' and p_value > 100) then
+    raise exception 'komisi_tidak_valid'; end if;
+  select * into old from public.referral_codes where code = v_code;
+  insert into public.referral_codes (code, creator_name, creator_contact, commission_kind, commission_value, active, note, created_by)
+  values (v_code, trim(p_creator), nullif(trim(coalesce(p_contact,'')),''), coalesce(p_kind,'persen'), p_value, coalesce(p_active,true), nullif(trim(coalesce(p_note,'')),''), v_admin)
+  on conflict (code) do update set creator_name = excluded.creator_name, creator_contact = excluded.creator_contact,
+    commission_kind = excluded.commission_kind, commission_value = excluded.commission_value,
+    active = excluded.active, note = excluded.note, updated_at = now();
+  insert into public.admin_audit (actor, action, detail) values (v_admin::text, case when old.code is null then 'buat_referral' else 'ubah_referral' end,
+    jsonb_build_object('code', v_code, 'kreator', trim(p_creator), 'komisi', coalesce(p_kind,'persen') || ' ' || p_value, 'aktif', coalesce(p_active,true),
+                       'komisi_lama', case when old.code is null then null else old.commission_kind || ' ' || old.commission_value end));
+end $$;
+
+-- Harga referral & tautan produk Lynk referral per paket.
+create or replace function public.admin_update_plan_referral(p_id text, p_price bigint, p_checkout_url text)
+returns void language plpgsql volatile security definer set search_path = public as $$
+declare v_admin uuid := public._require_admin(); old public.plans%rowtype; v_url text := nullif(trim(coalesce(p_checkout_url,'')),'');
+begin
+  select * into old from public.plans where id = p_id for update;
+  if not found then raise exception 'paket_tidak_ada'; end if;
+  if p_price is not null and (p_price <= 0 or p_price >= old.price_amount) then raise exception 'harga_referral_tidak_valid'; end if;
+  if v_url is not null and (v_url !~ '^https://lynk\.id/[A-Za-z0-9_./-]+$' or v_url = old.lynk_checkout_url) then raise exception 'tautan_referral_tidak_valid'; end if;
+  update public.plans set referral_price_amount = p_price, lynk_checkout_url_referral = v_url, updated_at = now(), updated_by = v_admin where id = p_id;
+  insert into public.admin_audit (actor, action, detail) values (v_admin::text, 'ubah_harga_referral',
+    jsonb_build_object('plan', p_id, 'harga_lama', old.referral_price_amount, 'harga_baru', p_price, 'url', v_url));
+end $$;
+
+-- Tandai satu komisi: dibayar / batal (mis. pembeli di-refund) / belum_dibayar (koreksi).
+create or replace function public.admin_referral_mark(p_order uuid, p_status text, p_note text)
+returns void language plpgsql volatile security definer set search_path = public as $$
+declare v_admin uuid := public._require_admin(); c public.referral_commissions%rowtype;
+begin
+  if p_status not in ('belum_dibayar','dibayar','batal') then raise exception 'status_komisi_tidak_valid'; end if;
+  if coalesce(trim(p_note),'') = '' then raise exception 'alasan_wajib'; end if;
+  select * into c from public.referral_commissions where order_id = p_order for update;
+  if not found then raise exception 'komisi_tidak_ada'; end if;
+  update public.referral_commissions set status = p_status,
+    paid_at = case when p_status = 'dibayar' then now() end, paid_by = case when p_status = 'dibayar' then v_admin end, paid_note = trim(p_note)
+  where order_id = p_order;
+  insert into public.admin_audit (actor, action, detail) values (v_admin::text, 'tandai_komisi',
+    jsonb_build_object('order', p_order, 'code', c.code, 'status_lama', c.status, 'status_baru', p_status, 'nominal', c.commission_amount, 'catatan', p_note));
+end $$;
+
+-- Tandai SEMUA komisi terutang satu kode sebagai dibayar (satu kali transfer ke kreator). Mengembalikan total yang ditandai.
+create or replace function public.admin_referral_pay_code(p_code text, p_note text)
+returns bigint language plpgsql volatile security definer set search_path = public as $$
+declare v_admin uuid := public._require_admin(); v_sum bigint; v_n int;
+begin
+  if coalesce(trim(p_note),'') = '' then raise exception 'alasan_wajib'; end if;
+  with x as (update public.referral_commissions set status = 'dibayar', paid_at = now(), paid_by = v_admin, paid_note = trim(p_note)
+             where code = upper(trim(p_code)) and status = 'belum_dibayar' returning commission_amount)
+  select coalesce(sum(commission_amount),0), count(*) into v_sum, v_n from x;
+  insert into public.admin_audit (actor, action, detail) values (v_admin::text, 'bayar_komisi_kode',
+    jsonb_build_object('code', upper(trim(p_code)), 'jumlah_transaksi', v_n, 'total', v_sum, 'catatan', p_note));
+  return v_sum;
+end $$;
+
+-- Ringkasan per kode: transaksi, omzet, potongan, komisi terutang dan sudah dibayar.
+create or replace function public.admin_referral_summary() returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+begin
+  perform public._require_admin();
+  return (select coalesce(jsonb_agg(jsonb_build_object(
+      'code', r.code, 'creator', r.creator_name, 'contact', r.creator_contact, 'kind', r.commission_kind, 'value', r.commission_value,
+      'active', r.active, 'note', r.note, 'created_at', r.created_at,
+      'transactions', (select count(*) from public.referral_commissions c where c.code = r.code and c.status <> 'batal'),
+      'revenue', (select coalesce(sum(amount_paid),0) from public.referral_commissions c where c.code = r.code and c.status <> 'batal'),
+      'discount', (select coalesce(sum(o.discount_amount),0) from public.referral_commissions c join public.orders o on o.id = c.order_id where c.code = r.code and c.status <> 'batal'),
+      'owed', (select coalesce(sum(commission_amount),0) from public.referral_commissions c where c.code = r.code and c.status = 'belum_dibayar'),
+      'paid', (select coalesce(sum(commission_amount),0) from public.referral_commissions c where c.code = r.code and c.status = 'dibayar'),
+      'pending_orders', (select count(*) from public.orders o where o.referral_code = r.code and o.status = 'pending')
+    ) order by r.active desc, r.created_at desc), '[]'::jsonb) from public.referral_codes r);
+end $$;
+
 do $$ declare f text; begin
-  foreach f in array array['admin_update_plan(text,bigint,boolean,text,text,text)','admin_set_access(uuid,text,timestamptz,text)','admin_reapply_payment(text,uuid,text)','admin_membership_stats()','admin_find_user(text)'] loop
+  foreach f in array array['admin_referral_save(text,text,text,text,numeric,boolean,text)','admin_update_plan_referral(text,bigint,text)','admin_referral_mark(uuid,text,text)','admin_referral_pay_code(text,text)','admin_referral_summary()','admin_update_plan(text,bigint,boolean,text,text,text)','admin_set_access(uuid,text,timestamptz,text)','admin_reapply_payment(text,uuid,text)','admin_membership_stats()','admin_find_user(text)'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
@@ -450,6 +627,13 @@ alter table public.plan_display_prices enable row level security;
 drop policy if exists "harga tampilan dibaca semua" on public.plan_display_prices;
 create policy "harga tampilan dibaca semua" on public.plan_display_prices for select to anon, authenticated using (true);
 grant select on public.plan_display_prices to anon, authenticated;
+
+drop policy if exists "admin baca referral" on public.referral_codes;
+create policy "admin baca referral" on public.referral_codes for select to authenticated using ((select public.is_site_admin()));
+grant select on public.referral_codes to authenticated;
+drop policy if exists "admin baca komisi" on public.referral_commissions;
+create policy "admin baca komisi" on public.referral_commissions for select to authenticated using ((select public.is_site_admin()));
+grant select on public.referral_commissions to authenticated;
 
 drop policy if exists "order sendiri" on public.orders;
 create policy "order sendiri" on public.orders for select to authenticated using (user_id = auth.uid() or (select public.is_site_admin()));
