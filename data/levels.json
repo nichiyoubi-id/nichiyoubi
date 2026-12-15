@@ -102,7 +102,16 @@
       ],
       "unlock": "Semua modul selesai dan evaluasi ≥70%. Paket awal: materi N4 akan terus ditambah.",
       "starter": true,
-      "premium": true
+      "premium": true,
+      "bonus": [
+        "lv4-bab26",
+        "lv4-bab31",
+        "lv4-bab36",
+        "lv4-bab41",
+        "lv4-bab46"
+      ],
+      "bonusTitle": "Bab 26–50: Pola Kalimat N4 (Premium)",
+      "bonusNote": "Pola kalimat tingkat N4 dalam 25 bab, dari meminta bantuan, rencana, dan instruksi sampai pasif, kausatif, dan bahasa sopan, lengkap dengan cara baca dan romaji. Pelengkap modul N4 di atas, tidak dihitung dalam progres."
     },
     {
       "id": "lv5",

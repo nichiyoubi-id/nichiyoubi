@@ -572,6 +572,81 @@
         "items": 40,
         "ex": 20
       }
+    },
+    {
+      "id": "lv4-bab26",
+      "title": "Bab 26–30: Meminta Bantuan dan Menjelaskan Keadaan",
+      "jp": "助けを頼む",
+      "kana": "たすけを たのむ",
+      "romaji": "tasuke o tanomu",
+      "estimate": "3–4 jam",
+      "kind": "vocab",
+      "goal": "Bab 26: Menjelaskan keadaan & meminta bantuan. Bab 27: Kemampuan & hal yang terlihat/terdengar. Bab 28: Melakukan dua hal & kebiasaan. Bab 29: Perubahan keadaan & sesuatu terlanjur terjadi. Bab 30: Persiapan & keadaan yang sudah diatur.",
+      "level": "lv4",
+      "counts": {
+        "items": 20,
+        "ex": 11
+      }
+    },
+    {
+      "id": "lv4-bab31",
+      "title": "Bab 31–35: Rencana, Saran, dan Instruksi",
+      "jp": "予定と指示",
+      "kana": "よていと しじ",
+      "romaji": "yotei to shiji",
+      "estimate": "3–4 jam",
+      "kind": "vocab",
+      "goal": "Bab 31: Niat, rencana & jadwal. Bab 32: Saran, prediksi & kemungkinan. Bab 33: Perintah, larangan & arti tanda. Bab 34: Urutan tindakan & cara melakukan. Bab 35: Syarat dan pengandaian.",
+      "level": "lv4",
+      "counts": {
+        "items": 20,
+        "ex": 12
+      }
+    },
+    {
+      "id": "lv4-bab36",
+      "title": "Bab 36–40: Tujuan, Pasif, dan Alasan",
+      "jp": "目的と理由",
+      "kana": "もくてきと りゆう",
+      "romaji": "mokuteki to riyuu",
+      "estimate": "3–4 jam",
+      "kind": "vocab",
+      "goal": "Bab 36: Agar bisa & membangun kebiasaan. Bab 37: Kalimat pasif. Bab 38: Mengubah kegiatan menjadi topik. Bab 39: Alasan dan sebab. Bab 40: Memastikan informasi & mencoba.",
+      "level": "lv4",
+      "counts": {
+        "items": 20,
+        "ex": 11
+      }
+    },
+    {
+      "id": "lv4-bab41",
+      "title": "Bab 41–45: Memberi, Menerima, dan Kondisi",
+      "jp": "気持ちと条件",
+      "kana": "きもちと じょうけん",
+      "romaji": "kimochi to jouken",
+      "estimate": "3–4 jam",
+      "kind": "vocab",
+      "goal": "Bab 41: Memberi dan menerima dengan sopan. Bab 42: Tujuan dan kegunaan. Bab 43: Dugaan berdasarkan penampilan. Bab 44: Terlalu, mudah & sulit dilakukan. Bab 45: Kondisi khusus & hasil yang berlawanan.",
+      "level": "lv4",
+      "counts": {
+        "items": 20,
+        "ex": 7
+      }
+    },
+    {
+      "id": "lv4-bab46",
+      "title": "Bab 46–50: Kabar, Kausatif, dan Bahasa Sopan",
+      "jp": "敬語",
+      "kana": "けいご",
+      "romaji": "keigo",
+      "estimate": "3–4 jam",
+      "kind": "vocab",
+      "goal": "Bab 46: Waktu tepat, baru saja & seharusnya. Bab 47: Kabar yang didengar & dugaan. Bab 48: Menyuruh/membiarkan seseorang melakukan. Bab 49: Bahasa hormat (sonkeigo). Bab 50: Bahasa merendah (kenjougo) & ungkapan formal.",
+      "level": "lv4",
+      "counts": {
+        "items": 20,
+        "ex": 13
+      }
     }
   ]
 }

@@ -75,12 +75,12 @@ function kanaQuiz(m, n = 10) {
   });
 }
 /* Level 2 (Bahasa Jepang Dasar) dan Bab 1–25: semua teks Jepang diberi romaji otomatis (assets/js/romaji.js) */
-const rrMod = (id, lv) => lv === 'lv2' || /^lv2-bab\d/.test(id || '');
+const rrMod = (id, lv) => lv === 'lv2' || /^lv[24]-bab\d/.test(id || ''); /* Bab 1–25 (lv2-bab) dan Bab 26–50 (lv4-bab) diberi romaji otomatis */
 const isRR = id => rrMod(id, D.modLevel[id]) && !!window.JR;
 const TJ = (id, s) => isRR(id) ? JR.annotate(s) : esc(s);
 /* Penulisan materi per baris (Tujuan, Pola (1)(2)…, Catatan, Latihan mandiri) untuk Bab 1–25. */
-const FMT_MODS = new Set(['lv2-bab01', 'lv2-bab06', 'lv2-bab11', 'lv2-bab16', 'lv2-bab21']);
-const LBL = 'Tujuan|Pola \\d+|Pola|Catatan|Contoh|Latihan mandiri|Perhatikan|Tips|Soal \\d+|Pilihan|Jawaban|Cara baca|Romaji|Arti';
+const FMT_MODS = new Set(['lv2-bab01', 'lv2-bab06', 'lv2-bab11', 'lv2-bab16', 'lv2-bab21', 'lv4-bab26', 'lv4-bab31', 'lv4-bab36', 'lv4-bab41', 'lv4-bab46']);
+const LBL = 'Tujuan|Pola \\d+|Pola|Catatan|Contoh|Latihan mandiri|Tugas praktik|Kosakata|Perhatikan|Tips|Soal \\d+|Pilihan|Jawaban|Cara baca|Romaji|Arti';
 const SUB = /^(Pilihan|Jawaban|Cara baca|Romaji|Arti)$/;
 /* baris Cara baca / Romaji / Arti: label di kolom selebar sama sehingga titik duanya lurus ke bawah */
 const SL = (l, v) => `<p class="fs${/^Kalimat/.test(l) ? " fk" : ""}"><b>${l}</b><b>:</b><span>${v}</span></p>`;
