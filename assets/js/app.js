@@ -702,14 +702,20 @@ function planCompare(mode) {
   const cta = free
     ? `<button class="pcbtn" data-act="pcfree">${A.entitled ? 'Lanjutkan belajar' : 'Mulai belajar gratis'}</button>`
     : `<button class="pcbtn" data-act="buyplan" data-v="${esc(p.id)}" ${A.busy ? 'disabled' : ''}>Pilih ${esc(pcShort(p))} · ${money(pay, p.price_currency)}</button>`;
+  const m = A.membership;
+  const trial = A.entitled ? ''
+    : !A.user ? `<div class="pctrial">${ic('check', 18)}<p><b>Coba Premium gratis 14 hari.</b> Daftar akun gratis dan konfirmasi email, lalu semua materi Premium terbuka 14 hari tanpa pembayaran. Sekali per akun. <a href="#akun" data-act="pcsignup">Daftar akun gratis</a></p></div>`
+    : m && m.trial_available ? `<div class="pctrial">${ic('check', 18)}<p><b>Kamu bisa mencoba Premium gratis 14 hari.</b> Tanpa pembayaran, berhenti sendiri setelah 14 hari. <button type="button" class="pclink" data-act="starttrial" ${A.busy ? 'disabled' : ''}>Mulai trial gratis</button></p></div>`
+    : m && !m.trial_used && !m.email_confirmed ? `<div class="pctrial">${ic('check', 18)}<p><b>Coba Premium gratis 14 hari</b> setelah kamu mengonfirmasi email lewat tautan yang kami kirim.</p></div>` : '';
   const note = free
-    ? (A.user ? '' : '<p class="pcnote"><a href="#akun" data-act="pcsignup">Daftar akun gratis</a> untuk menyimpan progres dan mencoba Premium 14 hari (sekali per akun).</p>')
+    ? (A.user ? '' : '<p class="pcnote">Tidak perlu akun. <a href="#akun" data-act="pcsignup">Daftar akun gratis</a> kalau ingin menyimpan progres.</p>')
     : `<p class="pcnote">Kamu dibawa ke halaman paket ini di Lynk.id untuk membaca detailnya dulu. Dibayar sekali dalam rupiah, tidak diperpanjang otomatis. Premium aktif setelah pembayaran terverifikasi.${A.user ? '' : ' Kamu diminta masuk atau daftar dulu.'}</p>`;
   return `<div class="pc ${mode === 'sheet' ? 'pc-sheet' : 'pc-page'} ${free ? 'sel-free' : 'sel-prem'}">
     ${mode === 'sheet' ? `<button class="pcx" data-act="pcclose" aria-label="Tutup">${ic('x', 22)}</button>` : ''}
     <div class="pchead"><span class="pcjp jp">日曜日</span><h2 id="pcTitle">Pilih cara belajarmu di <b>NICHIYOUBI</b></h2><p>Materi dasar tetap gratis. Premium membuka semua level sampai siap bekerja di Jepang.</p></div>
     <div class="pcseg" role="group" aria-label="Pilih paket">${tabs.map(([k, l]) => `<button type="button" data-act="pcsel" data-v="${esc(k)}" aria-pressed="${pcSel === k}" class="${pcSel === k ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>
     <div class="pcpricebox">${price}</div>
+    ${trial}
     <div class="pctab" role="table" aria-label="Perbandingan Gratis dan Premium">
       <div class="pcrow pcth" role="row"><span role="columnheader">Fitur</span><span role="columnheader" class="c-free">Gratis</span><span role="columnheader" class="c-prem">Premium</span></div>
       ${pcRows().map(([t, d, f, pr]) => `<div class="pcrow" role="row"><span role="cell"><b>${esc(t)}</b><small>${esc(d)}</small></span><span role="cell" class="c-free">${f ? ok : no}</span><span role="cell" class="c-prem">${pr ? ok : no}</span></div>`).join('')}

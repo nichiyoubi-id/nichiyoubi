@@ -470,6 +470,12 @@ body.pcopen{overflow:hidden}
 .pcprice span{font-size:15px;font-weight:500;color:var(--mute)}
 .pcwas{margin:0 0 2px;font-size:13px;color:var(--mute)}
 .pcsub{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.pctrial{grid-area:trial;display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:rgba(25,169,214,.14);border:1px solid rgba(85,213,244,.35);color:var(--ink)}
+.pctrial svg{flex:none;color:var(--cy2);margin-top:2px}
+.pctrial p{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
+.pctrial b{color:var(--cy2)}
+.pctrial a,.pclink{color:var(--cy2);font-weight:600}
+.pclink{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
 .pctab{position:relative;border:1px solid var(--line);border-radius:18px;background:#16273F;overflow:hidden}
 .pcrow{display:grid;grid-template-columns:1fr 72px 84px;align-items:center;border-top:1px solid rgba(38,64,95,.55)}
 .pcrow:first-child{border-top:0}
@@ -502,7 +508,7 @@ body.pcopen{overflow:hidden}
 @media (min-width:900px){
   .pcwrap:has(.pc-sheet){max-width:980px}
   .pc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:28px;align-content:start;
-    grid-template-areas:"head tab" "seg tab" "price tab" "cta tab" "foot tab";grid-template-rows:auto auto auto auto 1fr;padding:30px 28px}
+    grid-template-areas:"head tab" "seg tab" "price tab" "trial tab" "cta tab" "foot tab";grid-template-rows:auto auto auto auto auto 1fr;padding:30px 28px}
   .pchead{grid-area:head;text-align:left;padding:0}
   .pcseg{grid-area:seg}.pcpricebox{grid-area:price;text-align:left}.pctab{grid-area:tab;align-self:start}
   .pccta{grid-area:cta;text-align:left;align-self:start}

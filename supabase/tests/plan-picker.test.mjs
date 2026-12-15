@@ -51,4 +51,13 @@ assert(!/terbatas|hanya hari ini|segera|populer|buruan/i.test(h), 'no pressure w
 c = mk({configured:true,ready:true,plans:rplans,orders:[],refMsg:'Kode referral tidak berlaku.'});
 h = c.V.premium();
 assert(h.includes('id="fRef"') && h.includes('Kode referral tidak berlaku.') && !h.includes('<s>'), 'ref form');
+// 8. trial 14 hari: tamu melihat ajakan daftar; akun yang berhak melihat tombol mulai trial; Premium aktif tidak melihatnya
+c = mk({configured:true,ready:true,plans,orders:[]}); h = every(c);
+assert(h.includes('Coba Premium gratis 14 hari') && h.includes('data-act="pcsignup"'), 'trial tamu');
+c = mk({configured:true,ready:true,plans,orders:[],user:{email:'a@b.c'},membership:{trial_available:true}}); h = c.V.premium();
+assert(h.includes('data-act="starttrial"'), 'trial akun');
+c = mk({configured:true,ready:true,plans,orders:[],user:{email:'a@b.c'},membership:{trial_used:true}}); h = c.V.premium();
+assert(!h.includes('gratis 14 hari'), 'trial sudah dipakai');
+c = mk({configured:true,ready:true,plans,orders:[],user:{email:'a@b.c'},entitled:true,membership:{status:'trial',expires_at:new Date(Date.now()+864e5).toISOString()}}); h = c.V.premium();
+assert(!h.includes('pctrial'), 'sedang trial');
 console.log('picker: all passed');
