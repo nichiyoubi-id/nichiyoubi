@@ -11,7 +11,7 @@
 #   REPO_DIR            folder repo git untuk di-bundle (bawaan: folder kerja)
 #   PGBIN               folder biner pg_dump/psql (opsional, mis. /usr/lib/postgresql/17/bin/)
 #
-# Log workflow di repo publik bisa dibaca siapa saja, jadi skrip ini TIDAK mencetak
+# Log workflow di repo publik bisa dibaca siapa saja, jadi skrip ini sengaja TIDAK mencetak
 # data, jumlah baris, nama file, atau string koneksi.
 set -euo pipefail
 umask 077
