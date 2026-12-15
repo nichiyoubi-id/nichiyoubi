@@ -672,6 +672,8 @@ function ordersCard(A) {
    Dipakai di dua tempat: lembar sambutan saat pertama kali membuka situs (pengunjung yang belum masuk)
    dan halaman #premium. Harga & paket dari tabel plans; isi fitur dihitung dari data materi, bukan ditulis tetap. */
 let pcSel = null;
+/* ajakan trial 14 hari di perbandingan paket: dimatikan atas permintaan Andrian (15 Des 2026); ubah ke true untuk menampilkannya lagi */
+const PC_TRIAL = false;
 const PC_SEEN = 'ncy_pc_seen';
 const pcShort = p => String(p.name_id || p.id).replace(/^Premium\s+/i, '');
 function pcRows() {
@@ -703,7 +705,7 @@ function planCompare(mode) {
     ? `<button class="pcbtn" data-act="pcfree">${A.entitled ? 'Lanjutkan belajar' : 'Mulai belajar gratis'}</button>`
     : `<button class="pcbtn" data-act="buyplan" data-v="${esc(p.id)}" ${A.busy ? 'disabled' : ''}>Pilih ${esc(pcShort(p))} · ${money(pay, p.price_currency)}</button>`;
   const m = A.membership;
-  const trial = A.entitled ? ''
+  const trial = !PC_TRIAL || A.entitled ? ''
     : !A.user ? `<div class="pctrial">${ic('check', 18)}<p><b>Coba Premium gratis 14 hari.</b> Daftar akun gratis dan konfirmasi email, lalu semua materi Premium terbuka 14 hari tanpa pembayaran. Sekali per akun. <a href="#akun" data-act="pcsignup">Daftar akun gratis</a></p></div>`
     : m && m.trial_available ? `<div class="pctrial">${ic('check', 18)}<p><b>Kamu bisa mencoba Premium gratis 14 hari.</b> Tanpa pembayaran, berhenti sendiri setelah 14 hari. <button type="button" class="pclink" data-act="starttrial" ${A.busy ? 'disabled' : ''}>Mulai trial gratis</button></p></div>`
     : m && !m.trial_used && !m.email_confirmed ? `<div class="pctrial">${ic('check', 18)}<p><b>Coba Premium gratis 14 hari</b> setelah kamu mengonfirmasi email lewat tautan yang kami kirim.</p></div>` : '';
