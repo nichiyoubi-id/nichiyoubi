@@ -493,6 +493,7 @@ body.pcopen{overflow:hidden}
 .pcbtn:hover{background:#fff}.pcbtn:active{transform:scale(.99)}
 .pcbtn:focus-visible{outline:3px solid var(--cy2);outline-offset:3px}
 .pcbtn[disabled]{opacity:.6;cursor:wait}
+.pcfoot{text-align:center}
 .pcnote{margin:10px 6px 0;font-size:13px;color:var(--mute);line-height:1.45}
 .pcnote a{color:var(--cy2)}
 .main .pc{color:var(--ink)}
@@ -501,10 +502,11 @@ body.pcopen{overflow:hidden}
 @media (min-width:900px){
   .pcwrap:has(.pc-sheet){max-width:980px}
   .pc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:28px;align-content:start;
-    grid-template-areas:"head tab" "seg tab" "price tab" "cta tab";grid-template-rows:auto auto auto 1fr;padding:30px 28px}
+    grid-template-areas:"head tab" "seg tab" "price tab" "cta tab" "foot tab";grid-template-rows:auto auto auto auto 1fr;padding:30px 28px}
   .pchead{grid-area:head;text-align:left;padding:0}
   .pcseg{grid-area:seg}.pcpricebox{grid-area:price;text-align:left}.pctab{grid-area:tab;align-self:start}
   .pccta{grid-area:cta;text-align:left;align-self:start}
+  .pcfoot{grid-area:foot;align-self:start}
   .pc-sheet .pchead{padding-right:8px}
   .pc-sheet .pctab{margin-top:44px}
   .pcrow>span{padding:10px}
@@ -518,7 +520,7 @@ body.pcopen{overflow:hidden}
   .pcrow{grid-template-columns:1fr 60px 72px}
   .pcrow>span{padding:11px 6px}
   .pcrow>span:first-child{padding-left:12px}
-  .pccta{position:sticky;bottom:0;padding-top:12px;margin-top:12px;background:linear-gradient(transparent,var(--nv0) 18%)}
+  .pccta{position:sticky;bottom:0;padding:14px 0 6px;margin-top:6px;background:linear-gradient(rgba(16,30,50,0),var(--nv0) 30%)}
   .main .pc-page{border-radius:20px;padding:22px 14px 18px}
   .main .pc-page .pccta{position:static;background:none}
 }

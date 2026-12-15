@@ -700,8 +700,11 @@ function planCompare(mode) {
     ? `<p class="pcprice">Rp0</p><p class="pcsub">Tanpa batas waktu. Bisa langsung dipakai tanpa akun.</p>`
     : `${refOk(p) ? `<p class="pcwas"><s>${money(p.price_amount, p.price_currency)}</s> · potongan kode ${esc(R.code)}</p>` : ''}<p class="pcprice">${money(pay, p.price_currency)}<span>${p.duration_months == null ? ' sekali bayar' : p.duration_months === 1 ? ' / bulan' : ` / ${p.duration_months} bulan`}</span></p><p class="pcsub">${p.duration_months == null ? 'Berlaku tanpa batas waktu selama NICHIYOUBI berjalan.' : p.duration_months > 1 ? `Setara ${money(Math.round(pay / p.duration_months), p.price_currency)} per bulan. Masa aktif ${p.duration_months} bulan.` : 'Masa aktif 1 bulan.'}</p>`;
   const cta = free
-    ? `<button class="pcbtn" data-act="pcfree">${A.entitled ? 'Lanjutkan belajar' : 'Mulai belajar gratis'}</button>${A.user ? '' : '<p class="pcnote"><a href="#akun" data-act="pcsignup">Daftar akun gratis</a> untuk menyimpan progres dan mencoba Premium 14 hari (sekali per akun).</p>'}`
-    : `<button class="pcbtn" data-act="buyplan" data-v="${esc(p.id)}" ${A.busy ? 'disabled' : ''}>Pilih ${esc(pcShort(p))} · ${money(pay, p.price_currency)}</button><p class="pcnote">Kamu dibawa ke halaman paket ini di Lynk.id untuk membaca detailnya dulu. Dibayar sekali dalam rupiah, tidak diperpanjang otomatis. Premium aktif setelah pembayaran terverifikasi.${A.user ? '' : ' Kamu diminta masuk atau daftar dulu.'}</p>`;
+    ? `<button class="pcbtn" data-act="pcfree">${A.entitled ? 'Lanjutkan belajar' : 'Mulai belajar gratis'}</button>`
+    : `<button class="pcbtn" data-act="buyplan" data-v="${esc(p.id)}" ${A.busy ? 'disabled' : ''}>Pilih ${esc(pcShort(p))} · ${money(pay, p.price_currency)}</button>`;
+  const note = free
+    ? (A.user ? '' : '<p class="pcnote"><a href="#akun" data-act="pcsignup">Daftar akun gratis</a> untuk menyimpan progres dan mencoba Premium 14 hari (sekali per akun).</p>')
+    : `<p class="pcnote">Kamu dibawa ke halaman paket ini di Lynk.id untuk membaca detailnya dulu. Dibayar sekali dalam rupiah, tidak diperpanjang otomatis. Premium aktif setelah pembayaran terverifikasi.${A.user ? '' : ' Kamu diminta masuk atau daftar dulu.'}</p>`;
   return `<div class="pc ${mode === 'sheet' ? 'pc-sheet' : 'pc-page'} ${free ? 'sel-free' : 'sel-prem'}">
     ${mode === 'sheet' ? `<button class="pcx" data-act="pcclose" aria-label="Tutup">${ic('x', 22)}</button>` : ''}
     <div class="pchead"><span class="pcjp jp">日曜日</span><h2 id="pcTitle">Pilih cara belajarmu di <b>NICHIYOUBI</b></h2><p>Materi dasar tetap gratis. Premium membuka semua level sampai siap bekerja di Jepang.</p></div>
@@ -711,7 +714,7 @@ function planCompare(mode) {
       <div class="pcrow pcth" role="row"><span role="columnheader">Fitur</span><span role="columnheader" class="c-free">Gratis</span><span role="columnheader" class="c-prem">Premium</span></div>
       ${pcRows().map(([t, d, f, pr]) => `<div class="pcrow" role="row"><span role="cell"><b>${esc(t)}</b><small>${esc(d)}</small></span><span role="cell" class="c-free">${f ? ok : no}</span><span role="cell" class="c-prem">${pr ? ok : no}</span></div>`).join('')}
     </div>
-    <div class="pccta">${cta}</div>
+    <div class="pccta">${cta}</div><div class="pcfoot">${note}</div>
   </div>`;
 }
 function pcClose(seen) { try { if (seen) localStorage.setItem(PC_SEEN, '1'); } catch (_) { } const o = $('#pcSheet'); if (o) o.remove(); document.body.classList.remove('pcopen'); }
