@@ -16,7 +16,7 @@ window.N = (function () {
     badge: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
     chat: 'M4 5h16v11H9l-5 4z', pen: 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4', gauge: 'M4 15a8 8 0 1 1 16 0M12 15l4-5M4 19h16',
     note: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5', link: 'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1',
-    chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3', check: 'M5 12l5 5 9-10',
+    chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3', check: 'M5 12l5 5 9-10', x: 'M6 6l12 12M18 6L6 18',
     play: 'M8 5l11 7-11 7z', dot: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0', sound: 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',
     menu: 'M4 7h16M4 12h16M4 17h16', flag: 'M5 21V4h11l-2 4 2 4H5', arrow: 'M5 12h14M13 6l6 6-6 6', target: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
     helmet: 'M4 16a8 8 0 0 1 16 0M2 16h20v3H2zM12 8v5', gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',

@@ -390,6 +390,7 @@ V.home = () => {
   const days7 = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; return { k, on: !!st.days[k], l: ['M', 'S', 'S', 'R', 'K', 'J', 'S'][d.getDay()] }; });
   const lv5 = level('lv5'), lv6 = level('lv6');
   return `${homeHero(nx)}
+  ${!Auth.state.entitled && shopOn() ? `<a class="card pcstrip sec" href="#premium"><span><b>Gratis atau Premium?</b><br><span class="small mute">Lihat apa saja yang kamu dapat di tiap paket.</span></span>${ic('arrow', 20)}</a>` : ''}
   <section class="sec ringbox">${ring(pct, 116)}<div style="flex:1"><div class="tiny">Progres keseluruhan</div><h3 style="margin:4px 0 10px">${D.levels.levels.filter(L => levelPct(L) >= 100).length} dari 8 level selesai</h3>
       <div class="tiny" style="margin-bottom:6px">Hari belajar 7 hari terakhir</div><div class="days">${days7.map(d => `<span class="${d.on ? 'on' : ''}" title="${d.k}">${d.l}</span>`).join('')}</div>
       ${st.target ? (() => { const left = Math.ceil((new Date(st.target.date + 'T00:00') - new Date(Store.today() + 'T00:00')) / 864e5); return `<a class="tcard" href="#catatan">${ic('target', 18)}<span><b>${esc(st.target.label)}</b><br><span class="tiny">${left >= 0 ? left + ' hari lagi' : 'Tanggal target lewat'} · ${fmtDate(st.target.date)}</span></span></a>`; })() : `<a class="tcard" href="#catatan">${ic('target', 18)}<span>Pasang target belajar<br><span class="tiny">mis. JLPT N4 Juli 2027</span></span></a>`}
@@ -667,6 +668,65 @@ function ordersCard(A) {
   return `<div class="card sec"><h2 class="h20">Pesananmu</h2><ul class="orders">${A.orders.map(o => `<li><span><b>${esc(o.plan_name)}</b> · ${money(o.amount, o.currency)}<br><span class="tiny">${fmtTime(o.created_at)}</span></span>${lab(o)}</li>`).join('')}</ul>
     ${wait ? `<div class="row" style="margin-top:10px"><button class="btn sm" data-act="checkpay" ${A.busy ? 'disabled' : ''}>${ic('cloud', 16)}Cek status pembayaran</button></div><p class="tiny" style="margin-top:8px">Pesanan yang belum dibayar berlaku 24 jam. Setelah itu, pilih paket lagi untuk membuat pesanan baru.</p>` : ''}</div>`;
 }
+/* ---------- perbandingan paket (Gratis vs Premium) ----------
+   Dipakai di dua tempat: lembar sambutan saat pertama kali membuka situs (pengunjung yang belum masuk)
+   dan halaman #premium. Harga & paket dari tabel plans; isi fitur dihitung dari data materi, bukan ditulis tetap. */
+let pcSel = null;
+const PC_SEEN = 'ncy_pc_seen';
+const pcShort = p => String(p.name_id || p.id).replace(/^Premium\s+/i, '');
+function pcRows() {
+  const nMods = D.catalog.length, nEx = D.catalog.reduce((a, c) => a + ((c.counts && c.counts.ex) || 0), 0);
+  return [
+    ['Level 1, 2, dan 5', 'Kenal Jepang, hiragana–katakana, memilih jalur kerja', 1, 1],
+    ['Panduan IM Japan & lowongan', 'Termasuk modul anti-penipuan', 1, 1],
+    ['Latihan & flashcard materi gratis', 'Kuis, Exam Center, simulasi dasar', 1, 1],
+    ['Simpan progres di akun', 'Sinkron antar perangkat, perlu akun gratis', 1, 1],
+    ['JLPT N5 dan N4', 'Level 3 dan 4, kosakata, kanji, tata bahasa', 0, 1],
+    ['Bab 1–25: pola kalimat N5', 'Disusun per situasi kerja, dengan romaji', 0, 1],
+    ['Bidang kerja, seleksi, siap kerja', 'Level 6, 7, dan 8', 0, 1],
+    [`${nMods} modul premium`, `Sekitar ${nEx} soal latihan tambahan dan evaluasi level`, 0, 1]
+  ];
+}
+function planCompare(mode) {
+  const A = Auth.state, plans = A.plans || [];
+  if (!plans.length) return '';
+  if (!pcSel || (pcSel !== 'free' && !plans.some(p => p.id === pcSel))) pcSel = plans[0].id;
+  const R = A.ref, refOk = p => !!(R && p.referral_ready && p.referral_price_amount > 0 && p.referral_price_amount < p.price_amount);
+  const p = plans.find(x => x.id === pcSel), free = !p;
+  const pay = p ? (refOk(p) ? p.referral_price_amount : p.price_amount) : 0;
+  const tabs = [['free', 'Gratis']].concat(plans.map(x => [x.id, pcShort(x)]));
+  const ok = `<span class="pcok" aria-label="Termasuk">${ic('check', 20)}</span>`, no = '<span class="pcno" aria-label="Tidak termasuk">–</span>';
+  const price = free
+    ? `<p class="pcprice">Rp0</p><p class="pcsub">Tanpa batas waktu. Bisa langsung dipakai tanpa akun.</p>`
+    : `${refOk(p) ? `<p class="pcwas"><s>${money(p.price_amount, p.price_currency)}</s> · potongan kode ${esc(R.code)}</p>` : ''}<p class="pcprice">${money(pay, p.price_currency)}<span>${p.duration_months == null ? ' sekali bayar' : p.duration_months === 1 ? ' / bulan' : ` / ${p.duration_months} bulan`}</span></p><p class="pcsub">${p.duration_months == null ? 'Berlaku tanpa batas waktu selama NICHIYOUBI berjalan.' : p.duration_months > 1 ? `Setara ${money(Math.round(pay / p.duration_months), p.price_currency)} per bulan. Masa aktif ${p.duration_months} bulan.` : 'Masa aktif 1 bulan.'}</p>`;
+  const cta = free
+    ? `<button class="pcbtn" data-act="pcfree">${A.entitled ? 'Lanjutkan belajar' : 'Mulai belajar gratis'}</button>${A.user ? '' : '<p class="pcnote"><a href="#akun" data-act="pcsignup">Daftar akun gratis</a> untuk menyimpan progres dan mencoba Premium 14 hari (sekali per akun).</p>'}`
+    : `<button class="pcbtn" data-act="buyplan" data-v="${esc(p.id)}" ${A.busy ? 'disabled' : ''}>Pilih ${esc(pcShort(p))} · ${money(pay, p.price_currency)}</button><p class="pcnote">Dibayar sekali dalam rupiah di Lynk.id, tidak diperpanjang otomatis. Premium aktif setelah pembayaran terverifikasi.${A.user ? '' : ' Kamu diminta masuk atau daftar dulu.'}</p>`;
+  return `<div class="pc ${mode === 'sheet' ? 'pc-sheet' : 'pc-page'} ${free ? 'sel-free' : 'sel-prem'}">
+    ${mode === 'sheet' ? `<button class="pcx" data-act="pcclose" aria-label="Tutup">${ic('x', 22)}</button>` : ''}
+    <div class="pchead"><span class="pcjp jp">日曜日</span><h2 id="pcTitle">Pilih cara belajarmu di <b>NICHIYOUBI</b></h2><p>Materi dasar tetap gratis. Premium membuka semua level sampai siap bekerja di Jepang.</p></div>
+    <div class="pcseg" role="group" aria-label="Pilih paket">${tabs.map(([k, l]) => `<button type="button" data-act="pcsel" data-v="${esc(k)}" aria-pressed="${pcSel === k}" class="${pcSel === k ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>
+    <div class="pcpricebox">${price}</div>
+    <div class="pctab" role="table" aria-label="Perbandingan Gratis dan Premium">
+      <div class="pcrow pcth" role="row"><span role="columnheader">Fitur</span><span role="columnheader" class="c-free">Gratis</span><span role="columnheader" class="c-prem">Premium</span></div>
+      ${pcRows().map(([t, d, f, pr]) => `<div class="pcrow" role="row"><span role="cell"><b>${esc(t)}</b><small>${esc(d)}</small></span><span role="cell" class="c-free">${f ? ok : no}</span><span role="cell" class="c-prem">${pr ? ok : no}</span></div>`).join('')}
+    </div>
+    <div class="pccta">${cta}</div>
+  </div>`;
+}
+function pcClose(seen) { try { if (seen) localStorage.setItem(PC_SEEN, '1'); } catch (_) { } const o = $('#pcSheet'); if (o) o.remove(); document.body.classList.remove('pcopen'); }
+function pcDraw() { const o = $('#pcSheet .pcwrap'); if (o) o.innerHTML = planCompare('sheet'); else rerender(); }
+const PC_SKIP = ['akun', 'premium', 'reset', 'kelola', 'dukung'];
+function pcMaybe(h) {
+  const A = Auth.state;
+  if ($('#pcSheet') || !A.ready || A.user || !shopOn() || PC_SKIP.includes(h.split('-')[0]) || h === 'kelola-premium') return;
+  try { if (localStorage.getItem(PC_SEEN)) return; } catch (_) { return; }
+  const o = document.createElement('div'); o.id = 'pcSheet'; o.className = 'pcov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'pcTitle');
+  o.innerHTML = `<div class="pcwrap">${planCompare('sheet')}</div>`;
+  document.body.appendChild(o); document.body.classList.add('pcopen');
+  o.addEventListener('click', e => { if (e.target === o) pcClose(true); });
+  setTimeout(() => { const f = o.querySelector('.pcseg .on'); if (f) f.focus({ preventScroll: true }); }, 30);
+}
 V.premium = () => {
   const A = Auth.state;
   const intro = head({ jp: 'プレミアム', kana: 'プレミアム', romaji: 'puremiamu', title: 'Pilih Paket Premium', sub: 'Pilih paket, lalu bayar di Lynk.id. Premium aktif otomatis di akunmu setelah pembayaran terverifikasi.' });
@@ -678,13 +738,11 @@ V.premium = () => {
     : `<div class="card note sec"><p class="small" style="margin:0">Masuk atau daftar dulu sebelum memilih paket, supaya pembayaran langsung tersambung ke akunmu. <a href="#akun">Masuk / Daftar</a></p></div>`;
   if (life) return `${intro}${who}<div class="card sec"><h2 class="h20">Kamu sudah Premium Lifetime</h2><p class="small mute">Tidak perlu membeli paket lagi.</p><a class="btn pri" href="${nextAction().href}">Lanjutkan belajar</a></div>${ordersCard(A)}${foot()}`;
   const R = A.ref, refOk = p => !!(R && p.referral_ready && p.referral_price_amount > 0 && p.referral_price_amount < p.price_amount);
-  const cards = A.plans.map(p => { const ok = refOk(p), pay = ok ? p.referral_price_amount : p.price_amount;
-    return `<div class="card plan"><h2 class="h20">${esc(p.name_id)}</h2>${ok ? `<p class="tiny was"><s>${money(p.price_amount, p.price_currency)}</s></p>` : ''}<p class="price">${money(pay, p.price_currency)}</p>${ok ? `<p class="tiny ok">Potongan ${money(p.price_amount - pay, p.price_currency)} dengan kode ${esc(R.code)}.</p>` : R ? '<p class="tiny mute">Kode referral belum berlaku untuk paket ini.</p>' : ''}<p class="small mute">${planLen(p)}${p.duration_months > 1 ? `<br>Setara ${money(Math.round(pay / p.duration_months), p.price_currency)} per bulan.` : ''}</p><button class="btn pri" data-act="buyplan" data-v="${esc(p.id)}" ${A.busy ? 'disabled' : ''}>Pilih paket ini</button></div>`; }).join('');
   const refBox = R ? `<div class="card note sec refbox"><p class="small" style="margin:0">Kode referral <b>${esc(R.code)}</b>${R.creator ? ` dari ${esc(R.creator)}` : ''} dipakai. Harga di bawah sudah termasuk potongannya.</p><button class="btn sm ghost" data-act="clearref" style="margin-top:8px">Hapus kode</button></div>`
     : `<div class="card sec refbox"><form id="fRef" class="row" style="gap:8px;align-items:flex-end"><label class="tiny" style="flex:1">Punya kode referral? (opsional)<input class="inp code" name="ref" maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="KODE"></label><button class="btn sm" type="submit" ${A.busy ? 'disabled' : ''}>Pakai kode</button></form>${A.refMsg ? `<p class="tiny err">${esc(A.refMsg)}</p>` : ''}</div>`;
-  return `${intro}${who}${refBox}<div class="grid g3 sec plans">${cards}</div>${msg}
+  return `${intro}${who}${refBox}<div class="sec">${planCompare('page')}</div>${msg}
     ${ordersCard(A)}
-    <div class="card sec"><h2 class="h20">Cara kerja</h2><ol class="steps"><li>Pilih paket. Kamu dibawa ke halaman pembayaran Lynk.id untuk paket itu.</li><li>Bayar dengan metode yang tersedia di Lynk.</li><li>Premium aktif otomatis di akunmu setelah Lynk mengonfirmasi pembayaran ke sistem kami. Halaman "berhasil" di browser saja tidak mengaktifkan Premium.</li><li>Kembali ke situs ini. Jika status belum berubah, tekan <b>Cek status pembayaran</b>.</li></ol>
+    <div class="card sec"><h2 class="h20">Cara kerja</h2><ol class="steps"><li>Pilih paket di atas. Kamu dibawa ke halaman pembayaran Lynk.id untuk paket itu.</li><li>Bayar dengan metode yang tersedia di Lynk.</li><li>Premium aktif otomatis di akunmu setelah Lynk mengonfirmasi pembayaran ke sistem kami. Halaman "berhasil" di browser saja tidak mengaktifkan Premium.</li><li>Kembali ke situs ini. Jika status belum berubah, tekan <b>Cek status pembayaran</b>.</li></ol>
     <p class="tiny">Harga dalam rupiah dan dibayar sekali. Premium membuka semua modul di Level 3, 4, 6, 7, dan 8. Materi gratis tetap gratis.${ADMIN_WA() ? ` Ada kendala? <a href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya mau bertanya tentang pembelian Premium.'))}" target="_blank" rel="noopener">Tanya admin lewat WhatsApp</a>.` : ''}</p></div>${foot()}`;
 };
 /* ---------- Kelola Premium (khusus admin; server menolak selain admin) ---------- */
@@ -920,7 +978,7 @@ function render() {
   /* Tema 4A: label kolom untuk tabel bertumpuk di HP (tampilan saja) */
   document.querySelectorAll('#view table.stack').forEach(t => { const hs = [...t.querySelectorAll('thead th')].map(th => th.textContent); t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (!td.dataset.l && hs[i]) td.dataset.l = hs[i]; })); });
   document.body.dataset.page = h.split('-')[0];
-  drawNav(h); applySettings(); installUI();
+  drawNav(h); applySettings(); installUI(); pcMaybe(h);
   $('#side').classList.remove('open');
 }
 function rerender() { const y = scrollY; render(); scrollTo(0, y); }
@@ -974,7 +1032,11 @@ document.addEventListener('click', e => {
   else if (a === 'logout') authDo(Auth.signOut());
   else if (a === 'syncnow') authDo(Auth.syncNow());
   else if (a === 'starttrial') authDo(Auth.startTrial());
-  else if (a === 'buyplan') buyPlan(b.dataset.v);
+  else if (a === 'buyplan') { if ($('#pcSheet')) pcClose(true); buyPlan(b.dataset.v); }
+  else if (a === 'pcsel') { pcSel = b.dataset.v; pcDraw(); const f = document.querySelector(`.pcseg [data-v="${CSS.escape(pcSel)}"]`); if (f) f.focus({ preventScroll: true }); }
+  else if (a === 'pcclose') pcClose(true);
+  else if (a === 'pcfree') { const sheet = !!$('#pcSheet'); pcClose(true); if (!sheet) location.hash = nextAction().href.replace(/^#/, ''); }
+  else if (a === 'pcsignup') { pcClose(true); authTab = 'daftar'; if (location.hash === '#akun') rerender(); }
   else if (a === 'clearref') Auth.clearRef();
   else if (a === 'checkpay') authDo(Auth.checkPayment());
   else if (a === 'admreload') { ADM.data = null; rerender(); }
@@ -1030,7 +1092,7 @@ document.addEventListener('submit', e => {
   if (id !== 'tform') return; e.preventDefault();
   Store.set('target', { label: String(f.get('label')).trim(), date: f.get('date'), minutes: +f.get('minutes') || 30 }); toast('Target disimpan'); rerender();
 });
-addEventListener('keydown', e => { if ($('#fcbox') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { if (e.key === ' ') { e.preventDefault(); FC.flip = !FC.flip; fcRedraw(); return; } if (FC.i < FC.order.length && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { Store.toggleCheck('fc-' + FC.id, FC.order[FC.i], e.key === 'ArrowRight'); FC.i++; FC.flip = false; fcRedraw(); return; } } if (e.key === 'Escape') { svClear(); $('#side').classList.remove('open'); document.querySelector('.overlay')?.remove(); } if ($('#sv') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const n = document.querySelectorAll('#sv .spaths path').length; svShow(Math.min(n, Math.max(0, SV.k + (e.key === 'ArrowRight' ? 1 : -1)))); } });
+addEventListener('keydown', e => { if ($('#fcbox') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { if (e.key === ' ') { e.preventDefault(); FC.flip = !FC.flip; fcRedraw(); return; } if (FC.i < FC.order.length && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { Store.toggleCheck('fc-' + FC.id, FC.order[FC.i], e.key === 'ArrowRight'); FC.i++; FC.flip = false; fcRedraw(); return; } } if (e.key === 'Escape') { if ($('#pcSheet')) pcClose(true); svClear(); $('#side').classList.remove('open'); document.querySelector('.overlay')?.remove(); } if ($('#sv') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const n = document.querySelectorAll('#sv .spaths path').length; svShow(Math.min(n, Math.max(0, SV.k + (e.key === 'ArrowRight' ? 1 : -1)))); } });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installUI(); });
 
 /* ---------- boot ---------- */
