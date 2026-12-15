@@ -36,7 +36,8 @@ assert(h.includes('sisa waktumu tetap dihitung'));
 assert(h.includes('Menunggu pembayaran') && h.includes('Lunas') && h.includes('Kedaluwarsa') && h.includes('Cek status pembayaran'));
 // 5. html escaping of plan names
 c = mk({configured:true,ready:true,plans:[{id:'x',name_id:'<img onerror=1>',duration_months:1,price_amount:1,price_currency:'IDR'}],orders:[]});
-assert(!every(c).includes('<img'), 'escaped');
+assert(!every(c).includes('<img onerror'), 'escaped');
+assert(c.V.premium().includes('class="pclogo"') && !c.V.premium().includes('日曜日'), 'logo, bukan tulisan Jepang');
 // 6. kode referral: harga potongan hanya untuk paket yang siap, harga resmi dicoret, tanpa kata tekanan
 const rplans = plans.map(p => p.id==='monthly' ? {...p, referral_price_amount:24000, referral_ready:true} : {...p, referral_price_amount:p.price_amount-5000, referral_ready:false});
 c = mk({configured:true,ready:true,plans:rplans,orders:[],ref:{code:'YUKI2026',creator:'Yuki <b>'}});

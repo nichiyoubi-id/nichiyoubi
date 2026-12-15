@@ -717,7 +717,7 @@ function planCompare(mode) {
     : `<p class="pcnote">Kamu dibawa ke halaman paket ini di Lynk.id untuk membaca detailnya dulu. Dibayar sekali dalam rupiah, tidak diperpanjang otomatis. Premium aktif setelah pembayaran terverifikasi.${A.user ? '' : ' Kamu diminta masuk atau daftar dulu.'}</p>`;
   return `<div class="pc ${mode === 'sheet' ? 'pc-sheet' : 'pc-page'} ${free ? 'sel-free' : 'sel-prem'}">
     ${mode === 'sheet' ? `<button class="pcx" data-act="pcclose" aria-label="Tutup">${ic('x', 22)}</button>` : ''}
-    <div class="pchead"><span class="pcjp jp">日曜日</span><h2 id="pcTitle">Pilih cara belajarmu di <b>NICHIYOUBI</b></h2><p>Materi dasar tetap gratis. Premium membuka semua level sampai siap bekerja di Jepang.</p></div>
+    <div class="pchead"><span class="pclogo"><img src="assets/icons/icon-192-v2.png" alt="Logo NICHIYOUBI" width="56" height="56"></span><h2 id="pcTitle">Pilih cara belajarmu di <b>NICHIYOUBI</b></h2><p>Materi dasar tetap gratis. Premium membuka semua level sampai siap bekerja di Jepang.</p></div>
     <div class="pcseg" role="group" aria-label="Pilih paket">${tabs.map(([k, l]) => `<button type="button" data-act="pcsel" data-v="${esc(k)}" aria-pressed="${pcSel === k}" class="${pcSel === k ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>
     <div class="pcpricebox">${price}</div>
     ${trial}
