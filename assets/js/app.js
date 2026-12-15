@@ -647,7 +647,10 @@ function memberChip(A) {
   const what = m.status === 'trial' ? 'Trial gratis' : (m.plan_name || Auth.productName());
   return `<span class="chip done">${ic('check', 12)} ${esc(what)} aktif</span> <span class="tiny">sampai ${fmtTime(m.expires_at)} (${d} hari lagi)</span>`;
 }
+/* trial Premium gratis 14 hari: dimatikan atas permintaan Andrian (15 Des 2026). Di database, start_trial juga ditutup (migrasi 20261215_03). */
+const TRIAL_ON = false;
 function trialCard(A) {
+  if (!TRIAL_ON) return '';
   const m = A.membership;
   if (!m || !m.trial_available) return m && !m.trial_used && !m.email_confirmed ? '<div class="card note"><p class="small">Konfirmasi emailmu lewat tautan yang kami kirim untuk bisa mencoba Premium gratis 14 hari.</p></div>' : '';
   return `<div class="card"><h2 class="h20">Coba Premium gratis 14 hari</h2><p class="small mute">Semua materi premium terbuka selama 14 hari. Sekali per akun, tanpa pembayaran, dan berhenti sendiri setelah 14 hari.</p><button class="btn pri" data-act="starttrial" ${A.busy ? 'disabled' : ''}>Mulai trial gratis</button></div>`;
@@ -672,7 +675,7 @@ function ordersCard(A) {
    Dipakai di dua tempat: lembar sambutan saat pertama kali membuka situs (pengunjung yang belum masuk)
    dan halaman #premium. Harga & paket dari tabel plans; isi fitur dihitung dari data materi, bukan ditulis tetap. */
 let pcSel = null;
-/* ajakan trial 14 hari di perbandingan paket: dimatikan atas permintaan Andrian (15 Des 2026); ubah ke true untuk menampilkannya lagi */
+/* ajakan trial 14 hari di perbandingan paket: dimatikan atas permintaan Andrian (15 Des 2026) */
 const PC_TRIAL = false;
 const PC_SEEN = 'ncy_pc_seen';
 const pcShort = p => String(p.name_id || p.id).replace(/^Premium\s+/i, '');
