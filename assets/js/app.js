@@ -701,7 +701,7 @@ function planCompare(mode) {
     : `${refOk(p) ? `<p class="pcwas"><s>${money(p.price_amount, p.price_currency)}</s> · potongan kode ${esc(R.code)}</p>` : ''}<p class="pcprice">${money(pay, p.price_currency)}<span>${p.duration_months == null ? ' sekali bayar' : p.duration_months === 1 ? ' / bulan' : ` / ${p.duration_months} bulan`}</span></p><p class="pcsub">${p.duration_months == null ? 'Berlaku tanpa batas waktu selama NICHIYOUBI berjalan.' : p.duration_months > 1 ? `Setara ${money(Math.round(pay / p.duration_months), p.price_currency)} per bulan. Masa aktif ${p.duration_months} bulan.` : 'Masa aktif 1 bulan.'}</p>`;
   const cta = free
     ? `<button class="pcbtn" data-act="pcfree">${A.entitled ? 'Lanjutkan belajar' : 'Mulai belajar gratis'}</button>${A.user ? '' : '<p class="pcnote"><a href="#akun" data-act="pcsignup">Daftar akun gratis</a> untuk menyimpan progres dan mencoba Premium 14 hari (sekali per akun).</p>'}`
-    : `<button class="pcbtn" data-act="buyplan" data-v="${esc(p.id)}" ${A.busy ? 'disabled' : ''}>Pilih ${esc(pcShort(p))} · ${money(pay, p.price_currency)}</button><p class="pcnote">Dibayar sekali dalam rupiah di Lynk.id, tidak diperpanjang otomatis. Premium aktif setelah pembayaran terverifikasi.${A.user ? '' : ' Kamu diminta masuk atau daftar dulu.'}</p>`;
+    : `<button class="pcbtn" data-act="buyplan" data-v="${esc(p.id)}" ${A.busy ? 'disabled' : ''}>Pilih ${esc(pcShort(p))} · ${money(pay, p.price_currency)}</button><p class="pcnote">Kamu dibawa ke halaman paket ini di Lynk.id untuk membaca detailnya dulu. Dibayar sekali dalam rupiah, tidak diperpanjang otomatis. Premium aktif setelah pembayaran terverifikasi.${A.user ? '' : ' Kamu diminta masuk atau daftar dulu.'}</p>`;
   return `<div class="pc ${mode === 'sheet' ? 'pc-sheet' : 'pc-page'} ${free ? 'sel-free' : 'sel-prem'}">
     ${mode === 'sheet' ? `<button class="pcx" data-act="pcclose" aria-label="Tutup">${ic('x', 22)}</button>` : ''}
     <div class="pchead"><span class="pcjp jp">日曜日</span><h2 id="pcTitle">Pilih cara belajarmu di <b>NICHIYOUBI</b></h2><p>Materi dasar tetap gratis. Premium membuka semua level sampai siap bekerja di Jepang.</p></div>
@@ -729,7 +729,7 @@ function pcMaybe(h) {
 }
 V.premium = () => {
   const A = Auth.state;
-  const intro = head({ jp: 'プレミアム', kana: 'プレミアム', romaji: 'puremiamu', title: 'Pilih Paket Premium', sub: 'Pilih paket, lalu bayar di Lynk.id. Premium aktif otomatis di akunmu setelah pembayaran terverifikasi.' });
+  const intro = head({ jp: 'プレミアム', kana: 'プレミアム', romaji: 'puremiamu', title: 'Pilih Paket Premium', sub: 'Pilih paket, baca detailnya di Lynk.id, lalu bayar. Premium aktif otomatis di akunmu setelah pembayaran terverifikasi.' });
   const msg = '<p id="authMsg" class="authmsg" role="status" aria-live="polite"></p>';
   if (A.configured && !A.ready) return `${intro}<p class="loading">Memuat paket…</p>`;
   if (!shopOn()) return `${intro}<div class="card sec"><p class="small mute">Pemilihan paket di halaman ini belum dibuka.</p><div class="row">${buyLink('btn pri')}<a class="btn ghost" href="#akun">Akun & Premium</a></div></div>${foot()}`;
@@ -742,7 +742,7 @@ V.premium = () => {
     : `<div class="card sec refbox"><form id="fRef" class="row" style="gap:8px;align-items:flex-end"><label class="tiny" style="flex:1">Punya kode referral? (opsional)<input class="inp code" name="ref" maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="KODE"></label><button class="btn sm" type="submit" ${A.busy ? 'disabled' : ''}>Pakai kode</button></form>${A.refMsg ? `<p class="tiny err">${esc(A.refMsg)}</p>` : ''}</div>`;
   return `${intro}${who}${refBox}<div class="sec">${planCompare('page')}</div>${msg}
     ${ordersCard(A)}
-    <div class="card sec"><h2 class="h20">Cara kerja</h2><ol class="steps"><li>Pilih paket di atas. Kamu dibawa ke halaman pembayaran Lynk.id untuk paket itu.</li><li>Bayar dengan metode yang tersedia di Lynk.</li><li>Premium aktif otomatis di akunmu setelah Lynk mengonfirmasi pembayaran ke sistem kami. Halaman "berhasil" di browser saja tidak mengaktifkan Premium.</li><li>Kembali ke situs ini. Jika status belum berubah, tekan <b>Cek status pembayaran</b>.</li></ol>
+    <div class="card sec"><h2 class="h20">Cara kerja</h2><ol class="steps"><li>Pilih paket di atas. Kamu dibawa ke halaman paket itu di Lynk.id, lengkap dengan gambar dan deskripsinya.</li><li>Tekan <b>Buy Now</b>, lalu bayar dengan metode yang tersedia di Lynk.</li><li>Premium aktif otomatis di akunmu setelah Lynk mengonfirmasi pembayaran ke sistem kami. Halaman "berhasil" di browser saja tidak mengaktifkan Premium.</li><li>Kembali ke situs ini. Jika status belum berubah, tekan <b>Cek status pembayaran</b>.</li></ol>
     <p class="tiny">Harga dalam rupiah dan dibayar sekali. Premium membuka semua modul di Level 3, 4, 6, 7, dan 8. Materi gratis tetap gratis.${ADMIN_WA() ? ` Ada kendala? <a href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya mau bertanya tentang pembelian Premium.'))}" target="_blank" rel="noopener">Tanya admin lewat WhatsApp</a>.` : ''}</p></div>${foot()}`;
 };
 /* ---------- Kelola Premium (khusus admin; server menolak selain admin) ---------- */
@@ -1069,7 +1069,7 @@ async function buyPlan(id) {
   const p = (Auth.state.plans || []).find(x => x.id === id);
   const r = await Auth.createOrder(id, !!(Auth.state.ref && p && p.referral_ready));
   if (r.error) { const el = $('#authMsg'); if (el) { el.textContent = r.error; el.className = 'authmsg err'; } toast(r.error); return; }
-  toast('Membuka halaman pembayaran Lynk…');
+  toast('Membuka halaman paket di Lynk.id…');
   location.href = r.data;
 }
 async function authDo(p) { const r = await p; const el = $('#authMsg'); const t = r.error || r.data || ''; if (el) { el.textContent = t; el.className = 'authmsg ' + (r.error ? 'err' : 'ok'); } toast(t); return r; }
