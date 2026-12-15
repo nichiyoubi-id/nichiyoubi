@@ -498,6 +498,17 @@ body.pcopen{overflow:hidden}
 .main .pc{color:var(--ink)}
 .main .pc-page{max-width:640px;margin-inline:auto}
 .main .pcstrip{display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media (min-width:900px){
+  .pcwrap:has(.pc-sheet){max-width:980px}
+  .pc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:28px;align-content:start;
+    grid-template-areas:"head tab" "seg tab" "price tab" "cta tab";grid-template-rows:auto auto auto 1fr;padding:30px 28px}
+  .pchead{grid-area:head;text-align:left;padding:0}
+  .pcseg{grid-area:seg}.pcpricebox{grid-area:price;text-align:left}.pctab{grid-area:tab;align-self:start}
+  .pccta{grid-area:cta;text-align:left;align-self:start}
+  .pc-sheet .pchead{padding-right:8px}
+  .pc-sheet .pctab{margin-top:44px}
+  .pcrow>span{padding:10px}
+}
 @media (max-width:560px){
   .pcov{padding:0;place-items:stretch}
   .pcwrap{max-width:none;min-height:100%;display:flex}
