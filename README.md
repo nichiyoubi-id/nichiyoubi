@@ -97,7 +97,7 @@ Di hosting HTTPS (GitHub/Cloudflare Pages), NICHIYOUBI bisa dipasang ke layar ut
 - Lupa kata sandi: halaman `#reset` untuk membuat sandi baru, pesan jelas bila tautan kedaluwarsa. Perlu pengaturan email dan URL di Supabase (lihat PANDUAN pemasangan).
 - Bank Latihan Exam Center: soal dibuat dari kosakata dan kalimat semua modul yang terbuka, ditambah `data/bank.json` (percakapan orisinal). Jumlah soal per level, bidang, dan tipe dihitung nyata; pilihan tanpa soal dinonaktifkan.
 - Flashcard tambahan: `data/flashcards.json` (10 dek, 220 kartu dengan contoh kalimat).
-- Level 2 punya bagian **Bab 1–25 (Premium)** (`bonus` di `data/levels.json`). Isinya ada di database Supabase, bukan di folder ini. Bagian ini tidak dihitung dalam progres Level 2.
+- Level 3 (JLPT N5) punya bagian **Bab 1–25: Pola Kalimat N5 (Premium)** (`bonus` di `data/levels.json`). Isinya ada di database Supabase, bukan di folder ini. ID modulnya tetap `lv2-bab01` dst. supaya progres dan akses Premium tidak berubah. Bagian ini tidak dihitung dalam progres Level 3 dan tetap diberi romaji.
 
 ## Status pengembangan (v0.6.0)
 

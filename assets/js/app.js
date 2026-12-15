@@ -46,7 +46,7 @@ function modRow(id) {
   return `<li><a href="#mod-${id}"><span class="st ${st}" style="--p:25%">${stIcon(st)}</span><span class="lt"><b>${esc(m.title)}</b><br><span class="tiny jp">${esc(m.jp)}<span class="rmj"> · ${esc(m.romaji)}</span> · ${esc(m.estimate)}</span></span><span class="chip ${st}">${st === 'done' ? 'Selesai' + (s.score != null ? ' · ' + esc(s.score) + '%' : '') : st === 'prog' ? 'Dibuka' : 'Belum'}</span></a></li>`;
 }
 const modList = ids => `<ul class="lessons">${ids.map(modRow).join('')}</ul>`;
-/* materi tambahan sebuah level (mis. Bab 1–25 premium di Level 2); tidak dihitung dalam progres level */
+/* materi tambahan sebuah level (mis. Bab 1–25 premium di Level 3 N5); tidak dihitung dalam progres level */
 const bonusBlock = L => L && L.bonus && L.bonus.some(id => D.mods[id]) ? `<div class="card" style="margin-top:12px"><div class="row between"><h3>${esc(L.bonusTitle || 'Materi tambahan')}</h3>${L.bonus.some(locked) ? `<span class="chip prem">${ic('lock', 12)}Premium</span>` : ''}</div>${L.bonusNote ? `<p class="tiny">${esc(L.bonusNote)}</p>` : ''}${modList(L.bonus.filter(id => D.mods[id]))}</div>` : '';
 function checkList(items) {
   return `<ul class="check">${items.map(c => `<li><label><input type="checkbox" data-act="check" data-k="${c.key}" data-i="${c.i}" ${Store.check(c.key, c.i) ? 'checked' : ''}><span>${esc(c.t)}</span></label></li>`).join('')}</ul>`;
@@ -74,8 +74,9 @@ function kanaQuiz(m, n = 10) {
       : { t: 'mc', q: `Huruf ${m.script} untuk bunyi "${r}"?`, opts: [k, ...wrong.map(w => w[0])], a: 0, why: `"${r}" ditulis ${k}.` };
   });
 }
-/* Level 2 (Bahasa Jepang Dasar): semua teks Jepang diberi romaji otomatis (assets/js/romaji.js) */
-const isRR = id => D.modLevel[id] === 'lv2' && !!window.JR;
+/* Level 2 (Bahasa Jepang Dasar) dan Bab 1–25: semua teks Jepang diberi romaji otomatis (assets/js/romaji.js) */
+const rrMod = (id, lv) => lv === 'lv2' || /^lv2-bab\d/.test(id || '');
+const isRR = id => rrMod(id, D.modLevel[id]) && !!window.JR;
 const TJ = (id, s) => isRR(id) ? JR.annotate(s) : esc(s);
 /* Penulisan materi per baris (Tujuan, Pola (1)(2)…, Catatan, Latihan mandiri) untuk Bab 1–25. */
 const FMT_MODS = new Set(['lv2-bab01', 'lv2-bab06', 'lv2-bab11', 'lv2-bab16', 'lv2-bab21']);
@@ -195,7 +196,7 @@ function bankPool() {
   D.levels.levels.forEach(L => {
     const ids = [...L.modules, ...(L.bonus || []), ...(L.tracks ? Object.values(L.tracks).flatMap(t => t.modules) : [])];
     ids.forEach(id => { const m = D.mods[id]; if (!m || m.locked) return; const trk = trkOf(id);
-      [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || [])].forEach(q => out.push(Object.assign({ lv: L.id, mod: id, trk }, q, L.id === 'lv2' ? { rr: true } : {})));
+      [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || [])].forEach(q => out.push(Object.assign({ lv: L.id, mod: id, trk }, q, rrMod(id, L.id) ? { rr: true } : {})));
       if (m.items && !NO_GEN.has(id)) groups.push([L.id, trk, id, m.items]); });
   });
   (D.decks || []).forEach(d => groups.push([d.level, d.track || '', d.id, d.items]));
@@ -210,7 +211,7 @@ function bankPool() {
     if (pools.word.length < 4) pools.word = all.filter(x => !isSent(x));
     if (pools.sent.length < 4) pools.sent = all.filter(isSent);
     if (pools.kanji.length < 4) pools.kanji = all.filter(x => /[々一-鿿]/.test(x.jp) && x.kana && !/[々一-鿿 ]/.test(x.kana));
-    genFrom(items, lv, trk, id, pools).forEach(q => out.push(lv === 'lv2' ? Object.assign(q, { rr: true }) : q));
+    genFrom(items, lv, trk, id, pools).forEach(q => out.push(rrMod(id, lv) ? Object.assign(q, { rr: true }) : q));
   });
   (D.bank || []).forEach(q => out.push(Object.assign({ mod: '' }, q, q.lv === 'lv2' ? { rr: true } : {})));
   BANK = { key: bankKey(), list: out };

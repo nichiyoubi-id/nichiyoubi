@@ -48,16 +48,7 @@
         "Saya bisa membaca seluruh tabel katakana tanpa romaji",
         "Saya bisa memperkenalkan diri dalam 30 detik"
       ],
-      "unlock": "Semua modul selesai, checklist lengkap, dan evaluasi ≥70%.",
-      "bonus": [
-        "lv2-bab01",
-        "lv2-bab06",
-        "lv2-bab11",
-        "lv2-bab16",
-        "lv2-bab21"
-      ],
-      "bonusTitle": "Bab 1–25 (Premium)",
-      "bonusNote": "Materi lanjutan Bahasa Jepang Dasar: 25 bab pola kalimat yang disusun per situasi kerja, lengkap dengan romaji. Tidak wajib untuk membuka Level 3."
+      "unlock": "Semua modul selesai, checklist lengkap, dan evaluasi ≥70%."
     },
     {
       "id": "lv3",
@@ -80,7 +71,16 @@
       ],
       "unlock": "Semua modul selesai dan evaluasi ≥70%. Paket awal: materi N5 akan terus ditambah.",
       "starter": true,
-      "premium": true
+      "premium": true,
+      "bonus": [
+        "lv2-bab01",
+        "lv2-bab06",
+        "lv2-bab11",
+        "lv2-bab16",
+        "lv2-bab21"
+      ],
+      "bonusTitle": "Bab 1–25: Pola Kalimat N5 (Premium)",
+      "bonusNote": "Pola kalimat tingkat N5 dalam 25 bab yang disusun per situasi kerja, lengkap dengan romaji. Pelengkap modul N5 di atas, tidak dihitung dalam progres dan tidak wajib untuk membuka Level 4."
     },
     {
       "id": "lv4",
