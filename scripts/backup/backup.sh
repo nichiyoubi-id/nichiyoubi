@@ -16,9 +16,23 @@
 set -euo pipefail
 umask 077
 
-: "${SUPABASE_DB_URL:?SUPABASE_DB_URL belum diisi (GitHub secret)}"
-: "${BACKUP_PASSPHRASE:?BACKUP_PASSPHRASE belum diisi (GitHub secret)}"
-if [ "${#BACKUP_PASSPHRASE}" -lt 20 ]; then echo "BACKUP_PASSPHRASE terlalu pendek (minimal 20 karakter)." >&2; exit 1; fi
+# Pesan gagal juga dikirim sebagai anotasi GitHub (::error::) agar penyebabnya terlihat
+# di ringkasan run tanpa membuka log. Pesan ini tidak pernah memuat isi secret.
+CURRENT="persiapan"
+fail() { echo "::error title=Backup gagal::$1"; echo "$1" >&2; exit 1; }
+trap 'rc=$?; if [ $rc -ne 0 ]; then echo "::error title=Backup gagal::Berhenti di langkah: $CURRENT (kode $rc)"; fi' ERR
+echo "::notice title=Backup::Skrip backup mulai berjalan"
+
+[ -n "${SUPABASE_DB_URL:-}" ] || fail "Secret SUPABASE_DB_URL kosong atau belum dibuat (nama harus persis SUPABASE_DB_URL)."
+[ -n "${BACKUP_PASSPHRASE:-}" ] || fail "Secret BACKUP_PASSPHRASE kosong atau belum dibuat (nama harus persis BACKUP_PASSPHRASE)."
+if [ "${#BACKUP_PASSPHRASE}" -lt 20 ]; then fail "Secret BACKUP_PASSPHRASE terlalu pendek (minimal 20 karakter)."; fi
+case "$SUPABASE_DB_URL" in
+  postgres://*|postgresql://*) ;;
+  *) fail "Secret SUPABASE_DB_URL harus diawali postgresql:// (salin URI dari Supabase, Connect, Session pooler).";;
+esac
+case "$SUPABASE_DB_URL" in
+  *"[YOUR-PASSWORD]"*|*"[YOUR-DATABASE-PASSWORD]"*|*YOUR-PASSWORD*) fail "Secret SUPABASE_DB_URL masih berisi tulisan [YOUR-PASSWORD]. Ganti dengan password database, termasuk menghapus tanda kurung siku.";;
+esac
 OUT_DIR="${OUT_DIR:-$PWD/backup-out}"
 REPO_DIR="${REPO_DIR:-$PWD}"
 PGBIN="${PGBIN:-}"
@@ -35,10 +49,19 @@ export PGCONNECT_TIMEOUT=30
 PSQL=("${PGBIN}psql" "$SUPABASE_DB_URL" -X -q -v ON_ERROR_STOP=1 -t -A)
 q() { "${PSQL[@]}" -c "$1"; }
 
-step() { echo "== $*"; }
+step() { CURRENT="$*"; echo "== $*"; }
 
 step "Memeriksa koneksi database"
-q "select 1" >/dev/null
+if ! ERRTXT="$("${PSQL[@]}" -c "select 1" 2>&1 >/dev/null)"; then
+  case "$ERRTXT" in
+    *"password authentication failed"*) fail "Koneksi database ditolak: password di SUPABASE_DB_URL salah. Pastikan password database benar dan tanda kurung siku sudah dihapus.";;
+    *"Tenant or user not found"*) fail "Koneksi database ditolak: nama pengguna di SUPABASE_DB_URL tidak cocok. Salin ulang URI dari Session pooler.";;
+    *"could not translate host name"*|*"Name or service not known"*) fail "Alamat server di SUPABASE_DB_URL tidak ditemukan. Salin ulang URI dari Session pooler.";;
+    *"Network is unreachable"*|*"timeout expired"*|*"Connection timed out"*) fail "Server database tidak bisa dijangkau. Pastikan memakai URI Session pooler, bukan Direct connection.";;
+    *"invalid"*|*"missing"*|*"URI"*) fail "Format SUPABASE_DB_URL tidak valid. Jika password berisi karakter khusus seperti @ # / ?, ganti passwordnya dengan huruf dan angka saja.";;
+    *) fail "Koneksi database gagal karena alasan lain. Salin ulang URI dari Session pooler dan cek passwordnya.";;
+  esac
+fi
 q "select current_setting('server_version')" > "$B/server_version.txt"
 
 # Skema yang dikelola Supabase sendiri tidak di-backup strukturnya (proyek baru sudah punya).
