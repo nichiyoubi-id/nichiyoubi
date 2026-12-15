@@ -8,6 +8,12 @@ on:
   schedule:
     - cron: "0 19 * * 6"
   workflow_dispatch:
+  # Juga berjalan sekali saat file backup di main berubah, supaya perubahan langsung teruji.
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/backup.yml"
+      - "scripts/backup/**"
 
 permissions:
   contents: read

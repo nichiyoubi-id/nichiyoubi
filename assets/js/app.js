@@ -77,21 +77,50 @@ function kanaQuiz(m, n = 10) {
 /* Level 2 (Bahasa Jepang Dasar): semua teks Jepang diberi romaji otomatis (assets/js/romaji.js) */
 const isRR = id => D.modLevel[id] === 'lv2' && !!window.JR;
 const TJ = (id, s) => isRR(id) ? JR.annotate(s) : esc(s);
-/* Penulisan materi per baris (Tujuan, Pola (1)(2)…, Catatan, Latihan mandiri). Baru untuk Bab 1–5; tambah id modul di sini untuk bab lain. */
-const FMT_MODS = new Set(['lv2-bab01']);
-const LBL = 'Tujuan|Pola \\d+|Pola|Catatan|Contoh|Latihan mandiri|Perhatikan|Tips|Soal \\d+|Pilihan|Jawaban|Cara baca|Arti';
-const SUB = /^(Pilihan|Jawaban|Cara baca|Arti)$/;
+/* Penulisan materi per baris (Tujuan, Pola (1)(2)…, Catatan, Latihan mandiri) untuk Bab 1–25. */
+const FMT_MODS = new Set(['lv2-bab01', 'lv2-bab06', 'lv2-bab11', 'lv2-bab16', 'lv2-bab21']);
+const LBL = 'Tujuan|Pola \\d+|Pola|Catatan|Contoh|Latihan mandiri|Perhatikan|Tips|Soal \\d+|Pilihan|Jawaban|Cara baca|Romaji|Arti';
+const SUB = /^(Pilihan|Jawaban|Cara baca|Romaji|Arti)$/;
+/* baris Cara baca / Romaji / Arti: label di kolom selebar sama sehingga titik duanya lurus ke bawah */
+const SL = (l, v) => `<p class="fs${/^Kalimat/.test(l) ? " fk" : ""}"><b>${l}</b><b>:</b><span>${v}</span></p>`;
 function fmtSec(h) {
-  return h.split(new RegExp(`\\s*(?=(?:${LBL}):|\\(\\d+\\))`)).filter(x => x.trim()).map(x => {
+  const ks = /(^|\s)Cara baca:/.test(h); /* kartu contoh kalimat: baris kalimat Jepang juga diberi label */
+  return h.split(new RegExp(`\\s*(?=(?:${LBL}):|\\(\\d+\\))`)).filter(x => x.trim()).reduce((a, x) => { const l = a[a.length - 1]; if (l && /^\(\d+\)\s*$/.test(l)) a[a.length - 1] = l + ' ' + x; else a.push(x); return a; }, []).map(x => {
     let m = x.match(/^\((\d+)\)\s*([\s\S]*)$/);
+    if (m && ks) return SL(`Kalimat ${m[1]}`, m[2]);
     if (m) { const k = m[2].search(/\s=\s/); return `<p class="fi">(${m[1]}) ${k < 0 ? m[2] : m[2].slice(0, k) + ' =<br>' + m[2].slice(k).replace(/^\s=\s+/, '')}</p>`; }
     m = x.match(new RegExp(`^(${LBL}):\\s*([\\s\\S]*)$`));
-    if (m) return m[1] === 'Pola' && !m[2].trim() ? `<p class="fl"><b>Pola:</b></p>` : `<p${SUB.test(m[1]) ? ' class="fs"' : /^(Soal|Pola \d)/.test(m[1]) ? ' class="fq"' : ''}><b>${m[1]}:</b> ${m[2]}</p>`;
+    /* contoh kalimat: kanji, lalu cara baca (kana) di baris bawahnya, lalu romaji di baris bawahnya lagi */
+    const rb = m && m[1] === 'Cara baca' && m[2].match(/^([\s\S]*?)\s*\(([^()]*[a-zāīūēō][^()]*)\)\s*$/);
+    if (rb) return SL('Cara baca', rb[1]) + SL('Romaji', rb[2]);
+    if (m && SUB.test(m[1])) return SL(m[1], m[2]);
+    if (m) return m[1] === 'Pola' && !m[2].trim() ? `<p class="fl"><b>Pola:</b></p>` : `<p${/^(Soal|Pola \d)/.test(m[1]) ? ' class="fq"' : ''}><b>${m[1]}:</b> ${m[2]}</p>`;
     return `<p>${x}</p>`;
   }).join('');
 }
+/* Modul premium lain: satu kalimat atau satu butir per baris, label di awal baris ditebalkan, daftar 1) 2) dan daftar "·" per baris. Teks di dalam (…) dan 「…」 tidak dipotong. */
+function fmtLines(t) {
+  const out = []; let cur = '', d = 0;
+  const cut = () => { if (cur.trim()) out.push(cur.trim()); cur = ''; };
+  const nextOk = i => /[A-Z0-9「\u3040-\u30ff\u4e00-\u9fff]/.test(t.charAt(i));
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (d === 0 && /\d/.test(c) && /\s/.test(t.charAt(i - 1) || ' ') && /^\d{1,2}\)\s/.test(t.slice(i))) cut();
+    cur += c;
+    if (c === '(' || c === '「') d++;
+    else if ((c === ')' || c === '」') && d > 0) { d--; if (c === '」' && d === 0 && t.charAt(i + 1) === ' ' && /[A-Z]/.test(t.charAt(i + 2))) cut(); }
+    else if (d === 0 && c === '。' && t.charAt(i + 1) !== '」') cut();
+    else if (d === 0 && /[.!?]/.test(c) && t.charAt(i + 1) === ' ' && nextOk(i + 2) && !/(^|\s)(mis|dll|dsb|No)\.$/.test(cur)) cut();
+  }
+  cut();
+  return out.flatMap(l => l.includes(' · ') ? l.split(' · ').map(x => '• ' + x) : [l]).map(l => {
+    if (l.startsWith('• ')) return `<p class="fi">${l}</p>`;
+    const m = l.match(/^([^:。「(]{1,32}):\s+([\s\S]*)$/);
+    return m ? `<p><b>${m[1]}:</b> ${m[2]}</p>` : `<p>${l}</p>`;
+  }).join('');
+}
 /* kartu contoh soal ("Soal 1:") dan contoh kalimat ("Cara baca:") sudah menulis romaji sendiri, jadi tidak diberi romaji otomatis */
-const secBody = (id, p) => FMT_MODS.has(id) ? `<div class="mute jp-mix fmt">${fmtSec(/(^|\s)(Soal 1|Cara baca):/.test(p) ? esc(p) : TJ(id, p))}</div>` : `<p class="mute jp-mix">${TJ(id, p)}</p>`;
+const secBody = (id, p) => FMT_MODS.has(id) ? `<div class="mute jp-mix fmt">${fmtSec(/(^|\s)(Soal 1|Cara baca):/.test(p) ? esc(p) : TJ(id, p))}</div>` : D.mods[id] && D.mods[id].premium ? `<div class="mute jp-mix fmt">${fmtLines(TJ(id, p))}</div>` : `<p class="mute jp-mix">${TJ(id, p)}</p>`;
 const goalBody = (id, g) => FMT_MODS.has(id) ? esc(g).split(/\s*(?=Bab \d+:)/).filter(Boolean).join('<br>') : esc(g);
 const rrq = (m, list) => isRR(m.id) ? list.map(q => Object.assign({}, q, { rr: true })) : list;
 const modQs = m => m.locked ? [] : rrq(m, [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || []), ...(m.kanaRows ? kanaQuiz(m, m.randomCount || (m.quiz ? 5 : 10)) : [])]);
@@ -1022,6 +1051,6 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPromp
   } catch (err) {
     $('#view').innerHTML = `<div class="card"><h2>Materi gagal dimuat</h2><p class="mute">${esc(err.message)}</p><p class="small">Jika kamu membuka <code>index.html</code> langsung dari komputer, browser memblokir pembacaan file JSON. Jalankan <code>python -m http.server</code> di folder proyek lalu buka <code>http://localhost:8000</code>. Di GitHub Pages / Cloudflare Pages ini berjalan otomatis.</p></div>`;
   }
-  try { if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) { const had = !!navigator.serviceWorker.controller; let once = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !once) { once = true; location.reload(); } }); navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}); } } catch (_) { }
+  try { if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) { const had = !!navigator.serviceWorker.controller; let once = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !once) { once = true; location.reload(); } }); navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { r.update(); /* tab yang lama terbuka (mis. di HP) ikut cek versi baru saat dibuka lagi dan tiap 30 menit, lalu memuat ulang sendiri */ let last = Date.now(); const chk = () => { if (Date.now() - last > 60000) { last = Date.now(); r.update().catch(() => {}); } }; document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chk(); }); addEventListener('pageshow', chk); addEventListener('focus', chk); setInterval(() => { last = 0; chk(); }, 1800000); }).catch(() => {}); } } catch (_) { }
 })();
 }

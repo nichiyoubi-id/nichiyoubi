@@ -48,6 +48,7 @@ file workflow ini masuk ke `main`.
 ## Menjalankan manual dan mengunduh
 
 - Jalankan sekarang: tab **Actions** → **Backup mingguan** → **Run workflow**.
+- Backup juga berjalan otomatis sekali setiap kali file backup di main berubah.
 - Unduh: buka run yang hijau → bagian **Artifacts** → `nichiyoubi-backup-<nomor>`.
 - Jika backup gagal, GitHub mengirim email ke pemilik repo.
 - GitHub mematikan jadwal di repo publik yang 60 hari tanpa aktivitas (ada email peringatan);
