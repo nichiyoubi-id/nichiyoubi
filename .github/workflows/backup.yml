@@ -1,0 +1,55 @@
+# Backup mingguan NICHIYOUBI: setiap Minggu 02.00 WIB (Sabtu 19.00 UTC).
+# Hasil: satu file terenkripsi AES-256 sebagai artifact workflow, disimpan 90 hari.
+# Butuh 2 secret repo: SUPABASE_DB_URL dan BACKUP_PASSPHRASE. Panduan: docs/BACKUP.md
+# Catatan: jadwal GitHub hanya berjalan dari branch utama (main).
+name: Backup mingguan
+
+on:
+  schedule:
+    - cron: "0 19 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup-mingguan
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Ambil repo lengkap (semua riwayat)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pasang PostgreSQL client 17
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17 >/dev/null
+          /usr/lib/postgresql/17/bin/pg_dump --version
+
+      - name: Backup dan enkripsi
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          SUPABASE_URL: https://aavjhgouxzoggjprwfrl.supabase.co
+          PGBIN: /usr/lib/postgresql/17/bin/
+          OUT_DIR: ${{ runner.temp }}/backup-out
+          REPO_DIR: ${{ github.workspace }}
+        run: bash scripts/backup/backup.sh
+
+      - name: Simpan sebagai artifact (90 hari)
+        uses: actions/upload-artifact@v4
+        with:
+          name: nichiyoubi-backup-${{ github.run_number }}
+          path: ${{ runner.temp }}/backup-out/
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
