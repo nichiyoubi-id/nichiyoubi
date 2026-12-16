@@ -340,7 +340,7 @@ function fcRedraw() { const b = $('#fcbox'); if (b) { b.innerHTML = fcCard(); ap
 /* ---------- Tema 4A: hero beranda "Japan Digital Map" (komponen reusable) ---------- */
 const H4_IC = d => `<svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const H4_CATS = [
-  { h: '#belajar', a: 'Bahasa Jepang', b: 'N5–N3', i: '<path d="M20 11c-4-3-9-3-14-2v20c5-1 10-1 14 2 4-3 9-3 14-2V9c-5-1-10-1-14 2Z"/><path d="M20 11v20M10 15h6M10 19h6M10 23h4M24 15h6M24 19h6M24 23h4"/>' },
+  { h: '#belajar', a: 'Bahasa Jepang', b: '0–N4', i: '<path d="M20 11c-4-3-9-3-14-2v20c5-1 10-1 14 2 4-3 9-3 14-2V9c-5-1-10-1-14 2Z"/><path d="M20 11v20M10 15h6M10 19h6M10 23h4M24 15h6M24 19h6M24 23h4"/>' },
   { h: '#im', a: 'IM Japan', b: 'Panduan Lengkap', i: '<path d="M5 11c5 1.5 25 1.5 30 0M8 16h24M12 12v22M28 12v22M20 16v5M17 21h6M8 34h8M24 34h8"/>' },
   { h: '#ikusei', a: 'Ikusei Shuro &', b: 'Tokutei Ginou', i: '<circle cx="20" cy="12" r="4.5"/><circle cx="9.5" cy="16" r="3.5"/><circle cx="30.5" cy="16" r="3.5"/><path d="M12 31c0-5 3.5-9 8-9s8 4 8 9M3.5 30c0-4 2.6-7 6-7 1.4 0 2.6.5 3.6 1.2M36.5 30c0-4-2.6-7-6-7-1.4 0-2.6.5-3.6 1.2"/>' },
   { h: '#bidang', a: 'Berbagai', b: 'Bidang Kerja', i: '<rect x="5" y="13" width="30" height="20" rx="3"/><path d="M15 13V9.5A2.5 2.5 0 0 1 17.5 7h5A2.5 2.5 0 0 1 25 9.5V13M5 21h30"/><circle cx="20" cy="22.5" r="2.2"/>' }
