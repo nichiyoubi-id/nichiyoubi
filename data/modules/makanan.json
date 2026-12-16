@@ -13,7 +13,7 @@
       "sections": [
         {
           "h": "Bidang apa ini?",
-          "p": "飲食料品製造業 = industri pembuatan makanan dan minuman: ham & sosis, ikan kaleng, bumbu, roti & kue, bento & lauk (そう菜), makanan beku, minuman ringan, dan lainnya. Bidang ini terpisah dari manufaktur produk industri (工業製品製造業) dan punya ujian keterampilan sendiri.",
+          "p": "飲食料[いんしょくりょう]品[ひん]製造業[せいぞうぎょう] = industri pembuatan makanan dan minuman:\n- ham & sosis\n- ikan kaleng\n- bumbu\n- roti & kue\n- bento & lauk (そう菜[ざい])\n- makanan beku\n- minuman ringan\n- dan lainnya\nBidang ini terpisah dari manufaktur produk industri (工業製品[こうぎょうせいひん]製造業[せいぞうぎょう]) dan punya ujian keterampilan sendiri.",
           "tag": "rule",
           "src": [
             "isa-policy",
@@ -22,7 +22,7 @@
         },
         {
           "h": "Dua materi inti ujian SSW 1",
-          "p": "Di jenis pabrik mana pun, yang dibutuhkan adalah pengetahuan dan keterampilan 食品衛生 (kebersihan pangan: makanan tidak membuat orang sakit atau terluka) dan 労働安全 (keselamatan kerja: menjaga keselamatan dan kesehatan pekerja).",
+          "p": "Di jenis pabrik mana pun, yang dibutuhkan adalah pengetahuan dan keterampilan:\n- 食品[しょくひん]衛生[えいせい] (kebersihan pangan)\n  makanan tidak membuat orang sakit atau terluka\n- 労働[ろうどう]安全[あんぜん] (keselamatan kerja)\n  menjaga keselamatan dan kesehatan pekerja",
           "tag": "rule",
           "src": [
             "otaff-text"
@@ -30,7 +30,7 @@
         },
         {
           "h": "Buku belajar resmi",
-          "p": "Lembaga penyelenggara ujian (OTAFF) menerbitkan buku belajar resmi dalam bahasa Jepang dan beberapa bahasa lain; versi terbaru 5.1 (April 2026), dengan nama ujian kini 飲食料品製造業特定技能１号評価試験. Modul NICHIYOUBI adalah ringkasan dan latihan orisinal — bukan salinan buku itu. Format, jadwal, dan biaya ujian: cek langsung situs resmi OTAFF.",
+          "p": "Lembaga penyelenggara ujian (OTAFF) menerbitkan buku belajar resmi dalam bahasa Jepang dan beberapa bahasa lain.\n- Versi terbaru: 5.1 (April 2026)\n- Nama ujian kini: 飲食料[いんしょくりょう]品[ひん]製造業[せいぞうぎょう]特定[とくてい]技能[ぎのう]１号[いちごう]評価[ひょうか]試験[しけん]\nModul NICHIYOUBI adalah ringkasan dan latihan orisinal — bukan salinan buku itu.\nFormat, jadwal, dan biaya ujian: cek langsung situs resmi OTAFF.",
           "tag": "unverified",
           "src": [
             "otaff-text"
@@ -38,7 +38,7 @@
         },
         {
           "h": "Cara belajar trek ini",
-          "p": "Pelajari modul berurutan: bahaya → mikroba → 5S & zona → kebersihan pekerja → bahan baku → proses → HACCP → keselamatan kerja → rambu & percakapan. Hafalkan kotoba dengan mode Flashcard, lalu uji diri di Exam Center (pilih \"Pengolahan Makanan\").",
+          "p": "Pelajari modul berurutan:\n1) bahaya\n2) mikroba\n3) 5S & zona\n4) kebersihan pekerja\n5) bahan baku\n6) proses\n7) HACCP\n8) keselamatan kerja\n9) rambu & percakapan\nHafalkan kotoba dengan mode Flashcard, lalu uji diri di Exam Center (pilih \"Pengolahan Makanan\").",
           "tag": "tip"
         }
       ],

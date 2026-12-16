@@ -1,6 +1,6 @@
 /* NICHIYOUBI — halaman, router (#hash), aksi, dan boot. Bergantung pada store.js, core.js, engine.js. */
 {
-const { locked, $, esc, escUrl, fmtDate, shuffle, furi, ic, D, S, TAG, STATUS, level, trackOf, levelMods, levelChecks, levelParts, levelPct, levelStatus, overallPct, nextAction, modState, srcMap, srcLinks, toast, say } = N;
+const { locked, $, esc, escUrl, fmtDate, shuffle, furi, rb, rich, ic, D, S, TAG, STATUS, level, trackOf, levelMods, levelChecks, levelParts, levelPct, levelStatus, overallPct, nextAction, modState, srcMap, srcLinks, toast, say } = N;
 
 /* ---------- navigasi ---------- */
 const NAV = [
@@ -121,8 +121,10 @@ function fmtLines(t) {
   }).join('');
 }
 /* kartu contoh soal ("Soal 1:") dan contoh kalimat ("Cara baca:") sudah menulis romaji sendiri, jadi tidak diberi romaji otomatis */
-const secBody = (id, p) => FMT_MODS.has(id) ? `<div class="mute jp-mix fmt">${fmtSec(/(^|\s)(Soal 1|Cara baca):/.test(p) ? esc(p) : TJ(id, p))}</div>` : D.mods[id] && D.mods[id].premium ? `<div class="mute jp-mix fmt">${fmtLines(TJ(id, p))}</div>` : `<p class="mute jp-mix">${TJ(id, p)}</p>`;
-const goalBody = (id, g) => FMT_MODS.has(id) ? esc(g).split(/\s*(?=Bab \d+:)/).filter(Boolean).join('<br>') : esc(g);
+const secBody0 = (id, p) => FMT_MODS.has(id) ? `<div class="mute jp-mix fmt">${fmtSec(/(^|\s)(Soal 1|Cara baca):/.test(p) ? esc(p) : TJ(id, p))}</div>` : D.mods[id] && D.mods[id].premium ? `<div class="mute jp-mix fmt">${fmtLines(TJ(id, p))}</div>` : `<p class="mute jp-mix">${TJ(id, p)}</p>`;
+/* teks yang sudah ditulis per baris (ada baris baru) memakai rich(); semua jalur diberi furigana dari tanda 漢字[かな] */
+const secBody = (id, p) => /\n/.test(p || '') ? `<div class="mute jp-mix fmt">${rich(p, s => TJ(id, s))}</div>` : rb(secBody0(id, p));
+const goalBody = (id, g) => rb(FMT_MODS.has(id) ? esc(g).split(/\s*(?=Bab \d+:)/).filter(Boolean).join('<br>') : esc(g));
 const rrq = (m, list) => isRR(m.id) ? list.map(q => Object.assign({}, q, { rr: true })) : list;
 const modQs = m => m.locked ? [] : rrq(m, [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || []), ...(m.kanaRows ? kanaQuiz(m, m.randomCount || (m.quiz ? 5 : 10)) : [])]);
 function levelPool(L) {
@@ -468,7 +470,7 @@ V.mod = id => {
   return `${head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title })}
   <div class="row" style="margin:12px 0 8px"><span class="chip">${esc(m.estimate)}</span><span class="chip ${s && s.status === 'done' ? 'done' : 'prog'}">${s && s.status === 'done' ? 'Selesai' : 'Sedang dipelajari'}</span></div>
   ${m.goal ? `<p class="lead2"><b>Tujuan:</b>${FMT_MODS.has(id) ? '<br>' : ' '}${goalBody(id, m.goal)}</p>` : ''}${m.credit ? `<p class="tiny">${esc(m.credit)}</p>` : ''}
-  <div class="secs" style="margin-top:14px">${(m.sections || []).map(x => { const t = TAG[x.tag || 'tip']; return `<div class="card"><div class="row between"><h3>${TJ(id, x.h)}</h3><span class="chip ${t[1]}">${t[0]}</span></div>${secBody(id, x.p)}${srcLinks(x.src)}</div>`; }).join('')}</div>
+  <div class="secs" style="margin-top:14px">${(m.sections || []).map(x => { const t = TAG[x.tag || 'tip']; return `<div class="card"><div class="row between"><h3>${rb(TJ(id, x.h))}</h3><span class="chip ${t[1]}">${t[0]}</span></div>${secBody(id, x.p)}${srcLinks(x.src)}</div>`; }).join('')}</div>
   ${m.kanaRows ? `<section class="sec"><h2>Tabel ${esc(m.script)}</h2><p class="tiny" style="margin-bottom:10px">Ketuk huruf untuk mendengarkan (suara sintetis perangkat, bukan rekaman resmi).</p>${kgrid(m.kanaRows.flat())}<h3 style="margin:22px 0 10px">Tenten ゛ & maru ゜</h3>${kgrid(m.kanaExtra.flat())}<h3 style="margin:22px 0 10px">Gabungan (yōon)</h3>${kgrid(m.kanaYoon, 'yo')}</section>` : ''}
   ${m.kanaRows && D.strokes ? strokeSection(m, id) : ''}
   ${m.writing ? `<section class="sec"><h2>Latihan menulis</h2><p class="tiny" style="margin-bottom:8px">Tulis setiap huruf di kertas minimal 5 kali sambil mengucapkannya. Centang baris yang sudah dilatih.</p><div class="card"><div class="tiny" id="wcount">${m.writing.filter((_, k) => Store.check('w-' + id, k)).length} dari ${m.writing.length} baris dilatih</div><ul class="check">${m.writing.map((w, k) => `<li><label><input type="checkbox" data-act="wcheck" data-k="w-${id}" data-i="${k}" data-len="${m.writing.length}" ${Store.check('w-' + id, k) ? 'checked' : ''}><span class="jp" style="font-size:20px;letter-spacing:.12em">${esc(w)}</span>${isRR(id) ? `<span class="rmj rr" style="display:block;letter-spacing:.04em">${esc(JR.perKana(w))}</span>` : ''}</label></li>`).join('')}</ul></div></section>` : ''}
@@ -616,7 +618,7 @@ function paywall(m, Lv) {
     : `<a class="btn pri" href="#akun">${ic('lock', 18)}Masukkan kode aktivasi</a>`;
   return `${m ? head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title }) : head({ crumb: `<a href="#level-${L.id}">Level ${L.no}</a> / Evaluasi`, jp: '評価', romaji: 'hyōka', title: 'Evaluasi · ' + L.title })}
   <div class="card premcard sec"><div class="row" style="gap:12px">${ic('lock', 28)}<div><h2 class="h20" style="margin:0">Materi ${esc(Auth.productName())}</h2><p class="small mute">${m ? `${esc(m.estimate)} · ${(m.counts && m.counts.items) || 0} kosakata/kalimat · ${(m.counts && m.counts.ex) || 0} soal latihan` : 'Evaluasi level ini memakai soal dari modul premium.'}</p></div></div>
-  ${m && m.goal ? `<p style="margin-top:12px"><b>Yang kamu pelajari:</b> ${esc(m.goal)}</p>` : ''}
+  ${m && m.goal ? `<p style="margin-top:12px"><b>Yang kamu pelajari:</b> ${rb(esc(m.goal))}</p>` : ''}
   <div class="tiny" style="margin-top:14px">Premium membuka</div><ul class="planned" style="margin:8px 0 14px">${prem.map(x => `<li>Level ${x.no} · ${esc(x.title)}</li>`).join('')}<li>${nMods} modul · ${nEx} soal tambahan</li><li>Sinkron progres antar perangkat</li></ul>
   <div class="row">${cta}${buyLink('btn')}</div>
   <p class="tiny" style="margin-top:12px">Level 1, 2, 5, dan modul anti-penipuan tetap gratis tanpa akun.</p></div>${foot()}`;

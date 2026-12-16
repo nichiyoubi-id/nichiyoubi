@@ -12,7 +12,7 @@
       "sections": [
         {
           "h": "Belajar dalam kelompok",
-          "p": "Hafalkan per kelompok (tempat, benda, kegiatan) dan langsung buat kalimat pendek. Ketuk tombol suara untuk menirukan pengucapan.",
+          "p": "Hafalkan per kelompok (tempat, benda, kegiatan) dan langsung buat kalimat pendek.\nKetuk tombol suara untuk menirukan pengucapan.",
           "tag": "tip"
         }
       ],
@@ -175,22 +175,22 @@
       "sections": [
         {
           "h": "A は B です / じゃありません",
-          "p": "私は 学生です (Saya pelajar). Negatif: 私は 学生じゃありません. Pertanyaan: tambahkan か di akhir — 学生ですか.",
+          "p": "私[わたし]は 学生[がくせい]です (Saya pelajar).\nNegatif: 私[わたし]は 学生[がくせい]じゃありません.\nPertanyaan: tambahkan か di akhir — 学生[がくせい]ですか.",
           "tag": "tip"
         },
         {
           "h": "これ・それ・あれ・どれ",
-          "p": "これ = ini (dekat pembicara), それ = itu (dekat lawan bicara), あれ = itu (jauh dari keduanya), どれ = yang mana.",
+          "p": "- これ = ini (dekat pembicara)\n- それ = itu (dekat lawan bicara)\n- あれ = itu (jauh dari keduanya)\n- どれ = yang mana",
           "tag": "tip"
         },
         {
           "h": "Partikel inti",
-          "p": "は topik, も juga, の kepemilikan (私の ヘルメット), を objek, に waktu/tujuan, で tempat kegiatan/alat, へ arah.",
+          "p": "- は topik\n- も juga\n- の kepemilikan (私[わたし]の ヘルメット)\n- を objek\n- に waktu/tujuan\n- で tempat kegiatan/alat\n- へ arah",
           "tag": "tip"
         },
         {
           "h": "Bentuk 〜ます",
-          "p": "〜ます (sekarang/akan), 〜ません (tidak), 〜ました (sudah), 〜ませんでした (tidak … waktu lalu). Contoh: 食べます, 食べません, 食べました.",
+          "p": "- 〜ます (sekarang/akan)\n- 〜ません (tidak)\n- 〜ました (sudah)\n- 〜ませんでした (tidak … waktu lalu)\nContoh: 食[た]べます, 食[た]べません, 食[た]べました.",
           "tag": "tip"
         }
       ],

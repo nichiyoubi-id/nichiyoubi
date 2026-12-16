@@ -9,6 +9,25 @@ window.N = (function () {
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   /* furigana: 漢字[かな] → <ruby> */
   const furi = s => esc(s).replace(/([々一-鿿]+)\[([^\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
+  /* furigana di teks materi yang sudah di-escape: 漢字[かな] → <ruby>; angka di depannya ikut jadi dasar (1日[ついたち]). Hanya bacaan kana yang diubah, jadi "[Klausa …]" tetap teks biasa. Tombol "Sembunyikan furigana" (body.nofuri) menyembunyikan <rt>. */
+  const RB = /([0-9０-９]*[々〆一-鿿]+)\[([ぁ-ゖァ-ヺー・]+)\]/g;
+  const rb = h => String(h ?? '').replace(RB, '<ruby>$1<rt>$2</rt></ruby>');
+  const unrb = s => String(s ?? '').replace(RB, '$1');
+  /* teks materi per baris: baris baru = baris baru, "- " = butir, "1) " = butir bernomor, dua spasi di depan = keterangan di bawah butir, "Label:" di awal baris ditebalkan.
+     f mengubah teks satu baris menjadi HTML aman (esc, atau romaji otomatis untuk modul tertentu). */
+  function rich(t, f = esc) {
+    return '<div class="rc">' + rb(String(t ?? '').split('\n').filter(l => l.trim()).map(l => {
+      let m = l.match(/^ {2,}(\S[\s\S]*)$/);
+      if (m) return `<p class="fd">${f(m[1])}</p>`;
+      m = l.match(/^- ([\s\S]*)$/);
+      if (m) return `<p class="fb"><span>•</span><span>${f(m[1])}</span></p>`;
+      m = l.match(/^(\d{1,2}\))\s+([\s\S]*)$/);
+      if (m) return `<p class="fb"><span>${m[1]}</span><span>${f(m[2])}</span></p>`;
+      m = l.match(/^([^:。「(]{1,80}):(?:\s+([\s\S]*))?$/);
+      if (m && unrb(m[1]).length <= 40 && !/[\u3040-\u30ff]/.test(unrb(m[1]))) return `<p><b>${f(m[1])}:</b>${m[2] ? ' ' + f(m[2]) : ''}</p>`;
+      return `<p>${f(l)}</p>`;
+    }).join('')) + '</div>';
+  }
 
   const P = {
     home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', map: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
@@ -99,5 +118,5 @@ window.N = (function () {
     try { const parts = Array.isArray(t) ? t : [t]; speechSynthesis.cancel(); parts.forEach(x => { const u = new SpeechSynthesisUtterance(x); u.lang = 'ja-JP'; u.rate = .85; speechSynthesis.speak(u); }); } catch (e) { toast('Suara tidak tersedia'); }
   }
   const escUrl = u => esc(safeUrl(u));
-  return { locked, $, esc, escUrl, safeUrl, fmtDate, shuffle, furi, ic, D, S, TAG, STATUS, load, level, trackOf, levelMods, levelChecks, levelParts, levelPct, levelStatus, overallPct, nextAction, modState, srcMap, srcLinks, toast, say };
+  return { locked, $, esc, escUrl, safeUrl, fmtDate, shuffle, furi, rb, unrb, rich, ic, D, S, TAG, STATUS, load, level, trackOf, levelMods, levelChecks, levelParts, levelPct, levelStatus, overallPct, nextAction, modState, srcMap, srcLinks, toast, say };
 })();

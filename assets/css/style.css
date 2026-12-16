@@ -218,6 +218,8 @@ textarea.inp{min-height:120px;font-family:ui-monospace,monospace;font-size:13px}
 .chip.open{color:var(--mute)}
 ruby rt{font-size:.5em;color:var(--mute);font-weight:400}
 .nofuri rt{display:none}
+/* teks materi per baris (rich): butir dengan indentasi gantung, keterangan di bawah butir */
+.rc{line-height:1.8}.fmt .rc p,.rc p{margin:0 0 8px}.fmt .rc p:last-child{margin-bottom:0}.fmt .rc .fb,.rc .fb{display:grid;grid-template-columns:1.5em minmax(0,1fr);margin:0 0 2px}.fmt .rc .fd,.rc .fd{padding-left:1.5em;margin:0 0 8px;font-size:.95em}
 .noromaji .rmj{display:none}
 .days{display:flex;gap:5px;margin-bottom:12px}
 .days span{width:26px;height:26px;border-radius:7px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--dim)}

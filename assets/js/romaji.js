@@ -127,7 +127,22 @@ window.JR = (function () {
     for (; i < after.length && acc.length < nr.length; i++) acc += norm(after[i]);
     return acc === nr && !/[A-Za-zāīūēō]/.test(after[i] || '');
   }
+  /* teks bertanda furigana 漢字[かな]: romaji dibaca dari tanda itu, lalu tanda dikembalikan ke HTML agar app mengubahnya jadi <ruby> */
+  const MK = /([0-9０-９]*[々〆一-鿿]+)\[([ぁ-ゖァ-ヺー・]+)\]/g;
+  const k2h = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
   function annotate(text, o = {}) {
+    const src = String(text ?? '');
+    if (!/[々〆一-鿿]\[[ぁ-ゖァ-ヺー・]+\]/.test(src)) return annotate0(src, o);
+    const marks = [], plain = src.replace(MK, (_, k, r) => { marks.push([k, r]); return k; });
+    const saved = marks.map(([k]) => [k, DICT[k]]);
+    marks.forEach(([k, r]) => { DICT[k] = k2h(r); });
+    let html;
+    try { html = annotate0(plain, o); } finally { saved.reverse().forEach(([k, v]) => { if (v === undefined) delete DICT[k]; else DICT[k] = v; }); }
+    let pos = 0;
+    marks.forEach(([k, r]) => { const i = html.indexOf(k, pos); if (i < 0) return; html = html.slice(0, i) + k + '[' + r + ']' + html.slice(i + k.length); pos = i + k.length + r.length + 2; });
+    return html;
+  }
+  function annotate0(text, o = {}) {
     const s = String(text ?? ''), ctx = o.particle != null ? o.particle : PCTX.test(s);
     let out = '', last = 0;
     const pieces = [];

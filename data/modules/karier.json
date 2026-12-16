@@ -12,7 +12,7 @@
       "sections": [
         {
           "h": "Cek lembaga di sumber resmi",
-          "p": "Prosedur penempatan PMI dan daftar lembaga resmi dikelola KP2MI/SISKOP2MI. Cek nama dan izin lembaga di sana sebelum mendaftar atau membayar.",
+          "p": "Prosedur penempatan PMI dan daftar lembaga resmi dikelola KP2MI/SISKOP2MI.\nCek nama dan izin lembaga di sana sebelum mendaftar atau membayar.",
           "tag": "unverified",
           "src": [
             "kp2mi",
@@ -21,7 +21,7 @@
         },
         {
           "h": "Tanda bahaya",
-          "p": "Janji pasti lolos/pasti berangkat, biaya besar tanpa rincian, transfer ke rekening pribadi, paspor ditahan, tidak ada kontrak tertulis, atau desakan membayar hari ini juga.",
+          "p": "- Janji pasti lolos/pasti berangkat\n- Biaya besar tanpa rincian\n- Transfer ke rekening pribadi\n- Paspor ditahan\n- Tidak ada kontrak tertulis\n- Desakan membayar hari ini juga",
           "tag": "tip"
         },
         {
