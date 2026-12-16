@@ -58,7 +58,7 @@
       "level": "lv3",
       "counts": {
         "items": 4,
-        "ex": 3
+        "ex": 5
       }
     },
     {
@@ -73,7 +73,7 @@
       "level": "lv3",
       "counts": {
         "items": 3,
-        "ex": 3
+        "ex": 5
       }
     },
     {
@@ -103,7 +103,7 @@
       "level": "lv4",
       "counts": {
         "items": 10,
-        "ex": 4
+        "ex": 5
       }
     },
     {
@@ -118,7 +118,7 @@
       "level": "lv4",
       "counts": {
         "items": 5,
-        "ex": 3
+        "ex": 5
       }
     },
     {
@@ -133,7 +133,7 @@
       "level": "lv4",
       "counts": {
         "items": 6,
-        "ex": 4
+        "ex": 5
       }
     },
     {
@@ -149,7 +149,7 @@
       "level": "lv6",
       "counts": {
         "items": 12,
-        "ex": 4
+        "ex": 5
       }
     },
     {
@@ -165,7 +165,7 @@
       "level": "lv6",
       "counts": {
         "items": 9,
-        "ex": 4
+        "ex": 5
       }
     },
     {
@@ -181,7 +181,7 @@
       "level": "lv6",
       "counts": {
         "items": 8,
-        "ex": 4
+        "ex": 5
       }
     },
     {
@@ -197,7 +197,7 @@
       "level": "lv6",
       "counts": {
         "items": 5,
-        "ex": 3
+        "ex": 5
       }
     },
     {
@@ -213,7 +213,7 @@
       "level": "lv6",
       "counts": {
         "items": 10,
-        "ex": 4
+        "ex": 5
       }
     },
     {
@@ -229,7 +229,7 @@
       "level": "lv6",
       "counts": {
         "items": 7,
-        "ex": 4
+        "ex": 5
       }
     },
     {
@@ -245,7 +245,7 @@
       "level": "lv6",
       "counts": {
         "items": 8,
-        "ex": 4
+        "ex": 5
       }
     },
     {
@@ -261,7 +261,7 @@
       "level": "lv6",
       "counts": {
         "items": 6,
-        "ex": 4
+        "ex": 5
       }
     },
     {
@@ -276,7 +276,7 @@
       "level": "lv7",
       "counts": {
         "items": 7,
-        "ex": 3
+        "ex": 5
       }
     },
     {
@@ -291,7 +291,7 @@
       "level": "lv7",
       "counts": {
         "items": 5,
-        "ex": 3
+        "ex": 5
       }
     },
     {
@@ -306,7 +306,7 @@
       "level": "lv7",
       "counts": {
         "items": 5,
-        "ex": 3
+        "ex": 5
       }
     },
     {
@@ -321,7 +321,7 @@
       "level": "lv8",
       "counts": {
         "items": 4,
-        "ex": 3
+        "ex": 5
       }
     },
     {
@@ -336,7 +336,7 @@
       "level": "lv8",
       "counts": {
         "items": 3,
-        "ex": 2
+        "ex": 5
       }
     },
     {
@@ -351,7 +351,7 @@
       "level": "lv8",
       "counts": {
         "items": 3,
-        "ex": 2
+        "ex": 5
       }
     },
     {
@@ -641,7 +641,7 @@
       "romaji": "keigo",
       "estimate": "3–4 jam",
       "kind": "vocab",
-      "goal": "Bab 46: Waktu tepat, baru saja & seharusnya. Bab 47: Kabar yang didengar & dugaan. Bab 48: Menyuruh/membiarkan seseorang melakukan. Bab 49: Bahasa hormat (sonkeigo). Bab 50: Bahasa merendah (kenjougo) & ungkapan formal.",
+      "goal": "Bab 46: Waktu tepat, baru saja & seharusnya. Bab 47: Kabar yang didengar & dugaan. Bab 48: Menyuruh/membiarkan seseorang melakukan. Bab 49: Bahasa hormat (sonkeigo). Bab 50: Bahasa merendah (kenjōgo) & ungkapan formal.",
       "level": "lv4",
       "counts": {
         "items": 20,
