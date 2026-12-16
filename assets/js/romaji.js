@@ -162,7 +162,7 @@ window.JR = (function () {
   }
   /* untuk tombol/potongan: Jepang di atas, romaji kecil di bawah */
   function stack(text, ctx) {
-    const s = String(text ?? ''), r = /[ぁ-ヿ一-鿿]/.test(s) ? romajiOf(s.replace(/[＿_]+/g, ''), ctx) : '';
+    const s = String(text ?? ''), k = s.replace(MK, (_, a, b) => b), r = /[ぁ-ヿ一-鿿]/.test(k) ? romajiOf(k.replace(/[＿_]+/g, ''), ctx) : '';
     return esc(s) + (r ? `<small class="rmj rr2">${esc(r)}</small>` : '');
   }
   /* baris latihan menulis: "あいうえお" → "a i u e o" */

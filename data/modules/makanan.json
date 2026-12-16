@@ -161,7 +161,7 @@
           "t": "mc",
           "q": "Dua materi inti ujian SSW 1 bidang pengolahan makanan…",
           "opts": [
-            "食品衛生 dan 労働安全",
+            "食品[しょくひん]衛生[えいせい] dan 労働[ろうどう]安全[あんぜん]",
             "Matematika dan bahasa Inggris",
             "Mengemudi dan memasak",
             "Akuntansi dan pemasaran"
@@ -179,7 +179,7 @@
             "Hanya untuk Ikusei"
           ],
           "a": 1,
-          "why": "飲食料品製造業 dan 工業製品製造業 adalah bidang berbeda."
+          "why": "飲食料[いんしょくりょう]品[ひん]製造業[せいぞうぎょう] dan 工業製品[こうぎょうせいひん]製造業[せいぞうぎょう] adalah bidang berbeda."
         },
         {
           "t": "kanji",
@@ -191,7 +191,7 @@
             "ちょうあじりょう"
           ],
           "a": 0,
-          "why": "調味料 = ちょうみりょう (bumbu)."
+          "why": "調味料[ちょうみりょう] = ちょうみりょう (bumbu)."
         },
         {
           "t": "kanji",
@@ -203,19 +203,19 @@
             "かんきつ"
           ],
           "a": 0,
-          "why": "缶詰 = かんづめ."
+          "why": "缶詰[かんづめ] = かんづめ."
         },
         {
           "t": "fill",
-          "q": "作業者の安全と健康を守ることが「＿＿＿＿」です。",
+          "q": "作業者[さぎょうしゃ]の安全[あんぜん]と健康[けんこう]を守[まも]ることが「＿＿＿＿」です。",
           "opts": [
-            "労働安全",
-            "食品衛生",
+            "労働[ろうどう]安全[あんぜん]",
+            "食品[しょくひん]衛生[えいせい]",
             "調味料",
-            "冷凍食品"
+            "冷凍食品[れいとうしょくひん]"
           ],
           "a": 0,
-          "why": "Keselamatan & kesehatan pekerja = 労働安全."
+          "why": "Keselamatan & kesehatan pekerja = 労働[ろうどう]安全[あんぜん]."
         }
       ]
     }

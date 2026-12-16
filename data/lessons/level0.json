@@ -75,10 +75,10 @@
             "Bebas"
           ],
           "a": 2,
-          "why": "Pola dasar S–O–P: kata kerja di akhir, mis. ご飯を 食べます."
+          "why": "Pola dasar S–O–P: kata kerja di akhir, mis. ご飯[はん]を 食[た]べます."
         },
         {
-          "q": "Dalam 工場で 働きます, partikel で menunjukkan…",
+          "q": "Dalam 工場[こうじょう]で 働[はたら]きます, partikel で menunjukkan…",
           "opts": [
             "Objek",
             "Tempat kegiatan",
@@ -100,7 +100,7 @@
           "why": "Di tempat kerja gunakan bentuk sopan です/ます."
         },
         {
-          "q": "本 (hon) berarti…",
+          "q": "本[ほん] (hon) berarti…",
           "opts": [
             "Hanya satu buku",
             "Hanya banyak buku",
@@ -232,7 +232,7 @@
           "why": "Ujian memakai huruf Jepang. Romaji hanya alat bantu belajar."
         },
         {
-          "q": "日曜日 artinya…",
+          "q": "日曜日[にちようび] artinya…",
           "opts": [
             "Senin",
             "Sabtu",
@@ -240,10 +240,10 @@
             "Hari kerja"
           ],
           "a": 2,
-          "why": "日曜日 (nichiyoubi) = hari Minggu."
+          "why": "日曜日[にちようび] (nichiyoubi) = hari Minggu."
         },
         {
-          "q": "山 (yama) adalah contoh huruf…",
+          "q": "山[やま] (yama) adalah contoh huruf…",
           "opts": [
             "Hiragana",
             "Katakana",
@@ -251,7 +251,7 @@
             "Romaji"
           ],
           "a": 2,
-          "why": "山 adalah kanji yang berarti gunung, dibaca やま."
+          "why": "山[やま] adalah kanji yang berarti gunung, dibaca やま."
         }
       ],
       "credit": "Diadaptasi dari modul “Panduan Hiragana Katakana dari Nol” — @ATFINAS."
@@ -1860,6 +1860,17 @@
           ],
           "a": 1,
           "why": "っ kecil menambah jeda: kitte = perangko."
+        },
+        {
+          "q": "Partikel を dibaca…",
+          "opts": [
+            "wo",
+            "o",
+            "wa",
+            "e"
+          ],
+          "a": 1,
+          "why": "Sebagai partikel, を dibaca 'o'."
         }
       ]
     },
@@ -2012,7 +2023,7 @@
           "why": "Bunyi berubah: さんびゃく (sanbyaku)."
         },
         {
-          "q": "一万 (ichiman) sama dengan…",
+          "q": "一万[いちまん] (ichiman) sama dengan…",
           "opts": [
             "1.000",
             "10.000",
@@ -2020,7 +2031,7 @@
             "1.000.000"
           ],
           "a": 1,
-          "why": "万 = 10.000."
+          "why": "万[まん] = 10.000."
         },
         {
           "q": "Angka 4 paling umum dibaca…",
@@ -2195,7 +2206,7 @@
           "why": "Untuk jam, 9 dibaca く: くじ."
         },
         {
-          "q": "金曜日 adalah hari…",
+          "q": "金曜日[きんようび] adalah hari…",
           "opts": [
             "Kamis",
             "Jumat",
@@ -2203,7 +2214,7 @@
             "Minggu"
           ],
           "a": 1,
-          "why": "金曜日 (kin'youbi) = Jumat."
+          "why": "金曜日[きんようび] (kin'youbi) = Jumat."
         },
         {
           "q": "Tanggal 1 dibaca…",
@@ -2225,7 +2236,7 @@
             "Lusa"
           ],
           "a": 2,
-          "why": "明日 (ashita) = besok."
+          "why": "明日[あした] (ashita) = besok."
         },
         {
           "q": "April dalam bahasa Jepang…",
@@ -2236,7 +2247,7 @@
             "しげつ"
           ],
           "a": 1,
-          "why": "4月 dibaca しがつ (shigatsu)."
+          "why": "4月[しがつ] dibaca しがつ (shigatsu)."
         }
       ]
     },
@@ -2349,26 +2360,26 @@
           "q": "Salam kepada rekan kerja setelah bekerja…",
           "opts": [
             "こんばんは",
-            "お疲れ様です",
+            "お疲[つか]れ様[さま]です",
             "いただきます",
             "はじめまして"
           ],
           "a": 1,
-          "why": "お疲れ様です dipakai antar rekan kerja sepanjang hari kerja."
+          "why": "お疲[つか]れ様[さま]です dipakai antar rekan kerja sepanjang hari kerja."
         },
         {
           "q": "Pulang lebih dulu dari rekan, kamu mengatakan…",
           "opts": [
-            "お先に失礼します",
+            "お先[さき]に失礼[しつれい]します",
             "すみません",
             "おはようございます",
             "ありがとう"
           ],
           "a": 0,
-          "why": "お先に失礼します = permisi, saya duluan."
+          "why": "お先[さき]に失礼[しつれい]します = permisi, saya duluan."
         },
         {
-          "q": "〜と申します digunakan untuk…",
+          "q": "〜と申[もう]します digunakan untuk…",
           "opts": [
             "Menanyakan nama",
             "Menyebut nama sendiri dengan sopan",
@@ -2376,29 +2387,29 @@
             "Berterima kasih"
           ],
           "a": 1,
-          "why": "申します adalah bentuk merendah dari 'bernama'."
+          "why": "申[もう]します adalah bentuk merendah dari 'bernama'."
         },
         {
           "q": "Kalimat penutup perkenalan diri yang tepat…",
           "opts": [
             "さようなら",
-            "よろしくお願いします",
+            "よろしくお願[ねが]いします",
             "おやすみなさい",
             "どうぞ"
           ],
           "a": 1,
-          "why": "よろしくお願いします menutup perkenalan diri."
+          "why": "よろしくお願[ねが]いします menutup perkenalan diri."
         },
         {
           "q": "Masuk ke ruang atasan, kamu mengatakan…",
           "opts": [
-            "失礼します",
+            "失礼[しつれい]します",
             "こんばんは",
-            "お疲れ様でした saja",
+            "お疲[つか]れ様[さま]でした saja",
             "ただいま"
           ],
           "a": 0,
-          "why": "失礼します saat masuk atau keluar ruangan."
+          "why": "失礼[しつれい]します saat masuk atau keluar ruangan."
         }
       ]
     }

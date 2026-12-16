@@ -1,7 +1,7 @@
 /* NICHIYOUBI — mesin latihan: pilihan ganda, membaca kanji, melengkapi, susun kalimat, percakapan.
    Mode 'learn' = umpan balik langsung; mode 'exam' = dinilai saat dikumpulkan. */
 window.Engine = (function () {
-  const { esc, shuffle, ic, $, toast, say } = N;
+  const { esc, shuffle, ic, $, toast, say, rb } = N;
   const TYPE = { mc: 'Pilihan ganda', kanji: 'Membaca kanji', fill: 'Melengkapi', order: 'Susun kalimat', dialog: 'Percakapan' };
   let Q = null;
 
@@ -16,8 +16,8 @@ window.Engine = (function () {
     const noRo = x.noRo != null ? x.noRo : ((/untuk\s*(bunyi|[“"'‘「])|yang benar untuk|ditulis|tulisan|huruf .* untuk|lengkapi/i.test(q) || /[“"‘][a-z]+[”"’]/i.test(q)) && (x.opts || []).every(KANA_ONLY));
     return { rr: true, noR, noRo };
   }
-  const TQ = (q, s) => q.rr && !q.noR ? JR.annotate(s) : esc(s);
-  const TO = (q, s) => q.rr && !q.noRo ? JR.stack(s, /[＿_]/.test(q.q || '') || /partikel/i.test(q.q || '')) : esc(s);
+  const TQ = (q, s) => rb(q.rr && !q.noR ? JR.annotate(s) : esc(s));
+  const TO = (q, s) => rb(q.rr && !q.noRo ? JR.stack(s, /[＿_]/.test(q.q || '') || /partikel/i.test(q.q || '')) : esc(s));
   function norm(x) {
     const t = x.t || 'mc';
     x = Object.assign({}, x, rrFlags(x, t));
@@ -47,7 +47,7 @@ window.Engine = (function () {
     const d = box.querySelector('details'); if (d) d.open = true;
     const w = box.querySelector('.why'); w.hidden = false;
     const pre = (good ? '✓ Benar. ' : ans == null || (Array.isArray(ans) && !ans.length) ? 'Tidak dijawab. ' : '✗ Kurang tepat. ') + (q.t === 'order' ? 'Jawaban: ' : '');
-    w.innerHTML = esc(pre) + (q.rr ? JR.annotate(q.why || '') : esc(q.why || ''));
+    w.innerHTML = esc(pre) + rb(q.rr ? JR.annotate(q.why || '') : esc(q.why || ''));
     Q.done[i] = true;
   }
   function finish() {

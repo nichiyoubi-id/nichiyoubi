@@ -91,7 +91,31 @@
             "りょうしゅうがき"
           ],
           "a": 0,
-          "why": "領収書 = りょうしゅうしょ (kuitansi)."
+          "why": "領収書[りょうしゅうしょ] = りょうしゅうしょ (kuitansi)."
+        },
+        {
+          "t": "mc",
+          "q": "Di mana kamu sebaiknya mengecek nama dan izin lembaga penempatan?",
+          "opts": [
+            "KP2MI/SISKOP2MI",
+            "Grup media sosial",
+            "Kata teman agen",
+            "Brosur lembaga itu sendiri"
+          ],
+          "a": 0,
+          "why": "Daftar lembaga resmi dikelola KP2MI/SISKOP2MI. Cek di sana sebelum mendaftar atau membayar."
+        },
+        {
+          "t": "mc",
+          "q": "Apakah NICHIYOUBI menyalurkan tenaga kerja ke Jepang?",
+          "opts": [
+            "Ya, dengan biaya",
+            "Tidak, NICHIYOUBI bukan agen",
+            "Hanya untuk member Premium",
+            "Hanya untuk SSW"
+          ],
+          "a": 1,
+          "why": "NICHIYOUBI tidak menyalurkan tenaga kerja dan tidak menjanjikan kelulusan, pekerjaan, visa, atau keberangkatan."
         }
       ]
     }
