@@ -1,4 +1,37 @@
 {
-  "updated": "2026-12-06",
-  "jobs": []
+  "updated": "2026-12-16",
+  "jobs": [
+    {
+      "id": "2026-12-001",
+      "status": "open",
+      "posted": "2026-12-16",
+      "deadline": "",
+      "title": "Tukang Las Kapal",
+      "titleJp": "溶接工（造船）",
+      "field": "kapal",
+      "category": "Pengelasan (溶接)",
+      "visa": "SSW1",
+      "location": "Imari, Prefektur Saga",
+      "salary": "±266.500 yen/bulan (kotor, sudah termasuk lembur 35 jam). Gaji pokok 210.000 yen/bulan.",
+      "requirements": {
+        "language": "",
+        "skillTest": "Lulus ujian SSW bidang perkapalan (pengelasan), atau sudah menyelesaikan Ginou Jisshu (magang) bidang pengelasan",
+        "experience": "",
+        "other": ""
+      },
+      "benefits": [
+        "Free shoukai: tanpa biaya perkenalan",
+        "Bonus 2 kali setahun",
+        "Lembur dibayar penuh sesuai jam lembur",
+        "Asrama kamar sendiri, 14.000 yen/bulan sudah termasuk listrik, air, dan gas",
+        "Libur 121 hari per tahun",
+        "Seragam gratis"
+      ],
+      "agency": {},
+      "employer": "Galangan kapal besar di Imari, Saga",
+      "apply": {},
+      "source": "",
+      "verified": ""
+    }
+  ]
 }
