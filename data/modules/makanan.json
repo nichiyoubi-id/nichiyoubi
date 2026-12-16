@@ -13,7 +13,7 @@
       "sections": [
         {
           "h": "Bidang apa ini?",
-          "p": "飲食料[いんしょくりょう]品[ひん]製造業[せいぞうぎょう] = industri pembuatan makanan dan minuman:\n- ham & sosis\n- ikan kaleng\n- bumbu\n- roti & kue\n- bento & lauk (そう菜[ざい])\n- makanan beku\n- minuman ringan\n- dan lainnya\nBidang ini terpisah dari manufaktur produk industri (工業製品[こうぎょうせいひん]製造業[せいぞうぎょう]) dan punya ujian keterampilan sendiri.",
+          "p": "飲食料品製造業[いんしょくりょうひんせいぞうぎょう] = industri pembuatan makanan dan minuman:\n- ham & sosis\n- ikan kaleng\n- bumbu\n- roti & kue\n- bento & lauk (そう菜[ざい])\n- makanan beku\n- minuman ringan\n- dan lainnya\nBidang ini terpisah dari manufaktur produk industri (工業製品製造業[こうぎょうせいひんせいぞうぎょう]) dan punya ujian keterampilan sendiri.",
           "tag": "rule",
           "src": [
             "isa-policy",
@@ -22,7 +22,7 @@
         },
         {
           "h": "Dua materi inti ujian SSW 1",
-          "p": "Di jenis pabrik mana pun, yang dibutuhkan adalah pengetahuan dan keterampilan:\n- 食品[しょくひん]衛生[えいせい] (kebersihan pangan)\n  makanan tidak membuat orang sakit atau terluka\n- 労働[ろうどう]安全[あんぜん] (keselamatan kerja)\n  menjaga keselamatan dan kesehatan pekerja",
+          "p": "Di jenis pabrik mana pun, yang dibutuhkan adalah pengetahuan dan keterampilan:\n- 食品衛生[しょくひんえいせい] (kebersihan pangan)\n  makanan tidak membuat orang sakit atau terluka\n- 労働安全[ろうどうあんぜん] (keselamatan kerja)\n  menjaga keselamatan dan kesehatan pekerja",
           "tag": "rule",
           "src": [
             "otaff-text"
@@ -30,7 +30,7 @@
         },
         {
           "h": "Buku belajar resmi",
-          "p": "Lembaga penyelenggara ujian (OTAFF) menerbitkan buku belajar resmi dalam bahasa Jepang dan beberapa bahasa lain.\n- Versi terbaru: 5.1 (April 2026)\n- Nama ujian kini: 飲食料[いんしょくりょう]品[ひん]製造業[せいぞうぎょう]特定[とくてい]技能[ぎのう]１号[いちごう]評価[ひょうか]試験[しけん]\nModul NICHIYOUBI adalah ringkasan dan latihan orisinal — bukan salinan buku itu.\nFormat, jadwal, dan biaya ujian: cek langsung situs resmi OTAFF.",
+          "p": "Lembaga penyelenggara ujian (OTAFF) menerbitkan buku belajar resmi dalam bahasa Jepang dan beberapa bahasa lain.\n- Versi terbaru: 5.1 (April 2026)\n- Nama ujian kini: 飲食料品製造業[いんしょくりょうひんせいぞうぎょう]特定技能[とくていぎのう]１号評価試験[いちごうひょうかしけん]\nModul NICHIYOUBI adalah ringkasan dan latihan orisinal — bukan salinan buku itu.\nFormat, jadwal, dan biaya ujian: cek langsung situs resmi OTAFF.",
           "tag": "unverified",
           "src": [
             "otaff-text"
@@ -161,7 +161,7 @@
           "t": "mc",
           "q": "Dua materi inti ujian SSW 1 bidang pengolahan makanan…",
           "opts": [
-            "食品[しょくひん]衛生[えいせい] dan 労働[ろうどう]安全[あんぜん]",
+            "食品衛生[しょくひんえいせい] dan 労働安全[ろうどうあんぜん]",
             "Matematika dan bahasa Inggris",
             "Mengemudi dan memasak",
             "Akuntansi dan pemasaran"
@@ -179,7 +179,7 @@
             "Hanya untuk Ikusei"
           ],
           "a": 1,
-          "why": "飲食料[いんしょくりょう]品[ひん]製造業[せいぞうぎょう] dan 工業製品[こうぎょうせいひん]製造業[せいぞうぎょう] adalah bidang berbeda."
+          "why": "飲食料品製造業[いんしょくりょうひんせいぞうぎょう] dan 工業製品製造業[こうぎょうせいひんせいぞうぎょう] adalah bidang berbeda."
         },
         {
           "t": "kanji",
@@ -209,13 +209,13 @@
           "t": "fill",
           "q": "作業者[さぎょうしゃ]の安全[あんぜん]と健康[けんこう]を守[まも]ることが「＿＿＿＿」です。",
           "opts": [
-            "労働[ろうどう]安全[あんぜん]",
-            "食品[しょくひん]衛生[えいせい]",
+            "労働安全[ろうどうあんぜん]",
+            "食品衛生[しょくひんえいせい]",
             "調味料",
             "冷凍食品[れいとうしょくひん]"
           ],
           "a": 0,
-          "why": "Keselamatan & kesehatan pekerja = 労働[ろうどう]安全[あんぜん]."
+          "why": "Keselamatan & kesehatan pekerja = 労働安全[ろうどうあんぜん]."
         }
       ]
     }

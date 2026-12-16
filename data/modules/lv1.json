@@ -312,7 +312,7 @@
         },
         {
           "h": "Pengembalian iuran pensiun saat pulang",
-          "p": "Pekerja asing yang sudah membayar iuran pensiun 厚生年金[こうせいねんきん] minimal 6 bulan dapat mengajukan klaim pengembalian setelah pulang ke negara asal:\n- 脱退[だったい]一時金[いちじきん]",
+          "p": "Pekerja asing yang sudah membayar iuran pensiun 厚生年金[こうせいねんきん] minimal 6 bulan dapat mengajukan klaim pengembalian setelah pulang ke negara asal:\n- 脱退一時金[だったいいちじきん]",
           "tag": "guide",
           "src": [
             "mhlw-leaflet"
@@ -417,7 +417,7 @@
             "5 tahun"
           ],
           "a": 1,
-          "why": "Klaim 脱退[だったい]一時金[いちじきん] bisa diajukan setelah pulang jika iuran sudah dibayar minimal 6 bulan."
+          "why": "Klaim 脱退一時金[だったいいちじきん] bisa diajukan setelah pulang jika iuran sudah dibayar minimal 6 bulan."
         },
         {
           "t": "mc",
@@ -583,7 +583,7 @@
       "goal": "Membedakan Ikusei Shuro dan Tokutei Ginou sebelum memilih.",
       "sections": [
         {
-          "h": "Ikusei Shuro (育成[いくせい]就労[しゅうろう])",
+          "h": "Ikusei Shuro (育成就労[いくせいしゅうろう])",
           "p": "Program pengembangan SDM ±3 tahun yang dimulai 1 April 2027, menggantikan Ginou Jisshu.\n- Syarat bahasa sebelum kerja: setara A1\n- Target akhir: lulus ujian untuk pindah ke SSW 1",
           "tag": "rule",
           "src": [
@@ -592,7 +592,7 @@
           ]
         },
         {
-          "h": "Tokutei Ginou (特定[とくてい]技能[ぎのう])",
+          "h": "Tokutei Ginou (特定技能[とくていぎのう])",
           "p": "Status untuk pekerja yang sudah siap kerja:\n- bahasa A2 (JLPT N4 atau JFT-Basic)\n- ujian keterampilan bidang\nBisa langsung dari Indonesia.",
           "tag": "rule",
           "src": [
@@ -666,7 +666,7 @@
             "どくていぎのう"
           ],
           "a": 0,
-          "why": "特定[とくてい]技能[ぎのう] = とくていぎのう."
+          "why": "特定技能[とくていぎのう] = とくていぎのう."
         },
         {
           "t": "mc",
@@ -682,7 +682,7 @@
         },
         {
           "t": "mc",
-          "q": "Ikusei Shuro (育成[いくせい]就労[しゅうろう]) menggantikan program…",
+          "q": "Ikusei Shuro (育成就労[いくせいしゅうろう]) menggantikan program…",
           "opts": [
             "Ginou Jisshu (技能実習[ぎのうじっしゅう])",
             "Tokutei Ginou",
