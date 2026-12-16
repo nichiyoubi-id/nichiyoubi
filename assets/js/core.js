@@ -15,8 +15,17 @@ window.N = (function () {
   const unrb = s => String(s ?? '').replace(RB, '$1');
   /* teks materi per baris: baris baru = baris baru, "- " = butir, "1) " = butir bernomor, dua spasi di depan = keterangan di bawah butir, "Label:" di awal baris ditebalkan.
      f mengubah teks satu baris menjadi HTML aman (esc, atau romaji otomatis untuk modul tertentu). */
+  const DAY_ART = '<svg class="rd-art" viewBox="0 0 160 160" aria-hidden="true" focusable="false">'
+    + '<circle class="rd-orbit" cx="80" cy="80" r="66"/>'
+    + '<g class="rd-sky"><circle class="rd-sun" cx="80" cy="14" r="9"/><path class="rd-moon" d="M86 138a9 9 0 1 1-6-15 7 7 0 0 0 6 15z"/></g>'
+    + '<circle class="rd-face" cx="80" cy="80" r="44"/>'
+    + '<g class="rd-ticks"><path d="M80 42v6M118 80h-6M80 118v-6M42 80h6"/></g>'
+    + '<path class="rd-h rd-hh" d="M80 80V58"/><path class="rd-h rd-mh" d="M80 80V48"/><circle class="rd-dot" cx="80" cy="80" r="3.5"/></svg>';
+  const isRead = ls => ls.length >= 4 && ls.every(l => !/^(- | {2}|\d{1,2}\))/.test(l) && /[\u3040-\u30ff\u4e00-\u9fff]/.test(unrb(l)) && !/[A-Za-z]{3}/.test(unrb(l)));
   function rich(t, f = esc) {
-    return '<div class="rc">' + rb(String(t ?? '').split('\n').filter(l => l.trim()).map(l => {
+    const ls = String(t ?? '').split('\n').filter(l => l.trim());
+    if (isRead(ls)) return '<div class="rc rd"><div class="rd-t">' + rb(ls.map(l => `<p>${f(l)}</p>`).join('')) + '</div>' + DAY_ART + '</div>';
+    return '<div class="rc">' + rb(ls.map(l => {
       let m = l.match(/^ {2,}(\S[\s\S]*)$/);
       if (m) return `<p class="fd">${f(m[1])}</p>`;
       m = l.match(/^- ([\s\S]*)$/);
