@@ -689,7 +689,7 @@ function pcRows() {
     ['JLPT N5 dan N4', 'Level 3 dan 4, kosakata, kanji, tata bahasa', 0, 1],
     ['Bab 1–50: pola kalimat N5–N4', 'Disusun per situasi kerja, dengan romaji', 0, 1],
     ['Bidang kerja, seleksi, siap kerja', 'Materi SSW: Level 6, 7, dan 8', 0, 1],
-    ['Notifikasi job Tokutei Ginou', 'Akan hadir: kabar tercepat saat lowongan yang kamu cari masuk', 0, 1],
+    ['Notifikasi job Tokutei Ginou tercepat', 'Akan hadir: kabar begitu lowongan yang kamu cari masuk', 0, 1],
     [`${nMods} modul premium`, `Sekitar ${nEx} soal latihan tambahan dan evaluasi level`, 0, 1]
   ];
 }
