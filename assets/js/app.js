@@ -687,8 +687,8 @@ function pcRows() {
     ['Latihan & flashcard materi gratis', 'Kuis, Exam Center, simulasi dasar', 1, 1],
     ['Simpan progres di akun', 'Sinkron antar perangkat, perlu akun gratis', 1, 1],
     ['JLPT N5 dan N4', 'Level 3 dan 4, kosakata, kanji, tata bahasa', 0, 1],
-    ['Bab 1–25: pola kalimat N5', 'Disusun per situasi kerja, dengan romaji', 0, 1],
-    ['Bidang kerja, seleksi, siap kerja', 'Level 6, 7, dan 8', 0, 1],
+    ['Bab 1–50: pola kalimat N5–N4', 'Disusun per situasi kerja, dengan romaji', 0, 1],
+    ['Bidang kerja, seleksi, siap kerja', 'Materi SSW: Level 6, 7, dan 8', 0, 1],
     [`${nMods} modul premium`, `Sekitar ${nEx} soal latihan tambahan dan evaluasi level`, 0, 1]
   ];
 }
