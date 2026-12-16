@@ -216,7 +216,7 @@ textarea.inp{min-height:120px;font-family:ui-monospace,monospace;font-size:13px}
 .btn.big small{display:block;font-weight:400;font-size:13px;opacity:.85}
 .chip.guide{color:var(--blue2);border-color:rgba(61,139,253,.45)}
 .chip.open{color:var(--mute)}
-ruby rt{font-size:.5em;color:var(--mute);font-weight:400}
+ruby{ruby-align:center}ruby rt{font-size:.5em;color:var(--mute);font-weight:400;letter-spacing:-.08em}
 .nofuri rt{display:none}
 /* teks materi per baris (rich): butir dengan indentasi gantung, keterangan di bawah butir */
 .rd{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center}.rd-art{width:150px;height:150px;justify-self:center}.rd-orbit{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 6}.rd-sky{transform-origin:80px 80px;animation:rdspin 16s linear infinite}.rd-sun{fill:var(--amber)}.rd-moon{fill:var(--blue2)}.rd-face{fill:var(--card2);stroke:var(--blue);stroke-width:3}.rd-ticks{stroke:var(--mute);stroke-width:2.5;stroke-linecap:round}.rd-h{stroke:var(--ink);stroke-linecap:round;transform-origin:80px 80px}.rd-hh{stroke-width:4;animation:rdspin 16s linear infinite}.rd-mh{stroke-width:2.5;stroke:var(--blue2);animation:rdspin 1.33s linear infinite}.rd-dot{fill:var(--amber)}@keyframes rdspin{to{transform:rotate(360deg)}}@media (max-width:620px){.rd{grid-template-columns:1fr;gap:8px}.rd-art{width:110px;height:110px;order:-1}}
