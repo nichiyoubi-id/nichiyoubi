@@ -26,7 +26,7 @@ window.N = (function () {
     const ls = String(t ?? '').split('\n').filter(l => l.trim());
     if (isRead(ls)) return '<div class="rc rd"><div class="rd-t">' + rb(ls.map(l => `<p>${f(l)}</p>`).join('')) + '</div>' + DAY_ART + '</div>';
     /* baris yang diikuti "Cara baca: … (romaji)" tidak diberi romaji otomatis lagi, agar romaji tidak muncul dua kali */
-    const hasRo = l => /^\s*Cara baca:.*\([A-Za-zāīūēō' .,?!~-]+\)\s*$/.test(l || '');
+    const hasRo = l => /^\s*Cara baca:.*\([A-Za-zāīūēō' .,?!~→-]+\)\s*$/.test(l || '');
     return '<div class="rc">' + rb(ls.map((l, i) => {
       const g = f !== esc && hasRo(ls[i + 1]) ? esc : f;
       let m = l.match(/^ {2,}(\S[\s\S]*)$/);
