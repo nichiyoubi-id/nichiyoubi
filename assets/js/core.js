@@ -25,16 +25,19 @@ window.N = (function () {
   function rich(t, f = esc) {
     const ls = String(t ?? '').split('\n').filter(l => l.trim());
     if (isRead(ls)) return '<div class="rc rd"><div class="rd-t">' + rb(ls.map(l => `<p>${f(l)}</p>`).join('')) + '</div>' + DAY_ART + '</div>';
-    return '<div class="rc">' + rb(ls.map(l => {
+    /* baris yang diikuti "Cara baca: … (romaji)" tidak diberi romaji otomatis lagi, agar romaji tidak muncul dua kali */
+    const hasRo = l => /^\s*Cara baca:.*\([A-Za-zāīūēō' .,?!~-]+\)\s*$/.test(l || '');
+    return '<div class="rc">' + rb(ls.map((l, i) => {
+      const g = f !== esc && hasRo(ls[i + 1]) ? esc : f;
       let m = l.match(/^ {2,}(\S[\s\S]*)$/);
-      if (m) return `<p class="fd">${f(m[1])}</p>`;
+      if (m) return `<p class="fd">${g(m[1])}</p>`;
       m = l.match(/^- ([\s\S]*)$/);
-      if (m) return `<p class="fb"><span>•</span><span>${f(m[1])}</span></p>`;
+      if (m) return `<p class="fb"><span>•</span><span>${g(m[1])}</span></p>`;
       m = l.match(/^(\d{1,2}\))\s+([\s\S]*)$/);
-      if (m) return `<p class="fb"><span>${m[1]}</span><span>${f(m[2])}</span></p>`;
+      if (m) return `<p class="fb"><span>${m[1]}</span><span>${g(m[2])}</span></p>`;
       m = l.match(/^([^:。「(]{1,80}):(?:\s+([\s\S]*))?$/);
-      if (m && unrb(m[1]).length <= 40 && !/[\u3040-\u30ff]/.test(unrb(m[1]))) return `<p><b>${f(m[1])}:</b>${m[2] ? ' ' + f(m[2]) : ''}</p>`;
-      return `<p>${f(l)}</p>`;
+      if (m && unrb(m[1]).length <= 40 && !/[\u3040-\u30ff]/.test(unrb(m[1]))) return `<p><b>${g(m[1])}:</b>${m[2] ? ' ' + g(m[2]) : ''}</p>`;
+      return `<p>${g(l)}</p>`;
     }).join('')) + '</div>';
   }
 

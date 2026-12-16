@@ -6,7 +6,7 @@
       "title": "Pengenalan Bahasa Jepang",
       "jp": "日本語入門",
       "kana": "にほんご にゅうもん",
-      "romaji": "nihongo nyuumon",
+      "romaji": "nihongo nyūmon",
       "estimate": "20 menit",
       "kind": "text",
       "sections": [
@@ -39,7 +39,7 @@
         {
           "jp": "私はコーヒーを飲みます。",
           "kana": "わたしは コーヒーを のみます。",
-          "romaji": "watashi wa koohii o nomimasu.",
+          "romaji": "watashi wa kōhī o nomimasu.",
           "baca": "wa-ta-shi wa koo-hii o no-mi-mas",
           "arti": "Saya minum kopi. (Satu kalimat berisi kanji, hiragana, dan katakana.)"
         },
@@ -60,7 +60,7 @@
         {
           "jp": "工場で 働きます。",
           "kana": "こうじょうで はたらきます。",
-          "romaji": "koujou de hatarakimasu.",
+          "romaji": "kōjō de hatarakimasu.",
           "baca": "koo-joo de ha-ta-ra-ki-mas",
           "arti": "(Saya) bekerja di pabrik."
         }
@@ -157,7 +157,7 @@
         {
           "jp": "コーヒー",
           "kana": "コーヒー",
-          "romaji": "koohii",
+          "romaji": "kōhī",
           "baca": "koo-hii",
           "arti": "kopi — contoh kata serapan (katakana)"
         },
@@ -192,7 +192,7 @@
         {
           "jp": "日曜日",
           "kana": "にちようび",
-          "romaji": "nichiyoubi",
+          "romaji": "nichiyōbi",
           "baca": "ni-chi-yoo-bi",
           "arti": "Hari Minggu — nama platform ini: hari untuk mempersiapkan diri."
         }
@@ -825,7 +825,7 @@
         {
           "jp": "きょう",
           "kana": "きょう",
-          "romaji": "kyou",
+          "romaji": "kyō",
           "baca": "kyoo",
           "arti": "hari ini"
         }
@@ -1503,7 +1503,7 @@
         {
           "jp": "コーヒー",
           "kana": "コーヒー",
-          "romaji": "koohii",
+          "romaji": "kōhī",
           "baca": "koo-hii",
           "arti": "kopi"
         },
@@ -1517,7 +1517,7 @@
         {
           "jp": "コンピューター",
           "kana": "コンピューター",
-          "romaji": "konpyuutaa",
+          "romaji": "konpyūtā",
           "baca": "kom-pyuu-taa",
           "arti": "komputer (juga ditulis コンピュータ)"
         },
@@ -1552,7 +1552,7 @@
         {
           "jp": "スーパー",
           "kana": "スーパー",
-          "romaji": "suupaa",
+          "romaji": "sūpā",
           "baca": "suu-paa",
           "arti": "supermarket"
         },
@@ -1566,7 +1566,7 @@
         {
           "jp": "ケータイ",
           "kana": "ケータイ",
-          "romaji": "keetai",
+          "romaji": "kētai",
           "baca": "kee-ta-i",
           "arti": "ponsel"
         },
@@ -1790,7 +1790,7 @@
         {
           "jp": "おばあさん",
           "kana": "おばあさん",
-          "romaji": "obaasan",
+          "romaji": "obāsan",
           "baca": "o-baa-san",
           "arti": "nenek"
         },
@@ -1879,7 +1879,7 @@
       "title": "Angka",
       "jp": "数字",
       "kana": "すうじ",
-      "romaji": "suuji",
+      "romaji": "sūji",
       "estimate": "45 menit",
       "kind": "vocab",
       "sections": [
@@ -1952,14 +1952,14 @@
         {
           "jp": "九",
           "kana": "きゅう / く",
-          "romaji": "kyuu / ku",
+          "romaji": "kyū / ku",
           "baca": "kyuu",
           "arti": "9"
         },
         {
           "jp": "十",
           "kana": "じゅう",
-          "romaji": "juu",
+          "romaji": "jū",
           "baca": "juu",
           "arti": "10"
         },
@@ -2104,56 +2104,56 @@
         {
           "jp": "月曜日",
           "kana": "げつようび",
-          "romaji": "getsuyoubi",
+          "romaji": "getsuyōbi",
           "baca": "ge-tsu-yoo-bi",
           "arti": "Senin"
         },
         {
           "jp": "火曜日",
           "kana": "かようび",
-          "romaji": "kayoubi",
+          "romaji": "kayōbi",
           "baca": "ka-yoo-bi",
           "arti": "Selasa"
         },
         {
           "jp": "水曜日",
           "kana": "すいようび",
-          "romaji": "suiyoubi",
+          "romaji": "suiyōbi",
           "baca": "su-i-yoo-bi",
           "arti": "Rabu"
         },
         {
           "jp": "木曜日",
           "kana": "もくようび",
-          "romaji": "mokuyoubi",
+          "romaji": "mokuyōbi",
           "baca": "mo-ku-yoo-bi",
           "arti": "Kamis"
         },
         {
           "jp": "金曜日",
           "kana": "きんようび",
-          "romaji": "kin'youbi",
+          "romaji": "kin'yōbi",
           "baca": "kin-yoo-bi",
           "arti": "Jumat"
         },
         {
           "jp": "土曜日",
           "kana": "どようび",
-          "romaji": "doyoubi",
+          "romaji": "doyōbi",
           "baca": "do-yoo-bi",
           "arti": "Sabtu"
         },
         {
           "jp": "日曜日",
           "kana": "にちようび",
-          "romaji": "nichiyoubi",
+          "romaji": "nichiyōbi",
           "baca": "ni-chi-yoo-bi",
           "arti": "Minggu"
         },
         {
           "jp": "今日",
           "kana": "きょう",
-          "romaji": "kyou",
+          "romaji": "kyō",
           "baca": "kyoo",
           "arti": "hari ini"
         },
@@ -2167,7 +2167,7 @@
         {
           "jp": "昨日",
           "kana": "きのう",
-          "romaji": "kinou",
+          "romaji": "kinō",
           "baca": "ki-noo",
           "arti": "kemarin"
         },
@@ -2256,7 +2256,7 @@
       "title": "Salam dan Perkenalan",
       "jp": "挨拶と自己紹介",
       "kana": "あいさつと じこしょうかい",
-      "romaji": "aisatsu to jiko shoukai",
+      "romaji": "aisatsu to jiko shōkai",
       "estimate": "1 jam",
       "kind": "vocab",
       "sections": [
@@ -2273,7 +2273,7 @@
         {
           "jp": "おはようございます。",
           "kana": "おはようございます。",
-          "romaji": "ohayou gozaimasu.",
+          "romaji": "ohayō gozaimasu.",
           "baca": "o-ha-yoo go-za-i-mas",
           "arti": "Selamat pagi (sopan). Di banyak tempat kerja juga dipakai saat mulai shift."
         },
@@ -2294,7 +2294,7 @@
         {
           "jp": "ありがとうございます。",
           "kana": "ありがとうございます。",
-          "romaji": "arigatou gozaimasu.",
+          "romaji": "arigatō gozaimasu.",
           "baca": "a-ri-ga-too go-za-i-mas",
           "arti": "Terima kasih (sopan)."
         },
@@ -2336,7 +2336,7 @@
         {
           "jp": "ブディと申します。",
           "kana": "ブディと もうします。",
-          "romaji": "budi to moushimasu.",
+          "romaji": "budi to mōshimasu.",
           "baca": "bu-di to moo-shi-mas",
           "arti": "Nama saya Budi (sangat sopan)."
         },
