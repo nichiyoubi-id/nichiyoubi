@@ -75,10 +75,10 @@
             "Bebas"
           ],
           "a": 2,
-          "why": "Pola dasar S–O–P: kata kerja di akhir, mis. ご飯[はん]を 食[た]べます."
+          "why": "Pola dasar S–O–P: kata kerja di akhir. Contoh: gohan o tabemasu (nasi makan)."
         },
         {
-          "q": "Dalam 工場[こうじょう]で 働[はたら]きます, partikel で menunjukkan…",
+          "q": "Dalam kalimat kōjō de hatarakimasu (bekerja di pabrik), partikel de menunjukkan…",
           "opts": [
             "Objek",
             "Tempat kegiatan",
@@ -86,40 +86,18 @@
             "Subjek"
           ],
           "a": 1,
-          "why": "で menandai tempat terjadinya kegiatan: bekerja DI pabrik."
+          "why": "De menandai tempat terjadinya kegiatan: bekerja DI pabrik."
         },
         {
           "q": "Bentuk mana yang dipakai kepada atasan?",
           "opts": [
             "Bentuk santai",
-            "Bentuk sopan です/ます",
+            "Bentuk sopan desu/masu",
             "Keduanya sama",
             "Tidak perlu kata kerja"
           ],
           "a": 1,
-          "why": "Di tempat kerja gunakan bentuk sopan です/ます."
-        },
-        {
-          "q": "本[ほん] (hon) berarti…",
-          "opts": [
-            "Hanya satu buku",
-            "Hanya banyak buku",
-            "Satu atau banyak buku",
-            "Bukan buku"
-          ],
-          "a": 2,
-          "why": "Bahasa Jepang tidak menandai jamak; konteks yang menentukan."
-        },
-        {
-          "q": "Berapa lama waktu belajar harian yang disarankan untuk pemula?",
-          "opts": [
-            "10–15 menit tapi rutin",
-            "3 jam sekali seminggu",
-            "Hanya saat mau ujian",
-            "Tidak perlu rutin"
-          ],
-          "a": 0,
-          "why": "Belajar sedikit tapi konsisten lebih efektif daripada lama tapi jarang."
+          "why": "Di tempat kerja gunakan bentuk sopan desu dan -masu."
         }
       ],
       "credit": "Diadaptasi dari modul “Panduan Hiragana Katakana dari Nol” — @ATFINAS."
@@ -199,7 +177,7 @@
       ],
       "quiz": [
         {
-          "q": "インドネシア ditulis dengan huruf…",
+          "q": "Nama negara Indonesia dalam bahasa Jepang ditulis dengan huruf…",
           "opts": [
             "Hiragana",
             "Katakana",
@@ -207,10 +185,10 @@
             "Romaji"
           ],
           "a": 1,
-          "why": "Nama negara asing ditulis dengan katakana."
+          "why": "Nama negara asing dan kata serapan ditulis dengan katakana."
         },
         {
-          "q": "Partikel seperti は dan を ditulis dengan…",
+          "q": "Partikel seperti wa dan o ditulis dengan huruf…",
           "opts": [
             "Hiragana",
             "Katakana",
@@ -230,28 +208,6 @@
           ],
           "a": 1,
           "why": "Ujian memakai huruf Jepang. Romaji hanya alat bantu belajar."
-        },
-        {
-          "q": "日曜日[にちようび] artinya…",
-          "opts": [
-            "Senin",
-            "Sabtu",
-            "Minggu",
-            "Hari kerja"
-          ],
-          "a": 2,
-          "why": "日曜日[にちようび] (nichiyōbi) = hari Minggu."
-        },
-        {
-          "q": "山[やま] (yama) adalah contoh huruf…",
-          "opts": [
-            "Hiragana",
-            "Katakana",
-            "Kanji",
-            "Romaji"
-          ],
-          "a": 2,
-          "why": "山[やま] adalah kanji yang berarti gunung, dibaca やま."
         }
       ],
       "credit": "Diadaptasi dari modul “Panduan Hiragana Katakana dari Nol” — @ATFINAS."
