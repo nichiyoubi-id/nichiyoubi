@@ -114,10 +114,10 @@ window.JR = (function () {
   function romajiOf(text, ctx) {
     const parts = String(text).replace(/^[「『（]+/, '').replace(/＿+/g, ' ＿ ')
       .replace(/([\u3005\u4e00-\u9fff\u30a1-\u30faー])(を|は|が|に|で|へ|と|も|の)(?=[\u3005\u4e00-\u9fff\u30a1-\u30fa])/g, '$1$2 ')
-      .split(/[ 　]+/).filter(Boolean);
+      .replace(/([\u30a1-\u30faー])さん/g, '$1 さん').split(/[ 　]+/).filter(Boolean);
     const out = [];
     for (const p of parts) { if (/[0-9]/.test(p) && reading(p) && /[0-9]/.test(reading(p))) return ''; const r = chunkRomaji(p, ctx); if (r == null) return ''; out.push(r); }
-    const res = out.join(' ').replace(/ ([.,?!])/g, '$1').replace(/\bjaarimasen/g, 'ja arimasen').replace(/\bdehaarimasen/g, 'dewa arimasen').replace(/([A-Za-zāīūēō'])(gozaimasu|gozaimashita|kudasai)\b/g, '$1 $2').replace(/(desu|masu|mashita|deshita|masen|mashou|mashō)ka\b/g, '$1 ka').replace(/dōzo(?=yoroshiku)/g, 'dōzo ').replace(/yoroshiku(?=onegai)/g, 'yoroshiku ').replace(/onegai(shimasu|itashimasu)\b/g, 'onegai $1').replace(/\bosakini(?=shitsurei)/g, 'osaki ni ').replace(/shitsurei(shimasu|shimashita|itashimasu)\b/g, 'shitsurei $1').replace(/\bjikoshōkai\b/g, 'jiko shōkai').replace(/(^|\s|ta)raii\b/g, '$1ra ii').replace(/\bra ii(?=desu)/g, 'ra ii ').replace(/\b(ichi|ni|san|yo|go|roku|shichi|hachi|ku|jū)jikara\b/g, '$1ji kara').trim();
+    const res = out.join(' ').replace(/ ([.,?!])/g, '$1').replace(/\bjaarimasen/g, 'ja arimasen').replace(/\s*jārimasen/g, ' ja arimasen').replace(/\bde(?:h|w)?ārimasen/g, 'dewa arimasen').replace(/\bdehaarimasen/g, 'dewa arimasen').replace(/([A-Za-zāīūēō'])(gozaimasu|gozaimashita|kudasai)\b/g, '$1 $2').replace(/(desu|masu|mashita|deshita|masen|mashou|mashō)ka\b/g, '$1 ka').replace(/dōzo(?=yoroshiku)/g, 'dōzo ').replace(/yoroshiku(?=onegai)/g, 'yoroshiku ').replace(/onegai(shimasu|itashimasu)\b/g, 'onegai $1').replace(/\bosakini(?=shitsurei)/g, 'osaki ni ').replace(/shitsurei(shimasu|shimashita|itashimasu)\b/g, 'shitsurei $1').replace(/\bjikoshōkai\b/g, 'jiko shōkai').replace(/(^|\s|ta)raii\b/g, '$1ra ii').replace(/\bra ii(?=desu)/g, 'ra ii ').replace(/\b(ichi|ni|san|yo|go|roku|shichi|hachi|ku|jū)jikara\b/g, '$1ji kara').replace(/(\w) san\b/g, '$1-san').trim();
     return /[a-z]/i.test(res) ? res : '';
   }
 
