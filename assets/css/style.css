@@ -419,4 +419,12 @@ details.card>summary{cursor:pointer;list-style:none}details.card>summary::-webki
 @media(max-width:520px){.imguide details.card{padding:12px 14px}.imgex{padding:9px 10px}}
 .rc{line-height:1.8}.fmt .rc p,.rc p{margin:0 0 8px}.fmt .rc p:last-child{margin-bottom:0}.fmt .rc .fb,.rc .fb{display:grid;grid-template-columns:1.5em minmax(0,1fr);margin:0 0 2px}.fmt .rc .fd,.rc .fd{padding-left:1.5em;margin:0 0 8px;font-size:.95em}
 .rc .fro{margin:-6px 0 0}.rc .fro .rr{font-size:.84em}
+.rst{display:inline-block;vertical-align:top;margin-right:2px}.rst .rrb{margin-top:0}
 .rrb{display:block;font-size:.8em;line-height:1.45;margin-top:1px;white-space:normal}
+
+/* materi premium yang sudah terbuka: penanda emas */
+.pbadge{display:inline-flex;align-items:center;gap:3px;font-size:.72em;font-weight:700;line-height:1;padding:3px 7px;border-radius:999px;color:#6b4500;background:linear-gradient(135deg,#fff1b8,#f5c84c);border:1px solid #e0ac2b;vertical-align:middle;white-space:nowrap;letter-spacing:.01em}
+.pbadge.big{font-size:.78rem;padding:5px 10px;margin-top:8px}
+.chip.premon,.main .chip.premon{color:#6b4500;background:linear-gradient(135deg,#fff1b8,#f5c84c);border-color:#e0ac2b;font-weight:700}
+.phead.prem{box-shadow:inset 0 0 0 1.5px #e0ac2b,0 6px 18px rgba(224,172,43,.18)}
+.lessons a.premon{box-shadow:inset 3px 0 0 #e0ac2b}
