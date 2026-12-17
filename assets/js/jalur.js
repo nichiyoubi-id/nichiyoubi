@@ -1,7 +1,8 @@
 /* NICHIYOUBI — Cek Jalur ke Jepang (#cek-jalur).
    Kuis singkat 9 pertanyaan yang menyarankan satu jalur: IM Japan, Ikusei Shuro, atau Tokutei Ginou (SSW).
    Aturan saran ditulis dari sumber resmi yang dibuka 17 Des 2026:
-   - IM Japan: imjapan.id Syarat Khusus (pria; SMK teknik 18–26 th; SMA 18 th 6 bln–26 th saat tes; tidak bertato/bertindik;
+   - IM Japan: imjapan.id Syarat Khusus (pria; wanita tidak dicoret, diberi catatan jalur terbatas/perawat lansia,
+     sumber berita & LPK, bukan situs resmi, jadi ditulis sebagai hal yang perlu dipastikan ke Disnaker; SMK teknik 18–26 th; SMA 18 th 6 bln–26 th saat tes; tidak bertato/bertindik;
      tidak buta warna) dan Program Magang (3 th, bisa diperpanjang sampai 5 th; pelatihan pusat dibiayai pusat;
      surat pernyataan belum pernah magang di Jepang).
    - Ikusei Shuro: Pemda Kagawa & MHLW Shimane (mulai 1 Apr 2027; A1 sebelum mulai kerja; prinsipnya 3 th;
@@ -17,7 +18,7 @@ window.JALUR = (function () {
   const KEY = 'nichiyoubi.jalur.v1';
 
   const Q = [
-    { k: 'sex', q: 'Jenis kelaminmu?', why: 'IM Japan saat ini menerima peserta pria.', o: [['pria', 'Pria'], ['wanita', 'Wanita']] },
+    { k: 'sex', q: 'Jenis kelaminmu?', why: 'Untuk wanita, jalur IM Japan lebih terbatas.', o: [['pria', 'Pria'], ['wanita', 'Wanita']] },
     { k: 'age', q: 'Berapa usiamu sekarang?', why: 'IM Japan: 18–26 tahun saat tes. Tokutei Ginou: minimal 18 tahun.', o: [['u18', 'Di bawah 18 tahun'], ['a1826', '18–26 tahun'], ['a27', '27 tahun ke atas']] },
     { k: 'edu', q: 'Pendidikan terakhirmu?', why: 'IM Japan meminta lulusan SMA atau SMK teknik.', o: [['smp', 'SMP atau di bawahnya'], ['sma', 'SMA / MA'], ['smk', 'SMK jurusan teknik'], ['smkx', 'SMK jurusan lain'], ['kuliah', 'Diploma atau sarjana']] },
     { k: 'jp', q: 'Pernah magang atau bekerja di Jepang?', why: 'Peserta IM Japan wajib belum pernah magang di Jepang. Lulusan magang punya jalan pintas ke Tokutei Ginou.', o: [['never', 'Belum pernah'], ['done', 'Pernah, magang (Ginou Jisshu) sampai selesai 3 tahun'], ['other', 'Pernah, tapi tidak selesai atau lewat jalur lain']] },
@@ -43,7 +44,6 @@ window.JALUR = (function () {
   function decide(a) {
     const r = { im: { s: 0, why: [], prep: [] }, ikusei: { s: 0, why: [], prep: [] }, ssw: { s: 0, why: [], prep: [] } };
     const imNo = [];
-    if (a.sex !== 'pria') imNo.push('IM Japan saat ini menerima peserta pria');
     if (a.age !== 'a1826') imNo.push('usia IM Japan dibatasi 18–26 tahun saat tes');
     if (a.edu === 'smp') imNo.push('IM Japan meminta lulusan SMA atau SMK');
     if (a.jp !== 'never') imNo.push('IM Japan hanya untuk yang belum pernah magang di Jepang');
@@ -59,7 +59,8 @@ window.JALUR = (function () {
       if (a.dur !== 'long') { r.im.s += 1; r.im.why.push('Masa magang 3 tahun, bisa diperpanjang sampai 5 tahun, cocok dengan rencanamu.'); }
       if (a.dur === 'long') r.im.s -= 2;
       if (a.fam === 'yes') r.im.s -= 3; else if (a.fam === 'later') r.im.s -= 1;
-      r.im.prep = ['Tes seleksi: matematika dasar, bahasa Jepang, fisik, dan wawancara.', 'Selama pelatihan tahap daerah, biaya tinggal dan makan ditanggung peserta.', 'Fisik pria: tinggi minimal 158 cm, berat minimal 50 kg, tidak buta warna, tidak bertato atau bertindik.', 'Daftar lewat Disnaker daerahmu. Jangan bayar pihak yang menjanjikan kelulusan.'];
+      r.im.prep = ['Tes seleksi: matematika dasar, bahasa Jepang, fisik, dan wawancara.', 'Selama pelatihan tahap daerah, biaya tinggal dan makan ditanggung peserta.', a.sex === 'pria' ? 'Fisik pria: tinggi minimal 158 cm, berat minimal 50 kg, tidak buta warna, tidak bertato atau bertindik.' : 'Tidak buta warna, tidak bertato atau bertindik. Standar tinggi dan berat untuk wanita tanyakan ke Disnaker.', 'Daftar lewat Disnaker daerahmu. Jangan bayar pihak yang menjanjikan kelulusan.'];
+      if (a.sex !== 'pria') { r.im.s -= a.field === 'kaigo' ? 1 : 3; r.im.prep.unshift('Untuk peserta wanita, jalur IM Japan terbatas dan biasanya di bidang perawat lansia. Pastikan dulu ke Disnaker apakah ada seleksi untuk wanita.'); }
       if (a.edu === 'smkx') r.im.prep.unshift('Halaman resmi menulis "SMK Teknis". Tanyakan ke Disnaker apakah SMK jurusanmu diterima.');
       if (a.edu === 'kuliah') r.im.prep.unshift('Halaman resmi hanya menyebut lulusan SMA dan SMK teknik. Tanyakan ke Disnaker apakah ijazah diploma atau sarjana diterima.');
       if (a.edu === 'sma') r.im.prep.unshift('Lulusan SMA minimal berusia 18 tahun 6 bulan saat tes.');
@@ -72,7 +73,7 @@ window.JALUR = (function () {
     if (a.field === 'belum') { r.ikusei.s += 1; r.ikusei.why.push('Kamu belum perlu pengalaman, karena keterampilan dilatih sambil bekerja sekitar 3 tahun.'); }
     if (a.dur === 'long' || a.dur === 'd5') { r.ikusei.s += 1; r.ikusei.why.push('Setelah sekitar 3 tahun kamu bisa lanjut ke Tokutei Ginou 1 jika lulus ujian, jadi bisa tinggal lebih lama.'); }
     else { r.ikusei.s += 1; r.ikusei.why.push('Masa kerjanya pada prinsipnya 3 tahun, sesuai rencanamu.'); }
-    if (imNo.length && a.age !== 'u18') { r.ikusei.s += 1; r.ikusei.why.unshift('Ini jalur pemula yang paling dekat untukmu, karena ' + imNo[0] + '.'); }
+    if ((imNo.length || a.sex !== 'pria') && a.age !== 'u18') { r.ikusei.s += 1; r.ikusei.why.unshift('Ini jalur pemula yang paling dekat untukmu.'); }
     if (a.fam === 'yes') r.ikusei.s -= 2;
     if (a.jp === 'done') r.ikusei.s -= 3;
     r.ikusei.prep = ['Penerimaan peserta dimulai 1 April 2027. Kerja sama resmi Indonesia–Jepang untuk program ini belum kami verifikasi.', 'Belajar sampai setara A1 (JLPT N5 atau JFT-Basic A1) atau ikut kursus A1 yang diakui.', 'Daftar hanya lewat lembaga pengirim yang sah. Cek izinnya di KP2MI.'];
