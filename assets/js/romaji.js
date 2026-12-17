@@ -117,7 +117,7 @@ window.JR = (function () {
       .split(/[ 　]+/).filter(Boolean);
     const out = [];
     for (const p of parts) { if (/[0-9]/.test(p) && reading(p) && /[0-9]/.test(reading(p))) return ''; const r = chunkRomaji(p, ctx); if (r == null) return ''; out.push(r); }
-    const res = out.join(' ').replace(/ ([.,?!])/g, '$1').replace(/\bjaarimasen/g, 'ja arimasen').replace(/\bdehaarimasen/g, 'dewa arimasen').replace(/([A-Za-zāīūēō'])(gozaimasu|gozaimashita|kudasai)\b/g, '$1 $2').replace(/(desu|masu|mashita|deshita|masen|mashou|mashō)ka\b/g, '$1 ka').trim();
+    const res = out.join(' ').replace(/ ([.,?!])/g, '$1').replace(/\bjaarimasen/g, 'ja arimasen').replace(/\bdehaarimasen/g, 'dewa arimasen').replace(/([A-Za-zāīūēō'])(gozaimasu|gozaimashita|kudasai)\b/g, '$1 $2').replace(/(desu|masu|mashita|deshita|masen|mashou|mashō)ka\b/g, '$1 ka').replace(/dōzo(?=yoroshiku)/g, 'dōzo ').replace(/yoroshiku(?=onegai)/g, 'yoroshiku ').replace(/onegai(shimasu|itashimasu)\b/g, 'onegai $1').replace(/\bosakini(?=shitsurei)/g, 'osaki ni ').replace(/shitsurei(shimasu|shimashita|itashimasu)\b/g, 'shitsurei $1').replace(/\bjikoshōkai\b/g, 'jiko shōkai').replace(/\b(ichi|ni|san|yo|go|roku|shichi|hachi|ku|jū)jikara\b/g, '$1ji kara').trim();
     return /[a-z]/i.test(res) ? res : '';
   }
 
@@ -136,6 +136,8 @@ window.JR = (function () {
   const MK = /([0-9０-９]*[々〆一-鿿]+)\[([ぁ-ゖァ-ヺー・]+)\]/g;
   const k2h = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
   function annotate(text, o = {}) {
+    /* o.below: romaji tiap baris ditaruh di baris sendiri di bawahnya (tanpa kurung) */
+    if (o.below && /\n/.test(String(text ?? ''))) return String(text).split('\n').map(l => annotate(l, o)).join('\n');
     const src = String(text ?? '');
     if (!/[々〆一-鿿]\[[ぁ-ゖァ-ヺー・]+\]/.test(src)) return annotate0(src, o);
     const marks = [], plain = src.replace(MK, (_, k, r) => { marks.push([k, r]); return k; });
@@ -150,7 +152,7 @@ window.JR = (function () {
   function annotate0(text, o = {}) {
     const s = String(text ?? ''), ctx = o.particle != null ? o.particle : PCTX.test(s);
     let out = '', last = 0;
-    const pieces = [];
+    const pieces = [], rs = [];
     s.replace(RUN, (run, at) => { let off = 0; run.split(/(?<=[。！？])(?= )/).forEach(p => { pieces.push([p, at + off]); off += p.length; }); return run; });
     /* label tata bahasa seperti "い-adjektiva": kana tunggal sebelum tanda hubung tidak dibaca */
     for (let i = pieces.length - 1; i >= 0; i--) { const [run, at] = pieces[i]; if (s[at + run.length] !== '-') continue; const mm = run.match(/^(.*\S)( [ぁ-んァ-ン])$/); if (mm) pieces.splice(i, 1, [mm[1], at], [mm[2], at + mm[1].length, 1]); else if (/^ ?[ぁ-んァ-ン]$/.test(run)) pieces[i] = [run, at, 1]; }
@@ -161,8 +163,11 @@ window.JR = (function () {
       const r = label ? '' : romajiOf(core, ctx || /[A-Za-z]\s*$/.test(s.slice(0, at)));
       const after = s.slice(last, last + 40).replace(/^[\s(（"“]+/, '');
       const already = r && startsWithReading(after, r);
+      if (r && !already) rs.push(r);
       out += esc(run) + (r && !already ? `<span class="rmj rr"> (${esc(r)})</span>` : '');
     });
+    /* baris yang isinya kalimat Jepang saja: romaji di baris sendiri di bawahnya, tanpa kurung */
+    if (o.below && rs.length) return esc(s) + `<span class="rmj rr rrb">${esc(rs.join(/^[\s0-9０-９.,!?()\-~…:\/"'・]*$/.test(s.replace(RUN, '')) ? ' ' : ' · '))}</span>`;
     return out + esc(s.slice(last));
   }
   /* untuk tombol/potongan: Jepang di atas, romaji kecil di bawah */

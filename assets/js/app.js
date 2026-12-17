@@ -77,7 +77,8 @@ function kanaQuiz(m, n = 10) {
 /* Level 2 (Bahasa Jepang Dasar) dan Bab 1–25: semua teks Jepang diberi romaji otomatis (assets/js/romaji.js) */
 const rrMod = (id, lv) => lv === 'lv2' || /^lv[24]-bab\d/.test(id || ''); /* Bab 1–25 (lv2-bab) dan Bab 26–50 (lv4-bab) diberi romaji otomatis */
 const isRR = id => rrMod(id, D.modLevel[id]) && !!window.JR;
-const TJ = (id, s) => isRR(id) ? JR.annotate(s) : esc(s);
+const TJ = (id, s, o) => isRR(id) ? JR.annotate(s, o) : esc(s);
+const TB = (id, s) => TJ(id, s, { below: true }); /* baris materi: romaji di bawah kalimat */
 /* Penulisan materi per baris (Tujuan, Pola (1)(2)…, Catatan, Latihan mandiri) untuk Bab 1–25. */
 const FMT_MODS = new Set(['lv2-bab01', 'lv2-bab06', 'lv2-bab11', 'lv2-bab16', 'lv2-bab21', 'lv4-bab26', 'lv4-bab31', 'lv4-bab36', 'lv4-bab41', 'lv4-bab46']);
 const LBL = 'Tujuan|Pola \\d+|Pola|Catatan|Contoh|Latihan mandiri|Tugas praktik|Kosakata|Perhatikan|Tips|Soal \\d+|Pilihan|Jawaban|Cara baca|Romaji|Arti';
@@ -124,16 +125,16 @@ function fmtLines(t) {
 /* materi gratis yang ditulis per baris (ada baris baru): "- " butir, "1) " nomor, dua spasi = keterangan di bawah butir, "Label:" ditebalkan */
 function lineBody(id, p) {
   return '<div class="rc">' + String(p).split('\n').filter(l => l.trim()).map(l => {
-    let m = l.match(/^ {2,}(\S[\s\S]*)$/); if (m) return `<p class="fd">${TJ(id, m[1])}</p>`;
-    m = l.match(/^- ([\s\S]*)$/); if (m) return `<p class="fb"><span>•</span><span>${TJ(id, m[1])}</span></p>`;
-    m = l.match(/^(\d{1,2}\))\s+([\s\S]*)$/); if (m) return `<p class="fb"><span>${m[1]}</span><span>${TJ(id, m[2])}</span></p>`;
-    m = l.match(/^([A-Za-z ]{2,20}):\s+([\s\S]*)$/); if (m) return `<p><b>${esc(m[1])}:</b> ${TJ(id, m[2])}</p>`;
-    return `<p>${TJ(id, l)}</p>`;
+    let m = l.match(/^ {2,}(\S[\s\S]*)$/); if (m) return `<p class="fd">${TB(id, m[1])}</p>`;
+    m = l.match(/^- ([\s\S]*)$/); if (m) return `<p class="fb"><span>•</span><span>${TB(id, m[1])}</span></p>`;
+    m = l.match(/^(\d{1,2}\))\s+([\s\S]*)$/); if (m) return `<p class="fb"><span>${m[1]}</span><span>${TB(id, m[2])}</span></p>`;
+    m = l.match(/^([A-Za-z ]{2,20}):\s+([\s\S]*)$/); if (m) return `<p><b>${esc(m[1])}:</b> ${TB(id, m[2])}</p>`;
+    return `<p>${TB(id, l)}</p>`;
   }).join('') + '</div>';
 }
 const secBody0 = (id, p) => FMT_MODS.has(id) ? `<div class="mute jp-mix fmt">${fmtSec(/(^|\s)(Soal 1|Cara baca):/.test(p) ? esc(p) : TJ(id, p))}</div>` : D.mods[id] && D.mods[id].premium ? `<div class="mute jp-mix fmt">${fmtLines(TJ(id, p))}</div>` : `<p class="mute jp-mix">${TJ(id, p)}</p>`;
 /* teks yang sudah ditulis per baris (ada baris baru) memakai rich(); semua jalur diberi furigana dari tanda 漢字[かな] */
-const secBody = (id, p) => /\n/.test(p || '') ? `<div class="mute jp-mix fmt">${rich(p, s => TJ(id, s))}</div>` : rb(secBody0(id, p));
+const secBody = (id, p) => /\n/.test(p || '') ? `<div class="mute jp-mix fmt">${rich(p, s => TB(id, s))}</div>` : rb(secBody0(id, p));
 const goalBody = (id, g) => rb(FMT_MODS.has(id) ? esc(g).split(/\s*(?=Bab \d+:)/).filter(Boolean).join('<br>') : esc(g));
 const rrq = (m, list) => isRR(m.id) ? list.map(q => Object.assign({}, q, { rr: true })) : list;
 const modQs = m => m.locked ? [] : rrq(m, [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || []), ...(m.kanaRows ? kanaQuiz(m, m.randomCount || (m.quiz ? 5 : 10)) : [])]);

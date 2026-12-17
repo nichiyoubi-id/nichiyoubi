@@ -27,8 +27,11 @@ window.N = (function () {
     if (isRead(ls)) return '<div class="rc rd"><div class="rd-t">' + rb(ls.map(l => `<p>${f(l)}</p>`).join('')) + '</div>' + DAY_ART + '</div>';
     /* baris yang diikuti "Cara baca: … (romaji)" tidak diberi romaji otomatis lagi, agar romaji tidak muncul dua kali */
     const hasRo = l => /^\s*Cara baca:.*\([A-Za-zāīūēō' .,?!~→-]+\)\s*$/.test(l || '');
+    /* baris menjorok berisi romaji saja (huruf kecil di awal) tepat di bawah baris Jepang: romaji tampil di bawah, bukan dalam kurung */
+    const isRo = (l, prev) => /^ {2,}[a-zāīūēō][A-Za-zāīūēō' .,?!~-]*$/.test(l || '') && /[\u3040-\u30ff\u4e00-\u9fff]/.test(prev || '');
     return '<div class="rc">' + rb(ls.map((l, i) => {
-      const g = f !== esc && hasRo(ls[i + 1]) ? esc : f;
+      const g = f !== esc && (hasRo(ls[i + 1]) || isRo(ls[i + 1], l)) ? esc : f;
+      if (isRo(l, ls[i - 1])) return `<p class="fd fro"><span class="rr rmj">${esc(l.trim())}</span></p>`;
       let m = l.match(/^ {2,}(\S[\s\S]*)$/);
       if (m) return `<p class="fd">${g(m[1])}</p>`;
       m = l.match(/^- ([\s\S]*)$/);
