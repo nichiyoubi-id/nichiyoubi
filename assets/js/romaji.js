@@ -182,7 +182,9 @@ window.JR = (function () {
           if (pm) at0 += pm[0].length;
           else if (r && startsWithReading(s.slice(at0, at0 + 40).replace(/^[\s"“]+/, ''), r)) r = '';
           if (r) n++;
-          html += r ? `<span class="rst">${esc(run)}<span class="rmj rr rrb">${esc(r)}</span></span>` : esc(run);
+          /* titik/koma setelah kalimat ikut di dalam kotak agar tidak terpisah */
+          const pt = r ? (s.slice(at0).match(/^[.,!?]+/) || [''])[0] : ''; at0 += pt.length;
+          html += r ? `<span class="rst">${esc(run + pt)}<span class="rmj rr rrb">${esc(r)}</span></span>` : esc(run);
         });
         if (n) return html + esc(s.slice(at0));
       }
