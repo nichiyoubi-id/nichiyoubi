@@ -33,7 +33,7 @@ const waAdmin = (txt) => ADMIN_WA() ? `https://wa.me/${ADMIN_WA()}?text=${encode
 const waAdminLabel = () => { const d = ADMIN_WA(); return d ? '0' + d.replace(/^62/, '') : ''; };
 const foot = () => `${donateStrip()}<footer class="foot">${esc(D.config.disclaimer)}<br>Informasi regulasi terakhir diperiksa ${fmtDate(D.config.lastChecked)} · Versi ${esc(D.config.version)}${ADMIN_WA() ? `<br>Pertanyaan atau keluhan: <a href="${escUrl(waAdmin())}" target="_blank" rel="noopener">WhatsApp Admin ${esc(waAdminLabel())}</a>` : ''}</footer>`;
 function head(o) {
-  return `<header class="phead">${o.crumb ? `<div class="crumb">${o.crumb}</div>` : ''}<div class="term"><span class="k jp">${esc(o.jp)}</span>${o.kana ? `<span class="jp mute">${esc(o.kana)}</span>` : ''}<span class="mute rmj">${esc(o.romaji || '')}</span></div><h1 style="margin-top:6px">${esc(o.title)}</h1>${o.sub ? `<p class="mute lead2">${o.sub}</p>` : ''}</header>`;
+  return `<header class="phead${o.prem ? ' prem' : ''}">${o.crumb ? `<div class="crumb">${o.crumb}</div>` : ''}<div class="term"><span class="k jp">${esc(o.jp)}</span>${o.kana ? `<span class="jp mute">${esc(o.kana)}</span>` : ''}<span class="mute rmj">${esc(o.romaji || '')}</span></div><h1 style="margin-top:6px">${esc(o.title)}</h1>${o.prem ? '<span class="pbadge big">★ Materi Premium · terbuka untukmu</span>' : ''}${o.sub ? `<p class="mute lead2">${o.sub}</p>` : ''}</header>`;
 }
 function ring(pct, size = 132) {
   const r = 54, c = 2 * Math.PI * r;
@@ -43,7 +43,7 @@ function modRow(id) {
   const m = D.mods[id]; if (!m) return '';
   const s = Store.lesson(id), st = s ? s.status : 'open';
   if (m.locked) return `<li><a href="#mod-${id}"><span class="st lock">${ic('lock', 16)}</span><span class="lt"><b>${esc(m.title)}</b><br><span class="tiny jp">${esc(m.jp)}<span class="rmj"> · ${esc(m.romaji)}</span> · ${esc(m.estimate)}</span></span><span class="chip prem">${ic('lock', 12)}Premium</span></a></li>`;
-  return `<li><a href="#mod-${id}"><span class="st ${st}" style="--p:25%">${stIcon(st)}</span><span class="lt"><b>${esc(m.title)}</b><br><span class="tiny jp">${esc(m.jp)}<span class="rmj"> · ${esc(m.romaji)}</span> · ${esc(m.estimate)}</span></span><span class="chip ${st}">${st === 'done' ? 'Selesai' + (s.score != null ? ' · ' + esc(s.score) + '%' : '') : st === 'prog' ? 'Dibuka' : 'Belum'}</span></a></li>`;
+  return `<li><a href="#mod-${id}"${m.premium ? ' class="premon"' : ''}><span class="st ${st}" style="--p:25%">${stIcon(st)}</span><span class="lt"><b>${esc(m.title)}</b>${m.premium ? ' <span class="pbadge">★ Premium</span>' : ''}<br><span class="tiny jp">${esc(m.jp)}<span class="rmj"> · ${esc(m.romaji)}</span> · ${esc(m.estimate)}</span></span><span class="chip ${st}">${st === 'done' ? 'Selesai' + (s.score != null ? ' · ' + esc(s.score) + '%' : '') : st === 'prog' ? 'Dibuka' : 'Belum'}</span></a></li>`;
 }
 const modList = ids => `<ul class="lessons">${ids.map(modRow).join('')}</ul>`;
 /* materi tambahan sebuah level (mis. Bab 1–25 premium di Level 3 N5); tidak dihitung dalam progres level */
@@ -435,7 +435,7 @@ V.roadmap = () => {
     let extra = '';
     if (L.branches) extra = `<div class="forks">${Object.entries(L.branches).map(([k, b]) => `<span class="fk ${S().path === k ? 'on' : ''}"><span class="jp">${esc(b.jp)}</span> ${esc(b.title.split(' · ')[0])}</span>`).join('')}</div>`;
     if (L.tracks) extra = `<div class="forks">${Object.entries(L.tracks).map(([k, t]) => `<span class="fk ${trackOf() === k ? 'on' : ''}"><span class="jp">${esc(t.jp)}</span> ${esc(t.title)}</span>`).join('')}</div>`;
-    return `<li><a class="node ${s === 'lock' ? 'locked' : ''} ${isN ? 'isnext' : ''}" href="#level-${L.id}"><span class="st ${s} ${isN ? 'next' : ''}" style="--p:${p}%">${s === 'done' ? ic('check', 18) : s === 'lock' ? ic('lock', 16) : L.no}</span><span class="nb"><span class="tiny">Level ${L.no}</span><br><span class="nt">${esc(L.title)}</span> <span class="nj jp">${esc(L.jp)}</span><span class="small mute" style="display:block;margin-top:4px">${esc(L.goal)}</span>${extra}<span class="nm">${chipSt(s, p)}<span class="chip">${esc(L.estimate)}</span>${L.starter ? '<span class="chip impl">Paket awal</span>' : ''}${L.premium ? `<span class="chip prem">${Auth.state.entitled ? 'Premium aktif' : ic('lock', 12) + 'Premium'}</span>` : '<span class="chip set">Gratis</span>'}</span>${bar(p)}</span></a></li>`;
+    return `<li><a class="node ${s === 'lock' ? 'locked' : ''} ${isN ? 'isnext' : ''}" href="#level-${L.id}"><span class="st ${s} ${isN ? 'next' : ''}" style="--p:${p}%">${s === 'done' ? ic('check', 18) : s === 'lock' ? ic('lock', 16) : L.no}</span><span class="nb"><span class="tiny">Level ${L.no}</span><br><span class="nt">${esc(L.title)}</span> <span class="nj jp">${esc(L.jp)}</span><span class="small mute" style="display:block;margin-top:4px">${esc(L.goal)}</span>${extra}<span class="nm">${chipSt(s, p)}<span class="chip">${esc(L.estimate)}</span>${L.starter ? '<span class="chip impl">Paket awal</span>' : ''}${L.premium ? (Auth.state.entitled ? '<span class="chip premon">★ Premium aktif</span>' : `<span class="chip prem">${ic('lock', 12)}Premium</span>`) : '<span class="chip set">Gratis</span>'}</span>${bar(p)}</span></a></li>`;
   }).join('')}</ol>${foot()}`;
 };
 
@@ -480,7 +480,7 @@ V.mod = id => {
   /* batas lulus per modul: m.pass (mis. 60 = benar 2 dari 3 soal di modul sebelum Hiragana), selain itu 70% */
   const passMk = m.pass || 70, nQ = qs().length, passLbl = m.pass && nQ ? `benar minimal ${Math.ceil(passMk * nQ / 100)} dari ${nQ} soal` : '';
   setTimeout(() => { const b = $('#quiz'); if (b) Engine.start(b, qs(), { regen: qs, pass: passMk, passLabel: passLbl, next: next ? '#mod-' + next : (L ? '#level-' + L.id : '#belajar'), onDone: sc => { if (sc >= passMk) { Store.finishLesson(id, sc); return 'Modul ditandai selesai.'; } return ''; } }); });
-  return `${head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title })}
+  return `${head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title, prem: m.premium })}
   <div class="row" style="margin:12px 0 8px"><span class="chip">${esc(m.estimate)}</span><span class="chip ${s && s.status === 'done' ? 'done' : 'prog'}">${s && s.status === 'done' ? 'Selesai' : 'Sedang dipelajari'}</span></div>
   ${m.goal ? `<p class="lead2"><b>Tujuan:</b>${FMT_MODS.has(id) ? '<br>' : ' '}${goalBody(id, m.goal)}</p>` : ''}${m.credit ? `<p class="tiny">${esc(m.credit)}</p>` : ''}
   <div class="secs" style="margin-top:14px">${(m.sections || []).map(x => { const t = TAG[x.tag || 'tip'];
