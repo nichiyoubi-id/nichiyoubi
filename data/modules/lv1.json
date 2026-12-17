@@ -129,7 +129,8 @@
           "a": 0,
           "why": "Senpai = senior yang membimbingmu. Jōshi = atasan."
         }
-      ]
+      ],
+      "pass": 60
     },
     {
       "id": "lv1-budaya",
@@ -233,7 +234,8 @@
           "a": 1,
           "why": "Kabari atasan sebelum jam mulai, bukan sesudahnya. Terlambat beberapa menit pun dianggap serius."
         }
-      ]
+      ],
+      "pass": 60
     },
     {
       "id": "lv1-hak",
@@ -359,7 +361,8 @@
           "a": 0,
           "why": "Kewajibanmu: membawa kartu izin tinggal, melapor alamat tepat waktu, dan bekerja sesuai status tinggal."
         }
-      ]
+      ],
+      "pass": 60
     },
     {
       "id": "lv1-biaya",
@@ -474,7 +477,8 @@
           "a": 1,
           "why": "Pajak penduduk dihitung dari penghasilan tahun sebelumnya, jadi biasanya baru terasa di tahun kedua."
         }
-      ]
+      ],
+      "pass": 60
     },
     {
       "id": "lv1-jalur",
@@ -572,7 +576,8 @@
           "a": 1,
           "why": "Ikusei Shuro dimulai 1 April 2027, menggantikan Ginou Jisshu."
         }
-      ]
+      ],
+      "pass": 60
     }
   ]
 }

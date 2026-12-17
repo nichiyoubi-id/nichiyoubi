@@ -100,7 +100,8 @@
           "why": "Di tempat kerja gunakan bentuk sopan desu dan -masu."
         }
       ],
-      "credit": "Diadaptasi dari modul “Panduan Hiragana Katakana dari Nol” — @ATFINAS."
+      "credit": "Diadaptasi dari modul “Panduan Hiragana Katakana dari Nol” — @ATFINAS.",
+      "pass": 60
     },
     {
       "id": "l0-tulisan",
@@ -210,7 +211,8 @@
           "why": "Ujian memakai huruf Jepang. Romaji hanya alat bantu belajar."
         }
       ],
-      "credit": "Diadaptasi dari modul “Panduan Hiragana Katakana dari Nol” — @ATFINAS."
+      "credit": "Diadaptasi dari modul “Panduan Hiragana Katakana dari Nol” — @ATFINAS.",
+      "pass": 60
     },
     {
       "id": "l0-hiragana",

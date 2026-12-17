@@ -57,8 +57,9 @@ window.Engine = (function () {
     const score = Math.round(Q.qs.filter((q, i) => ok(q, Q.ans[i])).length / Q.qs.length * 100);
     const pass = score >= (Q.pass ?? 70);
     const passTxt = Q.pass != null && Q.pass !== 70 ? Q.pass : 70;
+    const passMsg = Q.passLabel ? (pass ? `Lulus: ${Q.passLabel}.` : `Belum lulus: perlu ${Q.passLabel}. Ulangi materi lalu coba lagi.`) : (pass ? `Lulus ambang ${passTxt}%.` : `Belum mencapai ${passTxt}%. Ulangi materi lalu coba lagi.`);
     const msg = Q.onDone ? Q.onDone(score, pass, Math.round((Date.now() - Q.t0) / 1000), Q.qs.map((q, i) => ({ topic: q.topic, ok: ok(q, Q.ans[i]) }))) : '';
-    Q.box.querySelector('.qzend').innerHTML = `<div class="card result"><div class="score">${score}%</div><p>${pass ? `Lulus ambang ${passTxt}%.` : `Belum mencapai ${passTxt}%. Ulangi materi lalu coba lagi.`} ${msg || ''}</p><div class="row"><button class="btn" data-act="retry">${ic('play', 16)}Ulangi dengan soal diacak</button>${Q.next ? `<a class="btn pri" href="${Q.next}">Lanjut ${ic('arrow', 16)}</a>` : ''}</div></div>`;
+    Q.box.querySelector('.qzend').innerHTML = `<div class="card result"><div class="score">${score}%</div><p>${passMsg} ${msg || ''}</p><div class="row"><button class="btn" data-act="retry">${ic('play', 16)}Ulangi dengan soal diacak</button>${Q.next ? `<a class="btn pri" href="${Q.next}">Lanjut ${ic('arrow', 16)}</a>` : ''}</div></div>`;
   }
   function start(box, raw, opts = {}) {
     stop();
@@ -84,7 +85,7 @@ window.Engine = (function () {
   function handle(b) {
     if (!Q) return false;
     const a = b.dataset.act, i = +b.dataset.q, q = Q.qs[i];
-    if (a === 'retry') { start(Q.box, Q.regen ? Q.regen() : Q.raw, { mode: Q.mode, limit: Q.limit, onDone: Q.onDone, next: Q.next, regen: Q.regen, pass: Q.pass }); Q.box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
+    if (a === 'retry') { start(Q.box, Q.regen ? Q.regen() : Q.raw, { mode: Q.mode, limit: Q.limit, onDone: Q.onDone, next: Q.next, regen: Q.regen, pass: Q.pass, passLabel: Q.passLabel }); Q.box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
     if (Q.over && a !== 'playdlg') return a === 'ans' || a === 'tile' || a === 'untile' || a === 'submit';
     if (a === 'playdlg') { say(q.lines.map(l => l[1])); return true; }
     if (a === 'ans') {
