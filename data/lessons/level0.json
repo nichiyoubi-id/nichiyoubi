@@ -1873,12 +1873,28 @@
       "kind": "vocab",
       "sections": [
         {
-          "h": "Pola sederhana",
-          "p": "11 = 10 + 1 (じゅういち), 20 = 2 × 10 (にじゅう), 35 = さんじゅうご. Hafalkan 1–10, lalu pola ini otomatis."
+          "h": "Angka dasar 0–10",
+          "p": "Tujuan: hafalkan 11 angka ini dulu. Semua angka lain dibangun dari sini.\n- 0 = ゼロ / れい\n- 1 = いち\n- 2 = に\n- 3 = さん\n- 4 = よん (kadang し)\n- 5 = ご\n- 6 = ろく\n- 7 = なな (kadang しち)\n- 8 = はち\n- 9 = きゅう (kadang く)\n- 10 = じゅう\nTips: untuk 4, 7, dan 9 pakai よん, なな, きゅう. Bacaan lainnya muncul di kata tertentu saja."
         },
         {
-          "h": "Perubahan bunyi di ratusan & ribuan",
-          "p": "300 さんびゃく, 600 ろっぴゃく, 800 はっぴゃく, 3000 さんぜん, 8000 はっせん. Satuan besar dihitung per 万 (10.000), bukan per ribu."
+          "h": "Puluhan 11–99",
+          "p": "Pola: angka depan × 10, lalu tambah angka belakang.\n- 11 = じゅういち\n  10 + 1\n- 20 = にじゅう\n  2 × 10\n- 35 = さんじゅうご\n  3 × 10 + 5\n- 47 = よんじゅうなな\n  4 × 10 + 7\n- 99 = きゅうじゅうきゅう\n  9 × 10 + 9\nCatatan: 40, 70, 90 dibaca よんじゅう, ななじゅう, きゅうじゅう."
+        },
+        {
+          "h": "Ratusan 100–900",
+          "p": "Pola: angka + ひゃく. Hanya 3 yang bunyinya berubah: 300, 600, 800.\n- 100 = ひゃく\n  Bukan いちひゃく.\n- 200 = にひゃく\n- 300 = さんびゃく\n  Berubah: ひゃく jadi びゃく.\n- 400 = よんひゃく\n- 500 = ごひゃく\n- 600 = ろっぴゃく\n  Berubah: ろく + ひゃく jadi ろっぴゃく.\n- 700 = ななひゃく\n- 800 = はっぴゃく\n  Berubah: はち + ひゃく jadi はっぴゃく.\n- 900 = きゅうひゃく"
+        },
+        {
+          "h": "Ribuan 1.000–9.000",
+          "p": "Pola: angka + せん. Hanya 2 yang bunyinya berubah: 3.000 dan 8.000.\n- 1.000 = せん\n  Biasanya tanpa いち.\n- 2.000 = にせん\n- 3.000 = さんぜん\n  Berubah: せん jadi ぜん.\n- 4.000 = よんせん\n- 5.000 = ごせん\n- 6.000 = ろくせん\n- 7.000 = ななせん\n- 8.000 = はっせん\n  Berubah: はち + せん jadi はっせん.\n- 9.000 = きゅうせん"
+        },
+        {
+          "h": "Puluh ribu ke atas (まん)",
+          "p": "Pola: Jepang menghitung per 10.000 (まん), bukan per 1.000.\n- 10.000 = いちまん\n  Di sini いち wajib dipakai.\n- 50.000 = ごまん\n- 100.000 = じゅうまん\n  10 × 10.000\n- 1.000.000 = ひゃくまん\n  100 × 10.000\n- 10.000.000 = せんまん\n  1.000 × 10.000\nTips: hitung 4 angka dari kanan, lalu beri batas. 250.000 jadi 25 | 0000, dibaca にじゅうごまん."
+        },
+        {
+          "h": "Contoh membaca angka panjang",
+          "p": "Cara: baca dari kiri, bagian per bagian (まん, せん, ひゃく, じゅう, satuan).\n1) 365 = さんびゃく ろくじゅう ご\n2) 1.680 = せん ろっぴゃく はちじゅう\n3) 3.800 = さんぜん はっぴゃく\n4) 28.300 = にまん はっせん さんびゃく\n5) 150.000 = じゅうごまん"
         }
       ],
       "items": [
@@ -2043,6 +2059,28 @@
           ],
           "a": 1,
           "why": "はっぴゃく (happyaku). はっせん = 8000."
+        },
+        {
+          "q": "600 dibaca…",
+          "opts": [
+            "ろくひゃく",
+            "ろっぴゃく",
+            "ろくびゃく",
+            "ろっせん"
+          ],
+          "a": 1,
+          "why": "ろく + ひゃく berubah jadi ろっぴゃく (roppyaku)."
+        },
+        {
+          "q": "3.000 dibaca…",
+          "opts": [
+            "さんせん",
+            "さんぜん",
+            "さんびゃく",
+            "みせん"
+          ],
+          "a": 1,
+          "why": "Setelah さん, せん berubah jadi ぜん: さんぜん (sanzen)."
         }
       ]
     },
