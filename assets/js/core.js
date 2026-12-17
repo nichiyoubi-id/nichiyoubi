@@ -127,7 +127,7 @@ window.N = (function () {
   function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2400); }
   function say(t) {
     if (!('speechSynthesis' in window)) { toast('Perangkat ini tidak mendukung suara'); return; }
-    try { const parts = Array.isArray(t) ? t : [t]; speechSynthesis.cancel(); parts.forEach(x => { const u = new SpeechSynthesisUtterance(x); u.lang = 'ja-JP'; u.rate = .85; speechSynthesis.speak(u); }); } catch (e) { toast('Suara tidak tersedia'); }
+    try { const parts = Array.isArray(t) ? t : [t]; speechSynthesis.cancel(); parts.forEach(x => { const u = new SpeechSynthesisUtterance(unrb(x)); u.lang = 'ja-JP'; u.rate = .85; speechSynthesis.speak(u); }); } catch (e) { toast('Suara tidak tersedia'); }
   }
   const escUrl = u => esc(safeUrl(u));
   return { locked, $, esc, escUrl, safeUrl, fmtDate, shuffle, furi, rb, unrb, rich, ic, D, S, TAG, STATUS, load, level, trackOf, levelMods, levelChecks, levelParts, levelPct, levelStatus, overallPct, nextAction, modState, srcMap, srcLinks, toast, say };
