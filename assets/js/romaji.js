@@ -39,16 +39,17 @@ window.JR = (function () {
   }
   /* romaji untuk satu kalimat berspasi: partikel は/へ/を di akhir potongan dibaca wa/e/o */
   function sentenceRomaji(kana) {
-    return String(kana).split(/( +|[。、？！「」])/).map(ch => {
+    /* nama katakana + さん dibaca "nama-san" (リナさん → rina-san) */
+    return String(kana).replace(/([\u30a1-\u30faー])さん/g, '$1\ue000').split(/( +|[。、？！「」])/).map(ch => {
       if (!ch || /^ +$/.test(ch) || /^[。、？！「」]$/.test(ch)) return toRomaji(ch) + (/^ +$/.test(ch) ? ' ' : '');
       const h = ch;
       if (PART[h]) return PART[h];
       const dm = h.match(/^(.+?)(です|でした|ですか|でしたか|ではありません|じゃありません)$/);
       if (dm && dm[1].length > 0) return sentenceRomaji(dm[1]) + ' ' + toRomaji(dm[2]).replace(/ka$/, ' ka').replace(/dehaarimasen|jaarimasen/, m => m.startsWith('de') ? 'dewa arimasen' : 'ja arimasen');
       const last = h.slice(-1);
-      if (h.length > 1 && PART[last] && /[\u3041-\u3096]$/.test(h.slice(-2, -1)) && !/^(はは|ちちは)$/.test(h)) return toRomaji(ch.slice(0, -1)) + ' ' + PART[last];
+      if (h.length > 1 && PART[last] && /[\u3041-\u3096\ue000]$/.test(h.slice(-2, -1)) && !/^(はは|ちちは)$/.test(h)) return toRomaji(ch.slice(0, -1)) + ' ' + PART[last];
       return toRomaji(ch);
-    }).join('').replace(/ +/g, ' ').replace(/ ([.,?!])/g, '$1').trim();
+    }).join('').replace(/\ue000/g, '-san').replace(/\s*jārimasen/g, ' ja arimasen').replace(/\bde(?:h|w)?ārimasen/g, 'dewa arimasen').replace(/ +/g, ' ').replace(/ ([.,?!])/g, '$1').trim();
   }
 
   /* ---------- kamus bacaan kanji ---------- */
@@ -114,10 +115,10 @@ window.JR = (function () {
   function romajiOf(text, ctx) {
     const parts = String(text).replace(/^[「『（]+/, '').replace(/＿+/g, ' ＿ ')
       .replace(/([\u3005\u4e00-\u9fff\u30a1-\u30faー])(を|は|が|に|で|へ|と|も|の)(?=[\u3005\u4e00-\u9fff\u30a1-\u30fa])/g, '$1$2 ')
-      .replace(/([\u30a1-\u30faー])さん/g, '$1 さん').split(/[ 　]+/).filter(Boolean);
+      .replace(/([\u30a1-\u30faー])さん/g, '$1 \ue000 ').split(/[ 　]+/).filter(Boolean);
     const out = [];
-    for (const p of parts) { if (/[0-9]/.test(p) && reading(p) && /[0-9]/.test(reading(p))) return ''; const r = chunkRomaji(p, ctx); if (r == null) return ''; out.push(r); }
-    const res = out.join(' ').replace(/ ([.,?!])/g, '$1').replace(/\bjaarimasen/g, 'ja arimasen').replace(/\s*jārimasen/g, ' ja arimasen').replace(/\bde(?:h|w)?ārimasen/g, 'dewa arimasen').replace(/\bdehaarimasen/g, 'dewa arimasen').replace(/([A-Za-zāīūēō'])(gozaimasu|gozaimashita|kudasai)\b/g, '$1 $2').replace(/(desu|masu|mashita|deshita|masen|mashou|mashō)ka\b/g, '$1 ka').replace(/dōzo(?=yoroshiku)/g, 'dōzo ').replace(/yoroshiku(?=onegai)/g, 'yoroshiku ').replace(/onegai(shimasu|itashimasu)\b/g, 'onegai $1').replace(/\bosakini(?=shitsurei)/g, 'osaki ni ').replace(/shitsurei(shimasu|shimashita|itashimasu)\b/g, 'shitsurei $1').replace(/\bjikoshōkai\b/g, 'jiko shōkai').replace(/(^|\s|ta)raii\b/g, '$1ra ii').replace(/\bra ii(?=desu)/g, 'ra ii ').replace(/\b(ichi|ni|san|yo|go|roku|shichi|hachi|ku|jū)jikara\b/g, '$1ji kara').replace(/(\w) san\b/g, '$1-san').trim();
+    for (const p of parts) { if (p === '\ue000') { out.push(p); continue; } if (out[out.length - 1] === '\ue000' && /^[\u3041-\u3096。、？！.,!?]+$/.test(p)) { out.push(sentenceRomaji(p)); continue; } if (/[0-9]/.test(p) && reading(p) && /[0-9]/.test(reading(p))) return ''; const r = chunkRomaji(p, ctx); if (r == null) return ''; out.push(r); }
+    const res = out.join(' ').replace(/ ([.,?!])/g, '$1').replace(/\bjaarimasen/g, 'ja arimasen').replace(/\s*jārimasen/g, ' ja arimasen').replace(/\bde(?:h|w)?ārimasen/g, 'dewa arimasen').replace(/\bdehaarimasen/g, 'dewa arimasen').replace(/([A-Za-zāīūēō'])(gozaimasu|gozaimashita|kudasai)\b/g, '$1 $2').replace(/(desu|masu|mashita|deshita|masen|mashou|mashō)ka\b/g, '$1 ka').replace(/dōzo(?=yoroshiku)/g, 'dōzo ').replace(/yoroshiku(?=onegai)/g, 'yoroshiku ').replace(/onegai(shimasu|itashimasu)\b/g, 'onegai $1').replace(/\bosakini(?=shitsurei)/g, 'osaki ni ').replace(/shitsurei(shimasu|shimashita|itashimasu)\b/g, 'shitsurei $1').replace(/\bjikoshōkai\b/g, 'jiko shōkai').replace(/(^|\s|ta)raii\b/g, '$1ra ii').replace(/\bra ii(?=desu)/g, 'ra ii ').replace(/\b(ichi|ni|san|yo|go|roku|shichi|hachi|ku|jū)jikara\b/g, '$1ji kara').replace(/ \ue000/g, '-san').trim();
     return /[a-z]/i.test(res) ? res : '';
   }
 
