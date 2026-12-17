@@ -117,7 +117,7 @@ window.JR = (function () {
       .split(/[ 　]+/).filter(Boolean);
     const out = [];
     for (const p of parts) { if (/[0-9]/.test(p) && reading(p) && /[0-9]/.test(reading(p))) return ''; const r = chunkRomaji(p, ctx); if (r == null) return ''; out.push(r); }
-    const res = out.join(' ').replace(/ ([.,?!])/g, '$1').replace(/\bjaarimasen/g, 'ja arimasen').replace(/\bdehaarimasen/g, 'dewa arimasen').replace(/([A-Za-zāīūēō'])(gozaimasu|gozaimashita|kudasai)\b/g, '$1 $2').replace(/(desu|masu|mashita|deshita|masen|mashou|mashō)ka\b/g, '$1 ka').replace(/\byoroshiku(?=onegai)/g, 'yoroshiku ').replace(/onegai(shimasu|itashimasu)\b/g, 'onegai $1').replace(/\bshitsurei(shimasu|shimashita|itashimasu)\b/g, 'shitsurei $1').replace(/\bosakini(?=shitsurei)/g, 'osaki ni ').replace(/\bjikoshōkai\b/g, 'jiko shōkai').replace(/\b(ichi|ni|san|yo|go|roku|shichi|hachi|ku|jū)jikara\b/g, '$1ji kara').trim();
+    const res = out.join(' ').replace(/ ([.,?!])/g, '$1').replace(/\bjaarimasen/g, 'ja arimasen').replace(/\bdehaarimasen/g, 'dewa arimasen').replace(/([A-Za-zāīūēō'])(gozaimasu|gozaimashita|kudasai)\b/g, '$1 $2').replace(/(desu|masu|mashita|deshita|masen|mashou|mashō)ka\b/g, '$1 ka').replace(/yoroshiku(?=onegai)/g, 'yoroshiku ').replace(/onegai(shimasu|itashimasu)\b/g, 'onegai $1').replace(/\bosakini(?=shitsurei)/g, 'osaki ni ').replace(/shitsurei(shimasu|shimashita|itashimasu)\b/g, 'shitsurei $1').replace(/\bjikoshōkai\b/g, 'jiko shōkai').replace(/\b(ichi|ni|san|yo|go|roku|shichi|hachi|ku|jū)jikara\b/g, '$1ji kara').trim();
     return /[a-z]/i.test(res) ? res : '';
   }
 
