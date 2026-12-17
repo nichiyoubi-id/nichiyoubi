@@ -165,6 +165,11 @@ window.IM = (function () {
     ${disc()}${foot()}`;
   };
 
+  /* tutorial rumus per langkah (opsional, field "guide" di phases[].steps[]) */
+  function guideView(g) {
+    return `<section class="sec"><div class="row between"><h2 class="h20" style="margin:0">Tutorial rumus &amp; cara cepat</h2>${lbl('tips')}</div><p class="tiny" style="margin:6px 0 10px">Ketuk setiap topik untuk melihat rumus, contoh soal, dan langkah mengerjakannya. Materi belajar NICHIYOUBI, bukan kisi-kisi resmi.</p><div class="acc imguide">${g.map((x, i) => `<details class="card"><summary><span><b>${i + 1}. ${esc(x.h)}</b>${x.when ? `<small class="tiny mute">${esc(x.when)}</small>` : ''}</span></summary><div class="fmt mute imgbody"><p class="fl"><b>Rumus / cara:</b></p>${(x.rule || []).map(r => `<p class="fi">• ${esc(r)}</p>`).join('')}${(x.ex || []).map((e, k) => `<div class="imgex"><p class="fq"><b>Contoh ${k + 1}:</b> ${esc(e.q)}</p>${(e.steps || []).map((st, j) => `<p class="fi">Langkah ${j + 1}: ${esc(st)}</p>`).join('')}<p class="imgans"><b>Jawaban:</b> ${esc(e.a)}</p></div>`).join('')}${x.tip ? `<p class="imgtip"><b>Trik:</b> ${esc(x.tip)}</p>` : ''}</div></details>`).join('')}</div></section>`;
+  }
+
   function stepView(id) {
     const s = stepById(id); if (!s) return null;
     const all = steps(), i = all.findIndex(x => x.id === id), prev = all[i - 1], next = all[i + 1], st = stepStatus(s);
@@ -178,6 +183,7 @@ window.IM = (function () {
       <div class="card"><h3>Yang harus dipersiapkan</h3>${s.prep.length ? list(s.prep) : '<p class="small mute">—</p>'}</div>
     </div>
     ${s.learn.length ? `<section class="sec card"><h3>Materi pembelajaran</h3><ul class="steps">${s.learn.map(l => `<li>${linkA(l.t, l.href)}</li>`).join('')}</ul></section>` : ''}
+    ${Array.isArray(s.guide) && s.guide.length ? guideView(s.guide) : ''}
     ${s.checklist.length ? `<section class="sec card"><div class="row between"><h3>Checklist progres</h3><span class="tiny">${ckDone(s)}/${s.checklist.length}</span></div><ul class="check">${s.checklist.map((c, k) => `<li><label><input type="checkbox" data-act="check" data-k="${esc(ckKey(s.id))}" data-i="${k}" ${Store.check(ckKey(s.id), k) ? 'checked' : ''}><span>${esc(c)}</span></label></li>`).join('')}</ul></section>` : ''}
     <section class="sec card"><div class="row between"><h3>Tips dari pengalaman alumni</h3>${lbl('alumni')}</div>${tips ? String(tips).split(/\n{2,}/).map(p => `<p class="mute">${esc(p)}</p>`).join('') : '<p class="small mute">Tips alumni untuk langkah ini belum ditulis.</p>'}</section>
     ${trk ? `<section class="sec card"><div class="row between"><h3>Tracker lanjutan</h3>${badge('im-tracker')}</div><label class="tiny">Target tanggal selesai<input class="inp" type="date" data-imact="target" data-k="${esc(s.id)}" value="${esc(L.targets[s.id] || '')}"></label><label class="tiny" style="display:block;margin-top:10px">Catatan langkah ini<textarea class="inp note-in" data-imnote="${esc(s.id)}" maxlength="3000" placeholder="Kontak Disnaker, tanggal sosialisasi, hal yang perlu ditanyakan…">${esc(L.notes[s.id] || '')}</textarea></label></section>` : ''}

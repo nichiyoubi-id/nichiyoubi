@@ -396,3 +396,14 @@ details.card>summary{cursor:pointer;list-style:none}details.card>summary::-webki
 .refbox .tiny.err{color:var(--err,#c62828);margin:6px 0 0}
 .admref{border-top:1px solid var(--line,#e5e5e5);padding:8px 0}
 .admref summary{cursor:pointer;font-size:.9rem}
+
+/* tutorial rumus di langkah roadmap IM Japan (HP dulu) */
+.imguide details.card{padding:14px 16px;margin-bottom:10px}
+.imguide summary>span{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.imguide summary small{font-weight:400;line-height:1.4}
+.imgbody{margin-top:12px;font-variant-numeric:tabular-nums}
+.imgex{margin-top:12px;padding:10px 12px;background:var(--card2);border-radius:10px}
+.imgex .fq{margin-top:0}
+.imgans{margin:6px 0 0!important;color:var(--ink)}
+.imgtip{margin-top:12px!important;padding-left:10px;border-left:3px solid var(--blue2)}
+@media(max-width:520px){.imguide details.card{padding:12px 14px}.imgex{padding:9px 10px}}

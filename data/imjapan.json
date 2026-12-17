@@ -275,16 +275,44 @@
      "label": "resmi",
      "desc": "Pahami bahwa ini program pemagangan resmi Kemnaker–IM Japan dengan seleksi bertahap, pelatihan berasrama, dan masa magang 3 tahun.",
      "req": [
-      "Tidak ada — ini langkah pertama."
+      "Pria, punya e-KTP.",
+      "Usia saat tes: lulusan SMK teknik 18–26 tahun; lulusan SMA 18 tahun 6 bulan – 26 tahun.",
+      "Pendidikan minimal SLTA/sederajat.",
+      "Tinggi minimal 158 cm, berat minimal 50 kg.",
+      "Tidak buta warna dan tidak berkacamata/lensa kontak.",
+      "Tidak bertato, tidak bertindik (termasuk bekasnya), tidak pernah patah tulang.",
+      "Belum pernah ikut magang di Jepang."
      ],
      "prep": [
-      "Baca halaman Info Program dan FAQ.",
-      "Bicarakan rencana dengan orang tua/istri sejak awal (surat izin wajib)."
+      "Izin keluarga: surat izin orang tua/wali/istri.",
+      "Dokumen: e-KTP, KK, akta kelahiran, ijazah, kartu kuning (AK1), SKCK, surat bebas narkoba.",
+      "Matematika: 50 soal dalam 30 menit, lulus minimal 35 benar.",
+      "Fisik: lari 2,4 km maksimal 12 menit, push-up 35 kali, sit-up 25 kali.",
+      "Bahasa Jepang: hiragana, katakana, kosakata dan tata bahasa Bab 1–12 buku resmi IM Japan.",
+      "Wawancara: motivasi, sikap sopan (aisatsu), dan rencana usaha setelah magang.",
+      "Kesehatan: lolos MCU dengan hasil fit to work.",
+      "Mental: siap pelatihan berasrama sekitar 4 bulan, lalu magang 3 tahun di Jepang."
      ],
      "learn": [
       {
-       "t": "Info Program IM Japan",
+       "t": "Info Program IM Japan (syarat, dokumen, alur)",
        "href": "#im-info"
+      },
+      {
+       "t": "Contoh soal matematika (gratis)",
+       "href": "#im-mtk"
+      },
+      {
+       "t": "Panduan latihan fisik (gratis)",
+       "href": "#im-fisik"
+      },
+      {
+       "t": "Pengenalan bahasa Jepang untuk seleksi",
+       "href": "#im-jepang"
+      },
+      {
+       "t": "Contoh pertanyaan wawancara (gratis)",
+       "href": "#im-wawancara"
       },
       {
        "t": "Mengenal Jepang (Level 1)",
@@ -297,7 +325,9 @@
       "Keluarga sudah saya ajak berdiskusi"
      ],
      "src": [
-      "imj-home",
+      "imj-khusus",
+      "imj-administrasi",
+      "imj-alur",
       "imj-program"
      ]
     },
@@ -405,11 +435,15 @@
      "label": "resmi",
      "desc": "Tes matematika: 50 soal dalam 30 menit, lulus minimal 35 benar. Artinya rata-rata 36 detik per soal — kecepatan berhitung tanpa kalkulator sangat penting.",
      "req": [
-      "Lulus tes matematika (tahap gugur)"
+      "Lulus tes matematika: minimal 35 benar dari 50 soal dalam 30 menit (sistem gugur)."
      ],
      "prep": [
-      "Latih operasi dasar, pecahan, persen, dan soal cerita setiap hari 20–30 menit.",
-      "Kerjakan contoh soal gratis, lalu ukur waktumu."
+      "Waktu rata-rata 36 detik per soal: kerjakan yang mudah dulu, soal yang lama tinggalkan dan kembali di akhir.",
+      "Hafalkan perkalian 1–10 sampai lancar, dan kuadrat 1–15 (1, 4, 9 … 225).",
+      "Kuasai urutan operasi: kurung dulu, lalu × dan ÷, baru + dan −.",
+      "Pelajari 12 rumus dan cara cepat di bagian Tutorial di bawah.",
+      "Latihan 20–30 menit setiap hari tanpa kalkulator, ukur waktu dengan stopwatch.",
+      "Cek jawaban dengan operasi kebalikan (hasil bagi dikali lagi, hasil kurang ditambah lagi)."
      ],
      "learn": [
       {
@@ -429,6 +463,378 @@
      ],
      "src": [
       "imj-alur"
+     ],
+     "guide": [
+      {
+       "h": "Urutan operasi hitung",
+       "when": "Soal campuran + − × ÷ dan tanda kurung.",
+       "rule": [
+        "1) Kerjakan yang di dalam kurung dulu.",
+        "2) Lalu × dan ÷, dari kiri ke kanan.",
+        "3) Terakhir + dan −, dari kiri ke kanan."
+       ],
+       "ex": [
+        {
+         "q": "48 − 6 × 5 + 20 ÷ 4 = …",
+         "steps": [
+          "6 × 5 = 30",
+          "20 ÷ 4 = 5",
+          "48 − 30 + 5 = 23"
+         ],
+         "a": "23"
+        },
+        {
+         "q": "(15 + 9) ÷ 3 × 2 = …",
+         "steps": [
+          "Kurung dulu: 15 + 9 = 24",
+          "Kiri ke kanan: 24 ÷ 3 = 8",
+          "8 × 2 = 16"
+         ],
+         "a": "16"
+        }
+       ],
+       "tip": "Garis bawahi dulu tanda × dan ÷ sebelum mulai menghitung."
+      },
+      {
+       "h": "Perkalian cepat (× 5, × 9, × 11, × 25)",
+       "when": "Perkalian angka besar tanpa kalkulator.",
+       "rule": [
+        "× 5 → kali 10, lalu bagi 2.",
+        "× 9 → kali 10, lalu kurangi angka itu sekali.",
+        "× 11 (2 angka) → tulis angka depan, jumlah kedua angka, angka belakang.",
+        "× 25 → kali 100, lalu bagi 4."
+       ],
+       "ex": [
+        {
+         "q": "48 × 5 = …",
+         "steps": [
+          "48 × 10 = 480",
+          "480 ÷ 2 = 240"
+         ],
+         "a": "240"
+        },
+        {
+         "q": "37 × 9 = …",
+         "steps": [
+          "37 × 10 = 370",
+          "370 − 37 = 333"
+         ],
+         "a": "333"
+        },
+        {
+         "q": "68 × 11 = …",
+         "steps": [
+          "Depan 6, belakang 8, tengah 6 + 8 = 14",
+          "Tulis 4 di tengah, simpan 1 ke depan: 6 + 1 = 7",
+          "Hasil: 7 4 8"
+         ],
+         "a": "748"
+        },
+        {
+         "q": "36 × 25 = …",
+         "steps": [
+          "36 × 100 = 3.600",
+          "3.600 ÷ 4 = 900"
+         ],
+         "a": "900"
+        }
+       ],
+       "tip": "Untuk × 11, kalau jumlah tengah 10 atau lebih, angka depannya ditambah 1."
+      },
+      {
+       "h": "Pecahan: tambah dan kurang",
+       "when": "Dua pecahan dengan penyebut (angka bawah) berbeda.",
+       "rule": [
+        "1) Cari KPK kedua penyebut.",
+        "2) Ubah setiap pecahan ke penyebut itu.",
+        "3) Jumlahkan atau kurangkan pembilangnya saja.",
+        "4) Sederhanakan hasilnya."
+       ],
+       "ex": [
+        {
+         "q": "2/3 + 3/4 = …",
+         "steps": [
+          "KPK 3 dan 4 = 12",
+          "2/3 = 8/12, 3/4 = 9/12",
+          "8/12 + 9/12 = 17/12 = 1 5/12"
+         ],
+         "a": "1 5/12"
+        },
+        {
+         "q": "3/4 − 1/6 = …",
+         "steps": [
+          "KPK 4 dan 6 = 12",
+          "3/4 = 9/12, 1/6 = 2/12",
+          "9/12 − 2/12 = 7/12"
+         ],
+         "a": "7/12"
+        }
+       ],
+       "tip": "Penyebut tidak pernah dijumlahkan. Yang dijumlahkan hanya pembilang."
+      },
+      {
+       "h": "Pecahan: kali dan bagi",
+       "when": "Perkalian atau pembagian pecahan.",
+       "rule": [
+        "Kali: atas × atas, bawah × bawah.",
+        "Bagi: balik pecahan kedua, lalu kalikan.",
+        "Coret (sederhanakan) silang dulu supaya angkanya kecil."
+       ],
+       "ex": [
+        {
+         "q": "3/4 × 8/9 = …",
+         "steps": [
+          "Coret 3 dan 9 → 1 dan 3",
+          "Coret 8 dan 4 → 2 dan 1",
+          "1/1 × 2/3 = 2/3"
+         ],
+         "a": "2/3"
+        },
+        {
+         "q": "5/6 ÷ 10/9 = …",
+         "steps": [
+          "Balik: 5/6 × 9/10",
+          "Coret 5 dan 10 → 1 dan 2, coret 9 dan 6 → 3 dan 2",
+          "1/2 × 3/2 = 3/4"
+         ],
+         "a": "3/4"
+        }
+       ],
+       "tip": "Bilangan campuran (misalnya 1 1/2) ubah dulu jadi pecahan biasa: 3/2."
+      },
+      {
+       "h": "Pecahan, desimal, dan persen",
+       "when": "Soal yang mencampur pecahan, koma, dan %.",
+       "rule": [
+        "Hafalan: 1/2 = 0,5 = 50% · 1/4 = 0,25 = 25% · 3/4 = 0,75 = 75%",
+        "1/5 = 0,2 = 20% · 1/8 = 0,125 = 12,5% · 1/10 = 0,1 = 10%",
+        "Persen ke pecahan: bagi 100, lalu sederhanakan."
+       ],
+       "ex": [
+        {
+         "q": "0,6 + 1/4 = …",
+         "steps": [
+          "1/4 = 0,25",
+          "0,6 + 0,25 = 0,85"
+         ],
+         "a": "0,85"
+        },
+        {
+         "q": "35% dalam pecahan paling sederhana = …",
+         "steps": [
+          "35% = 35/100",
+          "Bagi atas dan bawah dengan 5",
+          "= 7/20"
+         ],
+         "a": "7/20"
+        }
+       ],
+       "tip": "Ubah semua ke bentuk yang sama dulu (semua desimal atau semua pecahan), baru dihitung."
+      },
+      {
+       "h": "Persentase dan diskon",
+       "when": "Mencari a% dari suatu angka, diskon, untung atau rugi.",
+       "rule": [
+        "a% dari b = a/100 × b",
+        "Cara cepat: 10% = geser koma satu angka ke kiri, 5% = setengah dari 10%.",
+        "Harga setelah diskon = (100% − diskon) × harga awal."
+       ],
+       "ex": [
+        {
+         "q": "15% dari 360 = …",
+         "steps": [
+          "10% dari 360 = 36",
+          "5% = setengah dari 36 = 18",
+          "36 + 18 = 54"
+         ],
+         "a": "54"
+        },
+        {
+         "q": "Baju Rp80.000 diskon 25%. Harga yang dibayar?",
+         "steps": [
+          "Yang dibayar 100% − 25% = 75%",
+          "75% = 3/4",
+          "3/4 × 80.000 = 60.000"
+         ],
+         "a": "Rp60.000"
+        }
+       ],
+       "tip": "Diskon 25% sama dengan membayar 3/4 harga. Diskon 50% sama dengan membayar setengah."
+      },
+      {
+       "h": "Perbandingan",
+       "when": "Membagi uang atau barang dengan perbandingan, atau soal pekerja dan hari.",
+       "rule": [
+        "Senilai: bagian = (angka perbandingan ÷ jumlah perbandingan) × total.",
+        "Berbalik nilai: pekerja × hari selalu tetap."
+       ],
+       "ex": [
+        {
+         "q": "Rp120.000 dibagi Ali dan Budi dengan perbandingan 3 : 5. Bagian Ali?",
+         "steps": [
+          "Jumlah perbandingan 3 + 5 = 8",
+          "Ali = 3/8 × 120.000",
+          "= 45.000"
+         ],
+         "a": "Rp45.000"
+        },
+        {
+         "q": "6 orang menyelesaikan pekerjaan dalam 10 hari. Jika hanya 4 orang, berapa hari?",
+         "steps": [
+          "6 × 10 = 60 (tetap)",
+          "60 ÷ 4 = 15"
+         ],
+         "a": "15 hari"
+        }
+       ],
+       "tip": "Kalau orangnya makin sedikit, harinya makin banyak: itu tanda soal berbalik nilai."
+      },
+      {
+       "h": "Kecepatan, jarak, dan waktu",
+       "when": "Soal kendaraan, perjalanan, jam berangkat dan tiba.",
+       "rule": [
+        "Jarak = Kecepatan × Waktu",
+        "Kecepatan = Jarak ÷ Waktu",
+        "Waktu = Jarak ÷ Kecepatan",
+        "Menit ke jam: bagi 60 (30 menit = 0,5 jam)."
+       ],
+       "ex": [
+        {
+         "q": "Motor melaju 60 km/jam menempuh 150 km. Berapa lama?",
+         "steps": [
+          "Waktu = 150 ÷ 60",
+          "= 2,5 jam",
+          "0,5 jam = 30 menit"
+         ],
+         "a": "2 jam 30 menit"
+        },
+        {
+         "q": "Berangkat 07.15, kecepatan 40 km/jam, jarak 100 km. Tiba pukul?",
+         "steps": [
+          "Waktu = 100 ÷ 40 = 2,5 jam = 2 jam 30 menit",
+          "07.15 + 2 jam 30 menit"
+         ],
+         "a": "09.45"
+        }
+       ],
+       "tip": "Ingat segitiga J di atas, K dan W di bawah. Tutup yang dicari, sisanya rumusnya."
+      },
+      {
+       "h": "Rata-rata",
+       "when": "Nilai rata-rata, atau mencari satu nilai yang hilang.",
+       "rule": [
+        "Rata-rata = jumlah semua data ÷ banyak data",
+        "Jumlah semua data = rata-rata × banyak data"
+       ],
+       "ex": [
+        {
+         "q": "Rata-rata dari 70, 80, 90, 85 = …",
+         "steps": [
+          "Jumlah: 70 + 80 + 90 + 85 = 325",
+          "325 ÷ 4 = 81,25"
+         ],
+         "a": "81,25"
+        },
+        {
+         "q": "Rata-rata 4 tes = 80. Tiga nilai: 75, 82, 78. Nilai ke-4?",
+         "steps": [
+          "Jumlah seharusnya 80 × 4 = 320",
+          "75 + 82 + 78 = 235",
+          "320 − 235 = 85"
+         ],
+         "a": "85"
+        }
+       ],
+       "tip": "Soal nilai yang hilang selalu: hitung jumlah seharusnya, lalu kurangi yang sudah ada."
+      },
+      {
+       "h": "Satuan panjang, berat, dan waktu",
+       "when": "Soal campur km dan m, kg dan g, jam dan menit.",
+       "rule": [
+        "Panjang: km, hm, dam, m, dm, cm, mm. Turun satu tangga × 10, naik satu tangga ÷ 10.",
+        "1 km = 1.000 m · 1 m = 100 cm",
+        "1 kg = 1.000 g · 1 ton = 1.000 kg",
+        "1 jam = 60 menit · 1 menit = 60 detik"
+       ],
+       "ex": [
+        {
+         "q": "2,5 km + 350 m = … m",
+         "steps": [
+          "2,5 km = 2.500 m",
+          "2.500 + 350 = 2.850"
+         ],
+         "a": "2.850 m"
+        },
+        {
+         "q": "2 jam 45 menit = … menit",
+         "steps": [
+          "2 × 60 = 120",
+          "120 + 45 = 165"
+         ],
+         "a": "165 menit"
+        }
+       ],
+       "tip": "Samakan satuan dulu sebelum menghitung. Lihat satuan yang diminta di jawaban."
+      },
+      {
+       "h": "Luas dan keliling bangun datar",
+       "when": "Soal ukuran ruangan, lahan, atau benda.",
+       "rule": [
+        "Persegi panjang: L = p × l, K = 2 × (p + l)",
+        "Persegi: L = s × s, K = 4 × s",
+        "Segitiga: L = alas × tinggi ÷ 2",
+        "Lingkaran: L = π × r × r, K = 2 × π × r (π = 22/7 atau 3,14)"
+       ],
+       "ex": [
+        {
+         "q": "Persegi panjang 12 cm × 8 cm. Luas dan keliling?",
+         "steps": [
+          "L = 12 × 8 = 96 cm²",
+          "K = 2 × (12 + 8) = 40 cm"
+         ],
+         "a": "96 cm² dan 40 cm"
+        },
+        {
+         "q": "Lingkaran jari-jari 7 cm. Luasnya?",
+         "steps": [
+          "Pakai π = 22/7 karena 7 habis dibagi 7",
+          "22/7 × 7 × 7 = 22 × 7",
+          "= 154"
+         ],
+         "a": "154 cm²"
+        }
+       ],
+       "tip": "Jari-jari kelipatan 7, pakai 22/7. Selain itu, pakai 3,14."
+      },
+      {
+       "h": "KPK dan FPB",
+       "when": "KPK: kejadian yang bersamaan lagi. FPB: membagi rata sebanyak-banyaknya.",
+       "rule": [
+        "Uraikan tiap angka jadi faktor prima.",
+        "KPK: ambil semua faktor, pangkat yang terbesar.",
+        "FPB: ambil faktor yang sama saja, pangkat yang terkecil."
+       ],
+       "ex": [
+        {
+         "q": "Lampu A menyala tiap 6 menit, lampu B tiap 8 menit. Setelah menyala bersama, kapan bersama lagi?",
+         "steps": [
+          "6 = 2 × 3, 8 = 2 × 2 × 2",
+          "KPK = 2 × 2 × 2 × 3 = 24"
+         ],
+         "a": "24 menit kemudian"
+        },
+        {
+         "q": "24 apel dan 36 jeruk dibagi rata ke kantong sebanyak mungkin. Berapa kantong?",
+         "steps": [
+          "24 = 2 × 2 × 2 × 3, 36 = 2 × 2 × 3 × 3",
+          "FPB = 2 × 2 × 3 = 12",
+          "Tiap kantong: 24 ÷ 12 = 2 apel, 36 ÷ 12 = 3 jeruk"
+         ],
+         "a": "12 kantong"
+        }
+       ],
+       "tip": "Kata \"bersamaan lagi\" atau \"setiap\" biasanya KPK. Kata \"sebanyak-banyaknya dibagi rata\" biasanya FPB."
+      }
      ]
     },
     {
