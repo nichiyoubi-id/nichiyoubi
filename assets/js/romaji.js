@@ -136,6 +136,8 @@ window.JR = (function () {
   const MK = /([0-9０-９]*[々〆一-鿿]+)\[([ぁ-ゖァ-ヺー・]+)\]/g;
   const k2h = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
   function annotate(text, o = {}) {
+    /* o.below: romaji tiap baris ditaruh di baris sendiri di bawahnya (tanpa kurung) */
+    if (o.below && /\n/.test(String(text ?? ''))) return String(text).split('\n').map(l => annotate(l, o)).join('\n');
     const src = String(text ?? '');
     if (!/[々〆一-鿿]\[[ぁ-ゖァ-ヺー・]+\]/.test(src)) return annotate0(src, o);
     const marks = [], plain = src.replace(MK, (_, k, r) => { marks.push([k, r]); return k; });
@@ -165,7 +167,7 @@ window.JR = (function () {
       out += esc(run) + (r && !already ? `<span class="rmj rr"> (${esc(r)})</span>` : '');
     });
     /* baris yang isinya kalimat Jepang saja: romaji di baris sendiri di bawahnya, tanpa kurung */
-    if (o.below !== false && rs.length && /^[\s0-9０-９.,!?()\-~…:\/"'・]*$/.test(s.replace(RUN, ''))) return esc(s) + `<span class="rmj rr rrb">${esc(rs.join(' '))}</span>`;
+    if (o.below && rs.length) return esc(s) + `<span class="rmj rr rrb">${esc(rs.join(/^[\s0-9０-９.,!?()\-~…:\/"'・]*$/.test(s.replace(RUN, '')) ? ' ' : ' · '))}</span>`;
     return out + esc(s.slice(last));
   }
   /* untuk tombol/potongan: Jepang di atas, romaji kecil di bawah */
