@@ -56,12 +56,21 @@
       "kind": "page"
     },
     {
+      "id": "mofa-ssw",
+      "org": "Kementerian Luar Negeri Jepang (外務省)",
+      "title": "Tokutei Ginou — gambaran sistem (制度の概要)",
+      "url": "https://www.mofa.go.jp/mofaj/ca/fna/ssw/jp/overview/",
+      "use": "Usia minimal 18 tahun, masa tinggal SSW 1 maks. 5 tahun, keluarga SSW 1/SSW 2, bebas ujian lulusan Ginou Jisshu 2",
+      "checked": "2026-12-17",
+      "kind": "page"
+    },
+    {
       "id": "mhlw-shimane",
       "org": "MHLW — Biro Tenaga Kerja Shimane (島根労働局)",
       "title": "Materi ringkasan sistem Ikusei Shuro → SSW (PDF)",
       "url": "https://jsite.mhlw.go.jp/shimane-roudoukyoku/content/contents/002767031.pdf",
       "use": "Skema bahasa A1 → A2 → B1 dan syarat transisi ke SSW 1/SSW 2",
-      "checked": "2026-12-05",
+      "checked": "2026-12-17",
       "kind": "page"
     },
     {
@@ -70,7 +79,7 @@
       "title": "Info terbaru sistem & regulasi tenaga kerja asing (perbandingan Ginou Jisshu vs Ikusei Shuro)",
       "url": "https://www.pref.kagawa.lg.jp/rosei/koyo/taisaku/gaikokujin/gaikokujin_seido.html",
       "use": "Tabel perbandingan resmi pemerintah daerah: tujuan, durasi, pindah kerja, syarat bahasa, transisi SSW",
-      "checked": "2026-12-05",
+      "checked": "2026-12-17",
       "kind": "page"
     },
     {
@@ -259,7 +268,7 @@
       "title": "Tentang Program Magang",
       "url": "https://imjapan.id/index.php/home/program_magang",
       "use": "Gambaran program pemagangan",
-      "checked": "2026-12-12",
+      "checked": "2026-12-17",
       "kind": "page"
     },
     {
@@ -277,7 +286,7 @@
       "title": "Syarat Khusus",
       "url": "https://imjapan.id/index.php/home/syarat_khusus",
       "use": "Jenis kelamin, usia, mata, tato, tindik",
-      "checked": "2026-12-12",
+      "checked": "2026-12-17",
       "kind": "page"
     },
     {

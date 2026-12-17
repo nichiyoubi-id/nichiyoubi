@@ -4,7 +4,7 @@ const { locked, $, esc, escUrl, fmtDate, shuffle, furi, rb, rich, ic, D, S, TAG,
 
 /* ---------- navigasi ---------- */
 const NAV = [
-  { h: 'home', t: 'Beranda', i: 'home' }, { h: 'roadmap', t: 'Roadmap 8 Level', i: 'map' }, { h: 'belajar', t: 'Bahasa Jepang', i: 'book' },
+  { h: 'home', t: 'Beranda', i: 'home' }, { h: 'roadmap', t: 'Roadmap 8 Level', i: 'map' }, { h: 'belajar', t: 'Bahasa Jepang', i: 'book' }, { h: 'cek-jalur', t: 'Cek Jalur yang Cocok', i: 'target' },
   { g: 'Jalur IM Japan' }, { h: 'im', t: 'IM Japan · Panduan', i: 'flag' }, { h: 'im-roadmap', t: 'Roadmap IM Japan', i: 'map' }, { h: 'im-latihan', t: 'Latihan Seleksi IM', i: 'pen' }, { h: 'im-seleksi', t: 'Info Seleksi IM', i: 'pin' },
   { g: 'Jalur & bidang' }, { h: 'ikusei', t: 'Ikusei Shuro', i: 'leaf' }, { h: 'ssw', t: 'Tokutei Ginou', i: 'badge' }, { h: 'bidang', t: 'Bidang & Spesialisasi', i: 'helmet' }, { h: 'karier', t: 'Japan Career · Lowongan', i: 'brief' },
   { g: 'Latihan' }, { h: 'flashcard', t: 'Flashcard Kotoba', i: 'cards' }, { h: 'ujian', t: 'Exam Center', i: 'pen' }, { h: 'simulasi', t: 'Simulasi Kerja', i: 'chat' }, { h: 'kesiapan', t: 'Career Readiness', i: 'gauge' },
@@ -996,6 +996,7 @@ function render() {
   Engine.stop(); svClear(); $('#sv')?.remove();
   let html;
   if ((h === 'im' || h.startsWith('im-')) && window.IM) html = IM.route(h) || V.notfound();
+  else if (h === 'cek-jalur' && window.JALUR) html = JALUR.route();
   else if (h.startsWith('mod-')) html = V.mod(h.slice(4));
   else if (h.startsWith('level-')) html = V.level(h.slice(6));
   else if (h.startsWith('eval-')) html = V.eval(h.slice(5));
