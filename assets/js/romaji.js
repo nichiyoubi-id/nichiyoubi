@@ -49,7 +49,7 @@ window.JR = (function () {
       const last = h.slice(-1);
       if (h.length > 1 && PART[last] && /[\u3041-\u3096\ue000]$/.test(h.slice(-2, -1)) && !/^(はは|ちちは)$/.test(h)) return toRomaji(ch.slice(0, -1)) + ' ' + PART[last];
       return toRomaji(ch);
-    }).join('').replace(/\ue000/g, '-san').replace(/([a-zāīūēō])(ja|dewa) arimasen/g, '$1 $2 arimasen').replace(/,(?=[a-zāīūēō])/g, ', ').replace(/\s*jārimasen/g, ' ja arimasen').replace(/\bde(?:h|w)?ārimasen/g, 'dewa arimasen').replace(/ +/g, ' ').replace(/ ([.,?!])/g, '$1').trim();
+    }).join('').replace(/\ue000/g, '-san').replace(/([a-zāīūēō])de wa arimasen/g, '$1 dewa arimasen').replace(/([a-zāīūēō])(ja|dewa) arimasen/g, '$1 $2 arimasen').replace(/,(?=[a-zāīūēō])/g, ', ').replace(/\s*jārimasen/g, ' ja arimasen').replace(/\bde(?:h|w)?ārimasen/g, 'dewa arimasen').replace(/ +/g, ' ').replace(/ ([.,?!])/g, '$1').trim();
   }
 
   /* ---------- kamus bacaan kanji ---------- */
