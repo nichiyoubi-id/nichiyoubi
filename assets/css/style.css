@@ -418,4 +418,5 @@ details.card>summary{cursor:pointer;list-style:none}details.card>summary::-webki
 .imgtip{margin-top:12px!important;padding-left:10px;border-left:3px solid var(--blue2)}
 @media(max-width:520px){.imguide details.card{padding:12px 14px}.imgex{padding:9px 10px}}
 .rc{line-height:1.8}.fmt .rc p,.rc p{margin:0 0 8px}.fmt .rc p:last-child{margin-bottom:0}.fmt .rc .fb,.rc .fb{display:grid;grid-template-columns:1.5em minmax(0,1fr);margin:0 0 2px}.fmt .rc .fd,.rc .fd{padding-left:1.5em;margin:0 0 8px;font-size:.95em}
-.rc .fro{margin:-6px 0 0}.rc .fro .rr{font-size:.88em}
+.rc .fro{margin:-6px 0 0}.rc .fro .rr{font-size:.84em}
+.rrb{display:block;font-size:.8em;line-height:1.45;margin-top:1px;white-space:normal}
