@@ -452,7 +452,7 @@ window.IM = (function () {
   V['im-2027'] = () => {
     const e = J().esdp;
     return `${head({ crumb: crumb('Perubahan 2027'), jp: '育成就労制度', kana: 'いくせい しゅうろう せいど', romaji: 'ikusei shūrō seido', title: 'Mengenal Perubahan Sistem Pemagangan Jepang 2027', sub: esc(e.intro) })}
-    <div class="secs sec">${e.sections.map(s => `<div class="card"><div class="row between"><h3>${esc(s.h)}</h3>${lbl(s.label)}</div>${s.p ? `<p class="mute">${esc(s.p)}</p>` : ''}${list(s.list)}${N.srcLinks(s.src)}</div>`).join('')}</div>
+    <div class="secs sec">${e.sections.map(s => `<div class="card"><div class="row between"><h3>${N.rb(esc(s.h))}</h3>${lbl(s.label)}</div>${s.p ? (/\n/.test(s.p) ? `<div class="mute fmt">${N.rich(s.p)}</div>` : `<p class="mute">${N.rb(esc(s.p))}</p>`) : ''}${N.rb(list(s.list))}${N.srcLinks(s.src)}</div>`).join('')}</div>
     <div class="row sec"><a class="btn pri" href="#ikusei">Detail Ikusei Shuro di NICHIYOUBI</a><a class="btn" href="#ssw">Tokutei Ginou</a></div>${foot()}`;
   };
 

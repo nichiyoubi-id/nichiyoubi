@@ -1502,7 +1502,7 @@
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Apa arti 「あした 休みます。」?",
+   "q": "Apa arti 「あした 休[やす]みます。」?",
    "opts": [
     "Besok saya libur (tidak masuk)",
     "Kemarin saya libur",
@@ -1510,7 +1510,7 @@
     "Hari ini saya libur"
    ],
    "a": 0,
-   "why": "休みます (やすみます, yasumimasu) = libur/izin tidak masuk; あした (ashita) = besok."
+   "why": "休[やす]みます (やすみます, yasumimasu) = libur/izin tidak masuk; あした (ashita) = besok."
   },
   {
    "t": "mc",
@@ -1543,13 +1543,13 @@
    "lv": "lv4",
    "q": "Bahasa Jepang untuk \"Saya ingin bekerja di Jepang.\"",
    "opts": [
-    "日本で はたらきたいです。",
-    "日本で はたらきました。",
-    "日本で はたらいて います。",
-    "日本で はたらきません。"
+    "日本[にほん]で はたらきたいです。",
+    "日本[にほん]で はたらきました。",
+    "日本[にほん]で はたらいて います。",
+    "日本[にほん]で はたらきません。"
    ],
    "a": 0,
-   "why": "～たいです (tai desu) = ingin ～. 日本で はたらきたいです (Nihon de hatarakitai desu)."
+   "why": "～たいです (tai desu) = ingin ～. 日本[にほん]で はたらきたいです (Nihon de hatarakitai desu)."
   },
   {
    "t": "mc",
@@ -1580,7 +1580,7 @@
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Apa yang harus dilakukan? 「ここに 名前を 書いて ください。」",
+   "q": "Apa yang harus dilakukan? 「ここに 名前を 書[か]いて ください。」",
    "opts": [
     "Menulis nama di sini",
     "Membaca nama di sini",
@@ -1588,12 +1588,12 @@
     "Menghapus nama"
    ],
    "a": 0,
-   "why": "名前 (なまえ, namae) = nama; 書いて ください (かいて, kaite kudasai) = tolong tulis."
+   "why": "名前[なまえ] (なまえ, namae) = nama; 書[か]いて ください (かいて, kaite kudasai) = tolong tulis."
   },
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Kapan dokumen difotokopi? 「かいぎの 前に しりょうを コピーします。」",
+   "q": "Kapan dokumen difotokopi? 「かいぎの 前[まえ]に しりょうを コピーします。」",
    "opts": [
     "Sebelum rapat",
     "Sesudah rapat",
@@ -1601,12 +1601,12 @@
     "Besok pagi"
    ],
    "a": 0,
-   "why": "かいぎの 前に (kaigi no mae ni) = sebelum rapat. しりょう (shiryō) = dokumen/bahan."
+   "why": "かいぎの 前[まえ]に (kaigi no mae ni) = sebelum rapat. しりょう (shiryō) = dokumen/bahan."
   },
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Kapan B pergi ke gym? 「しごとの あとで ジムへ 行きます。」",
+   "q": "Kapan B pergi ke gym? 「しごとの あとで ジムへ 行[い]きます。」",
    "opts": [
     "Setelah kerja",
     "Sebelum kerja",
@@ -1653,12 +1653,12 @@
     "Bulan depan"
    ],
    "a": 0,
-   "why": "らいしゅう (raishū, 来週) = minggu depan. せんしゅう = minggu lalu, こんしゅう = minggu ini."
+   "why": "らいしゅう (raishū, 来週[らいしゅう]) = minggu depan. せんしゅう = minggu lalu, こんしゅう = minggu ini."
   },
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Apa arti 「あの 人は だれですか。」?",
+   "q": "Apa arti 「あの 人[ひと]は だれですか。」?",
    "opts": [
     "Siapa orang itu?",
     "Orang itu di mana?",
@@ -1666,12 +1666,12 @@
     "Orang itu sedang apa?"
    ],
    "a": 0,
-   "why": "だれ (dare) = siapa. あの 人 (ano hito) = orang itu."
+   "why": "だれ (dare) = siapa. あの 人[ひと] (ano hito) = orang itu."
   },
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Di mana kuncinya? 「つくえの 上に かぎが あります。」",
+   "q": "Di mana kuncinya? 「つくえの 上[うえ]に かぎが あります。」",
    "opts": [
     "Di atas meja",
     "Di bawah meja",
@@ -1679,7 +1679,7 @@
     "Di samping kursi"
    ],
    "a": 0,
-   "why": "つくえの 上 (tsukue no ue) = di atas meja. かぎ (kagi) = kunci."
+   "why": "つくえの 上[うえ] (tsukue no ue) = di atas meja. かぎ (kagi) = kunci."
   },
   {
    "t": "mc",
@@ -1697,7 +1697,7 @@
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Apa maksud 「もう いちど ゆっくり 言って ください。」?",
+   "q": "Apa maksud 「もう いちど ゆっくり 言[い]って ください。」?",
    "opts": [
     "Tolong ulangi sekali lagi pelan-pelan",
     "Tolong bicara lebih cepat",
@@ -1705,7 +1705,7 @@
     "Tolong tulis sekali lagi"
    ],
    "a": 0,
-   "why": "もう いちど (mō ichido) = sekali lagi; ゆっくり (yukkuri) = pelan-pelan; 言って (いって, itte) ください = tolong katakan."
+   "why": "もう いちど (mō ichido) = sekali lagi; ゆっくり (yukkuri) = pelan-pelan; 言[い]って (いって, itte) ください = tolong katakan."
   },
   {
    "t": "mc",
@@ -1723,7 +1723,7 @@
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Bagaimana tas ini? 「この かばんは 高いですが、 じょうぶです。」",
+   "q": "Bagaimana tas ini? 「この かばんは 高[たか]いですが、 じょうぶです。」",
    "opts": [
     "Mahal tapi kuat",
     "Murah dan kuat",
@@ -1731,7 +1731,7 @@
     "Murah tapi berat"
    ],
    "a": 0,
-   "why": "高い (たかい, takai) = mahal; じょうぶ (jōbu) = kuat/awet; ～が (ga) = tetapi."
+   "why": "高[たか]い (たかい, takai) = mahal; じょうぶ (jōbu) = kuat/awet; ～が (ga) = tetapi."
   },
   {
    "t": "mc",
@@ -1762,7 +1762,7 @@
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Petunjuk jalan: 「この みちを まっすぐ 行って、 二つ目の かどを 右に まがって ください。」",
+   "q": "Petunjuk jalan: 「この みちを まっすぐ 行[い]って、 二[ふた]つ目[め]の かどを 右[みぎ]に まがって ください。」",
    "opts": [
     "Lurus, lalu belok kanan di tikungan kedua",
     "Lurus, lalu belok kiri di tikungan kedua",
@@ -1770,7 +1770,7 @@
     "Lurus terus tanpa belok"
    ],
    "a": 0,
-   "why": "まっすぐ (massugu) = lurus; 二つ目 (ふたつめ, futatsume) = yang kedua; 右 (みぎ, migi) = kanan; まがって (magatte) = belok."
+   "why": "まっすぐ (massugu) = lurus; 二[ふた]つ目[め] (ふたつめ, futatsume) = yang kedua; 右[みぎ] (みぎ, migi) = kanan; まがって (magatte) = belok."
   },
   {
    "t": "mc",
@@ -1835,7 +1835,7 @@
     "かしゃ"
    ],
    "a": 0,
-   "why": "会社 = かいしゃ (kaisha), artinya perusahaan/kantor."
+   "why": "会社[かいしゃ] = かいしゃ (kaisha), artinya perusahaan/kantor."
   },
   {
    "t": "kanji",
@@ -1848,7 +1848,7 @@
     "とべます"
    ],
    "a": 0,
-   "why": "食べます = たべます (tabemasu), artinya makan."
+   "why": "食[た]べます = たべます (tabemasu), artinya makan."
   },
   {
    "t": "kanji",
@@ -1861,7 +1861,7 @@
     "みせ"
    ],
    "a": 0,
-   "why": "水 = みず (mizu), artinya air."
+   "why": "水[みず] = みず (mizu), artinya air."
   },
   {
    "t": "kanji",
@@ -1874,7 +1874,7 @@
     "さきせい"
    ],
    "a": 0,
-   "why": "先生 = せんせい (sensei), artinya guru."
+   "why": "先生[せんせい] = せんせい (sensei), artinya guru."
   },
   {
    "t": "kanji",
@@ -1887,7 +1887,7 @@
     "でしゃ"
    ],
    "a": 0,
-   "why": "電車 = でんしゃ (densha), artinya kereta listrik."
+   "why": "電車[でんしゃ] = でんしゃ (densha), artinya kereta listrik."
   },
   {
    "t": "kanji",
@@ -1900,7 +1900,7 @@
     "きゅうみ"
    ],
    "a": 0,
-   "why": "休み = やすみ (yasumi), artinya libur/istirahat."
+   "why": "休[やす]み = やすみ (yasumi), artinya libur/istirahat."
   },
   {
    "t": "kanji",
@@ -1913,7 +1913,7 @@
     "めいにち"
    ],
    "a": 0,
-   "why": "毎日 = まいにち (mainichi), artinya setiap hari."
+   "why": "毎日[まいにち] = まいにち (mainichi), artinya setiap hari."
   },
   {
    "t": "kanji",
@@ -1926,7 +1926,7 @@
     "ごこう"
    ],
    "a": 0,
-   "why": "午後 = ごご (gogo), artinya siang/sore (p.m.)."
+   "why": "午後[ごご] = ごご (gogo), artinya siang/sore (p.m.)."
   },
   {
    "t": "kanji",
@@ -1939,7 +1939,7 @@
     "した"
    ],
    "a": 0,
-   "why": "右 = みぎ (migi), artinya kanan. 左 = ひだり (kiri)."
+   "why": "右[みぎ] = みぎ (migi), artinya kanan. 左[ひだり] = ひだり (kiri)."
   },
   {
    "t": "kanji",
@@ -1952,7 +1952,7 @@
     "いりぎち"
    ],
    "a": 0,
-   "why": "入口 = いりぐち (iriguchi), artinya pintu masuk. 出口 = でぐち (pintu keluar)."
+   "why": "入口[いりぐち] = いりぐち (iriguchi), artinya pintu masuk. 出口[でぐち] = でぐち (pintu keluar)."
   },
   {
    "t": "kanji",
@@ -1965,7 +1965,7 @@
     "らいしょう"
    ],
    "a": 0,
-   "why": "来週 = らいしゅう (raishū), artinya minggu depan."
+   "why": "来週[らいしゅう] = らいしゅう (raishū), artinya minggu depan."
   },
   {
    "t": "kanji",
@@ -1978,7 +1978,7 @@
     "てんけ"
    ],
    "a": 0,
-   "why": "天気 = てんき (tenki), artinya cuaca. でんき (電気) = listrik/lampu."
+   "why": "天気[てんき] = てんき (tenki), artinya cuaca. でんき (電気[でんき]) = listrik/lampu."
   },
   {
    "t": "kanji",
@@ -1991,7 +1991,7 @@
     "なめえ"
    ],
    "a": 0,
-   "why": "名前 = なまえ (namae), artinya nama."
+   "why": "名前[なまえ] = なまえ (namae), artinya nama."
   },
   {
    "t": "kanji",
@@ -2004,7 +2004,7 @@
     "そとこく"
    ],
    "a": 0,
-   "why": "外国 = がいこく (gaikoku), artinya luar negeri."
+   "why": "外国[がいこく] = がいこく (gaikoku), artinya luar negeri."
   },
   {
    "t": "kanji",
@@ -2017,7 +2017,7 @@
     "ばんぶん"
    ],
    "a": 0,
-   "why": "半分 = はんぶん (hanbun), artinya setengah/separuh."
+   "why": "半分[はんぶん] = はんぶん (hanbun), artinya setengah/separuh."
   },
   {
    "t": "fill",
@@ -2048,7 +2048,7 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "バス＿＿ えきへ 行きます。 (Saya pergi ke stasiun naik bus.)",
+   "q": "バス＿＿ えきへ 行[い]きます。 (Saya pergi ke stasiun naik bus.)",
    "opts": [
     "で",
     "に",
@@ -2056,12 +2056,12 @@
     "と"
    ],
    "a": 0,
-   "why": "Alat/kendaraan memakai で: バスで 行きます (basu de ikimasu)."
+   "why": "Alat/kendaraan memakai で: バスで 行[い]きます (basu de ikimasu)."
   },
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "ともだち＿＿ えいがを 見ました。 (Saya menonton film bersama teman.)",
+   "q": "ともだち＿＿ えいがを 見[み]ました。 (Saya menonton film bersama teman.)",
    "opts": [
     "と",
     "を",
@@ -2074,7 +2074,7 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "つくえの 上に パソコンが ＿＿。 (Ada komputer di atas meja.)",
+   "q": "つくえの 上[うえ]に パソコンが ＿＿。 (Ada komputer di atas meja.)",
    "opts": [
     "あります",
     "います",
@@ -2139,7 +2139,7 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "きのう デパートへ 行きましたが、 なにも ＿＿。 (Kemarin saya ke department store, tapi tidak membeli apa pun.)",
+   "q": "きのう デパートへ 行[い]きましたが、 なにも ＿＿。 (Kemarin saya ke department store, tapi tidak membeli apa pun.)",
    "opts": [
     "かいませんでした",
     "かいました",
@@ -2152,7 +2152,7 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "日本語の べんきょうは ＿＿ ですか。 (Bagaimana belajar bahasa Jepangnya?)",
+   "q": "日本語[にほんご]の べんきょうは ＿＿ ですか。 (Bagaimana belajar bahasa Jepangnya?)",
    "opts": [
     "どう",
     "どこ",
@@ -2191,7 +2191,7 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "わたしは 日本語が ＿＿ わかります。 (Saya sedikit mengerti bahasa Jepang.)",
+   "q": "わたしは 日本語[にほんご]が ＿＿ わかります。 (Saya sedikit mengerti bahasa Jepang.)",
    "opts": [
     "すこし",
     "ぜんぜん",
@@ -2217,7 +2217,7 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "しゅくだいを して＿＿、 テレビを 見ます。 (Setelah mengerjakan PR, saya menonton TV.)",
+   "q": "しゅくだいを して＿＿、 テレビを 見[み]ます。 (Setelah mengerjakan PR, saya menonton TV.)",
    "opts": [
     "から",
     "まで",
@@ -2313,11 +2313,11 @@
    "q": "Susun: \"Saya sedang belajar bahasa Jepang.\"",
    "tiles": [
     "わたしは",
-    "日本語を",
+    "日本語[にほんご]を",
     "べんきょうして",
     "います。"
    ],
-   "why": "わたしは 日本語を べんきょうして います。 (Watashi wa nihongo o benkyō shite imasu.)"
+   "why": "わたしは 日本語[にほんご]を べんきょうして います。 (Watashi wa nihongo o benkyō shite imasu.)"
   },
   {
    "t": "order",
@@ -2347,23 +2347,23 @@
    "q": "Susun: \"Tolong matikan lampu sebelum pulang.\"",
    "tiles": [
     "かえる",
-    "前に",
+    "前[まえ]に",
     "でんきを",
     "けして",
     "ください。"
    ],
-   "why": "かえる 前に でんきを けして ください。 (Kaeru mae ni denki o keshite kudasai.)"
+   "why": "かえる 前[まえ]に でんきを けして ください。 (Kaeru mae ni denki o keshite kudasai.)"
   },
   {
    "t": "order",
    "lv": "lv4",
    "q": "Susun: \"Bahasa Jepang sulit, tapi menarik.\"",
    "tiles": [
-    "日本語は",
+    "日本語[にほんご]は",
     "むずかしいですが、",
     "おもしろいです。"
    ],
-   "why": "日本語は むずかしいですが、 おもしろいです。 (Nihongo wa muzukashii desu ga, omoshiroi desu.)"
+   "why": "日本語[にほんご]は むずかしいですが、 おもしろいです。 (Nihongo wa muzukashii desu ga, omoshiroi desu.)"
   },
   {
    "t": "dialog",
@@ -2544,11 +2544,11 @@
    "lines": [
     [
      "A",
-     "なんで 会社へ 来ますか。"
+     "なんで 会社へ 来[き]ますか。"
     ],
     [
      "B",
-     "じてんしゃで 来ます。 10ぷん ぐらいです。"
+     "じてんしゃで 来[き]ます。 10ぷん ぐらいです。"
     ]
    ],
    "q": "B datang ke kantor naik apa, dan berapa lama?",
@@ -2567,7 +2567,7 @@
    "lines": [
     [
      "A",
-     "すみません、 この シャツ、 もう すこし 大きいのは ありますか。"
+     "すみません、 この シャツ、 もう すこし 大[おお]きいのは ありますか。"
     ],
     [
      "B",
@@ -2582,7 +2582,7 @@
     "Kemeja yang lebih murah"
    ],
    "a": 0,
-   "why": "もう すこし 大きいの (mō sukoshi ōkii no) = yang sedikit lebih besar."
+   "why": "もう すこし 大[おお]きいの (mō sukoshi ōkii no) = yang sedikit lebih besar."
   },
   {
    "t": "dialog",
@@ -2672,7 +2672,7 @@
     "ぐらい"
    ],
    "a": 0,
-   "why": "暗い = くらい (kurai), artinya gelap."
+   "why": "暗[くら]い = くらい (kurai), artinya gelap."
   },
   {
    "t": "kanji",
@@ -2685,7 +2685,7 @@
     "うどう"
    ],
    "a": 0,
-   "why": "運動 = うんどう (undō), artinya olahraga."
+   "why": "運動[うんどう] = うんどう (undō), artinya olahraga."
   },
   {
    "t": "kanji",
@@ -2698,7 +2698,7 @@
     "ととく"
    ],
    "a": 0,
-   "why": "届く = とどく (todoku), artinya sampai/tiba (barang)."
+   "why": "届[とど]く = とどく (todoku), artinya sampai/tiba (barang)."
   },
   {
    "t": "kanji",
@@ -2711,7 +2711,7 @@
     "いっけん"
    ],
    "a": 0,
-   "why": "意見 = いけん (iken), artinya pendapat."
+   "why": "意見[いけん] = いけん (iken), artinya pendapat."
   },
   {
    "t": "kanji",
@@ -2724,7 +2724,7 @@
     "きょうこう"
    ],
    "a": 0,
-   "why": "急行 = きゅうこう (kyūkō), artinya kereta ekspres."
+   "why": "急行[きゅうこう] = きゅうこう (kyūkō), artinya kereta ekspres."
   },
   {
    "t": "kanji",
@@ -2737,7 +2737,7 @@
     "あつしん"
    ],
    "a": 0,
-   "why": "熱心 = ねっしん (nesshin), artinya tekun/bersemangat."
+   "why": "熱心[ねっしん] = ねっしん (nesshin), artinya tekun/bersemangat."
   },
   {
    "t": "kanji",
@@ -2750,7 +2750,7 @@
     "けかく"
    ],
    "a": 0,
-   "why": "計画 = けいかく (keikaku), artinya rencana."
+   "why": "計画[けいかく] = けいかく (keikaku), artinya rencana."
   },
   {
    "t": "kanji",
@@ -2763,7 +2763,7 @@
     "かあぐ"
    ],
    "a": 0,
-   "why": "家具 = かぐ (kagu), artinya perabot rumah."
+   "why": "家具[かぐ] = かぐ (kagu), artinya perabot rumah."
   },
   {
    "t": "kanji",
@@ -2776,7 +2776,7 @@
     "ただい"
    ],
    "a": 0,
-   "why": "正しい = ただしい (tadashii), artinya benar/tepat."
+   "why": "正[ただ]しい = ただしい (tadashii), artinya benar/tepat."
   },
   {
    "t": "kanji",
@@ -2789,7 +2789,7 @@
     "ひかつて"
    ],
    "a": 0,
-   "why": "光って = ひかって (hikatte), dari 光る (hikaru) = bersinar."
+   "why": "光[ひか]って = ひかって (hikatte), dari 光[ひか]る (hikaru) = bersinar."
   },
   {
    "t": "mc",
@@ -2802,7 +2802,7 @@
     "連んで"
    ],
    "a": 0,
-   "why": "はこんで (hakonde) = 運んで, dari 運ぶ = mengangkut/membawa."
+   "why": "はこんで (hakonde) = 運[はこ]んで, dari 運[はこ]ぶ = mengangkut/membawa."
   },
   {
    "t": "mc",
@@ -2815,7 +2815,7 @@
     "他図"
    ],
    "a": 0,
-   "why": "ちず (chizu) = 地図, artinya peta."
+   "why": "ちず (chizu) = 地図[ちず], artinya peta."
   },
   {
    "t": "mc",
@@ -2828,7 +2828,7 @@
     "式合"
    ],
    "a": 0,
-   "why": "しあい (shiai) = 試合, artinya pertandingan."
+   "why": "しあい (shiai) = 試合[しあい], artinya pertandingan."
   },
   {
    "t": "mc",
@@ -2841,7 +2841,7 @@
     "植段"
    ],
    "a": 0,
-   "why": "ねだん (nedan) = 値段, artinya harga."
+   "why": "ねだん (nedan) = 値段[ねだん], artinya harga."
   },
   {
    "t": "mc",
@@ -2854,7 +2854,7 @@
     "使えて"
    ],
    "a": 0,
-   "why": "つたえて (tsutaete) = 伝えて, dari 伝える = menyampaikan."
+   "why": "つたえて (tsutaete) = 伝[つた]えて, dari 伝[つた]える = menyampaikan."
   },
   {
    "t": "mc",
@@ -2867,12 +2867,12 @@
     "怖しい"
    ],
    "a": 0,
-   "why": "いそがしい (isogashii) = 忙しい, artinya sibuk."
+   "why": "いそがしい (isogashii) = 忙[いそが]しい, artinya sibuk."
   },
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "道が＿＿いるので、車がなかなか進みません。",
+   "q": "道[みち]が＿＿いるので、車[くるま]がなかなか進[すす]みません。",
    "opts": [
     "こんで",
     "すいて",
@@ -2880,12 +2880,12 @@
     "のって"
    ],
    "a": 0,
-   "why": "道が こんで いる (michi ga konde iru) = jalannya padat/macet."
+   "why": "道[みち]が こんで いる (michi ga konde iru) = jalannya padat/macet."
   },
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "会議の時間が変わったので、みんなに＿＿しました。",
+   "q": "会議の時間が変[か]わったので、みんなに＿＿しました。",
    "opts": [
     "れんらく",
     "けんぶつ",
@@ -2893,12 +2893,12 @@
     "よやく"
    ],
    "a": 0,
-   "why": "れんらく (renraku, 連絡) = menghubungi/memberi kabar."
+   "why": "れんらく (renraku, 連絡[れんらく]) = menghubungi/memberi kabar."
   },
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "雨で、あしたの試合は＿＿になりました。",
+   "q": "雨[あめ]で、あしたの試合は＿＿になりました。",
    "opts": [
     "ちゅうし",
     "しゅっぱつ",
@@ -2906,12 +2906,12 @@
     "ふくしゅう"
    ],
    "a": 0,
-   "why": "ちゅうし (chūshi, 中止) = dibatalkan."
+   "why": "ちゅうし (chūshi, 中止[ちゅうし]) = dibatalkan."
   },
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "暗くなったので、電気を＿＿ください。",
+   "q": "暗[くら]くなったので、電気[でんき]を＿＿ください。",
    "opts": [
     "つけて",
     "けして",
@@ -2919,12 +2919,12 @@
     "あけて"
    ],
    "a": 0,
-   "why": "電気を つけて (denki o tsukete) = nyalakan lampu. けして = matikan."
+   "why": "電気[でんき]を つけて (denki o tsukete) = nyalakan lampu. けして = matikan."
   },
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "子どもが寝ていますから、＿＿してください。",
+   "q": "子[こ]どもが寝[ね]ていますから、＿＿してください。",
    "opts": [
     "しずかに",
     "にぎやかに",
@@ -2937,7 +2937,7 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "さいふを＿＿しまったので、交番へ行きました。",
+   "q": "さいふを＿＿しまったので、交番[こうばん]へ行[い]きました。",
    "opts": [
     "おとして",
     "ひろって",
@@ -2945,12 +2945,12 @@
     "かえして"
    ],
    "a": 0,
-   "why": "おとして しまった (otoshite shimatta) = (tidak sengaja) menjatuhkan/kehilangan. 交番 (こうばん, kōban) = pos polisi."
+   "why": "おとして しまった (otoshite shimatta) = (tidak sengaja) menjatuhkan/kehilangan. 交番[こうばん] (こうばん, kōban) = pos polisi."
   },
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "毎日練習したので、日本語が＿＿上手になりました。",
+   "q": "毎日練習[れんしゅう]したので、日本語[にほんご]が＿＿上手[じょうず]になりました。",
    "opts": [
     "だいぶ",
     "ちっとも",
@@ -2963,7 +2963,7 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "飛行機が着く時間に、空港へ友だちを＿＿に行きました。",
+   "q": "飛行機[ひこうき]が着[つ]く時間に、空港[くうこう]へ友[とも]だちを＿＿に行[い]きました。",
    "opts": [
     "むかえ",
     "たずね",
@@ -2971,30 +2971,30 @@
     "よび"
    ],
    "a": 0,
-   "why": "むかえに 行く (mukae ni iku) = pergi menjemput."
+   "why": "むかえに 行[い]く (mukae ni iku) = pergi menjemput."
   },
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Pilih kalimat yang artinya paling dekat dengan: 「この部屋は禁煙です。」",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「この部屋は禁煙[きんえん]です。」",
    "opts": [
     "ここでたばこをすってはいけません。",
     "ここでたばこをすってもいいです。",
-    "ここでたばこを売っています。",
-    "ここはたばこを置く部屋です。"
+    "ここでたばこを売[う]っています。",
+    "ここはたばこを置[お]く部屋です。"
    ],
    "a": 0,
-   "why": "禁煙 (きんえん, kin'en) = dilarang merokok."
+   "why": "禁煙[きんえん] (きんえん, kin'en) = dilarang merokok."
   },
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Pilih kalimat yang artinya paling dekat dengan: 「田中さんはるすです。」",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「田中[たなか]さんはるすです。」",
    "opts": [
-    "田中さんは家にいません。",
-    "田中さんはねています。",
-    "田中さんはいそがしいです。",
-    "田中さんはびょうきです。"
+    "田中[たなか]さんは家[いえ]にいません。",
+    "田中[たなか]さんはねています。",
+    "田中[たなか]さんはいそがしいです。",
+    "田中[たなか]さんはびょうきです。"
    ],
    "a": 0,
    "why": "るす (rusu) = tidak ada di rumah."
@@ -3002,12 +3002,12 @@
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Pilih kalimat yang artinya paling dekat dengan: 「この料理は作り方がかんたんです。」",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「この料理[りょうり]は作[つく]り方[かた]がかんたんです。」",
    "opts": [
-    "この料理は作りやすいです。",
-    "この料理は作りにくいです。",
-    "この料理は高いです。",
-    "この料理はゆうめいです。"
+    "この料理[りょうり]は作[つく]りやすいです。",
+    "この料理[りょうり]は作[つく]りにくいです。",
+    "この料理[りょうり]は高[たか]いです。",
+    "この料理[りょうり]はゆうめいです。"
    ],
    "a": 0,
    "why": "～やすい (yasui) = mudah untuk ～. かんたん (kantan) = mudah/sederhana."
@@ -3015,25 +3015,25 @@
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Pilih kalimat yang artinya paling dekat dengan: 「わたしは毎日日記をつけています。」",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「わたしは毎日日記[にっき]をつけています。」",
    "opts": [
-    "わたしは毎日その日のことを書いています。",
-    "わたしは毎日本を読んでいます。",
-    "わたしは毎日写真をとっています。",
-    "わたしは毎日手紙を出しています。"
+    "わたしは毎日その日[ひ]のことを書[か]いています。",
+    "わたしは毎[まい]日本[にほん]を読[よ]んでいます。",
+    "わたしは毎日写真[しゃしん]をとっています。",
+    "わたしは毎日手紙[てがみ]を出[だ]しています。"
    ],
    "a": 0,
-   "why": "日記をつける (nikki o tsukeru) = menulis buku harian."
+   "why": "日記[にっき]をつける (nikki o tsukeru) = menulis buku harian."
   },
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Pilih kalimat yang artinya paling dekat dengan: 「あの店はいつもすいています。」",
+   "q": "Pilih kalimat yang artinya paling dekat dengan: 「あの店[みせ]はいつもすいています。」",
    "opts": [
-    "あの店はいつも人が少ないです。",
-    "あの店はいつも人が多いです。",
-    "あの店はいつもしまっています。",
-    "あの店はいつも安いです。"
+    "あの店[みせ]はいつも人[ひと]が少[すく]ないです。",
+    "あの店[みせ]はいつも人[ひと]が多[おお]いです。",
+    "あの店[みせ]はいつもしまっています。",
+    "あの店[みせ]はいつも安[やす]いです。"
    ],
    "a": 0,
    "why": "すいて いる (suite iru) = sepi/lengang."
@@ -3044,8 +3044,8 @@
    "q": "Pilih kalimat yang memakai 「ほめる」 dengan benar.",
    "opts": [
     "先生にさくぶんをほめられて、うれしかったです。",
-    "雨がほめて、出かけられません。",
-    "へやをほめてから出かけます。",
+    "雨[あめ]がほめて、出[で]かけられません。",
+    "へやをほめてから出[で]かけます。",
     "かぎをほめて、ドアをあけます。"
    ],
    "a": 0,
@@ -3056,10 +3056,10 @@
    "lv": "lv4",
    "q": "Pilih kalimat yang memakai 「ていねい」 dengan benar.",
    "opts": [
-    "林さんはいつもていねいな字で書きます。",
-    "今日はていねいな天気です。",
-    "このかばんはていねいで重いです。",
-    "ていねいに雨がふっています。"
+    "林[はやし]さんはいつもていねいな字[じ]で書[か]きます。",
+    "今日[きょう]はていねいな天気です。",
+    "このかばんはていねいで重[おも]いです。",
+    "ていねいに雨[あめ]がふっています。"
    ],
    "a": 0,
    "why": "ていねい (teinei) = rapi/sopan/cermat."
@@ -3069,10 +3069,10 @@
    "lv": "lv4",
    "q": "Pilih kalimat yang memakai 「しっかり」 dengan benar.",
    "opts": [
-    "出かける前に、まどのかぎをしっかりしめてください。",
+    "出[で]かける前[まえ]に、まどのかぎをしっかりしめてください。",
     "しっかり天気がよくなりました。",
-    "わたしの部屋はしっかり広いです。",
-    "きのうはしっかり雨でした。"
+    "わたしの部屋はしっかり広[ひろ]いです。",
+    "きのうはしっかり雨[あめ]でした。"
    ],
    "a": 0,
    "why": "しっかり (shikkari) = dengan kuat/benar-benar (rapat)."
@@ -3082,10 +3082,10 @@
    "lv": "lv4",
    "q": "Pilih kalimat yang memakai 「ちょうど」 dengan benar.",
    "opts": [
-    "いま、ちょうど12時です。",
-    "ちょうど料理を食べてください。",
-    "ちょうどの人が来ました。",
-    "このくつはちょうど高いです。"
+    "いま、ちょうど12時[じゅうにじ]です。",
+    "ちょうど料理[りょうり]を食[た]べてください。",
+    "ちょうどの人[ひと]が来[き]ました。",
+    "このくつはちょうど高[たか]いです。"
    ],
    "a": 0,
    "why": "ちょうど (chōdo) = tepat/pas."
@@ -3095,10 +3095,10 @@
    "lv": "lv4",
    "q": "Pilih kalimat yang memakai 「ひろう」 dengan benar.",
    "opts": [
-    "道でさいふをひろったので、交番にとどけました。",
-    "毎朝6時にひろいます。",
-    "かぜがひろって寒いです。",
-    "あたらしい服をひろって会社へ行きます。"
+    "道[みち]でさいふをひろったので、交番[こうばん]にとどけました。",
+    "毎朝6時[ろくじ]にひろいます。",
+    "かぜがひろって寒[さむ]いです。",
+    "あたらしい服[ふく]をひろって会社へ行[い]きます。"
    ],
    "a": 0,
    "why": "ひろう (hirou) = memungut/menemukan di jalan."
@@ -3106,7 +3106,7 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "雨が降っ＿＿、試合はあります。",
+   "q": "雨[あめ]が降[ふ]っ＿＿、試合はあります。",
    "opts": [
     "ても",
     "たら",
@@ -3114,12 +3114,12 @@
     "たり"
    ],
    "a": 0,
-   "why": "～ても (temo) = meskipun ～. 雨が降っても = meskipun hujan."
+   "why": "～ても (temo) = meskipun ～. 雨[あめ]が降[ふ]っても = meskipun hujan."
   },
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "この本は子ども＿＿読めるやさしい日本語で書いてあります。",
+   "q": "この本[ほん]は子[こ]ども＿＿読[よ]めるやさしい日本語[にほんご]で書[か]いてあります。",
    "opts": [
     "でも",
     "しか",
@@ -3127,12 +3127,12 @@
     "ほど"
    ],
    "a": 0,
-   "why": "子どもでも (kodomo demo) = anak-anak pun (bisa)."
+   "why": "子[こ]どもでも (kodomo demo) = anak-anak pun (bisa)."
   },
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "母に毎日野菜を食べる＿＿言われています。",
+   "q": "母[はは]に毎日野菜[やさい]を食[た]べる＿＿言[い]われています。",
    "opts": [
     "ように",
     "ために",
@@ -3140,12 +3140,12 @@
     "のに"
    ],
    "a": 0,
-   "why": "～ように言われる (yō ni iwareru) = disuruh/dinasihati supaya ～."
+   "why": "～ように言[い]われる (yō ni iwareru) = disuruh/dinasihati supaya ～."
   },
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "明日は朝6時に出かけるので、早く起き＿＿。",
+   "q": "明日[あした]は朝[あさ]6時[ろくじ]に出[で]かけるので、早[はや]く起[お]き＿＿。",
    "opts": [
     "なければなりません",
     "てもいいです",
@@ -3158,7 +3158,7 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "「このパソコン、使っ＿＿いいですか。」「ええ、どうぞ。」",
+   "q": "「このパソコン、使[つか]っ＿＿いいですか。」「ええ、どうぞ。」",
    "opts": [
     "ても",
     "たら",
@@ -3171,7 +3171,7 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "部屋が暗いですね。電気を＿＿か。",
+   "q": "部屋が暗[くら]いですね。電気[でんき]を＿＿か。",
    "opts": [
     "つけましょう",
     "つきましょう",
@@ -3184,20 +3184,20 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "弟にわたしのケーキを＿＿しまいました。",
+   "q": "弟[おとうと]にわたしのケーキを＿＿しまいました。",
    "opts": [
-    "食べられて",
-    "食べさせて",
-    "食べて",
-    "食べたくて"
+    "食[た]べられて",
+    "食[た]べさせて",
+    "食[た]べて",
+    "食[た]べたくて"
    ],
    "a": 0,
-   "why": "Kalimat pasif kerugian: 弟に食べられて しまいました (taberarete shimaimashita) = kuenya (sayangnya) dimakan adik."
+   "why": "Kalimat pasif kerugian: 弟[おとうと]に食[た]べられて しまいました (taberarete shimaimashita) = kuenya (sayangnya) dimakan adik."
   },
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "社長が＿＿ら、すぐ会議を始めます。",
+   "q": "社長[しゃちょう]が＿＿ら、すぐ会議を始[はじ]めます。",
    "opts": [
     "いらっしゃった",
     "まいった",
@@ -3210,20 +3210,20 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "わたしは子どものころ、母にピアノを＿＿。",
+   "q": "わたしは子[こ]どものころ、母[はは]にピアノを＿＿。",
    "opts": [
-    "習わされました",
-    "習わせました",
-    "習われました",
-    "習いさせました"
+    "習[なら]わされました",
+    "習[なら]わせました",
+    "習[なら]われました",
+    "習[なら]いさせました"
    ],
    "a": 0,
-   "why": "Kausatif-pasif: 習わされました (narawasaremashita) = (terpaksa) disuruh belajar."
+   "why": "Kausatif-pasif: 習[なら]わされました (narawasaremashita) = (terpaksa) disuruh belajar."
   },
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "この道をまっすぐ行く＿＿、駅があります。",
+   "q": "この道[みち]をまっすぐ行[い]く＿＿、駅[えき]があります。",
    "opts": [
     "と",
     "ても",
@@ -3231,12 +3231,12 @@
     "のに"
    ],
    "a": 0,
-   "why": "～と (to) = kalau ～ (pasti) ～. まっすぐ行くと = kalau jalan lurus, (akan ada) ～."
+   "why": "～と (to) = kalau ～ (pasti) ～. まっすぐ行[い]くと = kalau jalan lurus, (akan ada) ～."
   },
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "熱がある＿＿、今日は休んだほうがいいですよ。",
+   "q": "熱[ねつ]がある＿＿、今日[きょう]は休[やす]んだほうがいいですよ。",
    "opts": [
     "なら",
     "のに",
@@ -3249,15 +3249,15 @@
   {
    "t": "fill",
    "lv": "lv4",
-   "q": "「先生はもうお帰りになりましたか。」「はい、30分前に＿＿。」",
+   "q": "「先生はもうお帰[かえ]りになりましたか。」「はい、30分[さんじゅっぷん]前[まえ]に＿＿。」",
    "opts": [
-    "お帰りになりました",
-    "お帰りしました",
-    "帰らせました",
-    "お帰りください"
+    "お帰[かえ]りになりました",
+    "お帰[かえ]りしました",
+    "帰[かえ]らせました",
+    "お帰[かえ]りください"
    ],
    "a": 0,
-   "why": "Untuk tindakan guru dipakai bahasa hormat: お帰りになりました (okaeri ni narimashita). お帰りします adalah bentuk merendah."
+   "why": "Untuk tindakan guru dipakai bahasa hormat: お帰[かえ]りになりました (okaeri ni narimashita). お帰[かえ]りします adalah bentuk merendah."
   },
   {
    "t": "order",
@@ -3266,25 +3266,25 @@
    "tiles": [
     "ニュースに",
     "よると",
-    "明日は",
-    "雪が",
-    "降る",
+    "明日[あした]は",
+    "雪[ゆき]が",
+    "降[ふ]る",
     "そうです。"
    ],
-   "why": "ニュースによると明日は雪が降るそうです。 (Nyūsu ni yoru to ashita wa yuki ga furu sō desu.) ～によると ～そうです = menurut ～, katanya ～."
+   "why": "ニュースによると明日[あした]は雪[ゆき]が降[ふ]るそうです。 (Nyūsu ni yoru to ashita wa yuki ga furu sō desu.) ～によると ～そうです = menurut ～, katanya ～."
   },
   {
    "t": "order",
    "lv": "lv4",
    "q": "Susun: \"Saya lupa menutup jendela sebelum keluar.\"",
    "tiles": [
-    "出かける",
-    "前に",
-    "窓を",
-    "閉めるのを",
-    "忘れました。"
+    "出[で]かける",
+    "前[まえ]に",
+    "窓[まど]を",
+    "閉[し]めるのを",
+    "忘[わす]れました。"
    ],
-   "why": "出かける前に窓を閉めるのを忘れました。 (Dekakeru mae ni mado o shimeru no o wasuremashita.)"
+   "why": "出[で]かける前[まえ]に窓[まど]を閉[し]めるのを忘[わす]れました。 (Dekakeru mae ni mado o shimeru no o wasuremashita.)"
   },
   {
    "t": "order",
@@ -3292,24 +3292,24 @@
    "q": "Susun: \"Pekerjaan ini sebaiknya dikerjakan berdua.\"",
    "tiles": [
     "この仕事は",
-    "二人で",
+    "二人[ふたり]で",
     "やった",
     "ほうが",
     "いいです。"
    ],
-   "why": "この仕事は二人でやったほうがいいです。 (Kono shigoto wa futari de yatta hō ga ii desu.)"
+   "why": "この仕事[しごと]は二人[ふたり]でやったほうがいいです。 (Kono shigoto wa futari de yatta hō ga ii desu.)"
   },
   {
    "t": "order",
    "lv": "lv4",
    "q": "Susun: \"Saya belajar supaya bisa lulus ujian.\"",
    "tiles": [
-    "試験に",
-    "合格できる",
+    "試験[しけん]に",
+    "合格[ごうかく]できる",
     "ように",
-    "勉強しています。"
+    "勉強[べんきょう]しています。"
    ],
-   "why": "試験に合格できるように勉強しています。 (Shiken ni gōkaku dekiru yō ni benkyō shite imasu.)"
+   "why": "試験[しけん]に合格[ごうかく]できるように勉強[べんきょう]しています。 (Shiken ni gōkaku dekiru yō ni benkyō shite imasu.)"
   },
   {
    "t": "order",
@@ -3320,9 +3320,9 @@
     "ことが",
     "あったら",
     "いつでも",
-    "聞いてください。"
+    "聞[き]いてください。"
    ],
-   "why": "わからないことがあったら、いつでも聞いてください。 (Wakaranai koto ga attara, itsu demo kiite kudasai.)"
+   "why": "わからないことがあったら、いつでも聞[き]いてください。 (Wakaranai koto ga attara, itsu demo kiite kudasai.)"
   },
   {
    "t": "order",
@@ -3330,12 +3330,12 @@
    "q": "Susun: \"Ini kamera yang dibelikan ayah untuk saya.\"",
    "tiles": [
     "これは",
-    "父が",
-    "買って",
+    "父[ちち]が",
+    "買[か]って",
     "くれた",
     "カメラです。"
    ],
-   "why": "これは父が買ってくれたカメラです。 (Kore wa chichi ga katte kureta kamera desu.)"
+   "why": "これは父[ちち]が買[か]ってくれたカメラです。 (Kore wa chichi ga katte kureta kamera desu.)"
   },
   {
    "t": "order",
@@ -3354,17 +3354,17 @@
    "lv": "lv4",
    "q": "Susun: \"Apakah kamu pernah naik shinkansen?\"",
    "tiles": [
-    "新幹線に",
-    "乗った",
+    "新幹線[しんかんせん]に",
+    "乗[の]った",
     "ことが",
     "ありますか。"
    ],
-   "why": "新幹線に乗ったことがありますか。 (Shinkansen ni notta koto ga arimasu ka.) ～たことがある = pernah ～."
+   "why": "新幹線[しんかんせん]に乗[の]ったことがありますか。 (Shinkansen ni notta koto ga arimasu ka.) ～たことがある = pernah ～."
   },
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Baca pengumuman di pabrik: 「今週の金曜日は機械の点検をするので、午後の作業はありません。午前中の作業が終わったら、片付けをしてから帰ってください。」 Apa yang dilakukan pekerja hari Jumat ini?",
+   "q": "Baca pengumuman di pabrik: 「今週の金曜日[きんようび]は機械[きかい]の点検[てんけん]をするので、午後の作業[さぎょう]はありません。午前中[ごぜんちゅう]の作業[さぎょう]が終[お]わったら、片付[かたづ]けをしてから帰[かえ]ってください。」 Apa yang dilakukan pekerja hari Jumat ini?",
    "opts": [
     "Bekerja pagi, beres-beres, lalu pulang",
     "Bekerja sampai sore seperti biasa",
@@ -3372,12 +3372,12 @@
     "Ikut memeriksa mesin sore hari"
    ],
    "a": 0,
-   "why": "点検 (てんけん, tenken) = pemeriksaan; 午後の作業はありません = tidak ada kerja siang; 片付けをしてから帰って = beres-beres dulu, baru pulang."
+   "why": "点検[てんけん] (てんけん, tenken) = pemeriksaan; 午後[ごご]の作業[さぎょう]はありません = tidak ada kerja siang; 片付[かたづ]けをしてから帰[かえ]って = beres-beres dulu, baru pulang."
   },
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Baca email: 「マリアさん、明日の歓迎会の場所が、駅前のレストランから会社の近くの居酒屋に変わりました。時間は同じ7時です。参加できるかどうか、今日中に返事をください。鈴木」 Apa yang harus dilakukan Maria?",
+   "q": "Baca email: 「マリアさん、明日[あした]の歓迎会[かんげいかい]の場所[ばしょ]が、駅前[えきまえ]のレストランから会社の近[ちか]くの居酒屋[いざかや]に変[か]わりました。時間は同[おな]じ7時[しちじ]です。参加[さんか]できるかどうか、今日[こんにち]中[ちゅう]に返事[へんじ]をください。鈴木[すずき]」 Apa yang harus dilakukan Maria?",
    "opts": [
     "Membalas hari ini apakah ia bisa ikut",
     "Memesan tempat di restoran depan stasiun",
@@ -3385,12 +3385,12 @@
     "Membatalkan acara penyambutan"
    ],
    "a": 0,
-   "why": "歓迎会 (かんげいかい) = acara penyambutan; 今日中に返事をください = tolong balas hari ini juga."
+   "why": "歓迎会[かんげいかい] (かんげいかい) = acara penyambutan; 今日[こんにち]中[ちゅう]に返事[へんじ]をください = tolong balas hari ini juga."
   },
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Baca aturan sampah: 「燃えるごみは月曜日と木曜日、びんとかんは水曜日の朝8時までに出してください。前の日の夜に出さないでください。」 Kapan botol dan kaleng dibuang?",
+   "q": "Baca aturan sampah: 「燃[も]えるごみは月曜日[げつようび]と木曜日[もくようび]、びんとかんは水曜日[すいようび]の朝[あさ]8時[はちじ]までに出[だ]してください。前[まえ]の日[ひ]の夜[よる]に出[だ]さないでください。」 Kapan botol dan kaleng dibuang?",
    "opts": [
     "Rabu pagi sebelum pukul 8",
     "Selasa malam",
@@ -3398,12 +3398,12 @@
     "Rabu malam"
    ],
    "a": 0,
-   "why": "びんとかん = botol dan kaleng → 水曜日の朝8時まで (Rabu pagi, paling lambat pukul 8). 前の日の夜に出さないで = jangan dibuang malam sebelumnya."
+   "why": "びんとかん = botol dan kaleng → 水曜日[すいようび]の朝[あさ]8時[はちじ]まで (Rabu pagi, paling lambat pukul 8). 前[まえ]の日[ひ]の夜[よる]に出[だ]さないで = jangan dibuang malam sebelumnya."
   },
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Baca karangan: 「私は日本に来て三年になります。最初は日本語がわからなくて、買い物も大変でした。でも、会社の先輩が休みの日に町を案内してくれたので、少しずつ生活に慣れました。今は、新しく来た後輩に私が町を案内しています。」 Apa yang dilakukan penulis sekarang?",
+   "q": "Baca karangan: 「私[わたし]は日本[にほん]に来[き]て三年[さんねん]になります。最初[さいしょ]は日本語[にほんご]がわからなくて、買[か]い物[もの]も大変[たいへん]でした。でも、会社の先輩[せんぱい]が休[やす]みの日[ひ]に町[まち]を案内[あんない]してくれたので、少[すこ]しずつ生活[せいかつ]に慣[な]れました。今[いま]は、新[あたら]しく来[き]た後輩[こうはい]に私[わたし]が町[まち]を案内[あんない]しています。」 Apa yang dilakukan penulis sekarang?",
    "opts": [
     "Mengantar junior yang baru datang berkeliling kota",
     "Belajar bahasa Jepang dari senior",
@@ -3411,12 +3411,12 @@
     "Bersiap pulang ke negaranya"
    ],
    "a": 0,
-   "why": "今は、新しく来た後輩に私が町を案内しています = sekarang saya yang mengantar junior baru (後輩, kōhai) berkeliling kota."
+   "why": "今[いま]は、新[あたら]しく来[き]た後輩[こうはい]に私[わたし]が町[まち]を案内[あんない]しています = sekarang saya yang mengantar junior baru (後輩[こうはい], kōhai) berkeliling kota."
   },
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Baca memo: 「田中さんへ　コピー機の紙がなくなりそうです。倉庫から紙を3箱持ってきて、コピー機の横に置いてください。倉庫のかぎは私の机の引き出しに入っています。山本」 Di mana kunci gudang?",
+   "q": "Baca memo: 「田中[たなか]さんへ　コピー機[き]の紙[かみ]がなくなりそうです。倉庫[そうこ]から紙[かみ]を3箱[さんはこ]持[も]ってきて、コピー機[き]の横[よこ]に置[お]いてください。倉庫[そうこ]のかぎは私[わたし]の机[つくえ]の引[ひ]き出[だ]しに入[はい]っています。山本[やまもと]」 Di mana kunci gudang?",
    "opts": [
     "Di laci meja Yamamoto",
     "Di samping mesin fotokopi",
@@ -3424,12 +3424,12 @@
     "Dibawa oleh Yamamoto"
    ],
    "a": 0,
-   "why": "倉庫のかぎ (sōko no kagi) = kunci gudang; 私の机の引き出し (hikidashi) = laci meja saya (Yamamoto)."
+   "why": "倉庫[そうこ]のかぎ (sōko no kagi) = kunci gudang; 私[わたし]の机[つくえ]の引[ひ]き出[だ]し (hikidashi) = laci meja saya (Yamamoto)."
   },
   {
    "t": "mc",
    "lv": "lv4",
-   "q": "Baca jadwal: 「工場行きバス　7:10　7:40　8:10（工場まで25分）」 Andi harus sampai di pabrik sebelum pukul 8.00. Bus paling akhir yang bisa ia naiki pukul berapa?",
+   "q": "Baca jadwal: 「工場[こうじょう]行[い]きバス　7:10　7:40　8:10（工場[こうじょう]まで25分[にじゅうごふん]）」 Andi harus sampai di pabrik sebelum pukul 8.00. Bus paling akhir yang bisa ia naiki pukul berapa?",
    "opts": [
     "7.10",
     "7.40",
@@ -3445,15 +3445,15 @@
    "lines": [
     [
      "女",
-     "山田さん、明日の会議の資料、もうコピーしましたか。"
+     "山田さん、明日[あした]の会議の資料[しりょう]、もうコピーしましたか。"
     ],
     [
      "男",
-     "まだです。今から20部コピーします。"
+     "まだです。今[いま]から20部[にじゅうぶ]コピーします。"
     ],
     [
      "女",
-     "あ、出席する人が3人増えたので、23部お願いします。"
+     "あ、出席[しゅっせき]する人[ひと]が3人[さんにん]増[ふ]えたので、23部[にじゅうさんぶ]お願[ねが]いします。"
     ],
     [
      "男",
@@ -3468,7 +3468,7 @@
     "26 rangkap"
    ],
    "a": 0,
-   "why": "20部 rencana awal, lalu 3人増えた → 23部 (nijūsan-bu)."
+   "why": "20部[にじゅうぶ] rencana awal, lalu 3人[さんにん]増[ふ]えた → 23部[にじゅうさんぶ] (nijūsan-bu)."
   },
   {
    "t": "dialog",
@@ -3480,11 +3480,11 @@
     ],
     [
      "店員",
-     "すみません、Mは今ないんです。Lなら青と白がありますが。"
+     "すみません、Mは今[いま]ないんです。Lなら青[あお]と白[しろ]がありますが。"
     ],
     [
      "客",
-     "じゃあ、Lの白をください。"
+     "じゃあ、Lの白[しろ]をください。"
     ]
    ],
    "q": "Kemeja apa yang dibeli?",
@@ -3495,7 +3495,7 @@
     "Ukuran M warna biru"
    ],
    "a": 0,
-   "why": "Mは今ないんです = ukuran M sedang kosong; Lの白をください = minta yang L putih."
+   "why": "Mは今[いま]ないんです = ukuran M sedang kosong; Lの白[しろ]をください = minta yang L putih."
   },
   {
    "t": "dialog",
@@ -3503,7 +3503,7 @@
    "lines": [
     [
      "班長",
-     "グエンさん、この箱を倉庫に運んでから、昼ご飯にしてください。あ、その前に手袋を新しいのに替えてね。"
+     "グエンさん、この箱[はこ]を倉庫[そうこ]に運[はこ]んでから、昼[ひる]ご飯[はん]にしてください。あ、その前[まえ]に手袋[てぶくろ]を新[あたら]しいのに替[か]えてね。"
     ],
     [
      "グエン",
@@ -3518,7 +3518,7 @@
     "Membersihkan gudang"
    ],
    "a": 0,
-   "why": "その前に (sono mae ni) = sebelum itu → ganti sarung tangan (手袋, tebukuro) dulu, lalu angkut kotak, lalu makan siang."
+   "why": "その前[まえ]に (sono mae ni) = sebelum itu → ganti sarung tangan (手袋[てぶくろ], tebukuro) dulu, lalu angkut kotak, lalu makan siang."
   },
   {
    "t": "dialog",
@@ -3526,15 +3526,15 @@
    "lines": [
     [
      "女",
-     "もしもし、田中です。電車が止まっていて、30分ぐらい遅れそうです。"
+     "もしもし、田中[たなか]です。電車が止[と]まっていて、30分[さんじゅっぷん]ぐらい遅[おく]れそうです。"
     ],
     [
      "男",
-     "わかりました。会議は10時からですから、間に合いますね。"
+     "わかりました。会議は10時[じゅうじ]からですから、間[ま]に合[あ]いますね。"
     ],
     [
      "女",
-     "はい、たぶん9時50分ごろ着きます。"
+     "はい、たぶん9時[くじ]50分[ごじゅっぷん]ごろ着[つ]きます。"
     ]
    ],
    "q": "Kira-kira pukul berapa perempuan itu tiba?",
@@ -3545,7 +3545,7 @@
     "Pukul 10.30"
    ],
    "a": 0,
-   "why": "9時50分ごろ着きます (kuji gojuppun goro tsukimasu) = tiba sekitar pukul 9.50."
+   "why": "9時[くじ]50分[ごじゅっぷん]ごろ着[つ]きます (kuji gojuppun goro tsukimasu) = tiba sekitar pukul 9.50."
   },
   {
    "t": "dialog",
@@ -3553,15 +3553,15 @@
    "lines": [
     [
      "男",
-     "すみません、市役所へ行きたいんですが、何番のバスですか。"
+     "すみません、市役所[しやくしょ]へ行[い]きたいんですが、何[なん]番[ばん]のバスですか。"
     ],
     [
      "女",
-     "3番のバスです。でも、今の時間は道が込んでいるので、地下鉄のほうが早いですよ。"
+     "3番[さんばん]のバスです。でも、今[いま]の時間は道[みち]が込[こ]んでいるので、地下鉄[ちかてつ]のほうが早[はや]いですよ。"
     ],
     [
      "男",
-     "そうですか。じゃあ、地下鉄で行きます。"
+     "そうですか。じゃあ、地下鉄[ちかてつ]で行[い]きます。"
     ]
    ],
    "q": "Laki-laki itu pergi ke balai kota naik apa?",
@@ -3572,7 +3572,7 @@
     "Taksi"
    ],
    "a": 0,
-   "why": "地下鉄のほうが早い = kereta bawah tanah (chikatetsu) lebih cepat; じゃあ、地下鉄で行きます."
+   "why": "地下鉄[ちかてつ]のほうが早[はや]い = kereta bawah tanah (chikatetsu) lebih cepat; じゃあ、地下鉄[ちかてつ]で行[い]きます."
   },
   {
    "t": "dialog",
@@ -3580,7 +3580,7 @@
    "lines": [
     [
      "医者",
-     "薬は一日三回、食事の後に飲んでください。今日はおふろに入らないでくださいね。"
+     "薬[くすり]は一日[いちにち]三[さん]回[かい]、食事[しょくじ]の後[あと]に飲[の]んでください。今日[きょう]はおふろに入[はい]らないでくださいね。"
     ],
     [
      "患者",
@@ -3588,7 +3588,7 @@
     ],
     [
      "医者",
-     "シャワーなら大丈夫です。"
+     "シャワーなら大丈夫[だいじょうぶ]です。"
     ]
    ],
    "q": "Apa yang boleh dilakukan pasien hari ini?",
@@ -3599,7 +3599,7 @@
     "Minum obat dua kali sehari"
    ],
    "a": 0,
-   "why": "おふろに入らないで = jangan berendam; シャワーなら大丈夫 = kalau shower tidak apa-apa. Obat 3 kali sehari setelah makan."
+   "why": "おふろに入[はい]らないで = jangan berendam; シャワーなら大丈夫[だいじょうぶ] = kalau shower tidak apa-apa. Obat 3 kali sehari setelah makan."
   },
   {
    "t": "dialog",
@@ -3607,7 +3607,7 @@
    "lines": [
     [
      "先輩",
-     "ごみは分けて出してね。ペットボトルはキャップを取って、中を洗ってから、この青い袋に入れて。"
+     "ごみは分[わ]けて出[だ]してね。ペットボトルはキャップを取[と]って、中[なか]を洗[あら]ってから、この青[あお]い袋[ふくろ]に入[い]れて。"
     ],
     [
      "後輩",
@@ -3615,7 +3615,7 @@
     ],
     [
      "先輩",
-     "キャップは燃えないごみだから、黄色い袋ね。"
+     "キャップは燃[も]えないごみだから、黄色[きいろ]い袋[ふくろ]ね。"
     ]
    ],
    "q": "Botol PET dimasukkan ke mana?",
@@ -3626,7 +3626,7 @@
     "Kantong kuning, setelah dicuci"
    ],
    "a": 0,
-   "why": "ペットボトル → キャップを取って、洗ってから青い袋. キャップ → 黄色い袋 (kantong kuning)."
+   "why": "ペットボトル → キャップを取[と]って、洗[あら]ってから青[あお]い袋[ふくろ]. キャップ → 黄色[きいろ]い袋[ふくろ] (kantong kuning)."
   },
   {
    "t": "dialog",
@@ -3634,7 +3634,7 @@
    "lines": [
     [
      "部長",
-     "皆さん、来週の月曜日は工場見学があるので、いつもより30分早く、8時に集まってください。場所は正門の前です。"
+     "皆[みな]さん、来週の月曜日[げつようび]は工場見学[こうじょうけんがく]があるので、いつもより30分[さんじゅっぷん]早[はや]く、8時[はちじ]に集[あつ]まってください。場所[ばしょ]は正門[せいもん]の前[まえ]です。"
     ]
    ],
    "q": "Senin depan berkumpul pukul berapa dan di mana?",
@@ -3645,7 +3645,7 @@
     "Pukul 7.30 di dalam pabrik"
    ],
    "a": 0,
-   "why": "8時に集まって = berkumpul pukul 8; 正門の前 (seimon no mae) = di depan gerbang utama."
+   "why": "8時[はちじ]に集[あつ]まって = berkumpul pukul 8; 正門[せいもん]の前[まえ] (seimon no mae) = di depan gerbang utama."
   },
   {
    "t": "dialog",
@@ -3653,15 +3653,15 @@
    "lines": [
     [
      "店長",
-     "上野さん、今日は最初に店の前を掃除して、それからテーブルをふいてください。レジは私がやります。"
+     "上野[うえの]さん、今日[きょう]は最初[さいしょ]に店[みせ]の前[まえ]を掃除[そうじ]して、それからテーブルをふいてください。レジは私[わたし]がやります。"
     ],
     [
      "上野",
-     "はい。お皿洗いはどうしますか。"
+     "はい。お皿洗[さらあら]いはどうしますか。"
     ],
     [
      "店長",
-     "それは夜のアルバイトの人がやるから、いいですよ。"
+     "それは夜[よる]のアルバイトの人[ひと]がやるから、いいですよ。"
     ]
    ],
    "q": "Apa yang dilakukan Ueno pertama kali?",
@@ -3672,7 +3672,7 @@
     "Mencuci piring"
    ],
    "a": 0,
-   "why": "最初に店の前を掃除して = pertama bersihkan depan toko; それから = setelah itu mengelap meja."
+   "why": "最初[さいしょ]に店[みせ]の前[まえ]を掃除[そうじ]して = pertama bersihkan depan toko; それから = setelah itu mengelap meja."
   },
   {
    "t": "dialog",
@@ -3680,15 +3680,15 @@
    "lines": [
     [
      "女",
-     "土曜日、映画に行かない？"
+     "土曜日[どようび]、映画[えいが]に行[い]かない？"
     ],
     [
      "男",
-     "土曜日はアルバイトがあるんだ。日曜日の午後ならいいよ。"
+     "土曜日[どようび]はアルバイトがあるんだ。日曜日の午後ならいいよ。"
     ],
     [
      "女",
-     "じゃあ、日曜日の2時に駅で会おう。"
+     "じゃあ、日曜日の2時[にじ]に駅[えき]で会[あ]おう。"
     ]
    ],
    "q": "Kapan dan di mana mereka bertemu?",
@@ -3699,7 +3699,7 @@
     "Minggu pagi di stasiun"
    ],
    "a": 0,
-   "why": "日曜日の2時に駅で会おう = bertemu hari Minggu pukul 2 di stasiun."
+   "why": "日曜日[にちようび]の2時[にじ]に駅[えき]で会[あ]おう = bertemu hari Minggu pukul 2 di stasiun."
   },
   {
    "t": "kanji",
@@ -3712,7 +3712,7 @@
     "した"
    ],
    "a": 0,
-   "why": "外 = そと (soto), artinya luar."
+   "why": "外[そと] = そと (soto), artinya luar."
   },
   {
    "t": "kanji",
@@ -3725,7 +3725,7 @@
     "でんじゃ"
    ],
    "a": 0,
-   "why": "電車 = でんしゃ (densha), artinya kereta listrik."
+   "why": "電車[でんしゃ] = でんしゃ (densha), artinya kereta listrik."
   },
   {
    "t": "kanji",
@@ -3738,7 +3738,7 @@
     "あかい"
    ],
    "a": 0,
-   "why": "白い = しろい (shiroi), artinya putih."
+   "why": "白[しろ]い = しろい (shiroi), artinya putih."
   },
   {
    "t": "kanji",
@@ -3751,7 +3751,7 @@
     "うえ"
    ],
    "a": 0,
-   "why": "後ろ = うしろ (ushiro), artinya belakang."
+   "why": "後[うし]ろ = うしろ (ushiro), artinya belakang."
   },
   {
    "t": "kanji",
@@ -3764,7 +3764,7 @@
     "でんぎ"
    ],
    "a": 0,
-   "why": "天気 = てんき (tenki), artinya cuaca. でんき (denki) = listrik/lampu."
+   "why": "天気[てんき] = てんき (tenki), artinya cuaca. でんき (denki) = listrik/lampu."
   },
   {
    "t": "kanji",
@@ -3777,7 +3777,7 @@
     "せんぜい"
    ],
    "a": 0,
-   "why": "先生 = せんせい (sensei), artinya guru."
+   "why": "先生[せんせい] = せんせい (sensei), artinya guru."
   },
   {
    "t": "kanji",
@@ -3790,7 +3790,7 @@
     "とおい"
    ],
    "a": 0,
-   "why": "長い = ながい (nagai), artinya panjang."
+   "why": "長[なが]い = ながい (nagai), artinya panjang."
   },
   {
    "t": "kanji",
@@ -3803,7 +3803,7 @@
     "ここ"
    ],
    "a": 0,
-   "why": "午後 = ごご (gogo), artinya siang/sore (p.m.). 午前 = ごぜん (gozen) = pagi (a.m.)."
+   "why": "午後[ごご] = ごご (gogo), artinya siang/sore (p.m.). 午前[ごぜん] = ごぜん (gozen) = pagi (a.m.)."
   },
   {
    "t": "kanji",
@@ -3816,7 +3816,7 @@
     "ななか"
    ],
    "a": 0,
-   "why": "七日 = なのか (nanoka), artinya tanggal 7 / tujuh hari."
+   "why": "七日[ななにち] = なのか (nanoka), artinya tanggal 7 / tujuh hari."
   },
   {
    "t": "kanji",
@@ -3829,7 +3829,7 @@
     "よこ"
    ],
    "a": 0,
-   "why": "右 = みぎ (migi), artinya kanan. 左 = ひだり (hidari) = kiri."
+   "why": "右[みぎ] = みぎ (migi), artinya kanan. 左[ひだり] = ひだり (hidari) = kiri."
   },
   {
    "t": "kanji",
@@ -3842,7 +3842,7 @@
     "らいげつ"
    ],
    "a": 0,
-   "why": "来週 = らいしゅう (raishū), artinya minggu depan."
+   "why": "来週[らいしゅう] = らいしゅう (raishū), artinya minggu depan."
   },
   {
    "t": "kanji",
@@ -3855,7 +3855,7 @@
     "どもだち"
    ],
    "a": 0,
-   "why": "友だち = ともだち (tomodachi), artinya teman."
+   "why": "友[とも]だち = ともだち (tomodachi), artinya teman."
   },
   {
    "t": "kanji",
@@ -3868,7 +3868,7 @@
     "かぜ"
    ],
    "a": 0,
-   "why": "雨 = あめ (ame), artinya hujan."
+   "why": "雨[あめ] = あめ (ame), artinya hujan."
   },
   {
    "t": "kanji",
@@ -3881,7 +3881,7 @@
     "ばんぶん"
    ],
    "a": 0,
-   "why": "半分 = はんぶん (hanbun), artinya setengah."
+   "why": "半分[はんぶん] = はんぶん (hanbun), artinya setengah."
   },
   {
    "t": "kanji",
@@ -3894,7 +3894,7 @@
     "おうきい"
    ],
    "a": 0,
-   "why": "大きい = おおきい (ōkii), artinya besar."
+   "why": "大[おお]きい = おおきい (ōkii), artinya besar."
   },
   {
    "t": "kanji",
@@ -3907,7 +3907,7 @@
     "まいしゅう"
    ],
    "a": 0,
-   "why": "毎日 = まいにち (mainichi), artinya setiap hari."
+   "why": "毎日[まいにち] = まいにち (mainichi), artinya setiap hari."
   },
   {
    "t": "mc",
@@ -3920,7 +3920,7 @@
     "竹"
    ],
    "a": 0,
-   "why": "かわ (kawa) = 川, artinya sungai."
+   "why": "かわ (kawa) = 川[かわ], artinya sungai."
   },
   {
    "t": "mc",
@@ -3933,7 +3933,7 @@
     "安い"
    ],
    "a": 0,
-   "why": "たかい (takai) = 高い, artinya tinggi/mahal."
+   "why": "たかい (takai) = 高[たか]い, artinya tinggi/mahal."
   },
   {
    "t": "mc",
@@ -3972,7 +3972,7 @@
     "本み"
    ],
    "a": 0,
-   "why": "やすみ (yasumi) = 休み, artinya libur. Hati-hati, 体 (からだ, karada) = badan."
+   "why": "やすみ (yasumi) = 休[やす]み, artinya libur. Hati-hati, 体[からだ] (からだ, karada) = badan."
   },
   {
    "t": "mc",
@@ -3985,7 +3985,7 @@
     "首"
    ],
    "a": 0,
-   "why": "みみ (mimi) = 耳, artinya telinga. 目 (め, me) = mata."
+   "why": "みみ (mimi) = 耳[みみ], artinya telinga. 目[め] (め, me) = mata."
   },
   {
    "t": "mc",
@@ -3998,7 +3998,7 @@
     "入口"
    ],
    "a": 0,
-   "why": "でぐち (deguchi) = 出口, artinya pintu keluar. 入口 (いりぐち, iriguchi) = pintu masuk."
+   "why": "でぐち (deguchi) = 出口[でぐち], artinya pintu keluar. 入口[いりぐち] (いりぐち, iriguchi) = pintu masuk."
   },
   {
    "t": "mc",
@@ -4011,7 +4011,7 @@
     "単"
    ],
    "a": 0,
-   "why": "くるま (kuruma) = 車, artinya mobil."
+   "why": "くるま (kuruma) = 車[くるま], artinya mobil."
   },
   {
    "t": "mc",
@@ -4024,7 +4024,7 @@
     "名削"
    ],
    "a": 0,
-   "why": "なまえ (namae) = 名前, artinya nama."
+   "why": "なまえ (namae) = 名前[なまえ], artinya nama."
   },
   {
    "t": "mc",

@@ -1,3 +1,5 @@
+/* huruf Latin bertanda (ō, ū) memakai font perangkat agar tanda panjangnya pas */
+@font-face{font-family:"MacronFix";src:local("Roboto"),local("Segoe UI"),local("Helvetica Neue"),local("Arial"),local("Helvetica");unicode-range:U+0100-017F}
 /* VOICE: serius, tenang, profesional — seperti dashboard pelatihan perusahaan Jepang.
    IDEA: peta rute kereta Jepang — stasiun (node) di sepanjang jalur, satu jalur bercabang dua.
    PICTURE: skill tree jalur A/B dengan stasiun berstatus; cincin progres di dashboard.
@@ -6,7 +8,7 @@
 :root{color-scheme:dark;--bg:#0B1727;--bg2:#0f1d31;--card:#161e2b;--card2:#1c2635;--line:#26324a;--ink:#f4f6fa;--mute:#9aa6b8;--dim:#6b778b;--blue:#3d8bfd;--blue2:#7ab0ff;--red:#E5394F;--green:#3ccf8e;--amber:#f2b54a;--r:14px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Lexend",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "MacronFix","Noto Sans JP","Lexend",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.brand{font-family:"Lexend","Noto Sans JP",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
 h1{font-size:clamp(28px,5vw,42px);font-weight:600}h2{font-size:clamp(21px,3vw,26px);font-weight:600}h3{font-size:17px;font-weight:600}
 p{margin:.4em 0}a{color:var(--blue2)}
@@ -46,7 +48,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .sec{margin-top:36px}.sec>h2{margin-bottom:14px}
 .mute{color:var(--mute)}.small{font-size:14px}.tiny{font-size:13px;color:var(--mute)}
-.jp{font-family:"Noto Sans JP",sans-serif}
+.jp{font-family:"MacronFix","Noto Sans JP",sans-serif}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);text-decoration:none;cursor:pointer;font-weight:500;font-size:15px}
 .btn:hover{border-color:var(--blue)}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{background:#2f7ae8}
@@ -216,8 +218,16 @@ textarea.inp{min-height:120px;font-family:ui-monospace,monospace;font-size:13px}
 .btn.big small{display:block;font-weight:400;font-size:13px;opacity:.85}
 .chip.guide{color:var(--blue2);border-color:rgba(61,139,253,.45)}
 .chip.open{color:var(--mute)}
-ruby rt{font-size:.5em;color:var(--mute);font-weight:400}
+ruby{ruby-align:center}ruby rt{font-size:.5em;color:var(--mute);font-weight:400;letter-spacing:-.08em}
 .nofuri rt{display:none}
+/* teks materi per baris (rich): butir dengan indentasi gantung, keterangan di bawah butir */
+.rd{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center}.rd-art{width:150px;height:150px;justify-self:center}.rd-orbit{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 6}.rd-sky{transform-origin:80px 80px;animation:rdspin 16s linear infinite}.rd-sun{fill:var(--amber)}.rd-moon{fill:var(--blue2)}.rd-face{fill:var(--card2);stroke:var(--blue);stroke-width:3}.rd-ticks{stroke:var(--mute);stroke-width:2.5;stroke-linecap:round}.rd-h{stroke:var(--ink);stroke-linecap:round;transform-origin:80px 80px}.rd-hh{stroke-width:4;animation:rdspin 16s linear infinite}.rd-mh{stroke-width:2.5;stroke:var(--blue2);animation:rdspin 1.33s linear infinite}.rd-dot{fill:var(--amber)}@keyframes rdspin{to{transform:rotate(360deg)}}@media (max-width:620px){.rd{grid-template-columns:1fr;gap:8px}.rd-art{width:110px;height:110px;order:-1}}
+.exm>summary{list-style:none;cursor:pointer;gap:12px}.exm>summary::-webkit-details-marker{display:none}.exm>summary h3{margin:0}
+.exm-b{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:.85rem;font-weight:600;color:var(--blue);white-space:nowrap}
+.exm-b::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.exm[open] .exm-b::after{transform:rotate(-135deg) translateY(-1px)}.exm .exm-c,.exm[open] .exm-o{display:none}.exm[open] .exm-c{display:inline}
+.exm-in{margin-top:10px}.exm-in>.chip{margin-bottom:8px}.exm>summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:8px}
+.rc{line-height:1.8}.fmt .rc p,.rc p{margin:0 0 8px}.fmt .rc p:last-child{margin-bottom:0}.fmt .rc .fb,.rc .fb{display:grid;grid-template-columns:1.5em minmax(0,1fr);margin:0 0 2px}.fmt .rc .fd,.rc .fd{padding-left:1.5em;margin:0 0 8px;font-size:.95em}
 .noromaji .rmj{display:none}
 .days{display:flex;gap:5px;margin-bottom:12px}
 .days span{width:26px;height:26px;border-radius:7px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--dim)}

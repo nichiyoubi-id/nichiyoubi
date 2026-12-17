@@ -14,6 +14,9 @@ window.JR = (function () {
   const PUNCT = { '＿': '__', '。': '.', '、': ',', '？': '?', '！': '!', '「': '"', '」': '"', '『': '"', '』': '"', '（': '(', '）': ')', '・': ' ', '〜': '~', '～': '~', '…': '...', '　': ' ', '：': ':', '／': '/' };
   const kata2hira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
   const PART = { 'は': 'wa', 'へ': 'e', 'を': 'o' };
+  const MAC = { a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' };
+  /* kata kerja berakhiran う di belakang kanji (思う, 迷う): う tetap ditulis u */
+  const VU = (surf, r) => (r != null && /[\u3005\u4e00-\u9fff]う$/.test(surf) && /う$/.test(r)) ? r.slice(0, -1) + 'ぅ' : r;
 
   /* kana (boleh campur spasi/tanda baca) → romaji */
   function toRomaji(input) {
@@ -23,7 +26,9 @@ window.JR = (function () {
       const c = s[i], two = s.slice(i, i + 2);
       if (c === 'っ') { const nx = K[s.slice(i + 1, i + 3)] || K[s[i + 1]]; out += nx ? (nx.startsWith('ch') ? 't' : nx[0]) : ''; i++; continue; }
       if (c === 'ー' && /_$/.test(out)) { out += '-'; i++; continue; }
-      if (c === 'ー') { const m = out.match(/[aiueo](?=[^aiueo]*$)/); out += m ? m[0] : ''; i++; continue; }
+      if (c === 'ー') { if (/[aiueo]$/.test(out)) out = out.slice(0, -1) + MAC[out.slice(-1)]; else { const m = out.match(/[aiueo](?=[^aiueo]*$)/); out += m ? m[0] : ''; } i++; continue; }
+      /* vokal panjang ditulis dengan garis di atas: こう → kō, くう → kū, おお → ō, かあ → kā, ねえ → nē */
+      if ((c === 'う' && /[ou]$/.test(out)) || (c === 'お' && /o$/.test(out)) || (c === 'あ' && /a$/.test(out)) || (c === 'え' && /e$/.test(out))) { out = out.slice(0, -1) + MAC[out.slice(-1)]; i++; continue; }
       if (c === 'ん') { const nx = K[s.slice(i + 1, i + 3)] || K[s[i + 1]] || ''; out += /^[aiueoy]/.test(nx) ? "n'" : 'n'; i++; continue; }
       if (K[two]) { out += K[two]; i += 2; continue; }
       if (K[c]) { out += K[c]; i++; continue; }
@@ -96,13 +101,13 @@ window.JR = (function () {
     if (!core) return toRomaji(tail);
     if (core.length === 1 && PART[core]) return (ctx ? PART[core] : toRomaji(core)) + toRomaji(tail);
     const m = core.match(/^(.*[\u3005\u4e00-\u9fff\u30a1-\u30faー])(から|まで|では|には|とは|へは|は|を|に|で|が|も|と|の|へ|や|か)$/);
-    if (m) { const r = reading(m[1]); if (r == null) return null; return toRomaji(r) + ' ' + prtR(m[2]) + toRomaji(tail); }
+    if (m) { const r = VU(m[1], reading(m[1])); if (r == null) return null; return toRomaji(r) + ' ' + prtR(m[2]) + toRomaji(tail); }
     /* kanji + okurigana/さん + partikel (子どもの, 田中さんに, 曲がると); bentuk て (住んで, 泳いで) tidak dipisah */
     const m2 = core.match(/^(.*[\u3005\u4e00-\u9fff][\u3041-\u3093]{0,3})(では|には|は|を|に|が|も|と|の|へ|で)$/);
-    if (m2 && !(m2[2] === 'で' && /[んい]$/.test(m2[1])) && !/[てっ]$/.test(m2[1]) || (m2 && m2[2] === 'は' && /て$/.test(m2[1]))) { const r = reading(m2[1]); if (r != null) return toRomaji(r) + ' ' + prtR(m2[2]) + toRomaji(tail); }
+    if (m2 && !(m2[2] === 'で' && /[んい]$/.test(m2[1])) && !/[てっ]$/.test(m2[1]) || (m2 && m2[2] === 'は' && /て$/.test(m2[1]))) { const r = VU(m2[1], reading(m2[1])); if (r != null) return toRomaji(r) + ' ' + prtR(m2[2]) + toRomaji(tail); }
     const m3 = core.match(/^(こと|もの|とき|ところ|だれ|なに|どこ|わたし|あなた|これ|それ|あれ|ここ|そこ|あそこ|ともだち|みんな)(では|には|は|を|に|が|も|と|の|へ|で)$/);
     if (m3) return toRomaji(m3[1]) + ' ' + prtR(m3[2]) + toRomaji(tail);
-    const r = reading(core); if (r == null) return null;
+    const r = VU(core, reading(core)); if (r == null) return null;
     return sentenceRomaji(r) + toRomaji(tail);
   }
   /* romaji dari teks Jepang (kanji/kana); '' jika ada bagian yang tidak bisa dibaca */
@@ -112,7 +117,7 @@ window.JR = (function () {
       .split(/[ 　]+/).filter(Boolean);
     const out = [];
     for (const p of parts) { if (/[0-9]/.test(p) && reading(p) && /[0-9]/.test(reading(p))) return ''; const r = chunkRomaji(p, ctx); if (r == null) return ''; out.push(r); }
-    const res = out.join(' ').replace(/ ([.,?!])/g, '$1').replace(/\bjaarimasen/g, 'ja arimasen').replace(/\bdehaarimasen/g, 'dewa arimasen').replace(/(\w)(gozaimasu|gozaimashita|kudasai)\b/g, '$1 $2').replace(/(desu|masu|mashita|deshita|masen|mashou)ka\b/g, '$1 ka').trim();
+    const res = out.join(' ').replace(/ ([.,?!])/g, '$1').replace(/\bjaarimasen/g, 'ja arimasen').replace(/\bdehaarimasen/g, 'dewa arimasen').replace(/([A-Za-zāīūēō'])(gozaimasu|gozaimashita|kudasai)\b/g, '$1 $2').replace(/(desu|masu|mashita|deshita|masen|mashou|mashō)ka\b/g, '$1 ka').trim();
     return /[a-z]/i.test(res) ? res : '';
   }
 
@@ -127,7 +132,22 @@ window.JR = (function () {
     for (; i < after.length && acc.length < nr.length; i++) acc += norm(after[i]);
     return acc === nr && !/[A-Za-zāīūēō]/.test(after[i] || '');
   }
+  /* teks bertanda furigana 漢字[かな]: romaji dibaca dari tanda itu, lalu tanda dikembalikan ke HTML agar app mengubahnya jadi <ruby> */
+  const MK = /([0-9０-９]*[々〆一-鿿]+)\[([ぁ-ゖァ-ヺー・]+)\]/g;
+  const k2h = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
   function annotate(text, o = {}) {
+    const src = String(text ?? '');
+    if (!/[々〆一-鿿]\[[ぁ-ゖァ-ヺー・]+\]/.test(src)) return annotate0(src, o);
+    const marks = [], plain = src.replace(MK, (_, k, r) => { marks.push([k, r]); return k; });
+    const saved = marks.map(([k]) => [k, DICT[k]]);
+    marks.forEach(([k, r]) => { DICT[k] = k2h(r); });
+    let html;
+    try { html = annotate0(plain, o); } finally { saved.reverse().forEach(([k, v]) => { if (v === undefined) delete DICT[k]; else DICT[k] = v; }); }
+    let pos = 0;
+    marks.forEach(([k, r]) => { const i = html.indexOf(k, pos); if (i < 0) return; html = html.slice(0, i) + k + '[' + r + ']' + html.slice(i + k.length); pos = i + k.length + r.length + 2; });
+    return html;
+  }
+  function annotate0(text, o = {}) {
     const s = String(text ?? ''), ctx = o.particle != null ? o.particle : PCTX.test(s);
     let out = '', last = 0;
     const pieces = [];
@@ -147,7 +167,7 @@ window.JR = (function () {
   }
   /* untuk tombol/potongan: Jepang di atas, romaji kecil di bawah */
   function stack(text, ctx) {
-    const s = String(text ?? ''), r = /[ぁ-ヿ一-鿿]/.test(s) ? romajiOf(s.replace(/[＿_]+/g, ''), ctx) : '';
+    const s = String(text ?? ''), k = s.replace(MK, (_, a, b) => b), r = /[ぁ-ヿ一-鿿]/.test(k) ? romajiOf(k.replace(/[＿_]+/g, ''), ctx) : '';
     return esc(s) + (r ? `<small class="rmj rr2">${esc(r)}</small>` : '');
   }
   /* baris latihan menulis: "あいうえお" → "a i u e o" */

@@ -12,22 +12,22 @@
       "sections": [
         {
           "h": "Ritme kerja harian",
-          "p": "Banyak tempat kerja, terutama konstruksi dan pabrik, dimulai dengan 朝礼 (chōrei, apel pagi): pengumuman, senam ringan, dan briefing keselamatan. Datang sebelum jam mulai adalah kebiasaan umum.",
+          "p": "Banyak tempat kerja, terutama konstruksi dan pabrik, dimulai dengan 朝礼[ちょうれい] (chōrei, apel pagi):\n- pengumuman\n- senam ringan\n- briefing keselamatan\nDatang sebelum jam mulai adalah kebiasaan umum.",
           "tag": "tip"
         },
         {
-          "h": "報連相 (hō-ren-sō)",
-          "p": "Prinsip komunikasi kerja: 報告 (hōkoku, melapor hasil), 連絡 (renraku, memberi kabar), 相談 (sōdan, berkonsultasi sebelum memutuskan). Pekerja yang rajin hō-ren-sō dinilai bisa dipercaya.",
+          "h": "報連相[ほうれんそう] (hō-ren-sō)",
+          "p": "Prinsip komunikasi kerja:\n- 報告[ほうこく] (hōkoku)\n  melapor hasil\n- 連絡[れんらく] (renraku)\n  memberi kabar\n- 相談[そうだん] (sōdan)\n  berkonsultasi sebelum memutuskan\nPekerja yang rajin hō-ren-sō dinilai bisa dipercaya.",
           "tag": "tip"
         },
         {
           "h": "Hierarki dan senpai",
-          "p": "Kamu akan dibimbing 先輩 (senpai, senior) dan bertanggung jawab kepada 上司 (jōshi, atasan). Bahasa sopan です/ます dipakai kepada keduanya.",
+          "p": "Kamu akan dibimbing:\n- 先輩[せんぱい] (senpai)\n  senior\ndan bertanggung jawab kepada:\n- 上司[じょうし] (jōshi)\n  atasan\nBahasa sopan です/ます dipakai kepada keduanya.",
           "tag": "tip"
         },
         {
           "h": "Syarat kerja harus tertulis",
-          "p": "Pedoman MHLW meminta pemberi kerja menjelaskan isi pekerjaan, masa kontrak, tempat kerja, jam kerja, hari libur, upah, dan asuransi secara tertulis saat merekrut pekerja asing.",
+          "p": "Pedoman MHLW meminta pemberi kerja menjelaskan hal berikut secara tertulis saat merekrut pekerja asing:\n- isi pekerjaan\n- masa kontrak\n- tempat kerja\n- jam kerja\n- hari libur\n- upah\n- asuransi",
           "tag": "guide",
           "src": [
             "mhlw-guide"
@@ -95,7 +95,7 @@
       "ex": [
         {
           "t": "mc",
-          "q": "報連相 terdiri dari…",
+          "q": "報連相[ほうれんそう] terdiri dari…",
           "opts": [
             "Laporan, kabar, konsultasi",
             "Gaji, libur, lembur",
@@ -103,11 +103,11 @@
             "Senpai, atasan, rekan"
           ],
           "a": 0,
-          "why": "報告・連絡・相談 = laporan, kabar, konsultasi."
+          "why": "報告[ほうこく]・連絡[れんらく]・相談[そうだん] = laporan, kabar, konsultasi."
         },
         {
           "t": "mc",
-          "q": "朝礼 adalah…",
+          "q": "朝礼[ちょうれい] adalah…",
           "opts": [
             "Makan siang bersama",
             "Apel/briefing pagi",
@@ -115,7 +115,7 @@
             "Lembur"
           ],
           "a": 1,
-          "why": "朝礼 (chōrei) = apel pagi, sering berisi briefing keselamatan."
+          "why": "朝礼[ちょうれい] (chōrei) = apel pagi, sering berisi briefing keselamatan."
         },
         {
           "t": "mc",
@@ -128,6 +128,30 @@
           ],
           "a": 1,
           "why": "Pedoman MHLW meminta syarat kerja dijelaskan lewat dokumen tertulis."
+        },
+        {
+          "t": "mc",
+          "q": "先輩[せんぱい] artinya…",
+          "opts": [
+            "Senior",
+            "Atasan",
+            "Rekan baru",
+            "Pelanggan"
+          ],
+          "a": 0,
+          "why": "先輩[せんぱい] (senpai) = senior yang membimbingmu."
+        },
+        {
+          "t": "mc",
+          "q": "Sebelum memutuskan sesuatu di tempat kerja, kamu sebaiknya melakukan…",
+          "opts": [
+            "相談[そうだん]",
+            "残業[ざんぎょう]",
+            "朝礼[ちょうれい]",
+            "報告[ほうこく]"
+          ],
+          "a": 0,
+          "why": "相談[そうだん] (sōdan) = berkonsultasi sebelum memutuskan."
         }
       ]
     },
@@ -143,22 +167,22 @@
       "sections": [
         {
           "h": "Tepat waktu",
-          "p": "Terlambat beberapa menit pun dianggap serius. Jika akan terlambat, hubungi atasan sebelum jam mulai — bukan sesudahnya.",
+          "p": "Terlambat beberapa menit pun dianggap serius.\nJika akan terlambat, hubungi atasan sebelum jam mulai — bukan sesudahnya.",
           "tag": "tip"
         },
         {
           "h": "Salam dan membungkuk",
-          "p": "おはようございます saat datang, お疲れ様です kepada rekan, お先に失礼します saat pulang lebih dulu. Salam yang jelas adalah tanda sikap kerja.",
+          "p": "- おはようございます\n  saat datang\n- お疲[つか]れ様[さま]です\n  kepada rekan\n- お先[さき]に失礼[しつれい]します\n  saat pulang lebih dulu\nSalam yang jelas adalah tanda sikap kerja.",
           "tag": "tip"
         },
         {
           "h": "Bertanya itu baik",
-          "p": "Mengerjakan sesuatu tanpa paham bisa berbahaya. Lebih baik berkata すみません、もう一度お願いします daripada menebak.",
+          "p": "Mengerjakan sesuatu tanpa paham bisa berbahaya.\nLebih baik berkata:\n- すみません、もう一度[いちど]お願[ねが]いします\ndaripada menebak.",
           "tag": "tip"
         },
         {
           "h": "Kebersihan dan kerapian",
-          "p": "Merapikan alat dan area kerja setelah selesai adalah bagian dari pekerjaan, bukan tugas tambahan. Ini dasar dari 5S yang kamu pelajari di Level 6.",
+          "p": "Merapikan alat dan area kerja setelah selesai adalah bagian dari pekerjaan, bukan tugas tambahan.\nIni dasar dari 5S yang kamu pelajari di Level 6.",
           "tag": "tip"
         }
       ],
@@ -207,23 +231,23 @@
             "Minta teman bilang"
           ],
           "a": 1,
-          "why": "Kabari atasan sebelum jam mulai — ini bagian dari 連絡."
+          "why": "Kabari atasan sebelum jam mulai — ini bagian dari 連絡[れんらく]."
         },
         {
           "t": "fill",
-          "q": "Tidak paham instruksi: すみません、もう＿＿お願いします。",
+          "q": "Tidak paham instruksi: すみません、もう＿＿お願[ねが]いします。",
           "opts": [
-            "一度",
-            "一人",
-            "一日",
-            "一つ"
+            "一度[いちど]",
+            "一人[ひとり]",
+            "一日[いちにち]",
+            "一[ひと]つ"
           ],
           "a": 0,
-          "why": "もう一度 = sekali lagi."
+          "why": "もう一度[いちど] = sekali lagi."
         },
         {
           "t": "mc",
-          "q": "片付け artinya…",
+          "q": "片付[かたづ]け artinya…",
           "opts": [
             "Merapikan",
             "Memotong",
@@ -231,7 +255,31 @@
             "Melapor"
           ],
           "a": 0,
-          "why": "片付け (katazuke) = merapikan."
+          "why": "片付[かたづ]け (katazuke) = merapikan."
+        },
+        {
+          "t": "mc",
+          "q": "Salam saat pulang lebih dulu dari rekan kerja…",
+          "opts": [
+            "お先[さき]に失礼[しつれい]します",
+            "おはようございます",
+            "いただきます",
+            "はじめまして"
+          ],
+          "a": 0,
+          "why": "お先[さき]に失礼[しつれい]します diucapkan saat pulang lebih dulu."
+        },
+        {
+          "t": "mc",
+          "q": "遅刻[ちこく] artinya…",
+          "opts": [
+            "Terlambat",
+            "Pulang cepat",
+            "Lembur",
+            "Libur"
+          ],
+          "a": 0,
+          "why": "遅刻[ちこく] (chikoku) = terlambat."
         }
       ]
     },
@@ -247,7 +295,7 @@
       "sections": [
         {
           "h": "Hukum yang sama berlaku untukmu",
-          "p": "Selama bekerja di Jepang, UU Standar Ketenagakerjaan (労働基準法), UU Upah Minimum, UU K3, dan asuransi kecelakaan kerja berlaku juga untuk pekerja asing. Diskriminasi syarat kerja berdasarkan kewarganegaraan dilarang.",
+          "p": "Selama bekerja di Jepang, aturan berikut berlaku juga untuk pekerja asing:\n- UU Standar Ketenagakerjaan (労働基準法[ろうどうきじゅんほう])\n- UU Upah Minimum\n- UU K3\n- asuransi kecelakaan kerja\nDiskriminasi syarat kerja berdasarkan kewarganegaraan dilarang.",
           "tag": "rule",
           "src": [
             "mhlw-law"
@@ -255,7 +303,7 @@
         },
         {
           "h": "Asuransi kerja dan sosial",
-          "p": "Asuransi kerja (雇用保険), asuransi kecelakaan kerja (労災保険), asuransi kesehatan (健康保険), dan pensiun (厚生年金) berlaku untuk pekerja asing sesuai ketentuan.",
+          "p": "Berlaku untuk pekerja asing sesuai ketentuan:\n- 雇用保険[こようほけん]\n  asuransi kerja\n- 労災保険[ろうさいほけん]\n  asuransi kecelakaan kerja\n- 健康保険[けんこうほけん]\n  asuransi kesehatan\n- 厚生年金[こうせいねんきん]\n  pensiun",
           "tag": "guide",
           "src": [
             "mhlw-guide",
@@ -264,7 +312,7 @@
         },
         {
           "h": "Pengembalian iuran pensiun saat pulang",
-          "p": "Pekerja asing yang sudah membayar iuran pensiun 厚生年金 minimal 6 bulan dapat mengajukan klaim pengembalian (脱退一時金) setelah pulang ke negara asal.",
+          "p": "Pekerja asing yang sudah membayar iuran pensiun 厚生年金[こうせいねんきん] minimal 6 bulan dapat mengajukan klaim pengembalian setelah pulang ke negara asal:\n- 脱退一時金[だったいいちじきん]",
           "tag": "guide",
           "src": [
             "mhlw-leaflet"
@@ -272,7 +320,7 @@
         },
         {
           "h": "Kewajibanmu",
-          "p": "Bekerja sesuai status tinggal, mematuhi aturan keselamatan, melapor alamat tepat waktu, dan membawa kartu izin tinggal (在留カード).",
+          "p": "- Bekerja sesuai status tinggal\n- Mematuhi aturan keselamatan\n- Melapor alamat tepat waktu\n- Membawa kartu izin tinggal (在留[ざいりゅう]カード)",
           "tag": "rule",
           "src": [
             "isa-address",
@@ -337,7 +385,7 @@
         },
         {
           "t": "mc",
-          "q": "労災 berkaitan dengan…",
+          "q": "労災[ろうさい] berkaitan dengan…",
           "opts": [
             "Kecelakaan kerja",
             "Pajak",
@@ -345,7 +393,7 @@
             "Libur nasional"
           ],
           "a": 0,
-          "why": "労災 = kecelakaan kerja dan asuransinya."
+          "why": "労災[ろうさい] = kecelakaan kerja dan asuransinya."
         },
         {
           "t": "kanji",
@@ -357,7 +405,31 @@
             "さいりゅうカード"
           ],
           "a": 0,
-          "why": "在留 = ざいりゅう (zairyū)."
+          "why": "在留[ざいりゅう] = ざいりゅう (zairyū)."
+        },
+        {
+          "t": "mc",
+          "q": "Iuran pensiun 厚生年金[こうせいねんきん] bisa diklaim kembali setelah pulang jika sudah dibayar minimal…",
+          "opts": [
+            "1 bulan",
+            "6 bulan",
+            "3 tahun",
+            "5 tahun"
+          ],
+          "a": 1,
+          "why": "Klaim 脱退一時金[だったいいちじきん] bisa diajukan setelah pulang jika iuran sudah dibayar minimal 6 bulan."
+        },
+        {
+          "t": "mc",
+          "q": "Mana yang termasuk kewajibanmu sebagai pekerja asing?",
+          "opts": [
+            "Membawa kartu izin tinggal",
+            "Menyerahkan paspor ke agen",
+            "Bekerja di luar status tinggal",
+            "Tidak melapor alamat"
+          ],
+          "a": 0,
+          "why": "Kewajibanmu: membawa kartu izin tinggal, melapor alamat tepat waktu, dan bekerja sesuai status tinggal."
         }
       ]
     },
@@ -373,7 +445,7 @@
       "sections": [
         {
           "h": "Gaji kotor ≠ gaji bersih",
-          "p": "Dari 給料 (gaji) dipotong iuran asuransi sosial yang berlaku untuk pekerja asing: asuransi kesehatan, pensiun, dan asuransi kerja.",
+          "p": "Dari 給料[きゅうりょう] (gaji) dipotong iuran asuransi sosial yang berlaku untuk pekerja asing:\n- asuransi kesehatan\n- pensiun\n- asuransi kerja",
           "tag": "guide",
           "src": [
             "mhlw-guide"
@@ -381,17 +453,17 @@
         },
         {
           "h": "Pajak",
-          "p": "Selain asuransi, ada pajak penghasilan (所得税) dan pajak penduduk (住民税). Pajak penduduk dihitung dari penghasilan tahun sebelumnya, sehingga biasanya baru terasa di tahun kedua. Pastikan detailnya ke perusahaan.",
+          "p": "Selain asuransi, ada:\n- 所得税[しょとくぜい]\n  pajak penghasilan\n- 住民税[じゅうみんぜい]\n  pajak penduduk\nPajak penduduk dihitung dari penghasilan tahun sebelumnya, sehingga biasanya baru terasa di tahun kedua.\nPastikan detailnya ke perusahaan.",
           "tag": "unverified"
         },
         {
           "h": "Komponen biaya hidup",
-          "p": "Sewa (家賃), listrik-air-gas (光熱費), makan, transportasi, ponsel, dan kiriman untuk keluarga. Tanyakan apakah asrama disediakan dan berapa potongannya — harus tertulis di kontrak.",
+          "p": "- Sewa (家賃[やちん])\n- Listrik-air-gas (光熱費[こうねつひ])\n- Makan\n- Transportasi\n- Ponsel\n- Kiriman untuk keluarga\nTanyakan apakah asrama disediakan dan berapa potongannya — harus tertulis di kontrak.",
           "tag": "tip"
         },
         {
           "h": "Angka bervariasi",
-          "p": "Upah minimum dan biaya hidup berbeda per prefektur. NICHIYOUBI tidak mencantumkan angka gaji agar tidak menyesatkan; cek di kontrak dan situs resmi prefektur.",
+          "p": "Upah minimum dan biaya hidup berbeda per prefektur.\nNICHIYOUBI tidak mencantumkan angka gaji agar tidak menyesatkan; cek di kontrak dan situs resmi prefektur.",
           "tag": "unverified"
         }
       ],
@@ -440,7 +512,7 @@
       "ex": [
         {
           "t": "mc",
-          "q": "手取り adalah…",
+          "q": "手取[てど]り adalah…",
           "opts": [
             "Gaji kotor",
             "Gaji bersih yang diterima",
@@ -448,7 +520,7 @@
             "Uang lembur"
           ],
           "a": 1,
-          "why": "手取り = jumlah yang benar-benar diterima setelah potongan."
+          "why": "手取[てど]り = jumlah yang benar-benar diterima setelah potongan."
         },
         {
           "t": "mc",
@@ -472,7 +544,31 @@
             "やじん"
           ],
           "a": 0,
-          "why": "家賃 = やちん (yachin)."
+          "why": "家賃[やちん] = やちん (yachin)."
+        },
+        {
+          "t": "mc",
+          "q": "Pajak penduduk (住民税[じゅうみんぜい]) biasanya baru terasa di…",
+          "opts": [
+            "Bulan pertama",
+            "Tahun kedua",
+            "Hari pertama kerja",
+            "Tidak pernah"
+          ],
+          "a": 1,
+          "why": "Pajak penduduk dihitung dari penghasilan tahun sebelumnya, jadi biasanya baru terasa di tahun kedua."
+        },
+        {
+          "t": "mc",
+          "q": "寮[りょう] artinya…",
+          "opts": [
+            "Asrama",
+            "Gaji",
+            "Pajak",
+            "Uang sewa"
+          ],
+          "a": 0,
+          "why": "寮[りょう] (ryō) = asrama."
         }
       ]
     },
@@ -487,8 +583,8 @@
       "goal": "Membedakan Ikusei Shuro dan Tokutei Ginou sebelum memilih.",
       "sections": [
         {
-          "h": "Ikusei Shuro (育成就労)",
-          "p": "Program pengembangan SDM ±3 tahun yang dimulai 1 April 2027, menggantikan Ginou Jisshu. Syarat bahasa sebelum kerja: setara A1. Target akhir: lulus ujian untuk pindah ke SSW 1.",
+          "h": "Ikusei Shuro (育成就労[いくせいしゅうろう])",
+          "p": "Program pengembangan SDM ±3 tahun yang dimulai 1 April 2027, menggantikan Ginou Jisshu.\n- Syarat bahasa sebelum kerja: setara A1\n- Target akhir: lulus ujian untuk pindah ke SSW 1",
           "tag": "rule",
           "src": [
             "kagawa",
@@ -496,8 +592,8 @@
           ]
         },
         {
-          "h": "Tokutei Ginou (特定技能)",
-          "p": "Status untuk pekerja yang sudah siap kerja: bahasa A2 (JLPT N4 atau JFT-Basic) + ujian keterampilan bidang. Bisa langsung dari Indonesia.",
+          "h": "Tokutei Ginou (特定技能[とくていぎのう])",
+          "p": "Status untuk pekerja yang sudah siap kerja:\n- bahasa A2 (JLPT N4 atau JFT-Basic)\n- ujian keterampilan bidang\nBisa langsung dari Indonesia.",
           "tag": "rule",
           "src": [
             "mhlw-shimane"
@@ -505,7 +601,7 @@
         },
         {
           "h": "Mana yang cocok?",
-          "p": "Belum punya pengalaman dan baru mulai bahasa → Ikusei Shuro lebih realistis. Sudah A2 dan siap ujian keterampilan → SSW langsung. Detail resmi ada di Level 5.",
+          "p": "- Belum punya pengalaman dan baru mulai bahasa\n  → Ikusei Shuro lebih realistis\n- Sudah A2 dan siap ujian keterampilan\n  → SSW langsung\nDetail resmi ada di Level 5.",
           "tag": "tip"
         }
       ],
@@ -570,7 +666,31 @@
             "どくていぎのう"
           ],
           "a": 0,
-          "why": "特定技能 = とくていぎのう."
+          "why": "特定技能[とくていぎのう] = とくていぎのう."
+        },
+        {
+          "t": "mc",
+          "q": "Syarat bahasa Ikusei Shuro sebelum mulai kerja setara…",
+          "opts": [
+            "A1",
+            "A2",
+            "B1",
+            "N2"
+          ],
+          "a": 0,
+          "why": "Ikusei Shuro: syarat bahasa sebelum kerja setara A1."
+        },
+        {
+          "t": "mc",
+          "q": "Ikusei Shuro (育成就労[いくせいしゅうろう]) menggantikan program…",
+          "opts": [
+            "Ginou Jisshu (技能実習[ぎのうじっしゅう])",
+            "Tokutei Ginou",
+            "Visa pelajar",
+            "Working holiday"
+          ],
+          "a": 0,
+          "why": "Ikusei Shuro menggantikan Ginou Jisshu mulai 1 April 2027."
         }
       ]
     }

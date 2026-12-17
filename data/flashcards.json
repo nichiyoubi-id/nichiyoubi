@@ -21,7 +21,7 @@
       "jp": "昼に お弁当を 食べます。",
       "furi": "昼[ひる]に お弁当[べんとう]を 食[た]べます。",
       "kana": "ひるに おべんとうを たべます。",
-      "romaji": "hiru ni obentou o tabemasu",
+      "romaji": "hiru ni obentō o tabemasu",
       "arti": "Siang hari saya makan bekal."
      }
     },
@@ -51,7 +51,7 @@
       "jp": "明日 病院へ 行きます。",
       "furi": "明日[あした] 病院[びょういん]へ 行[い]きます。",
       "kana": "あした びょういんへ いきます。",
-      "romaji": "ashita byouin e ikimasu",
+      "romaji": "ashita byōin e ikimasu",
       "arti": "Besok saya pergi ke rumah sakit."
      }
     },
@@ -66,7 +66,7 @@
       "jp": "友だちが 寮に 来ます。",
       "furi": "友[とも]だちが 寮[りょう]に 来[き]ます。",
       "kana": "ともだちが りょうに きます。",
-      "romaji": "tomodachi ga ryou ni kimasu",
+      "romaji": "tomodachi ga ryō ni kimasu",
       "arti": "Teman datang ke asrama."
      }
     },
@@ -81,7 +81,7 @@
       "jp": "六時に 寮へ 帰ります。",
       "furi": "六時[ろくじ]に 寮[りょう]へ 帰[かえ]ります。",
       "kana": "ろくじに りょうへ かえります。",
-      "romaji": "rokuji ni ryou e kaerimasu",
+      "romaji": "rokuji ni ryō e kaerimasu",
       "arti": "Pukul enam saya pulang ke asrama."
      }
     },
@@ -111,7 +111,7 @@
       "jp": "夜 十時に 寝ます。",
       "furi": "夜[よる] 十時[じゅうじ]に 寝[ね]ます。",
       "kana": "よる じゅうじに ねます。",
-      "romaji": "yoru juuji ni nemasu",
+      "romaji": "yoru jūji ni nemasu",
       "arti": "Malam pukul sepuluh saya tidur."
      }
     },
@@ -126,7 +126,7 @@
       "jp": "工場で 働きます。",
       "furi": "工場[こうじょう]で 働[はたら]きます。",
       "kana": "こうじょうで はたらきます。",
-      "romaji": "koujou de hatarakimasu",
+      "romaji": "kōjō de hatarakimasu",
       "arti": "Saya bekerja di pabrik."
      }
     },
@@ -141,7 +141,7 @@
       "jp": "日曜日は 休みます。",
       "furi": "日曜日[にちようび]は 休[やす]みます。",
       "kana": "にちようびは やすみます。",
-      "romaji": "nichiyoubi wa yasumimasu",
+      "romaji": "nichiyōbi wa yasumimasu",
       "arti": "Hari Minggu saya libur."
      }
     },
@@ -201,7 +201,7 @@
       "jp": "日報を 書きます。",
       "furi": "日報[にっぽう]を 書[か]きます。",
       "kana": "にっぽうを かきます。",
-      "romaji": "nippou o kakimasu",
+      "romaji": "nippō o kakimasu",
       "arti": "Saya menulis laporan harian."
      }
     },
@@ -231,7 +231,7 @@
       "jp": "スーパーで 野菜を 買います。",
       "furi": "スーパーで 野菜[やさい]を 買[か]います。",
       "kana": "スーパーで やさいを かいます。",
-      "romaji": "suupaa de yasai o kaimasu",
+      "romaji": "sūpā de yasai o kaimasu",
       "arti": "Saya membeli sayur di supermarket."
      }
     },
@@ -299,14 +299,14 @@
      "jp": "掃除します",
      "furi": "掃除[そうじ]します",
      "kana": "そうじします",
-     "romaji": "souji shimasu",
+     "romaji": "sōji shimasu",
      "baca": "soo-ji shi-mas",
      "arti": "membersihkan",
      "ex": {
       "jp": "作業の あとで 掃除します。",
       "furi": "作業[さぎょう]の あとで 掃除[そうじ]します。",
       "kana": "さぎょうの あとで そうじします。",
-      "romaji": "sagyou no atode souji shimasu",
+      "romaji": "sagyō no atode sōji shimasu",
       "arti": "Setelah bekerja saya bersih-bersih."
      }
     },
@@ -314,14 +314,14 @@
      "jp": "勉強します",
      "furi": "勉強[べんきょう]します",
      "kana": "べんきょうします",
-     "romaji": "benkyou shimasu",
+     "romaji": "benkyō shimasu",
      "baca": "ben-kyoo shi-mas",
      "arti": "belajar",
      "ex": {
       "jp": "毎晩 日本語を 勉強します。",
       "furi": "毎晩[まいばん] 日本語[にほんご]を 勉強[べんきょう]します。",
       "kana": "まいばん にほんごを べんきょうします。",
-      "romaji": "maiban nihongo o benkyou shimasu",
+      "romaji": "maiban nihongo o benkyō shimasu",
       "arti": "Setiap malam saya belajar bahasa Jepang."
      }
     },
@@ -366,7 +366,7 @@
       "jp": "八時に 寮を 出ます。",
       "furi": "八時[はちじ]に 寮[りょう]を 出[で]ます。",
       "kana": "はちじに りょうを でます。",
-      "romaji": "hachiji ni ryou o demasu",
+      "romaji": "hachiji ni ryō o demasu",
       "arti": "Pukul delapan saya keluar dari asrama."
      }
     },
@@ -400,14 +400,14 @@
      "jp": "大きい",
      "furi": "大[おお]きい",
      "kana": "おおきい",
-     "romaji": "ookii",
+     "romaji": "ōkii",
      "baca": "oo-kii",
      "arti": "besar",
      "ex": {
       "jp": "この 箱は 大きいです。",
       "furi": "この 箱[はこ]は 大[おお]きいです。",
       "kana": "この はこは おおきいです。",
-      "romaji": "kono hako wa ookii desu",
+      "romaji": "kono hako wa ōkii desu",
       "arti": "Kotak ini besar."
      }
     },
@@ -422,7 +422,7 @@
       "jp": "寮の 部屋は 小さいです。",
       "furi": "寮[りょう]の 部屋[へや]は 小[ちい]さいです。",
       "kana": "りょうの へやは ちいさいです。",
-      "romaji": "ryou no heya wa chiisai desu",
+      "romaji": "ryō no heya wa chiisai desu",
       "arti": "Kamar asrama kecil."
      }
     },
@@ -467,7 +467,7 @@
       "jp": "東京の 家賃は 高いです。",
       "furi": "東京[とうきょう]の 家賃[やちん]は 高[たか]いです。",
       "kana": "とうきょうの やちんは たかいです。",
-      "romaji": "toukyou no yachin wa takai desu",
+      "romaji": "tōkyō no yachin wa takai desu",
       "arti": "Sewa rumah di Tokyo mahal."
      }
     },
@@ -557,7 +557,7 @@
       "jp": "この 道具は 軽いです。",
       "furi": "この 道具[どうぐ]は 軽[かる]いです。",
       "kana": "この どうぐは かるいです。",
-      "romaji": "kono dougu wa karui desu",
+      "romaji": "kono dōgu wa karui desu",
       "arti": "Alat ini ringan."
      }
     },
@@ -572,7 +572,7 @@
       "jp": "月曜日は 忙しいです。",
       "furi": "月曜日[げつようび]は 忙[いそが]しいです。",
       "kana": "げつようびは いそがしいです。",
-      "romaji": "getsuyoubi wa isogashii desu",
+      "romaji": "getsuyōbi wa isogashii desu",
       "arti": "Hari Senin sibuk."
      }
     },
@@ -617,7 +617,7 @@
       "jp": "この 作業は 易しいです。",
       "furi": "この 作業[さぎょう]は 易[やさ]しいです。",
       "kana": "この さぎょうは やさしいです。",
-      "romaji": "kono sagyou wa yasashii desu",
+      "romaji": "kono sagyō wa yasashii desu",
       "arti": "Pekerjaan ini mudah."
      }
     },
@@ -647,7 +647,7 @@
       "jp": "夜の 寮は 静かです。",
       "furi": "夜[よる]の 寮[りょう]は 静[しず]かです。",
       "kana": "よるの りょうは しずかです。",
-      "romaji": "yoru no ryou wa shizuka desu",
+      "romaji": "yoru no ryō wa shizuka desu",
       "arti": "Asrama di malam hari tenang."
      }
     },
@@ -685,14 +685,14 @@
      "jp": "大丈夫",
      "furi": "大丈夫[だいじょうぶ]",
      "kana": "だいじょうぶ",
-     "romaji": "daijoubu",
+     "romaji": "daijōbu",
      "baca": "da-i-joo-bu",
      "arti": "tidak apa-apa / aman",
      "ex": {
       "jp": "けがは 大丈夫です。",
       "furi": "けがは 大丈夫[だいじょうぶ]です。",
       "kana": "けがは だいじょうぶです。",
-      "romaji": "kega wa daijoubu desu",
+      "romaji": "kega wa daijōbu desu",
       "arti": "Lukanya tidak apa-apa."
      }
     }
@@ -757,7 +757,7 @@
      "jp": "弟",
      "furi": "弟[おとうと]",
      "kana": "おとうと",
-     "romaji": "otouto",
+     "romaji": "otōto",
      "baca": "o-too-to",
      "arti": "adik laki-laki (saya)"
     },
@@ -765,7 +765,7 @@
      "jp": "妹",
      "furi": "妹[いもうと]",
      "kana": "いもうと",
-     "romaji": "imouto",
+     "romaji": "imōto",
      "baca": "i-moo-to",
      "arti": "adik perempuan (saya)"
     },
@@ -818,7 +818,7 @@
      "jp": "後輩",
      "furi": "後輩[こうはい]",
      "kana": "こうはい",
-     "romaji": "kouhai",
+     "romaji": "kōhai",
      "baca": "koo-ha-i",
      "arti": "junior"
     },
@@ -826,7 +826,7 @@
      "jp": "社長",
      "furi": "社長[しゃちょう]",
      "kana": "しゃちょう",
-     "romaji": "shachou",
+     "romaji": "shachō",
      "baca": "sha-choo",
      "arti": "direktur / pemilik perusahaan"
     },
@@ -834,14 +834,14 @@
      "jp": "班長",
      "furi": "班長[はんちょう]",
      "kana": "はんちょう",
-     "romaji": "hanchou",
+     "romaji": "hanchō",
      "baca": "han-choo",
      "arti": "ketua regu / mandor",
      "ex": {
       "jp": "班長に 報告します。",
       "furi": "班長[はんちょう]に 報告[ほうこく]します。",
       "kana": "はんちょうに ほうこくします。",
-      "romaji": "hanchou ni houkoku shimasu",
+      "romaji": "hanchō ni hōkoku shimasu",
       "arti": "Saya melapor kepada ketua regu."
      }
     },
@@ -849,7 +849,7 @@
      "jp": "同僚",
      "furi": "同僚[どうりょう]",
      "kana": "どうりょう",
-     "romaji": "douryou",
+     "romaji": "dōryō",
      "baca": "doo-ryoo",
      "arti": "rekan kerja"
     },
@@ -938,14 +938,14 @@
      "jp": "寮",
      "furi": "寮[りょう]",
      "kana": "りょう",
-     "romaji": "ryou",
+     "romaji": "ryō",
      "baca": "ryoo",
      "arti": "asrama",
      "ex": {
       "jp": "寮は 会社の 近くです。",
       "furi": "寮[りょう]は 会社[かいしゃ]の 近[ちか]くです。",
       "kana": "りょうは かいしゃの ちかくです。",
-      "romaji": "ryou wa kaisha no chikaku desu",
+      "romaji": "ryō wa kaisha no chikaku desu",
       "arti": "Asrama dekat dengan kantor."
      }
     },
@@ -961,7 +961,7 @@
      "jp": "工場",
      "furi": "工場[こうじょう]",
      "kana": "こうじょう",
-     "romaji": "koujou",
+     "romaji": "kōjō",
      "baca": "koo-joo",
      "arti": "pabrik"
     },
@@ -992,14 +992,14 @@
      "jp": "更衣室",
      "furi": "更衣室[こういしつ]",
      "kana": "こういしつ",
-     "romaji": "kouishitsu",
+     "romaji": "kōishitsu",
      "baca": "koo-i-shi-tsu",
      "arti": "ruang ganti",
      "ex": {
       "jp": "更衣室で 作業着に 着替えます。",
       "furi": "更衣室[こういしつ]で 作業着[さぎょうぎ]に 着替[きが]えます。",
       "kana": "こういしつで さぎょうぎに きがえます。",
-      "romaji": "kouishitsu de sagyougi ni kigaemasu",
+      "romaji": "kōishitsu de sagyōgi ni kigaemasu",
       "arti": "Saya ganti baju kerja di ruang ganti."
      }
     },
@@ -1007,7 +1007,7 @@
      "jp": "休憩室",
      "furi": "休憩室[きゅうけいしつ]",
      "kana": "きゅうけいしつ",
-     "romaji": "kyuukeishitsu",
+     "romaji": "kyūkeishitsu",
      "baca": "kyuu-kee-shi-tsu",
      "arti": "ruang istirahat"
     },
@@ -1038,7 +1038,7 @@
      "jp": "病院",
      "furi": "病院[びょういん]",
      "kana": "びょういん",
-     "romaji": "byouin",
+     "romaji": "byōin",
      "baca": "byoo-in",
      "arti": "rumah sakit"
     },
@@ -1046,7 +1046,7 @@
      "jp": "銀行",
      "furi": "銀行[ぎんこう]",
      "kana": "ぎんこう",
-     "romaji": "ginkou",
+     "romaji": "ginkō",
      "baca": "gin-koo",
      "arti": "bank"
     },
@@ -1054,7 +1054,7 @@
      "jp": "郵便局",
      "furi": "郵便局[ゆうびんきょく]",
      "kana": "ゆうびんきょく",
-     "romaji": "yuubinkyoku",
+     "romaji": "yūbinkyoku",
      "baca": "yuu-bin-kyo-ku",
      "arti": "kantor pos"
     },
@@ -1069,7 +1069,7 @@
       "jp": "市役所で 住所の 手続きを します。",
       "furi": "市役所[しやくしょ]で 住所[じゅうしょ]の 手続[てつづ]きを します。",
       "kana": "しやくしょで じゅうしょの てつづきを します。",
-      "romaji": "shiyakusho de juusho no tetsuzuki o shimasu",
+      "romaji": "shiyakusho de jūsho no tetsuzuki o shimasu",
       "arti": "Saya mengurus alamat di kantor pemerintah kota."
      }
     },
@@ -1165,14 +1165,14 @@
      "jp": "今日",
      "furi": "今日[きょう]",
      "kana": "きょう",
-     "romaji": "kyou",
+     "romaji": "kyō",
      "baca": "kyoo",
      "arti": "hari ini",
      "ex": {
       "jp": "今日は 残業が あります。",
       "furi": "今日[きょう]は 残業[ざんぎょう]が あります。",
       "kana": "きょうは ざんぎょうが あります。",
-      "romaji": "kyou wa zangyou ga arimasu",
+      "romaji": "kyō wa zangyō ga arimasu",
       "arti": "Hari ini ada lembur."
      }
     },
@@ -1188,14 +1188,14 @@
      "jp": "昨日",
      "furi": "昨日[きのう]",
      "kana": "きのう",
-     "romaji": "kinou",
+     "romaji": "kinō",
      "baca": "ki-noo",
      "arti": "kemarin",
      "ex": {
       "jp": "昨日 休みました。",
       "furi": "昨日[きのう] 休[やす]みました。",
       "kana": "きのう やすみました。",
-      "romaji": "kinou yasumimashita",
+      "romaji": "kinō yasumimashita",
       "arti": "Kemarin saya libur."
      }
     },
@@ -1219,7 +1219,7 @@
      "jp": "今週",
      "furi": "今週[こんしゅう]",
      "kana": "こんしゅう",
-     "romaji": "konshuu",
+     "romaji": "konshū",
      "baca": "kon-shuu",
      "arti": "minggu ini"
     },
@@ -1227,14 +1227,14 @@
      "jp": "来週",
      "furi": "来週[らいしゅう]",
      "kana": "らいしゅう",
-     "romaji": "raishuu",
+     "romaji": "raishū",
      "baca": "ra-i-shuu",
      "arti": "minggu depan",
      "ex": {
       "jp": "来週 試験が あります。",
       "furi": "来週[らいしゅう] 試験[しけん]が あります。",
       "kana": "らいしゅう しけんが あります。",
-      "romaji": "raishuu shiken ga arimasu",
+      "romaji": "raishū shiken ga arimasu",
       "arti": "Minggu depan ada ujian."
      }
     },
@@ -1242,7 +1242,7 @@
      "jp": "先週",
      "furi": "先週[せんしゅう]",
      "kana": "せんしゅう",
-     "romaji": "senshuu",
+     "romaji": "senshū",
      "baca": "sen-shuu",
      "arti": "minggu lalu"
     },
@@ -1281,7 +1281,7 @@
       "jp": "午後 三時に 休憩します。",
       "furi": "午後[ごご] 三時[さんじ]に 休憩[きゅうけい]します。",
       "kana": "ごご さんじに きゅうけいします。",
-      "romaji": "gogo sanji ni kyuukei shimasu",
+      "romaji": "gogo sanji ni kyūkei shimasu",
       "arti": "Pukul tiga sore saya istirahat."
      }
     },
@@ -1343,7 +1343,7 @@
       "jp": "ときどき 料理を します。",
       "furi": "ときどき 料理[りょうり]を します。",
       "kana": "ときどき りょうりを します。",
-      "romaji": "tokidoki ryouri o shimasu",
+      "romaji": "tokidoki ryōri o shimasu",
       "arti": "Kadang-kadang saya memasak."
      }
     },
@@ -1494,7 +1494,7 @@
      "jp": "牛乳",
      "furi": "牛乳[ぎゅうにゅう]",
      "kana": "ぎゅうにゅう",
-     "romaji": "gyuunyuu",
+     "romaji": "gyūnyū",
      "baca": "gyuu-nyuu",
      "arti": "susu sapi"
     },
@@ -1502,14 +1502,14 @@
      "jp": "お弁当",
      "furi": "お弁当[べんとう]",
      "kana": "おべんとう",
-     "romaji": "obentou",
+     "romaji": "obentō",
      "baca": "o-ben-too",
      "arti": "bekal / nasi kotak",
      "ex": {
       "jp": "コンビニで お弁当を 買います。",
       "furi": "コンビニで お弁当[べんとう]を 買[か]います。",
       "kana": "コンビニで おべんとうを かいます。",
-      "romaji": "konbini de obentou o kaimasu",
+      "romaji": "konbini de obentō o kaimasu",
       "arti": "Saya membeli nasi kotak di minimarket."
      }
     },
@@ -1525,7 +1525,7 @@
      "jp": "砂糖",
      "furi": "砂糖[さとう]",
      "kana": "さとう",
-     "romaji": "satou",
+     "romaji": "satō",
      "baca": "sa-too",
      "arti": "gula"
     },
@@ -1533,7 +1533,7 @@
      "jp": "しょうゆ",
      "furi": "しょうゆ",
      "kana": "しょうゆ",
-     "romaji": "shouyu",
+     "romaji": "shōyu",
      "baca": "shoo-yu",
      "arti": "kecap asin Jepang"
     },
@@ -1571,7 +1571,7 @@
       "jp": "この ラーメンは おいしいです。",
       "furi": "この ラーメンは おいしいです。",
       "kana": "この ラーメンは おいしいです。",
-      "romaji": "kono raamen wa oishii desu",
+      "romaji": "kono rāmen wa oishii desu",
       "arti": "Ramen ini enak."
      }
     },
@@ -1598,7 +1598,7 @@
      "jp": "おはようございます",
      "furi": "おはようございます",
      "kana": "おはようございます",
-     "romaji": "ohayou gozaimasu",
+     "romaji": "ohayō gozaimasu",
      "baca": "o-ha-yoo go-za-i-mas",
      "arti": "selamat pagi (juga dipakai saat mulai shift)"
     },
@@ -1638,7 +1638,7 @@
      "jp": "申し訳ありません",
      "furi": "申[もう]し訳[わけ]ありません",
      "kana": "もうしわけありません",
-     "romaji": "moushiwakearimasen",
+     "romaji": "mōshiwakearimasen",
      "baca": "moo-shi-wa-ke-a-ri-ma-sen",
      "arti": "mohon maaf (sangat sopan)"
     },
@@ -1662,7 +1662,7 @@
      "jp": "もう 一度 お願いします",
      "furi": "もう 一度[いちど] お願[ねが]いします",
      "kana": "もう いちど おねがいします",
-     "romaji": "mou ichido onegaishimasu",
+     "romaji": "mō ichido onegaishimasu",
      "baca": "moo i-chi-do o-ne-ga-i-shi-mas",
      "arti": "tolong ulangi sekali lagi"
     },
@@ -1678,7 +1678,7 @@
      "jp": "手伝いましょうか",
      "furi": "手伝[てつだ]いましょうか",
      "kana": "てつだいましょうか",
-     "romaji": "tetsudaimashou ka",
+     "romaji": "tetsudaimashō ka",
      "baca": "te-tsu-da-i-ma-shoo ka",
      "arti": "boleh saya bantu?"
     },
@@ -1701,7 +1701,7 @@
       "jp": "作業が 終わりました。",
       "furi": "作業[さぎょう]が 終[お]わりました。",
       "kana": "さぎょうが おわりました。",
-      "romaji": "sagyou ga owarimashita",
+      "romaji": "sagyō ga owarimashita",
       "arti": "Pekerjaan sudah selesai."
      }
     },
@@ -1709,7 +1709,7 @@
      "jp": "少々 お待ちください",
      "furi": "少々[しょうしょう] お待[ま]ちください",
      "kana": "しょうしょう おまちください",
-     "romaji": "shoushou omachi kudasai",
+     "romaji": "shōshō omachi kudasai",
      "baca": "shoo-shoo o-ma-chi ku-da-sa-i",
      "arti": "mohon tunggu sebentar"
     },
@@ -1725,7 +1725,7 @@
      "jp": "大丈夫ですか",
      "furi": "大丈夫[だいじょうぶ]ですか",
      "kana": "だいじょうぶですか",
-     "romaji": "daijoubu desu ka",
+     "romaji": "daijōbu desu ka",
      "baca": "da-i-joo-bu des ka",
      "arti": "apakah tidak apa-apa?"
     },
@@ -1733,7 +1733,7 @@
      "jp": "ありがとう ございます",
      "furi": "ありがとう ございます",
      "kana": "ありがとう ございます",
-     "romaji": "arigatou gozaimasu",
+     "romaji": "arigatō gozaimasu",
      "baca": "a-ri-ga-too go-za-i-mas",
      "arti": "terima kasih"
     },
@@ -1741,7 +1741,7 @@
      "jp": "どういたしまして",
      "furi": "どういたしまして",
      "kana": "どういたしまして",
-     "romaji": "douitashimashite",
+     "romaji": "dōitashimashite",
      "baca": "doo-i-ta-shi-ma-shi-te",
      "arti": "sama-sama"
     },
@@ -1757,7 +1757,7 @@
      "jp": "ごちそうさまでした",
      "furi": "ごちそうさまでした",
      "kana": "ごちそうさまでした",
-     "romaji": "gochisousama deshita",
+     "romaji": "gochisōsama deshita",
      "baca": "go-chi-soo-sa-ma de-shi-ta",
      "arti": "ucapan setelah makan"
     }
@@ -1859,7 +1859,7 @@
       "jp": "はしごを 使う ときは 二人で 作業します。",
       "furi": "はしごを 使[つか]う ときは 二人[ふたり]で 作業[さぎょう]します。",
       "kana": "はしごを つかう ときは ふたりで さぎょうします。",
-      "romaji": "hashigo o tsukau toki wa futari de sagyou shimasu",
+      "romaji": "hashigo o tsukau toki wa futari de sagyō shimasu",
       "arti": "Saat memakai tangga, bekerja berdua."
      }
     },
@@ -1934,7 +1934,7 @@
       "jp": "上からの 落下物に 注意して ください。",
       "furi": "上[うえ]からの 落下物[らっかぶつ]に 注意[ちゅうい]して ください。",
       "kana": "うえからの らっかぶつに ちゅういして ください。",
-      "romaji": "uekara no rakkabutsu ni chuuishite kudasai",
+      "romaji": "uekara no rakkabutsu ni chūishite kudasai",
       "arti": "Waspadai benda jatuh dari atas."
      }
     },
@@ -1957,14 +1957,14 @@
      "jp": "朝礼",
      "furi": "朝礼[ちょうれい]",
      "kana": "ちょうれい",
-     "romaji": "chourei",
+     "romaji": "chōrei",
      "baca": "choo-ree",
      "arti": "apel pagi",
      "ex": {
       "jp": "朝礼は 八時からです。",
       "furi": "朝礼[ちょうれい]は 八時[はちじ]からです。",
       "kana": "ちょうれいは はちじからです。",
-      "romaji": "chourei wa hachijikara desu",
+      "romaji": "chōrei wa hachijikara desu",
       "arti": "Apel pagi mulai pukul delapan."
      }
     },
@@ -1979,7 +1979,7 @@
       "jp": "毎朝 危険予知の 活動を します。",
       "furi": "毎朝[まいあさ] 危険予知[きけんよち]の 活動[かつどう]を します。",
       "kana": "まいあさ きけんよちの かつどうを します。",
-      "romaji": "maiasa kiken'yochi no katsudou o shimasu",
+      "romaji": "maiasa kiken'yochi no katsudō o shimasu",
       "arti": "Setiap pagi kami melakukan kegiatan prediksi bahaya."
      }
     },
@@ -2002,14 +2002,14 @@
      "jp": "クレーン",
      "furi": "クレーン",
      "kana": "クレーン",
-     "romaji": "kureen",
+     "romaji": "kurēn",
      "baca": "ku-reen",
      "arti": "derek / crane",
      "ex": {
       "jp": "クレーンで 鉄骨を 上げます。",
       "furi": "クレーンで 鉄骨[てっこつ]を 上[あ]げます。",
       "kana": "クレーンで てっこつを あげます。",
-      "romaji": "kureen de tekkotsu o agemasu",
+      "romaji": "kurēn de tekkotsu o agemasu",
       "arti": "Rangka baja dinaikkan dengan crane."
      }
     },
@@ -2039,7 +2039,7 @@
       "jp": "鉄筋を 二メートルに 切ります。",
       "furi": "鉄筋[てっきん]を 二[に]メートルに 切[き]ります。",
       "kana": "てっきんを にメートルに きります。",
-      "romaji": "tekkin o nimeetoru ni kirimasu",
+      "romaji": "tekkin o nimētoru ni kirimasu",
       "arti": "Saya memotong besi tulangan menjadi dua meter."
      }
     },
@@ -2084,7 +2084,7 @@
       "jp": "資材を 倉庫に 置きます。",
       "furi": "資材[しざい]を 倉庫[そうこ]に 置[お]きます。",
       "kana": "しざいを そうこに おきます。",
-      "romaji": "shizai o souko ni okimasu",
+      "romaji": "shizai o sōko ni okimasu",
       "arti": "Saya menaruh material di gudang."
      }
     },
@@ -2114,7 +2114,7 @@
       "jp": "道具を 片付けます。",
       "furi": "道具[どうぐ]を 片付[かたづ]けます。",
       "kana": "どうぐを かたづけます。",
-      "romaji": "dougu o katazukemasu",
+      "romaji": "dōgu o katazukemasu",
       "arti": "Saya merapikan alat."
      }
     },
@@ -2144,7 +2144,7 @@
       "jp": "けがを したら すぐ 報告します。",
       "furi": "けがを したら すぐ 報告[ほうこく]します。",
       "kana": "けがを したら すぐ ほうこくします。",
-      "romaji": "kega o shitara sugu houkoku shimasu",
+      "romaji": "kega o shitara sugu hōkoku shimasu",
       "arti": "Kalau terluka, segera lapor."
      }
     }
@@ -2194,14 +2194,14 @@
      "jp": "不良品",
      "furi": "不良品[ふりょうひん]",
      "kana": "ふりょうひん",
-     "romaji": "furyouhin",
+     "romaji": "furyōhin",
      "baca": "fu-ryoo-hin",
      "arti": "produk cacat",
      "ex": {
       "jp": "不良品を 見つけたら 班長に 言います。",
       "furi": "不良品[ふりょうひん]を 見[み]つけたら 班長[はんちょう]に 言[い]います。",
       "kana": "ふりょうひんを みつけたら はんちょうに いいます。",
-      "romaji": "furyouhin o mitsuketara hanchou ni iimasu",
+      "romaji": "furyōhin o mitsuketara hanchō ni iimasu",
       "arti": "Kalau menemukan produk cacat, saya bilang ke ketua regu."
      }
     },
@@ -2231,7 +2231,7 @@
       "jp": "始業前に 機械を 点検します。",
       "furi": "始業前[しぎょうまえ]に 機械[きかい]を 点検[てんけん]します。",
       "kana": "しぎょうまえに きかいを てんけんします。",
-      "romaji": "shigyoumae ni kikai o tenken shimasu",
+      "romaji": "shigyōmae ni kikai o tenken shimasu",
       "arti": "Sebelum mulai kerja saya mengecek mesin."
      }
     },
@@ -2261,7 +2261,7 @@
       "jp": "今日は 二番の ラインで 働きます。",
       "furi": "今日[きょう]は 二番[にばん]の ラインで 働[はたら]きます。",
       "kana": "きょうは にばんの ラインで はたらきます。",
-      "romaji": "kyou wa niban no rain de hatarakimasu",
+      "romaji": "kyō wa niban no rain de hatarakimasu",
       "arti": "Hari ini saya bekerja di lini nomor dua."
      }
     },
@@ -2284,14 +2284,14 @@
      "jp": "溶接",
      "furi": "溶接[ようせつ]",
      "kana": "ようせつ",
-     "romaji": "yousetsu",
+     "romaji": "yōsetsu",
      "baca": "yoo-se-tsu",
      "arti": "pengelasan",
      "ex": {
       "jp": "溶接の ときは 保護めがねを かけます。",
       "furi": "溶接[ようせつ]の ときは 保護[ほご]めがねを かけます。",
       "kana": "ようせつの ときは ほごめがねを かけます。",
-      "romaji": "yousetsu no toki wa hogomegane o kakemasu",
+      "romaji": "yōsetsu no toki wa hogomegane o kakemasu",
       "arti": "Saat mengelas saya memakai kacamata pelindung."
      }
     },
@@ -2299,14 +2299,14 @@
      "jp": "塗装",
      "furi": "塗装[とそう]",
      "kana": "とそう",
-     "romaji": "tosou",
+     "romaji": "tosō",
      "baca": "to-soo",
      "arti": "pengecatan",
      "ex": {
       "jp": "塗装の 部屋では マスクを します。",
       "furi": "塗装[とそう]の 部屋[へや]では マスクを します。",
       "kana": "とそうの へやでは マスクを します。",
-      "romaji": "tosou no heya deha masuku o shimasu",
+      "romaji": "tosō no heya de wa masuku o shimasu",
       "arti": "Di ruang pengecatan saya memakai masker."
      }
     },
@@ -2314,14 +2314,14 @@
      "jp": "寸法",
      "furi": "寸法[すんぽう]",
      "kana": "すんぽう",
-     "romaji": "sunpou",
+     "romaji": "sunpō",
      "baca": "sun-poo",
      "arti": "ukuran / dimensi",
      "ex": {
       "jp": "寸法を 測ります。",
       "furi": "寸法[すんぽう]を 測[はか]ります。",
       "kana": "すんぽうを はかります。",
-      "romaji": "sunpou o hakarimasu",
+      "romaji": "sunpō o hakarimasu",
       "arti": "Saya mengukur dimensinya."
      }
     },
@@ -2336,7 +2336,7 @@
       "jp": "メジャーで 長さを 測ります。",
       "furi": "メジャーで 長[なが]さを 測[はか]ります。",
       "kana": "メジャーで ながさを はかります。",
-      "romaji": "mejaa de nagasa o hakarimasu",
+      "romaji": "mejā de nagasa o hakarimasu",
       "arti": "Saya mengukur panjang dengan meteran."
      }
     },
@@ -2396,7 +2396,7 @@
       "jp": "道具を 決まった 場所に 戻します。",
       "furi": "道具[どうぐ]を 決[き]まった 場所[ばしょ]に 戻[もど]します。",
       "kana": "どうぐを きまった ばしょに もどします。",
-      "romaji": "dougu o kimatta basho ni modo shimasu",
+      "romaji": "dōgu o kimatta basho ni modo shimasu",
       "arti": "Alat dikembalikan ke tempat yang sudah ditentukan."
      }
     },
@@ -2404,14 +2404,14 @@
      "jp": "清掃",
      "furi": "清掃[せいそう]",
      "kana": "せいそう",
-     "romaji": "seisou",
+     "romaji": "seisō",
      "baca": "see-soo",
      "arti": "membersihkan (5S: seisou)",
      "ex": {
       "jp": "仕事の あとで 機械を 清掃します。",
       "furi": "仕事[しごと]の あとで 機械[きかい]を 清掃[せいそう]します。",
       "kana": "しごとの あとで きかいを せいそうします。",
-      "romaji": "shigoto no atode kikai o seisou shimasu",
+      "romaji": "shigoto no atode kikai o seisō shimasu",
       "arti": "Setelah bekerja saya membersihkan mesin."
      }
     },
@@ -2435,14 +2435,14 @@
      "jp": "故障",
      "furi": "故障[こしょう]",
      "kana": "こしょう",
-     "romaji": "koshou",
+     "romaji": "koshō",
      "baca": "ko-shoo",
      "arti": "rusak / kerusakan",
      "ex": {
       "jp": "機械が 故障しました。",
       "furi": "機械[きかい]が 故障[こしょう]しました。",
       "kana": "きかいが こしょうしました。",
-      "romaji": "kikai ga koshou shimashita",
+      "romaji": "kikai ga koshō shimashita",
       "arti": "Mesinnya rusak."
      }
     },
@@ -2457,7 +2457,7 @@
       "jp": "電源を 切ってから 掃除します。",
       "furi": "電源[でんげん]を 切[き]ってから 掃除[そうじ]します。",
       "kana": "でんげんを きってから そうじします。",
-      "romaji": "dengen o kitte kara souji shimasu",
+      "romaji": "dengen o kitte kara sōji shimasu",
       "arti": "Saya membersihkan setelah mematikan listrik."
      }
     },
@@ -2480,14 +2480,14 @@
      "jp": "残業",
      "furi": "残業[ざんぎょう]",
      "kana": "ざんぎょう",
-     "romaji": "zangyou",
+     "romaji": "zangyō",
      "baca": "zan-gyoo",
      "arti": "lembur",
      "ex": {
       "jp": "今日は 二時間 残業します。",
       "furi": "今日[きょう]は 二時間[にじかん] 残業[ざんぎょう]します。",
       "kana": "きょうは にじかん ざんぎょうします。",
-      "romaji": "kyou wa nijikan zangyou shimasu",
+      "romaji": "kyō wa nijikan zangyō shimasu",
       "arti": "Hari ini saya lembur dua jam."
      }
     },
@@ -2495,14 +2495,14 @@
      "jp": "交代",
      "furi": "交代[こうたい]",
      "kana": "こうたい",
-     "romaji": "koutai",
+     "romaji": "kōtai",
      "baca": "koo-ta-i",
      "arti": "pergantian shift",
      "ex": {
       "jp": "夜 十時に 交代します。",
       "furi": "夜[よる] 十時[じゅうじ]に 交代[こうたい]します。",
       "kana": "よる じゅうじに こうたいします。",
-      "romaji": "yoru juuji ni koutai shimasu",
+      "romaji": "yoru jūji ni kōtai shimasu",
       "arti": "Pergantian shift pukul sepuluh malam."
      }
     },
@@ -2510,14 +2510,14 @@
      "jp": "報告",
      "furi": "報告[ほうこく]",
      "kana": "ほうこく",
-     "romaji": "houkoku",
+     "romaji": "hōkoku",
      "baca": "hoo-ko-ku",
      "arti": "laporan",
      "ex": {
       "jp": "異常は すぐ 報告します。",
       "furi": "異常[いじょう]は すぐ 報告[ほうこく]します。",
       "kana": "いじょうは すぐ ほうこくします。",
-      "romaji": "ijou wa sugu houkoku shimasu",
+      "romaji": "ijō wa sugu hōkoku shimasu",
       "arti": "Kelainan segera dilaporkan."
      }
     }
@@ -2559,7 +2559,7 @@
       "jp": "作業の 前に 手洗いを します。",
       "furi": "作業[さぎょう]の 前[まえ]に 手洗[てあら]いを します。",
       "kana": "さぎょうの まえに てあらいを します。",
-      "romaji": "sagyou no mae ni tearai o shimasu",
+      "romaji": "sagyō no mae ni tearai o shimasu",
       "arti": "Sebelum bekerja saya cuci tangan."
      }
     },
@@ -2567,14 +2567,14 @@
      "jp": "消毒",
      "furi": "消毒[しょうどく]",
      "kana": "しょうどく",
-     "romaji": "shoudoku",
+     "romaji": "shōdoku",
      "baca": "shoo-do-ku",
      "arti": "disinfeksi",
      "ex": {
       "jp": "アルコールで 消毒します。",
       "furi": "アルコールで 消毒[しょうどく]します。",
       "kana": "アルコールで しょうどくします。",
-      "romaji": "arukooru de shoudoku shimasu",
+      "romaji": "arukōru de shōdoku shimasu",
       "arti": "Saya mendisinfeksi dengan alkohol."
      }
     },
@@ -2597,14 +2597,14 @@
      "jp": "混入",
      "furi": "混入[こんにゅう]",
      "kana": "こんにゅう",
-     "romaji": "konnyuu",
+     "romaji": "konnyū",
      "baca": "kon-nyuu",
      "arti": "tercampur / masuk ke produk",
      "ex": {
       "jp": "髪の 毛の 混入に 注意します。",
       "furi": "髪[かみ]の 毛[け]の 混入[こんにゅう]に 注意[ちゅうい]します。",
       "kana": "かみの けの こんにゅうに ちゅういします。",
-      "romaji": "kami no ke no konnyuu ni chuui shimasu",
+      "romaji": "kami no ke no konnyū ni chūi shimasu",
       "arti": "Saya berhati-hati agar rambut tidak tercampur."
      }
     },
@@ -2612,14 +2612,14 @@
      "jp": "帽子",
      "furi": "帽子[ぼうし]",
      "kana": "ぼうし",
-     "romaji": "boushi",
+     "romaji": "bōshi",
      "baca": "boo-shi",
      "arti": "topi / penutup kepala",
      "ex": {
       "jp": "工場に 入る 前に 帽子を かぶります。",
       "furi": "工場[こうじょう]に 入[はい]る 前[まえ]に 帽子[ぼうし]を かぶります。",
       "kana": "こうじょうに はいる まえに ぼうしを かぶります。",
-      "romaji": "koujou ni hairu mae ni boushi o kaburimasu",
+      "romaji": "kōjō ni hairu mae ni bōshi o kaburimasu",
       "arti": "Sebelum masuk pabrik saya memakai penutup kepala."
      }
     },
@@ -2634,7 +2634,7 @@
       "jp": "作業中は マスクを 外さないで ください。",
       "furi": "作業中[さぎょうちゅう]は マスクを 外[はず]さないで ください。",
       "kana": "さぎょうちゅうは マスクを はずさないで ください。",
-      "romaji": "sagyouchuu wa masuku o hazusanai de kudasai",
+      "romaji": "sagyōchū wa masuku o hazusanai de kudasai",
       "arti": "Selama bekerja jangan melepas masker."
      }
     },
@@ -2649,7 +2649,7 @@
       "jp": "白衣の ほこりを ローラーで 取ります。",
       "furi": "白衣[はくい]の ほこりを ローラーで 取[と]ります。",
       "kana": "はくいの ほこりを ローラーで とります。",
-      "romaji": "hakui no hokori o rooraa de torimasu",
+      "romaji": "hakui no hokori o rōrā de torimasu",
       "arti": "Debu di seragam putih dibersihkan dengan roller."
      }
     },
@@ -2664,7 +2664,7 @@
       "jp": "冷蔵庫の 温度を 記録します。",
       "furi": "冷蔵庫[れいぞうこ]の 温度[おんど]を 記録[きろく]します。",
       "kana": "れいぞうこの おんどを きろくします。",
-      "romaji": "reizouko no ondo o kiroku shimasu",
+      "romaji": "reizōko no ondo o kiroku shimasu",
       "arti": "Saya mencatat suhu kulkas."
      }
     },
@@ -2672,14 +2672,14 @@
      "jp": "冷蔵",
      "furi": "冷蔵[れいぞう]",
      "kana": "れいぞう",
-     "romaji": "reizou",
+     "romaji": "reizō",
      "baca": "ree-zoo",
      "arti": "pendinginan (kulkas)",
      "ex": {
       "jp": "牛乳は 冷蔵で 保管します。",
       "furi": "牛乳[ぎゅうにゅう]は 冷蔵[れいぞう]で 保管[ほかん]します。",
       "kana": "ぎゅうにゅうは れいぞうで ほかんします。",
-      "romaji": "gyuunyuu wa reizou de hokan shimasu",
+      "romaji": "gyūnyū wa reizō de hokan shimasu",
       "arti": "Susu disimpan dalam pendingin."
      }
     },
@@ -2687,14 +2687,14 @@
      "jp": "冷凍",
      "furi": "冷凍[れいとう]",
      "kana": "れいとう",
-     "romaji": "reitou",
+     "romaji": "reitō",
      "baca": "ree-too",
      "arti": "pembekuan (freezer)",
      "ex": {
       "jp": "冷凍の 肉を 冷凍庫に 入れます。",
       "furi": "冷凍[れいとう]の 肉[にく]を 冷凍庫[れいとうこ]に 入[い]れます。",
       "kana": "れいとうの にくを れいとうこに いれます。",
-      "romaji": "reitou no niku o reitouko ni iremasu",
+      "romaji": "reitō no niku o reitōko ni iremasu",
       "arti": "Daging beku dimasukkan ke freezer."
      }
     },
@@ -2717,14 +2717,14 @@
      "jp": "賞味期限",
      "furi": "賞味期限[しょうみきげん]",
      "kana": "しょうみきげん",
-     "romaji": "shoumikigen",
+     "romaji": "shōmikigen",
      "baca": "shoo-mi-ki-gen",
      "arti": "batas baik dikonsumsi",
      "ex": {
       "jp": "出荷の 前に 賞味期限を 確認します。",
       "furi": "出荷[しゅっか]の 前[まえ]に 賞味期限[しょうみきげん]を 確認[かくにん]します。",
       "kana": "しゅっかの まえに しょうみきげんを かくにんします。",
-      "romaji": "shukka no mae ni shoumikigen o kakunin shimasu",
+      "romaji": "shukka no mae ni shōmikigen o kakunin shimasu",
       "arti": "Sebelum pengiriman saya mengecek batas baik dikonsumsi."
      }
     },
@@ -2732,7 +2732,7 @@
      "jp": "消費期限",
      "furi": "消費期限[しょうひきげん]",
      "kana": "しょうひきげん",
-     "romaji": "shouhikigen",
+     "romaji": "shōhikigen",
      "baca": "shoo-hi-ki-gen",
      "arti": "batas aman dikonsumsi"
     },
@@ -2740,14 +2740,14 @@
      "jp": "原材料",
      "furi": "原材料[げんざいりょう]",
      "kana": "げんざいりょう",
-     "romaji": "genzairyou",
+     "romaji": "genzairyō",
      "baca": "gen-za-i-ryoo",
      "arti": "bahan baku",
      "ex": {
       "jp": "原材料を 倉庫から 運びます。",
       "furi": "原材料[げんざいりょう]を 倉庫[そうこ]から 運[はこ]びます。",
       "kana": "げんざいりょうを そうこから はこびます。",
-      "romaji": "genzairyou o souko kara hakobimasu",
+      "romaji": "genzairyō o sōko kara hakobimasu",
       "arti": "Saya mengangkut bahan baku dari gudang."
      }
     },
@@ -2755,14 +2755,14 @@
      "jp": "計量",
      "furi": "計量[けいりょう]",
      "kana": "けいりょう",
-     "romaji": "keiryou",
+     "romaji": "keiryō",
      "baca": "kee-ryoo",
      "arti": "penimbangan",
      "ex": {
       "jp": "材料を 計量します。",
       "furi": "材料[ざいりょう]を 計量[けいりょう]します。",
       "kana": "ざいりょうを けいりょうします。",
-      "romaji": "zairyou o keiryou shimasu",
+      "romaji": "zairyō o keiryō shimasu",
       "arti": "Saya menimbang bahan."
      }
     },
@@ -2770,14 +2770,14 @@
      "jp": "包装",
      "furi": "包装[ほうそう]",
      "kana": "ほうそう",
-     "romaji": "housou",
+     "romaji": "hōsō",
      "baca": "hoo-soo",
      "arti": "pengemasan",
      "ex": {
       "jp": "包装の 前に 重さを 確認します。",
       "furi": "包装[ほうそう]の 前[まえ]に 重[おも]さを 確認[かくにん]します。",
       "kana": "ほうそうの まえに おもさを かくにんします。",
-      "romaji": "housou no mae ni omosa o kakunin shimasu",
+      "romaji": "hōsō no mae ni omosa o kakunin shimasu",
       "arti": "Sebelum dikemas, beratnya dicek."
      }
     },
@@ -2800,14 +2800,14 @@
      "jp": "食中毒",
      "furi": "食中毒[しょくちゅうどく]",
      "kana": "しょくちゅうどく",
-     "romaji": "shokuchuudoku",
+     "romaji": "shokuchūdoku",
      "baca": "sho-ku-chuu-do-ku",
      "arti": "keracunan makanan",
      "ex": {
       "jp": "食中毒を 防ぐために 手を 洗います。",
       "furi": "食中毒[しょくちゅうどく]を 防[ふせ]ぐために 手[て]を 洗[あら]います。",
       "kana": "しょくちゅうどくを ふせぐために てを あらいます。",
-      "romaji": "shokuchuudoku o fusegutame ni te o araimasu",
+      "romaji": "shokuchūdoku o fusegutame ni te o araimasu",
       "arti": "Untuk mencegah keracunan makanan, saya cuci tangan."
      }
     },
@@ -2822,7 +2822,7 @@
       "jp": "アレルギーの 表示を 確認します。",
       "furi": "アレルギーの 表示[ひょうじ]を 確認[かくにん]します。",
       "kana": "アレルギーの ひょうじを かくにんします。",
-      "romaji": "arerugii no hyouji o kakunin shimasu",
+      "romaji": "arerugī no hyōji o kakunin shimasu",
       "arti": "Saya mengecek label alergi."
      }
     },
@@ -2830,14 +2830,14 @@
      "jp": "包丁",
      "furi": "包丁[ほうちょう]",
      "kana": "ほうちょう",
-     "romaji": "houchou",
+     "romaji": "hōchō",
      "baca": "hoo-choo",
      "arti": "pisau dapur",
      "ex": {
       "jp": "包丁を 使った あとで よく 洗います。",
       "furi": "包丁[ほうちょう]を 使[つか]った あとで よく 洗[あら]います。",
       "kana": "ほうちょうを つかった あとで よく あらいます。",
-      "romaji": "houchou o tsukatta atode yoku araimasu",
+      "romaji": "hōchō o tsukatta atode yoku araimasu",
       "arti": "Setelah memakai pisau, saya mencucinya dengan baik."
      }
     },
@@ -2860,14 +2860,14 @@
      "jp": "洗浄",
      "furi": "洗浄[せんじょう]",
      "kana": "せんじょう",
-     "romaji": "senjou",
+     "romaji": "senjō",
      "baca": "sen-joo",
      "arti": "pencucian (alat/mesin)",
      "ex": {
       "jp": "機械を 洗浄してから 帰ります。",
       "furi": "機械[きかい]を 洗浄[せんじょう]してから 帰[かえ]ります。",
       "kana": "きかいを せんじょうしてから かえります。",
-      "romaji": "kikai o senjoushite kara kaerimasu",
+      "romaji": "kikai o senjōshite kara kaerimasu",
       "arti": "Saya pulang setelah mencuci mesin."
      }
     },

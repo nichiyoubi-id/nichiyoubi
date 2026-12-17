@@ -12,7 +12,7 @@
       "sections": [
         {
           "h": "Belajar dalam kelompok",
-          "p": "Hafalkan per kelompok (tempat, benda, kegiatan) dan langsung buat kalimat pendek. Ketuk tombol suara untuk menirukan pengucapan.",
+          "p": "Hafalkan per kelompok (tempat, benda, kegiatan) dan langsung buat kalimat pendek.\nKetuk tombol suara untuk menirukan pengucapan.",
           "tag": "tip"
         }
       ],
@@ -117,7 +117,7 @@
       "ex": [
         {
           "t": "mc",
-          "q": "駅 artinya…",
+          "q": "駅[えき] artinya…",
           "opts": [
             "Stasiun",
             "Rumah sakit",
@@ -125,7 +125,7 @@
             "Rumah"
           ],
           "a": 0,
-          "why": "駅 (eki) = stasiun."
+          "why": "駅[えき] (eki) = stasiun."
         },
         {
           "t": "kanji",
@@ -137,19 +137,19 @@
             "がいしゃ"
           ],
           "a": 0,
-          "why": "会社 = かいしゃ (kaisha)."
+          "why": "会社[かいしゃ] = かいしゃ (kaisha)."
         },
         {
           "t": "fill",
-          "q": "水を＿＿。 (minum air)",
+          "q": "水[みず]を＿＿。 (minum air)",
           "opts": [
-            "飲みます",
-            "食べます",
-            "寝ます",
-            "行きます"
+            "飲[の]みます",
+            "食[た]べます",
+            "寝[ね]ます",
+            "行[い]きます"
           ],
           "a": 0,
-          "why": "水を飲みます = minum air."
+          "why": "水[みず]を飲[の]みます = minum air."
         },
         {
           "t": "order",
@@ -159,7 +159,19 @@
             "駅へ",
             "行きます。"
           ],
-          "why": "私は 駅へ 行きます。 Kata kerja di akhir; へ menunjukkan arah."
+          "why": "私[わたし]は 駅[えき]へ 行[い]きます。 Kata kerja di akhir; へ menunjukkan arah."
+        },
+        {
+          "t": "mc",
+          "q": "病院[びょういん] artinya…",
+          "opts": [
+            "Rumah sakit",
+            "Stasiun",
+            "Perusahaan",
+            "Rumah"
+          ],
+          "a": 0,
+          "why": "病院[びょういん] (byōin) = rumah sakit."
         }
       ]
     },
@@ -175,22 +187,22 @@
       "sections": [
         {
           "h": "A は B です / じゃありません",
-          "p": "私は 学生です (Saya pelajar). Negatif: 私は 学生じゃありません. Pertanyaan: tambahkan か di akhir — 学生ですか.",
+          "p": "私[わたし]は 学生[がくせい]です (Saya pelajar).\nNegatif: 私[わたし]は 学生[がくせい]じゃありません.\nPertanyaan: tambahkan か di akhir — 学生[がくせい]ですか.",
           "tag": "tip"
         },
         {
           "h": "これ・それ・あれ・どれ",
-          "p": "これ = ini (dekat pembicara), それ = itu (dekat lawan bicara), あれ = itu (jauh dari keduanya), どれ = yang mana.",
+          "p": "- これ = ini (dekat pembicara)\n- それ = itu (dekat lawan bicara)\n- あれ = itu (jauh dari keduanya)\n- どれ = yang mana",
           "tag": "tip"
         },
         {
           "h": "Partikel inti",
-          "p": "は topik, も juga, の kepemilikan (私の ヘルメット), を objek, に waktu/tujuan, で tempat kegiatan/alat, へ arah.",
+          "p": "- は topik\n- も juga\n- の kepemilikan (私[わたし]の ヘルメット)\n- を objek\n- に waktu/tujuan\n- で tempat kegiatan/alat\n- へ arah",
           "tag": "tip"
         },
         {
           "h": "Bentuk 〜ます",
-          "p": "〜ます (sekarang/akan), 〜ません (tidak), 〜ました (sudah), 〜ませんでした (tidak … waktu lalu). Contoh: 食べます, 食べません, 食べました.",
+          "p": "- 〜ます (sekarang/akan)\n- 〜ません (tidak)\n- 〜ました (sudah)\n- 〜ませんでした (tidak … waktu lalu)\nContoh: 食[た]べます, 食[た]べません, 食[た]べました.",
           "tag": "tip"
         }
       ],
@@ -239,7 +251,7 @@
       "ex": [
         {
           "t": "fill",
-          "q": "私＿ブディです。",
+          "q": "私[わたし]＿ブディです。",
           "opts": [
             "は",
             "を",
@@ -251,7 +263,7 @@
         },
         {
           "t": "fill",
-          "q": "これは 私＿ 靴です。 (sepatu saya)",
+          "q": "これは 私[わたし]＿ お金[かね]です。 (uang saya)",
           "opts": [
             "の",
             "に",
@@ -259,11 +271,11 @@
             "も"
           ],
           "a": 0,
-          "why": "の menunjukkan kepemilikan: 私の = milik saya."
+          "why": "の menunjukkan kepemilikan: 私[わたし]の = milik saya."
         },
         {
           "t": "fill",
-          "q": "工場＿ 働きます。 (bekerja di pabrik)",
+          "q": "工場[こうじょう]＿ 働[はたら]きます。 (bekerja di pabrik)",
           "opts": [
             "で",
             "を",
@@ -275,12 +287,12 @@
         },
         {
           "t": "mc",
-          "q": "Bentuk lampau negatif dari 食べます…",
+          "q": "Bentuk lampau negatif dari 食[た]べます…",
           "opts": [
-            "食べません",
-            "食べました",
-            "食べませんでした",
-            "食べましょう"
+            "食[た]べません",
+            "食[た]べました",
+            "食[た]べませんでした",
+            "食[た]べましょう"
           ],
           "a": 2,
           "why": "〜ませんでした = tidak … (lampau)."
@@ -294,7 +306,7 @@
             "ヘルメット",
             "じゃありません。"
           ],
-          "why": "これは 私の ヘルメット じゃありません。"
+          "why": "これは 私[わたし]の ヘルメット じゃありません。"
         },
         {
           "t": "order",
@@ -304,7 +316,7 @@
             "六時に",
             "起きます。"
           ],
-          "why": "私は 六時に 起きます。 に menandai waktu."
+          "why": "私[わたし]は 六時[ろくじ]に 起[お]きます。 に menandai waktu."
         }
       ]
     }

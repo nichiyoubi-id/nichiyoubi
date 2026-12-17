@@ -6,40 +6,40 @@
       "title": "Pengenalan Bahasa Jepang",
       "jp": "日本語入門",
       "kana": "にほんご にゅうもん",
-      "romaji": "nihongo nyuumon",
+      "romaji": "nihongo nyūmon",
       "estimate": "20 menit",
       "kind": "text",
       "sections": [
         {
           "h": "Kenapa bahasa Jepang penting?",
-          "p": "Peluang kerja dan studi: bahasa Jepang menjadi syarat utama banyak seleksi kerja dan beasiswa. Bonusnya, budaya populer (anime, drama, musik) bisa dinikmati tanpa subtitle, perjalanan di Jepang jadi lebih mudah (membaca papan, memesan makanan), dan banyak ide usaha digital lahir dari konten Jepang."
+          "p": "Peluang kerja dan studi: bahasa Jepang menjadi syarat utama banyak seleksi kerja dan beasiswa.\nBonusnya:\n- budaya populer (anime, drama, musik) bisa dinikmati tanpa subtitle\n- perjalanan di Jepang jadi lebih mudah (membaca papan, memesan makanan)\n- banyak ide usaha digital lahir dari konten Jepang"
         },
         {
           "h": "Struktur kalimat: Subjek – Objek – Predikat",
-          "p": "Bahasa Indonesia: Saya makan nasi (S–P–O). Bahasa Jepang: Saya nasi makan (S–O–P). Kata kerja selalu di akhir kalimat."
+          "p": "- Bahasa Indonesia: Saya makan nasi (S–P–O)\n- Bahasa Jepang: Saya nasi makan (S–O–P)\nKata kerja selalu di akhir kalimat."
         },
         {
           "h": "Partikel = penanda fungsi kata",
-          "p": "Kata kecil seperti は (wa), を (o), に (ni), で (de) diletakkan SETELAH kata untuk menunjukkan perannya: topik, objek, tujuan, tempat."
+          "p": "Kata kecil ini diletakkan SETELAH kata untuk menunjukkan perannya:\n- は (wa)\n  topik\n- を (o)\n  objek\n- に (ni)\n  tujuan\n- で (de)\n  tempat"
         },
         {
           "h": "Tidak ada bentuk jamak dan tidak ada perubahan untuk orang",
-          "p": "本 (hon) bisa berarti satu buku atau banyak buku. Kata kerja tidak berubah untuk saya/kamu/dia — mirip bahasa Indonesia."
+          "p": "本[ほん] (hon) bisa berarti satu buku atau banyak buku.\nKata kerja tidak berubah untuk saya/kamu/dia — mirip bahasa Indonesia."
         },
         {
           "h": "Tingkat kesopanan",
-          "p": "Di tempat kerja Jepang, gunakan bentuk sopan です (desu) dan 〜ます (-masu). Bentuk santai hanya untuk teman dekat. Mulai sekarang biasakan bentuk sopan."
+          "p": "Di tempat kerja Jepang, gunakan bentuk sopan です (desu) dan 〜ます (-masu).\nBentuk santai hanya untuk teman dekat.\nMulai sekarang biasakan bentuk sopan."
         },
         {
           "h": "Tips belajar efektif untuk pemula",
-          "p": "Sedikit tapi konsisten: 10–15 menit per hari. Mulai dari hiragana dan katakana, jangan langsung ke kanji. Hubungkan huruf dengan gambar (mnemonik). Jangan cuma hafal — tulis dan baca kata sederhana. Pakai media yang kamu suka (anime, lagu) sebagai latihan mendengar."
+          "p": "- Sedikit tapi konsisten: 10–15 menit per hari.\n- Mulai dari hiragana dan katakana, jangan langsung ke kanji.\n- Hubungkan huruf dengan gambar (mnemonik).\n- Jangan cuma hafal — tulis dan baca kata sederhana.\n- Pakai media yang kamu suka (anime, lagu) sebagai latihan mendengar."
         }
       ],
       "items": [
         {
           "jp": "私はコーヒーを飲みます。",
           "kana": "わたしは コーヒーを のみます。",
-          "romaji": "watashi wa koohii o nomimasu.",
+          "romaji": "watashi wa kōhī o nomimasu.",
           "baca": "wa-ta-shi wa koo-hii o no-mi-mas",
           "arti": "Saya minum kopi. (Satu kalimat berisi kanji, hiragana, dan katakana.)"
         },
@@ -60,7 +60,7 @@
         {
           "jp": "工場で 働きます。",
           "kana": "こうじょうで はたらきます。",
-          "romaji": "koujou de hatarakimasu.",
+          "romaji": "kōjō de hatarakimasu.",
           "baca": "koo-joo de ha-ta-ra-ki-mas",
           "arti": "(Saya) bekerja di pabrik."
         }
@@ -75,10 +75,10 @@
             "Bebas"
           ],
           "a": 2,
-          "why": "Pola dasar S–O–P: kata kerja di akhir, mis. ご飯を 食べます."
+          "why": "Pola dasar S–O–P: kata kerja di akhir, mis. ご飯[はん]を 食[た]べます."
         },
         {
-          "q": "Dalam 工場で 働きます, partikel で menunjukkan…",
+          "q": "Dalam 工場[こうじょう]で 働[はたら]きます, partikel で menunjukkan…",
           "opts": [
             "Objek",
             "Tempat kegiatan",
@@ -100,7 +100,7 @@
           "why": "Di tempat kerja gunakan bentuk sopan です/ます."
         },
         {
-          "q": "本 (hon) berarti…",
+          "q": "本[ほん] (hon) berarti…",
           "opts": [
             "Hanya satu buku",
             "Hanya banyak buku",
@@ -135,15 +135,15 @@
       "sections": [
         {
           "h": "Tiga jenis huruf dipakai bersamaan",
-          "p": "Hiragana untuk kata asli Jepang & partikel, katakana untuk kata serapan asing dan nama asing, kanji untuk makna inti kata. Satu kalimat biasanya berisi ketiganya."
+          "p": "- Hiragana\n  kata asli Jepang & partikel\n- Katakana\n  kata serapan asing dan nama asing\n- Kanji\n  makna inti kata\nSatu kalimat biasanya berisi ketiganya."
         },
         {
           "h": "Romaji hanya alat bantu",
-          "p": "Romaji (huruf Latin) membantu pemula, tetapi ujian JLPT dan JFT-Basic ditulis dalam huruf Jepang. Targetkan lepas dari romaji setelah menguasai hiragana & katakana."
+          "p": "Romaji (huruf Latin) membantu pemula, tetapi ujian JLPT dan JFT-Basic ditulis dalam huruf Jepang.\nTargetkan lepas dari romaji setelah menguasai hiragana & katakana."
         },
         {
           "h": "Arah tulisan",
-          "p": "Bisa horizontal (kiri ke kanan) atau vertikal (atas ke bawah, kolom dari kanan). Dokumen kerja dan layar umumnya horizontal."
+          "p": "Bisa:\n- horizontal (kiri ke kanan)\n- vertikal (atas ke bawah, kolom dari kanan)\nDokumen kerja dan layar umumnya horizontal."
         }
       ],
       "items": [
@@ -157,7 +157,7 @@
         {
           "jp": "コーヒー",
           "kana": "コーヒー",
-          "romaji": "koohii",
+          "romaji": "kōhī",
           "baca": "koo-hii",
           "arti": "kopi — contoh kata serapan (katakana)"
         },
@@ -192,7 +192,7 @@
         {
           "jp": "日曜日",
           "kana": "にちようび",
-          "romaji": "nichiyoubi",
+          "romaji": "nichiyōbi",
           "baca": "ni-chi-yoo-bi",
           "arti": "Hari Minggu — nama platform ini: hari untuk mempersiapkan diri."
         }
@@ -232,7 +232,7 @@
           "why": "Ujian memakai huruf Jepang. Romaji hanya alat bantu belajar."
         },
         {
-          "q": "日曜日 artinya…",
+          "q": "日曜日[にちようび] artinya…",
           "opts": [
             "Senin",
             "Sabtu",
@@ -240,10 +240,10 @@
             "Hari kerja"
           ],
           "a": 2,
-          "why": "日曜日 (nichiyoubi) = hari Minggu."
+          "why": "日曜日[にちようび] (nichiyōbi) = hari Minggu."
         },
         {
-          "q": "山 (yama) adalah contoh huruf…",
+          "q": "山[やま] (yama) adalah contoh huruf…",
           "opts": [
             "Hiragana",
             "Katakana",
@@ -251,7 +251,7 @@
             "Romaji"
           ],
           "a": 2,
-          "why": "山 adalah kanji yang berarti gunung, dibaca やま."
+          "why": "山[やま] adalah kanji yang berarti gunung, dibaca やま."
         }
       ],
       "credit": "Diadaptasi dari modul “Panduan Hiragana Katakana dari Nol” — @ATFINAS."
@@ -268,31 +268,31 @@
       "sections": [
         {
           "h": "Cara belajar",
-          "p": "Hafalkan per baris (あ, か, さ…). Ketuk huruf di tabel untuk mendengar suaranya (suara sintetis perangkat). Tulis tiap huruf minimal 5 kali sambil mengucapkannya keras-keras, lalu centang barisnya di bagian Latihan Menulis."
+          "p": "Hafalkan per baris (あ, か, さ…).\nKetuk huruf di tabel untuk mendengar suaranya (suara sintetis perangkat).\nTulis tiap huruf minimal 5 kali sambil mengucapkannya keras-keras, lalu centang barisnya di bagian Latihan Menulis."
         },
         {
           "h": "Trik 1 · Kartu memori (flashcard)",
-          "p": "Tulis huruf di satu sisi kartu dan cara bacanya di sisi lain. Mainkan seperti tebak-tebakan setiap hari. Bisa juga pakai aplikasi flashcard gratis seperti Anki atau Quizlet."
+          "p": "Tulis huruf di satu sisi kartu dan cara bacanya di sisi lain.\nMainkan seperti tebak-tebakan setiap hari.\nBisa juga pakai aplikasi flashcard gratis seperti Anki atau Quizlet."
         },
         {
           "h": "Trik 2 · Mnemonik gambar",
-          "p": "Bayangkan bentuk huruf sebagai benda lucu: い (i) seperti dua lidi berdiri, さ (sa) seperti ikan yang melompat, ぬ (nu) seperti ekor kucing yang melingkar."
+          "p": "Bayangkan bentuk huruf sebagai benda lucu:\n- い (i) seperti dua lidi berdiri\n- さ (sa) seperti ikan yang melompat\n- ぬ (nu) seperti ekor kucing yang melingkar"
         },
         {
           "h": "Trik 3 · Lagu & cerita",
-          "p": "Nyanyikan lagu あいうえおのうた (Hiragana Song) sambil melihat tabel. Atau buat cerita: “あ (a)nak kecil suka い (i)kan, lalu pergi ke う (u)tan.”"
+          "p": "Nyanyikan lagu あいうえおのうた (Hiragana Song) sambil melihat tabel.\nAtau buat cerita: “あ (a)nak kecil suka い (i)kan, lalu pergi ke う (u)tan.”"
         },
         {
           "h": "Trik 4 · Metode 5 menit",
-          "p": "5 menit pagi dan 5 menit malam lebih efektif daripada 1 jam tapi jarang. Gunakan kertas kotak (genkō yōshi) atau cetak tabel kosong untuk latihan menulis."
+          "p": "5 menit pagi dan 5 menit malam lebih efektif daripada 1 jam tapi jarang.\nGunakan kertas kotak (genkō yōshi) atau cetak tabel kosong untuk latihan menulis."
         },
         {
           "h": "Tanda tenten ゛ dan maru ゜",
-          "p": "Tenten mengubah bunyi: か ka → が ga, さ sa → ざ za, た ta → だ da, は ha → ば ba. Maru: は ha → ぱ pa."
+          "p": "Tenten mengubah bunyi:\n- か ka → が ga\n- さ sa → ざ za\n- た ta → だ da\n- は ha → ば ba\nMaru:\n- は ha → ぱ pa"
         },
         {
           "h": "Huruf kecil ゃ ゅ ょ (yōon)",
-          "p": "Gabungan seperti き + ゃ = きゃ (kya) dibaca satu ketukan. じゃ ditulis ja (kadang diketik jya di keyboard)."
+          "p": "Gabungan seperti き + ゃ = きゃ (kya) dibaca satu ketukan.\nじゃ ditulis ja (kadang diketik jya di keyboard)."
         }
       ],
       "kanaRows": [
@@ -825,7 +825,7 @@
         {
           "jp": "きょう",
           "kana": "きょう",
-          "romaji": "kyou",
+          "romaji": "kyō",
           "baca": "kyoo",
           "arti": "hari ini"
         }
@@ -993,23 +993,23 @@
       "sections": [
         {
           "h": "Kapan memakai katakana?",
-          "p": "Untuk kata serapan asing (コーヒー kopi, テレビ televisi), nama negara & orang asing (インドネシア), dan istilah kerja dari bahasa Inggris: ヘルメット (helm), ライン (lini produksi), マニュアル (manual)."
+          "p": "Untuk:\n- kata serapan asing (コーヒー kopi, テレビ televisi)\n- nama negara & orang asing (インドネシア)\n- istilah kerja dari bahasa Inggris: ヘルメット (helm), ライン (lini produksi), マニュアル (manual)"
         },
         {
           "h": "Tanda panjang ー",
-          "p": "Garis ー memperpanjang vokal sebelumnya: コーヒー (koohii, kopi), タクシー (takushii, taksi). Tanpa ー, bacaannya berbeda — コーヒ salah tulis."
+          "p": "Garis ー memperpanjang vokal sebelumnya:\n- コーヒー (koohii, kopi)\n- タクシー (takushii, taksi)\nTanpa ー, bacaannya berbeda — コーヒ salah tulis."
         },
         {
           "h": "Huruf yang sering tertukar",
-          "p": "シ (shi) vs ツ (tsu), ソ (so) vs ン (n). シ dan ン ditulis dari bawah ke atas, ツ dan ソ dari atas ke bawah. Hati-hati juga: ニ (katakana ni) mirip angka kanji 二 (dua), dan ヘ (he) hampir sama dengan hiragana へ."
+          "p": "- シ (shi) vs ツ (tsu)\n- ソ (so) vs ン (n)\nシ dan ン ditulis dari bawah ke atas, ツ dan ソ dari atas ke bawah.\nHati-hati juga:\n- ニ (katakana ni) mirip angka kanji 二[に] (dua)\n- ヘ (he) hampir sama dengan hiragana へ"
         },
         {
           "h": "Bunyi khusus kata asing",
-          "p": "Katakana punya gabungan tambahan untuk bunyi asing: ファ (fa), ティ (ti), ディ (di), ウェ (we). Contoh: パーティー (party)."
+          "p": "Katakana punya gabungan tambahan untuk bunyi asing:\n- ファ (fa)\n- ティ (ti)\n- ディ (di)\n- ウェ (we)\nContoh: パーティー (party)."
         },
         {
           "h": "Latihan: hiragana → katakana",
-          "p": "Coba tulis ulang kata hiragana dalam katakana: あさ → アサ, いぬ → イヌ, ねこ → ネコ. Ini hanya latihan bentuk huruf; dalam tulisan sehari-hari kata asli Jepang tetap ditulis hiragana/kanji (katakana kadang dipakai untuk nama hewan dalam istilah ilmiah atau untuk penekanan)."
+          "p": "Coba tulis ulang kata hiragana dalam katakana:\n- あさ → アサ\n- いぬ → イヌ\n- ねこ → ネコ\nIni hanya latihan bentuk huruf; dalam tulisan sehari-hari kata asli Jepang tetap ditulis hiragana/kanji (katakana kadang dipakai untuk nama hewan dalam istilah ilmiah atau untuk penekanan)."
         }
       ],
       "kanaRows": [
@@ -1503,7 +1503,7 @@
         {
           "jp": "コーヒー",
           "kana": "コーヒー",
-          "romaji": "koohii",
+          "romaji": "kōhī",
           "baca": "koo-hii",
           "arti": "kopi"
         },
@@ -1517,7 +1517,7 @@
         {
           "jp": "コンピューター",
           "kana": "コンピューター",
-          "romaji": "konpyuutaa",
+          "romaji": "konpyūtā",
           "baca": "kom-pyuu-taa",
           "arti": "komputer (juga ditulis コンピュータ)"
         },
@@ -1552,7 +1552,7 @@
         {
           "jp": "スーパー",
           "kana": "スーパー",
-          "romaji": "suupaa",
+          "romaji": "sūpā",
           "baca": "suu-paa",
           "arti": "supermarket"
         },
@@ -1566,7 +1566,7 @@
         {
           "jp": "ケータイ",
           "kana": "ケータイ",
-          "romaji": "keetai",
+          "romaji": "kētai",
           "baca": "kee-ta-i",
           "arti": "ponsel"
         },
@@ -1695,7 +1695,7 @@
             "ホ"
           ],
           "a": 1,
-          "why": "スーパー (suupaa) memakai パ (pa), bukan バ (ba)."
+          "why": "スーパー (sūpā) memakai パ (pa), bukan バ (ba)."
         },
         {
           "q": "Tulisan katakana yang benar untuk “taxi”…",
@@ -1760,23 +1760,23 @@
       "sections": [
         {
           "h": "Lima vokal seperti bahasa Indonesia",
-          "p": "a, i, u, e, o diucapkan bersih dan pendek. Kabar baik: orang Indonesia umumnya mudah mengucapkan bahasa Jepang."
+          "p": "a, i, u, e, o diucapkan bersih dan pendek.\nKabar baik: orang Indonesia umumnya mudah mengucapkan bahasa Jepang."
         },
         {
           "h": "Vokal panjang mengubah arti",
-          "p": "おばさん (obasan) = bibi, おばあさん (obaasan) = nenek. Tahan vokal dua ketukan."
+          "p": "- おばさん (obasan) = bibi\n- おばあさん (obaasan) = nenek\nTahan vokal dua ketukan."
         },
         {
           "h": "っ kecil = jeda sejenak",
-          "p": "きて (kite) = datanglah, きって (kitte) = perangko. Tahan konsonan berikutnya satu ketukan."
+          "p": "- きて (kite) = datanglah\n- きって (kitte) = perangko\nTahan konsonan berikutnya satu ketukan."
         },
         {
           "h": "u sering hampir tidak terdengar",
-          "p": "です dibaca 'des', ます dibaca 'mas'. Jangan diucapkan 'de-su' dengan keras."
+          "p": "- です dibaca 'des'\n- ます dibaca 'mas'\nJangan diucapkan 'de-su' dengan keras."
         },
         {
           "h": "Partikel yang dibaca berbeda",
-          "p": "は sebagai partikel dibaca 'wa', へ dibaca 'e', を dibaca 'o'."
+          "p": "Sebagai partikel:\n- は dibaca 'wa'\n- へ dibaca 'e'\n- を dibaca 'o'"
         }
       ],
       "items": [
@@ -1790,7 +1790,7 @@
         {
           "jp": "おばあさん",
           "kana": "おばあさん",
-          "romaji": "obaasan",
+          "romaji": "obāsan",
           "baca": "o-baa-san",
           "arti": "nenek"
         },
@@ -1860,6 +1860,17 @@
           ],
           "a": 1,
           "why": "っ kecil menambah jeda: kitte = perangko."
+        },
+        {
+          "q": "Partikel を dibaca…",
+          "opts": [
+            "wo",
+            "o",
+            "wa",
+            "e"
+          ],
+          "a": 1,
+          "why": "Sebagai partikel, を dibaca 'o'."
         }
       ]
     },
@@ -1868,7 +1879,7 @@
       "title": "Angka",
       "jp": "数字",
       "kana": "すうじ",
-      "romaji": "suuji",
+      "romaji": "sūji",
       "estimate": "45 menit",
       "kind": "vocab",
       "sections": [
@@ -1957,14 +1968,14 @@
         {
           "jp": "九",
           "kana": "きゅう / く",
-          "romaji": "kyuu / ku",
+          "romaji": "kyū / ku",
           "baca": "kyuu",
           "arti": "9"
         },
         {
           "jp": "十",
           "kana": "じゅう",
-          "romaji": "juu",
+          "romaji": "jū",
           "baca": "juu",
           "arti": "10"
         },
@@ -2028,7 +2039,7 @@
           "why": "Bunyi berubah: さんびゃく (sanbyaku)."
         },
         {
-          "q": "一万 (ichiman) sama dengan…",
+          "q": "一万[いちまん] (ichiman) sama dengan…",
           "opts": [
             "1.000",
             "10.000",
@@ -2036,7 +2047,7 @@
             "1.000.000"
           ],
           "a": 1,
-          "why": "万 = 10.000."
+          "why": "万[まん] = 10.000."
         },
         {
           "q": "Angka 4 paling umum dibaca…",
@@ -2094,16 +2105,16 @@
       "kind": "vocab",
       "sections": [
         {
-          "h": "Jam: angka + 時 (ji)",
-          "p": "Perhatikan: 4時 よじ, 7時 しちじ, 9時 くじ. Setengah = 半 (han): 8時半 はちじはん."
+          "h": "Jam: angka + 時[じ] (ji)",
+          "p": "Perhatikan:\n- 4時[よじ] よじ\n- 7時[しちじ] しちじ\n- 9時[くじ] くじ\nSetengah = 半[はん] (han):\n- 8時半[はちじはん] はちじはん"
         },
         {
           "h": "Hari dalam seminggu",
-          "p": "Semua diakhiri 曜日 (youbi). Penting untuk jadwal kerja dan shift."
+          "p": "Semua diakhiri 曜日[ようび] (yōbi).\nPenting untuk jadwal kerja dan shift."
         },
         {
           "h": "Tanggal 1–10 punya bacaan khusus",
-          "p": "1日 ついたち, 2日 ふつか, 3日 みっか, 4日 よっか, 5日 いつか, 6日 むいか, 7日 なのか, 8日 ようか, 9日 ここのか, 10日 とおか, 20日 はつか. Sisanya: angka + にち."
+          "p": "- 1日[ついたち] ついたち\n- 2日[ふつか] ふつか\n- 3日[みっか] みっか\n- 4日[よっか] よっか\n- 5日[いつか] いつか\n- 6日[むいか] むいか\n- 7日[なのか] なのか\n- 8日[ようか] ようか\n- 9日[ここのか] ここのか\n- 10日[とおか] とおか\n- 20日[はつか] はつか\nSisanya: angka + にち."
         }
       ],
       "items": [
@@ -2131,56 +2142,56 @@
         {
           "jp": "月曜日",
           "kana": "げつようび",
-          "romaji": "getsuyoubi",
+          "romaji": "getsuyōbi",
           "baca": "ge-tsu-yoo-bi",
           "arti": "Senin"
         },
         {
           "jp": "火曜日",
           "kana": "かようび",
-          "romaji": "kayoubi",
+          "romaji": "kayōbi",
           "baca": "ka-yoo-bi",
           "arti": "Selasa"
         },
         {
           "jp": "水曜日",
           "kana": "すいようび",
-          "romaji": "suiyoubi",
+          "romaji": "suiyōbi",
           "baca": "su-i-yoo-bi",
           "arti": "Rabu"
         },
         {
           "jp": "木曜日",
           "kana": "もくようび",
-          "romaji": "mokuyoubi",
+          "romaji": "mokuyōbi",
           "baca": "mo-ku-yoo-bi",
           "arti": "Kamis"
         },
         {
           "jp": "金曜日",
           "kana": "きんようび",
-          "romaji": "kin'youbi",
+          "romaji": "kin'yōbi",
           "baca": "kin-yoo-bi",
           "arti": "Jumat"
         },
         {
           "jp": "土曜日",
           "kana": "どようび",
-          "romaji": "doyoubi",
+          "romaji": "doyōbi",
           "baca": "do-yoo-bi",
           "arti": "Sabtu"
         },
         {
           "jp": "日曜日",
           "kana": "にちようび",
-          "romaji": "nichiyoubi",
+          "romaji": "nichiyōbi",
           "baca": "ni-chi-yoo-bi",
           "arti": "Minggu"
         },
         {
           "jp": "今日",
           "kana": "きょう",
-          "romaji": "kyou",
+          "romaji": "kyō",
           "baca": "kyoo",
           "arti": "hari ini"
         },
@@ -2194,7 +2205,7 @@
         {
           "jp": "昨日",
           "kana": "きのう",
-          "romaji": "kinou",
+          "romaji": "kinō",
           "baca": "ki-noo",
           "arti": "kemarin"
         },
@@ -2233,7 +2244,7 @@
           "why": "Untuk jam, 9 dibaca く: くじ."
         },
         {
-          "q": "金曜日 adalah hari…",
+          "q": "金曜日[きんようび] adalah hari…",
           "opts": [
             "Kamis",
             "Jumat",
@@ -2241,7 +2252,7 @@
             "Minggu"
           ],
           "a": 1,
-          "why": "金曜日 (kin'youbi) = Jumat."
+          "why": "金曜日[きんようび] (kin'youbi) = Jumat."
         },
         {
           "q": "Tanggal 1 dibaca…",
@@ -2263,7 +2274,7 @@
             "Lusa"
           ],
           "a": 2,
-          "why": "明日 (ashita) = besok."
+          "why": "明日[あした] (ashita) = besok."
         },
         {
           "q": "April dalam bahasa Jepang…",
@@ -2274,7 +2285,7 @@
             "しげつ"
           ],
           "a": 1,
-          "why": "4月 dibaca しがつ (shigatsu)."
+          "why": "4月[しがつ] dibaca しがつ (shigatsu)."
         }
       ]
     },
@@ -2283,24 +2294,24 @@
       "title": "Salam dan Perkenalan",
       "jp": "挨拶と自己紹介",
       "kana": "あいさつと じこしょうかい",
-      "romaji": "aisatsu to jiko shoukai",
+      "romaji": "aisatsu to jiko shōkai",
       "estimate": "1 jam",
       "kind": "vocab",
       "sections": [
         {
           "h": "Salam adalah keterampilan kerja",
-          "p": "Di tempat kerja Jepang, salam yang jelas dan tepat waktu dinilai sebagai sikap kerja. お疲れ様です dipakai berkali-kali setiap hari."
+          "p": "Di tempat kerja Jepang, salam yang jelas dan tepat waktu dinilai sebagai sikap kerja.\nお疲[つか]れ様[さま]です dipakai berkali-kali setiap hari."
         },
         {
-          "h": "Pola perkenalan diri (自己紹介)",
-          "p": "はじめまして → nama → asal → (pengalaman) → よろしくお願いします. Diakhiri dengan membungkuk."
+          "h": "Pola perkenalan diri (自己紹介[じこしょうかい])",
+          "p": "1) はじめまして\n2) nama\n3) asal\n4) (pengalaman)\n5) よろしくお願[ねが]いします\nDiakhiri dengan membungkuk."
         }
       ],
       "items": [
         {
           "jp": "おはようございます。",
           "kana": "おはようございます。",
-          "romaji": "ohayou gozaimasu.",
+          "romaji": "ohayō gozaimasu.",
           "baca": "o-ha-yoo go-za-i-mas",
           "arti": "Selamat pagi (sopan). Di banyak tempat kerja juga dipakai saat mulai shift."
         },
@@ -2321,7 +2332,7 @@
         {
           "jp": "ありがとうございます。",
           "kana": "ありがとうございます。",
-          "romaji": "arigatou gozaimasu.",
+          "romaji": "arigatō gozaimasu.",
           "baca": "a-ri-ga-too go-za-i-mas",
           "arti": "Terima kasih (sopan)."
         },
@@ -2363,7 +2374,7 @@
         {
           "jp": "ブディと申します。",
           "kana": "ブディと もうします。",
-          "romaji": "budi to moushimasu.",
+          "romaji": "budi to mōshimasu.",
           "baca": "bu-di to moo-shi-mas",
           "arti": "Nama saya Budi (sangat sopan)."
         },
@@ -2387,26 +2398,26 @@
           "q": "Salam kepada rekan kerja setelah bekerja…",
           "opts": [
             "こんばんは",
-            "お疲れ様です",
+            "お疲[つか]れ様[さま]です",
             "いただきます",
             "はじめまして"
           ],
           "a": 1,
-          "why": "お疲れ様です dipakai antar rekan kerja sepanjang hari kerja."
+          "why": "お疲[つか]れ様[さま]です dipakai antar rekan kerja sepanjang hari kerja."
         },
         {
           "q": "Pulang lebih dulu dari rekan, kamu mengatakan…",
           "opts": [
-            "お先に失礼します",
+            "お先[さき]に失礼[しつれい]します",
             "すみません",
             "おはようございます",
             "ありがとう"
           ],
           "a": 0,
-          "why": "お先に失礼します = permisi, saya duluan."
+          "why": "お先[さき]に失礼[しつれい]します = permisi, saya duluan."
         },
         {
-          "q": "〜と申します digunakan untuk…",
+          "q": "〜と申[もう]します digunakan untuk…",
           "opts": [
             "Menanyakan nama",
             "Menyebut nama sendiri dengan sopan",
@@ -2414,29 +2425,29 @@
             "Berterima kasih"
           ],
           "a": 1,
-          "why": "申します adalah bentuk merendah dari 'bernama'."
+          "why": "申[もう]します adalah bentuk merendah dari 'bernama'."
         },
         {
           "q": "Kalimat penutup perkenalan diri yang tepat…",
           "opts": [
             "さようなら",
-            "よろしくお願いします",
+            "よろしくお願[ねが]いします",
             "おやすみなさい",
             "どうぞ"
           ],
           "a": 1,
-          "why": "よろしくお願いします menutup perkenalan diri."
+          "why": "よろしくお願[ねが]いします menutup perkenalan diri."
         },
         {
           "q": "Masuk ke ruang atasan, kamu mengatakan…",
           "opts": [
-            "失礼します",
+            "失礼[しつれい]します",
             "こんばんは",
-            "お疲れ様でした saja",
+            "お疲[つか]れ様[さま]でした saja",
             "ただいま"
           ],
           "a": 0,
-          "why": "失礼します saat masuk atau keluar ruangan."
+          "why": "失礼[しつれい]します saat masuk atau keluar ruangan."
         }
       ]
     }

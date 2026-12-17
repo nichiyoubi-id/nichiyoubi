@@ -9,6 +9,37 @@ window.N = (function () {
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   /* furigana: 漢字[かな] → <ruby> */
   const furi = s => esc(s).replace(/([々一-鿿]+)\[([^\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
+  /* furigana di teks materi yang sudah di-escape: 漢字[かな] → <ruby>; angka di depannya ikut jadi dasar (1日[ついたち]). Hanya bacaan kana yang diubah, jadi "[Klausa …]" tetap teks biasa. Tombol "Sembunyikan furigana" (body.nofuri) menyembunyikan <rt>. */
+  const RB = /([0-9０-９]*[々〆一-鿿]+)\[([ぁ-ゖァ-ヺー・]+)\]/g;
+  const rb = h => String(h ?? '').replace(RB, '<ruby>$1<rt>$2</rt></ruby>');
+  const unrb = s => String(s ?? '').replace(RB, '$1');
+  /* teks materi per baris: baris baru = baris baru, "- " = butir, "1) " = butir bernomor, dua spasi di depan = keterangan di bawah butir, "Label:" di awal baris ditebalkan.
+     f mengubah teks satu baris menjadi HTML aman (esc, atau romaji otomatis untuk modul tertentu). */
+  const DAY_ART = '<svg class="rd-art" viewBox="0 0 160 160" aria-hidden="true" focusable="false">'
+    + '<circle class="rd-orbit" cx="80" cy="80" r="66"/>'
+    + '<g class="rd-sky"><circle class="rd-sun" cx="80" cy="14" r="9"/><path class="rd-moon" d="M86 138a9 9 0 1 1-6-15 7 7 0 0 0 6 15z"/></g>'
+    + '<circle class="rd-face" cx="80" cy="80" r="44"/>'
+    + '<g class="rd-ticks"><path d="M80 42v6M118 80h-6M80 118v-6M42 80h6"/></g>'
+    + '<path class="rd-h rd-hh" d="M80 80V58"/><path class="rd-h rd-mh" d="M80 80V48"/><circle class="rd-dot" cx="80" cy="80" r="3.5"/></svg>';
+  const isRead = ls => ls.length >= 4 && ls.every(l => !/^(- | {2}|\d{1,2}\))/.test(l) && /[\u3040-\u30ff\u4e00-\u9fff]/.test(unrb(l)) && !/[A-Za-z]{3}/.test(unrb(l)));
+  function rich(t, f = esc) {
+    const ls = String(t ?? '').split('\n').filter(l => l.trim());
+    if (isRead(ls)) return '<div class="rc rd"><div class="rd-t">' + rb(ls.map(l => `<p>${f(l)}</p>`).join('')) + '</div>' + DAY_ART + '</div>';
+    /* baris yang diikuti "Cara baca: … (romaji)" tidak diberi romaji otomatis lagi, agar romaji tidak muncul dua kali */
+    const hasRo = l => /^\s*Cara baca:.*\([A-Za-zāīūēō' .,?!~→-]+\)\s*$/.test(l || '');
+    return '<div class="rc">' + rb(ls.map((l, i) => {
+      const g = f !== esc && hasRo(ls[i + 1]) ? esc : f;
+      let m = l.match(/^ {2,}(\S[\s\S]*)$/);
+      if (m) return `<p class="fd">${g(m[1])}</p>`;
+      m = l.match(/^- ([\s\S]*)$/);
+      if (m) return `<p class="fb"><span>•</span><span>${g(m[1])}</span></p>`;
+      m = l.match(/^(\d{1,2}\))\s+([\s\S]*)$/);
+      if (m) return `<p class="fb"><span>${m[1]}</span><span>${g(m[2])}</span></p>`;
+      m = l.match(/^([^:。「(]{1,80}):(?:\s+([\s\S]*))?$/);
+      if (m && unrb(m[1]).length <= 40 && !/[\u3040-\u30ff]/.test(unrb(m[1]))) return `<p><b>${g(m[1])}:</b>${m[2] ? ' ' + g(m[2]) : ''}</p>`;
+      return `<p>${g(l)}</p>`;
+    }).join('')) + '</div>';
+  }
 
   const P = {
     home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', map: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
@@ -96,8 +127,8 @@ window.N = (function () {
   function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2400); }
   function say(t) {
     if (!('speechSynthesis' in window)) { toast('Perangkat ini tidak mendukung suara'); return; }
-    try { const parts = Array.isArray(t) ? t : [t]; speechSynthesis.cancel(); parts.forEach(x => { const u = new SpeechSynthesisUtterance(x); u.lang = 'ja-JP'; u.rate = .85; speechSynthesis.speak(u); }); } catch (e) { toast('Suara tidak tersedia'); }
+    try { const parts = Array.isArray(t) ? t : [t]; speechSynthesis.cancel(); parts.forEach(x => { const u = new SpeechSynthesisUtterance(unrb(x)); u.lang = 'ja-JP'; u.rate = .85; speechSynthesis.speak(u); }); } catch (e) { toast('Suara tidak tersedia'); }
   }
   const escUrl = u => esc(safeUrl(u));
-  return { locked, $, esc, escUrl, safeUrl, fmtDate, shuffle, furi, ic, D, S, TAG, STATUS, load, level, trackOf, levelMods, levelChecks, levelParts, levelPct, levelStatus, overallPct, nextAction, modState, srcMap, srcLinks, toast, say };
+  return { locked, $, esc, escUrl, safeUrl, fmtDate, shuffle, furi, rb, unrb, rich, ic, D, S, TAG, STATUS, load, level, trackOf, levelMods, levelChecks, levelParts, levelPct, levelStatus, overallPct, nextAction, modState, srcMap, srcLinks, toast, say };
 })();

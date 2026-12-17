@@ -12,7 +12,7 @@
       "sections": [
         {
           "h": "Cek lembaga di sumber resmi",
-          "p": "Prosedur penempatan PMI dan daftar lembaga resmi dikelola KP2MI/SISKOP2MI. Cek nama dan izin lembaga di sana sebelum mendaftar atau membayar.",
+          "p": "Prosedur penempatan PMI dan daftar lembaga resmi dikelola KP2MI/SISKOP2MI.\nCek nama dan izin lembaga di sana sebelum mendaftar atau membayar.",
           "tag": "unverified",
           "src": [
             "kp2mi",
@@ -21,7 +21,7 @@
         },
         {
           "h": "Tanda bahaya",
-          "p": "Janji pasti lolos/pasti berangkat, biaya besar tanpa rincian, transfer ke rekening pribadi, paspor ditahan, tidak ada kontrak tertulis, atau desakan membayar hari ini juga.",
+          "p": "- Janji pasti lolos/pasti berangkat\n- Biaya besar tanpa rincian\n- Transfer ke rekening pribadi\n- Paspor ditahan\n- Tidak ada kontrak tertulis\n- Desakan membayar hari ini juga",
           "tag": "tip"
         },
         {
@@ -91,7 +91,31 @@
             "りょうしゅうがき"
           ],
           "a": 0,
-          "why": "領収書 = りょうしゅうしょ (kuitansi)."
+          "why": "領収書[りょうしゅうしょ] = りょうしゅうしょ (kuitansi)."
+        },
+        {
+          "t": "mc",
+          "q": "Di mana kamu sebaiknya mengecek nama dan izin lembaga penempatan?",
+          "opts": [
+            "KP2MI/SISKOP2MI",
+            "Grup media sosial",
+            "Kata teman agen",
+            "Brosur lembaga itu sendiri"
+          ],
+          "a": 0,
+          "why": "Daftar lembaga resmi dikelola KP2MI/SISKOP2MI. Cek di sana sebelum mendaftar atau membayar."
+        },
+        {
+          "t": "mc",
+          "q": "Apakah NICHIYOUBI menyalurkan tenaga kerja ke Jepang?",
+          "opts": [
+            "Ya, dengan biaya",
+            "Tidak, NICHIYOUBI bukan agen",
+            "Hanya untuk member Premium",
+            "Hanya untuk SSW"
+          ],
+          "a": 1,
+          "why": "NICHIYOUBI tidak menyalurkan tenaga kerja dan tidak menjanjikan kelulusan, pekerjaan, visa, atau keberangkatan."
         }
       ]
     }

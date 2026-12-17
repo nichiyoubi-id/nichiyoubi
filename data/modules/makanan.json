@@ -13,7 +13,7 @@
       "sections": [
         {
           "h": "Bidang apa ini?",
-          "p": "飲食料品製造業 = industri pembuatan makanan dan minuman: ham & sosis, ikan kaleng, bumbu, roti & kue, bento & lauk (そう菜), makanan beku, minuman ringan, dan lainnya. Bidang ini terpisah dari manufaktur produk industri (工業製品製造業) dan punya ujian keterampilan sendiri.",
+          "p": "飲食料品製造業[いんしょくりょうひんせいぞうぎょう] = industri pembuatan makanan dan minuman:\n- ham & sosis\n- ikan kaleng\n- bumbu\n- roti & kue\n- bento & lauk (そう菜[ざい])\n- makanan beku\n- minuman ringan\n- dan lainnya\nBidang ini terpisah dari manufaktur produk industri (工業製品製造業[こうぎょうせいひんせいぞうぎょう]) dan punya ujian keterampilan sendiri.",
           "tag": "rule",
           "src": [
             "isa-policy",
@@ -22,7 +22,7 @@
         },
         {
           "h": "Dua materi inti ujian SSW 1",
-          "p": "Di jenis pabrik mana pun, yang dibutuhkan adalah pengetahuan dan keterampilan 食品衛生 (kebersihan pangan: makanan tidak membuat orang sakit atau terluka) dan 労働安全 (keselamatan kerja: menjaga keselamatan dan kesehatan pekerja).",
+          "p": "Di jenis pabrik mana pun, yang dibutuhkan adalah pengetahuan dan keterampilan:\n- 食品衛生[しょくひんえいせい] (kebersihan pangan)\n  makanan tidak membuat orang sakit atau terluka\n- 労働安全[ろうどうあんぜん] (keselamatan kerja)\n  menjaga keselamatan dan kesehatan pekerja",
           "tag": "rule",
           "src": [
             "otaff-text"
@@ -30,7 +30,7 @@
         },
         {
           "h": "Buku belajar resmi",
-          "p": "Lembaga penyelenggara ujian (OTAFF) menerbitkan buku belajar resmi dalam bahasa Jepang dan beberapa bahasa lain; versi terbaru 5.1 (April 2026), dengan nama ujian kini 飲食料品製造業特定技能１号評価試験. Modul NICHIYOUBI adalah ringkasan dan latihan orisinal — bukan salinan buku itu. Format, jadwal, dan biaya ujian: cek langsung situs resmi OTAFF.",
+          "p": "Lembaga penyelenggara ujian (OTAFF) menerbitkan buku belajar resmi dalam bahasa Jepang dan beberapa bahasa lain.\n- Versi terbaru: 5.1 (April 2026)\n- Nama ujian kini: 飲食料品製造業[いんしょくりょうひんせいぞうぎょう]特定技能[とくていぎのう]１号評価試験[いちごうひょうかしけん]\nModul NICHIYOUBI adalah ringkasan dan latihan orisinal — bukan salinan buku itu.\nFormat, jadwal, dan biaya ujian: cek langsung situs resmi OTAFF.",
           "tag": "unverified",
           "src": [
             "otaff-text"
@@ -38,7 +38,7 @@
         },
         {
           "h": "Cara belajar trek ini",
-          "p": "Pelajari modul berurutan: bahaya → mikroba → 5S & zona → kebersihan pekerja → bahan baku → proses → HACCP → keselamatan kerja → rambu & percakapan. Hafalkan kotoba dengan mode Flashcard, lalu uji diri di Exam Center (pilih \"Pengolahan Makanan\").",
+          "p": "Pelajari modul berurutan:\n1) bahaya\n2) mikroba\n3) 5S & zona\n4) kebersihan pekerja\n5) bahan baku\n6) proses\n7) HACCP\n8) keselamatan kerja\n9) rambu & percakapan\nHafalkan kotoba dengan mode Flashcard, lalu uji diri di Exam Center (pilih \"Pengolahan Makanan\").",
           "tag": "tip"
         }
       ],
@@ -161,7 +161,7 @@
           "t": "mc",
           "q": "Dua materi inti ujian SSW 1 bidang pengolahan makanan…",
           "opts": [
-            "食品衛生 dan 労働安全",
+            "食品衛生[しょくひんえいせい] dan 労働安全[ろうどうあんぜん]",
             "Matematika dan bahasa Inggris",
             "Mengemudi dan memasak",
             "Akuntansi dan pemasaran"
@@ -179,7 +179,7 @@
             "Hanya untuk Ikusei"
           ],
           "a": 1,
-          "why": "飲食料品製造業 dan 工業製品製造業 adalah bidang berbeda."
+          "why": "飲食料品製造業[いんしょくりょうひんせいぞうぎょう] dan 工業製品製造業[こうぎょうせいひんせいぞうぎょう] adalah bidang berbeda."
         },
         {
           "t": "kanji",
@@ -191,7 +191,7 @@
             "ちょうあじりょう"
           ],
           "a": 0,
-          "why": "調味料 = ちょうみりょう (bumbu)."
+          "why": "調味料[ちょうみりょう] = ちょうみりょう (bumbu)."
         },
         {
           "t": "kanji",
@@ -203,19 +203,19 @@
             "かんきつ"
           ],
           "a": 0,
-          "why": "缶詰 = かんづめ."
+          "why": "缶詰[かんづめ] = かんづめ."
         },
         {
           "t": "fill",
-          "q": "作業者の安全と健康を守ることが「＿＿＿＿」です。",
+          "q": "作業者[さぎょうしゃ]の安全[あんぜん]と健康[けんこう]を守[まも]ることが「＿＿＿＿」です。",
           "opts": [
-            "労働安全",
-            "食品衛生",
+            "労働安全[ろうどうあんぜん]",
+            "食品衛生[しょくひんえいせい]",
             "調味料",
-            "冷凍食品"
+            "冷凍食品[れいとうしょくひん]"
           ],
           "a": 0,
-          "why": "Keselamatan & kesehatan pekerja = 労働安全."
+          "why": "Keselamatan & kesehatan pekerja = 労働安全[ろうどうあんぜん]."
         }
       ]
     }
