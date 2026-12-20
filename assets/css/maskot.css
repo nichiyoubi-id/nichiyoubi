@@ -304,3 +304,11 @@
 .phead .mkh .mk-img{width:104px;max-width:104px}
 .mks .mk-img{width:auto;max-width:104px}
 @media (max-width:520px){.phead .mkh .mk-img{width:92px;max-width:92px}}
+
+/* ketajaman: gambar kostum tidak ditampilkan lebih besar dari piksel aslinya di layar HP 3x
+   (Miya asli ±380 px → maks 126 px layar; Chibi asli ±300 px → maks 100 px layar) */
+.phead .mkh .mkc-m,.mks .mkc-m,.mkw .mkc-m{height:126px}
+.phead .mkh .mkc-c,.mks .mkc-c,.mkw .mkc-c{height:100px}
+.phead .mkh .mkc-c.mkc-hd,.mks .mkc-c.mkc-hd,.mkw .mkc-c.mkc-hd{height:120px}
+.fc.flipped .mkw .mk-img{height:88px}
+@media (max-width:520px){.phead .mkh .mkc-m{height:120px}.mks .mkc-m{height:112px}}
