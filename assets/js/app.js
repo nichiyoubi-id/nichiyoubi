@@ -389,7 +389,7 @@ function homeHero(nx) {
         <p class="h4-p">Platform pembelajaran dan persiapan karier ke Jepang. Pelajari bahasa, pahami jalur IM Japan, Ikusei Shuro dan Tokutei Ginou, serta persiapkan dirimu untuk dunia kerja di Jepang.</p>
         <a class="h4-cta" href="${nx.href}"><b>${ic('play', 18)}Mulai Perjalananmu</b><small>Temukan langkah pertama yang harus kamu pelajari.</small></a>
       </div>
-      <div class="h4-visual">${H4_MAP}<div class="h4-chibi">${MK.say('chibi-traveler', '<b class="mk-t">Hai, aku Chibi Chan!</b><span>Aku pemandumu di NichiYoubi. Pilih tujuanmu di bawah, aku temani sampai Jepang.</span>')}</div></div>
+      <div class="h4-visual">${H4_MAP}<div class="h4-chibi">${MK.say('chibi-traveler', '<b class="mk-t">Hai, aku Chibi Chan!</b><span>Aku pemandu jalurmu: kerja, seleksi, sampai berangkat ke Jepang.</span>')}</div><div class="h4-miya">${MK.say('miya-kimono', '<b class="mk-t">Hajimemashite, aku Miya Chan!</b><span>Aku temani kamu belajar bahasa Jepang, dari hiragana sampai N4.</span>', { side: 'r' })}</div></div>
     </div>
     <nav class="h4-cats" aria-label="Kategori utama">${H4_CATS.map(h4Cat).join('')}</nav>
     <p class="h4-tag">Kenali Jalurnya. Kuasai Ilmunya. Raih Kesempatannya.</p>
