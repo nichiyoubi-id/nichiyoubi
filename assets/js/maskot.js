@@ -218,6 +218,11 @@ window.MK = (function () {
     const base = MOD_ART[m.id];
     /* kotak yang tidak cocok kata kunci: ganti-ganti kostum dari daftar topik modul agar tidak sama terus */
     if (!c) { const pool = who === 'miya' ? ['seragam-sekolah', 'kasual-kemeja', 'detektif', 'kasual-pink', 'kimono-lavender', 'idol'] : ['guru-papan', 'kacamata-buku', 'default', 'traveler', 'matcha']; c = [base, ...pool.filter(x => x !== base)].filter(Boolean)[k % (pool.length + (base ? 1 : 0))]; }
+    /* kotak berurutan tidak memakai kostum yang sama */
+    const pool2 = who === 'miya' ? ['kasual-kemeja', 'detektif', 'kasual-pink', 'kimono-lavender', 'idol', 'seragam-sekolah'] : ['kacamata-buku', 'default', 'traveler', 'matcha', 'guru-papan'];
+    if (used.id !== m.id || k <= used.k) { used.id = m.id; used.c = ''; }
+    if (c === used.c) c = pool2.find(x => x !== used.c && x !== base) || c;
+    used.k = k; used.c = c;
     return `<span class="mks">${kimg(keyOf(who, c))}</span>`;
   }
   /* kartu flashcard: kostum sesuai arti kata, kalau tidak ada yang cocok pakai kostum dek */
