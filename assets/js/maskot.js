@@ -127,7 +127,7 @@ window.MK = (function () {
     clearInterval(hkTimer);
     const tr = document.querySelector('.hk-track'); if (!tr) return;
     const dots = [...document.querySelectorAll('.hk-dots button')];
-    let idle = Date.now();
+    let idle = Date.now() - 2500;
     const cur = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
     const go = i => tr.scrollTo({ left: i * tr.clientWidth, behavior: 'smooth' });
     const mark = () => { const i = cur(); dots.forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-selected', k === i); }); };

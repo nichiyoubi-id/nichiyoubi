@@ -108,7 +108,7 @@
 .mkt-p{font-size:14px;line-height:1.55;color:var(--tx2,#55657A)}
 .mkt-p p{margin:0}
 .mkt-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.mkt-btns button{flex:1 1 auto;min-height:40px;padding:8px 14px;border-radius:10px;font:600 13.5px/1 inherit;cursor:pointer}
+.mkt-btns button{flex:1 1 auto;min-height:40px;padding:8px 14px;border-radius:10px;font-family:inherit;font-weight:600;font-size:13.5px;line-height:1;cursor:pointer}
 .mkt-say{background:var(--nv1,#14263F);color:#fff;border:1px solid var(--nv1,#14263F)}
 .mkt-ok{background:#fff;color:var(--tx,#17283E);border:1px solid #C9BBA6}
 .mkt-ok.on{background:#E3F5EC;border-color:#2FB37A;color:#16704A}
@@ -197,7 +197,8 @@
 .mkq .opts button.no::after{content:"✕";margin-left:auto;color:#D9534F;font-weight:800;font-size:16px}
 .mkq-after{margin:14px 0 18px}
 .mkq-after .mkr{margin:0 0 14px}
-.mkq-next{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--nv1,#14263F);color:#fff;font:700 16px/1 inherit;cursor:pointer}
+.mkq-next{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--nv1,#14263F);color:#fff;font-family:inherit;font-weight:700;font-size:16px;line-height:1;cursor:pointer}
+.mkq-o{flex:1;min-width:0;display:block}
 
 /* beranda: kartu sambutan Chibi ↔ Miya dengan peta samar */
 .hk{position:relative;overflow:hidden;margin:0 0 16px;padding:18px 16px 18px;border-radius:22px;background:linear-gradient(170deg,#17304F,#0F1D31);border:1px solid #24405F;color:#fff;isolation:isolate}

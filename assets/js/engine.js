@@ -34,7 +34,7 @@ window.Engine = (function () {
     const qt = q.t === 'fill' ? TQ(q, q.q).replace(/＿+/, '<span class="blank">＿＿</span>') : TQ(q, q.q);
     body += `<div class="qt jp">${qt}</div>`;
     if (q.t === 'order') body += `<div class="ordans" data-q="${i}" aria-label="Jawabanmu"><span class="tiny ph">Ketuk potongan di bawah sesuai urutan</span></div><div class="pool" data-q="${i}">${q.perm.map(k => `<button type="button" class="tile jp" data-act="tile" data-q="${i}" data-k="${k}">${TO(q, q.tiles[k])}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button type="button" class="btn ghost sm" data-act="resetorder" data-q="${i}">Ulang</button>${Q.mode === 'learn' ? `<button type="button" class="btn sm" data-act="checkorder" data-q="${i}">Cek jawaban</button>` : ''}</div>`;
-    else body += `<div class="opts">${q.opts.map((o, j) => `<button type="button" class="jp" data-act="ans" data-q="${i}" data-o="${j}">${Q.step ? `<span class="mkq-l" aria-hidden="true">${'ABCDEF'[j]}</span>` : ''}${TO(q, o)}</button>`).join('')}</div>`;
+    else body += `<div class="opts">${q.opts.map((o, j) => `<button type="button" class="jp" data-act="ans" data-q="${i}" data-o="${j}">${Q.step ? `<span class="mkq-l" aria-hidden="true">${'ABCDEF'[j]}</span><span class="mkq-o">${TO(q, o)}</span>` : TO(q, o)}</button>`).join('')}</div>`;
     return `<div class="q" data-q="${i}" ${Q.step && i !== Q.cur ? 'hidden' : ''}>${head}${body}<div class="why" hidden></div></div>`;
   }
   /* mode bertahap (latihan di materi): satu soal per layar, kepala latihan dengan progres, tombol Soal berikutnya */
