@@ -1,6 +1,6 @@
 /* NICHIYOUBI service worker — cache aplikasi agar bisa dibuka offline.
    Data JSON: network-first (selalu coba versi terbaru), fallback ke cache. */
-const CACHE = 'nichiyoubi-v0.8.1-61';
+const CACHE = 'nichiyoubi-v0.8.1-62';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/css/style.css', 'assets/css/theme-4a.css', 'assets/css/maskot.css', 'assets/js/config.js', 'assets/vendor/supabase-2.119.2.js', 'assets/js/store.js', 'assets/js/auth.js', 'assets/js/core.js', 'assets/js/maskot.js', 'assets/js/romaji.js', 'assets/js/engine.js', 'assets/js/app.js', 'assets/js/imjapan.js', 'assets/js/jalur.js',
   'assets/icons/icon-192-v2.png', 'assets/icons/icon-512-v2.png', 'assets/icons/apple-touch-icon-v2.png', 'assets/icons/maskable-512-v2.png', 'assets/img/maskot/chibi-traveler.webp', 'assets/img/maskot/chibi-guru.webp', 'assets/img/maskot/miya-kimono.webp', 'assets/img/maskot/miya-sekolah.webp',
   'data/config.json', 'data/levels.json', 'data/curriculum.json', 'data/sources.json', 'data/regulations.json', 'data/fields.json', 'data/news.json', 'data/readiness.json', 'data/catalog.json', 'data/strokes.json', 'data/jobs.json', 'data/imjapan.json', 'data/flashcards.json', 'data/bank.json',
@@ -13,6 +13,9 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   if (u.pathname.endsWith('.json') || u.pathname.endsWith('config.js')) {
     e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+  } else if (u.pathname.includes('/assets/img/maskot/k/')) {
+    /* gambar kostum maskot: tidak ikut dipasang di awal (ukurannya besar), disimpan saat pertama tampil */
+    e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); } return res; })));
   } else {
     e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request)));
   }

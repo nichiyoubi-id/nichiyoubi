@@ -283,3 +283,19 @@
 .hk-b{margin-top:4px}
 .hk-b::before{top:max(14px,calc(var(--fh)*var(--r) - 11px))}
 @media (min-width:761px){.hk-sl{--fh:170px}.hk-miya{--fh:190px}}
+
+/* kostum: maskot di judul modul, kotak materi yang lowong, dan flashcard */
+.mkc{filter:drop-shadow(0 4px 6px rgba(16,30,50,.18))}
+.phead.has-art{padding-right:118px}
+.phead .mkh{position:absolute;right:10px;bottom:0;z-index:1;pointer-events:none}
+.phead .mkh .mk-img{display:block;height:132px;width:auto;filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.card.has-mks{display:flow-root}
+.mks{float:right;margin:4px -4px 4px 12px}
+.mks .mk-img{display:block;height:118px;width:auto}
+.fc{position:relative}
+.mkw .mk-img{display:block;height:128px;width:auto;margin:0 auto 4px}
+.fc.flipped .mkw .mk-img{height:88px}
+.fcdeck{position:relative;padding-right:92px!important;min-height:104px}
+.mkd{position:absolute;right:10px;bottom:6px;pointer-events:none}
+.mkd .mk-img{display:block;height:86px;width:auto;max-width:78px;object-fit:contain;object-position:bottom}
+@media (max-width:520px){.phead.has-art{padding-right:100px}.phead .mkh .mk-img{height:120px}.mks .mk-img{height:108px}}

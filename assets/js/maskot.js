@@ -149,5 +149,83 @@ window.MK = (function () {
     });
   }
 
-  return { img, say, forMod, forQ, react, done, streak, streakMsg, tip, next, hello, helloStreak, helloInit, NAME };
+
+  /* ---------- kostum: Chibi & Miya muncul lebih sering, kostum mengikuti topik ----------
+     Gambar di assets/img/maskot/k/ dipotong dari katalog kostum asli (hanya latar dihapus, tidak diperbesar). */
+  const KS = {"chibi-default":[247,300],"chibi-festival-happi":[270,300],"chibi-gulungan-sejarah":[280,295],"chibi-guru-papan":[275,300],"chibi-kacamata-buku":[234,301],"chibi-kastil-nagoya":[251,300],"chibi-maneki-neko":[215,300],"chibi-manisan-jepang":[280,268],"chibi-matcha":[204,300],"chibi-miso-katsu":[257,300],"chibi-musim-dingin":[280,300],"chibi-ninja":[224,300],"chibi-ogura-toast":[241,300],"chibi-onsen":[213,300],"chibi-sakura":[248,300],"chibi-samurai":[280,265],"chibi-selfie-kakigori":[252,300],"chibi-syal-matcha":[230,300],"chibi-tidur-awan":[280,262],"chibi-traveler":[229,300],"chibi-yukata-kakigori":[280,297],"miya-baju-pantai":[148,380],"miya-berkebun":[279,372],"miya-cheongsam":[197,379],"miya-cyberpunk":[164,380],"miya-detektif":[278,379],"miya-gaun-merah":[150,380],"miya-gothic-lolita":[223,380],"miya-hakama":[280,343],"miya-harajuku":[162,379],"miya-idol":[219,378],"miya-jas-hujan":[233,380],"miya-kantoran":[178,378],"miya-kasual-kemeja":[136,379],"miya-kasual-pink":[230,380],"miya-kimono-lavender":[161,379],"miya-kimono-ungu-kipas":[185,380],"miya-koki":[192,378],"miya-magical-girl":[280,282],"miya-maid":[224,380],"miya-miko":[236,379],"miya-musim-salju":[250,380],"miya-ninja":[270,378],"miya-olahraga":[181,381],"miya-pelukis":[279,278],"miya-penyihir-halloween":[280,301],"miya-piyama-beruang":[280,327],"miya-santai-rumah":[238,380],"miya-seragam-sekolah":[179,379],"miya-sweater-rajut":[121,380],"miya-tenis":[206,380]};
+  const kimg = (key, cls) => { const s = KS[key]; return s ? `<img class="mk-img mkc ${cls || ''}" src="assets/img/maskot/k/${key}.webp" width="${s[0]}" height="${s[1]}" alt="" loading="lazy" decoding="async">` : ''; };
+  /* kostum utama per modul (judul modul) */
+  const MOD_ART = {
+    'l0-pengenalan': 'kimono-ungu-kipas', 'l0-tulisan': 'pelukis', 'l0-hiragana': 'seragam-sekolah', 'l0-katakana': 'harajuku',
+    'l0-ucapan': 'idol', 'l0-angka': 'kasual-pink', 'l0-waktu': 'olahraga', 'l0-salam': 'kimono-lavender',
+    'lv2-sehari': 'kasual-kemeja', 'lv2-tata': 'detektif',
+    'n5-kosakata': 'seragam-sekolah', 'n5-kanji': 'hakama', 'n5-tata': 'detektif', 'n5-baca': 'gothic-lolita', 'n5-dengar': 'idol',
+    'n4-tata': 'magical-girl', 'n4-kanji': 'kantoran', 'n4-percakapan': 'maid', 'n4-instruksi': 'kantoran',
+    'lv2-bab01': 'kantoran', 'lv2-bab06': 'kasual-kemeja', 'lv2-bab11': 'detektif', 'lv2-bab16': 'olahraga', 'lv2-bab21': 'kimono-lavender',
+    'lv4-bab26': 'maid', 'lv4-bab31': 'kantoran', 'lv4-bab36': 'seragam-sekolah', 'lv4-bab41': 'hakama', 'lv4-bab46': 'gaun-merah',
+    'lv1-sistem': 'guru-papan', 'lv1-budaya': 'samurai', 'lv1-hak': 'gulungan-sejarah', 'lv1-biaya': 'maneki-neko', 'lv1-jalur': 'traveler',
+    's-legal': 'ninja', 's-rirekisho': 'kacamata-buku', 's-wawancara': 'default', 's-dokumen': 'gulungan-sejarah',
+    'j-tiba': 'traveler', 'j-adaptasi': 'sakura', 'j-karier': 'maneki-neko',
+    'k-alat': 'default', 'k-k3': 'samurai', 'k-instruksi': 'guru-papan', 'k-komunikasi': 'matcha',
+    'm-mesin': 'default', 'm-5s': 'matcha', 'm-qc': 'kacamata-buku', 'm-komunikasi': 'samurai',
+    'pm-intro': 'miso-katsu', 'pm-bahaya': 'ninja', 'pm-mikroba': 'kacamata-buku', 'pm-5s': 'matcha', 'pm-pekerja': 'onsen',
+    'pm-bahan': 'manisan-jepang', 'pm-proses': 'ogura-toast', 'pm-haccp': 'gulungan-sejarah', 'pm-k3': 'samurai', 'pm-simulasi': 'guru-papan',
+    'fc-kerja': 'kasual-kemeja', 'fc-sifat': 'harajuku', 'fc-orang': 'santai-rumah', 'fc-tempat': 'kasual-pink', 'fc-waktu': 'olahraga',
+    'fc-makan': 'koki', 'fc-ungkapan': 'kantoran', 'fc-konstruksi': 'samurai', 'fc-manufaktur': 'default', 'fc-makanan': 'miso-katsu'
+  };
+  /* kata kunci (bahasa Indonesia) → kostum [Miya, Chibi]; urutan = prioritas */
+  const CAT = [
+    [/terima kasih|maaf|permisi|mohon|selamat (pagi|siang|sore|malam|datang|tinggal)|salam|sopan|hormat|kenal/, 'kimono-lavender', 'matcha'],
+    [/kue|manis|permen|jajan|camilan|oleh-oleh|dango|mochi/, 'koki', 'manisan-jepang'],
+    [/sarapan/, 'koki', 'ogura-toast'],
+    [/minum|\bair\b|\bteh\b|kopi|susu|haus|\bjus\b/, 'maid', 'matcha'],
+    [/makan|\bnasi\b|roti|\bikan\b|daging|sayur|\bbuah\b|bekal|masak|dapur|lapar|\benak\b|telur|\bmie?\b|bento|resep/, 'koki', 'miso-katsu'],
+    [/tidur|istirahat|lelah|capek|ngantuk|libur|malam/, 'piyama-beruang', 'tidur-awan'],
+    [/mandi|cuci|bersih|sabun|higien|sanitasi|kuman|bakteri|virus/, 'maid', 'onsen'],
+    [/bahaya|awas|hati-hati|kecelakaan|helm|keselamatan|\baman\b|darurat|kebakaran|jatuh|terluka|luka|k3/, 'ninja', 'samurai'],
+    [/periksa|cek|kualitas|cacat|ukur|teliti|inspeksi|rusak|salah|benar/, 'detektif', 'kacamata-buku'],
+    [/hujan|payung|cuaca|basah|angin/, 'jas-hujan', 'syal-matcha'],
+    [/dingin|salju|musim dingin/, 'musim-salju', 'musim-dingin'],
+    [/panas|musim panas|pantai|laut|berenang/, 'baju-pantai', 'selfie-kakigori'],
+    [/bunga|sakura|musim semi|tanaman|pohon|kebun|tani/, 'berkebun', 'sakura'],
+    [/musim gugur|hangat|sweater|syal/, 'sweater-rajut', 'syal-matcha'],
+    [/festival|matsuri|pesta|perayaan|kembang api|upacara/, 'kimono-ungu-kipas', 'festival-happi'],
+    [/budaya|tradisi|sejarah|kuil|dewa|shinto|tahun baru/, 'miko', 'gulungan-sejarah'],
+    [/uang|gaji|harga|beli|belanja|jual|toko|bayar|murah|mahal|\byen\b|biaya|potongan/, 'kasual-pink', 'maneki-neko'],
+    [/pergi|datang|pulang|kereta|\bbus\b|stasiun|bandara|pesawat|mobil|sepeda|naik|turun|perjalanan|kiri|kanan|arah|peta|depan|belakang|tempat|kota|negara/, 'harajuku', 'traveler'],
+    [/belajar|baca|tulis|buku|sekolah|guru|murid|pelajar|ujian|huruf|kanji|kalimat|bahasa|kata\b/, 'seragam-sekolah', 'kacamata-buku'],
+    [/olahraga|lari|badan|sehat|sakit|dokter|obat|rumah sakit|kuat|cepat/, 'olahraga', 'default'],
+    [/lagu|musik|nyanyi|dengar|suara|senang|\bsuka\b|\bmain\b|bermain/, 'idol', 'selfie-kakigori'],
+    [/komputer|ponsel|\bhp\b|telepon|aplikasi|internet|mesin|listrik|robot|alat/, 'cyberpunk', 'default'],
+    [/ayah|ibu|kakak|adik|keluarga|anak|suami|istri|kakek|nenek|rumah|kamar|apartemen/, 'santai-rumah', 'tidur-awan'],
+    [/kerja|kantor|rapat|atasan|bos|rekan|perusahaan|pegawai|karyawan|lapor|shift|lembur|pabrik|senpai|instruksi/, 'kantoran', 'guru-papan'],
+    [/\bjam\b|menit|hari|minggu|bulan|tahun|kemarin|besok|sekarang|waktu|tanggal|sering|kadang|selalu|pagi|siang|sore/, 'kasual-kemeja', 'default']
+  ];
+  const plain = t => String(t || '').replace(/<[^>]+>/g, ' ').replace(/\[[^\]]*\]/g, '').toLowerCase();
+  const costume = (who, text) => { const t = plain(text); for (const c of CAT) if (c[0].test(t)) return c[who === 'miya' ? 1 : 2]; return ''; };
+  const whoOf = m => m && m.deck ? (['lv2', 'lv3', 'lv4'].includes(m.level) ? 'miya' : 'chibi') : forMod(m && m.id);
+  const keyOf = (who, c) => KS[`${who}-${c}`] ? `${who}-${c}` : `${who}-${who === 'miya' ? 'seragam-sekolah' : 'default'}`;
+  const modKey = m => { const who = whoOf(m); return keyOf(who, MOD_ART[m.id] || costume(who, m.title) || ''); };
+  /* judul modul / dek */
+  const headArt = m => m ? `<span class="mkh">${kimg(modKey(m))}</span>` : '';
+  /* kotak materi yang barisnya pendek (banyak ruang kosong di kanan) → maskot kecil berkostum sesuai isi kotak */
+  const roomy = p => { const ls = String(p || '').split('\n').map(l => plain(l).trim()).filter(Boolean); return ls.length >= 2 && ls.every(l => l.length <= 46); };
+  const used = {};
+  function secArt(m, sec, k) {
+    if (!m || !sec || !roomy(sec.p)) return '';
+    const who = whoOf(m);
+    let c = costume(who, sec.h) || costume(who, sec.p);
+    const base = MOD_ART[m.id];
+    /* kotak yang tidak cocok kata kunci: ganti-ganti kostum dari daftar topik modul agar tidak sama terus */
+    if (!c) { const pool = who === 'miya' ? ['seragam-sekolah', 'kasual-kemeja', 'detektif', 'kasual-pink', 'kimono-lavender', 'idol'] : ['guru-papan', 'kacamata-buku', 'default', 'traveler', 'matcha']; c = [base, ...pool.filter(x => x !== base)].filter(Boolean)[k % (pool.length + (base ? 1 : 0))]; }
+    return `<span class="mks">${kimg(keyOf(who, c))}</span>`;
+  }
+  /* kartu flashcard: kostum sesuai arti kata, kalau tidak ada yang cocok pakai kostum dek */
+  function wordArt(m, it) {
+    const who = whoOf(m);
+    const c = costume(who, it && it.arti) || MOD_ART[m.id] || '';
+    return `<span class="mkw">${kimg(keyOf(who, c))}</span>`;
+  }
+
+  return { img, say, forMod, costume, headArt, secArt, wordArt, modKey, kimg, forQ, react, done, streak, streakMsg, tip, next, hello, helloStreak, helloInit, NAME };
 })();

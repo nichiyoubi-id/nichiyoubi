@@ -33,7 +33,7 @@ const waAdmin = (txt) => ADMIN_WA() ? `https://wa.me/${ADMIN_WA()}?text=${encode
 const waAdminLabel = () => { const d = ADMIN_WA(); return d ? '0' + d.replace(/^62/, '') : ''; };
 const foot = () => `${donateStrip()}<footer class="foot">${esc(D.config.disclaimer)}<br>Informasi regulasi terakhir diperiksa ${fmtDate(D.config.lastChecked)} · Versi ${esc(D.config.version)}${ADMIN_WA() ? `<br>Pertanyaan atau keluhan: <a href="${escUrl(waAdmin())}" target="_blank" rel="noopener">WhatsApp Admin ${esc(waAdminLabel())}</a>` : ''}</footer>`;
 function head(o) {
-  return `<header class="phead${o.prem ? ' prem' : ''}">${o.crumb ? `<div class="crumb">${o.crumb}</div>` : ''}<div class="term"><span class="k jp">${esc(o.jp)}</span>${o.kana ? `<span class="jp mute">${esc(o.kana)}</span>` : ''}<span class="mute rmj">${esc(o.romaji || '')}</span></div><h1 style="margin-top:6px">${esc(o.title)}</h1>${o.prem ? '<span class="pbadge big">★ Materi Premium · terbuka untukmu</span>' : ''}${o.sub ? `<p class="mute lead2">${o.sub}</p>` : ''}</header>`;
+  return `<header class="phead${o.prem ? ' prem' : ''}${o.art ? ' has-art' : ''}">${o.art || ''}${o.crumb ? `<div class="crumb">${o.crumb}</div>` : ''}<div class="term"><span class="k jp">${esc(o.jp)}</span>${o.kana ? `<span class="jp mute">${esc(o.kana)}</span>` : ''}<span class="mute rmj">${esc(o.romaji || '')}</span></div><h1 style="margin-top:6px">${esc(o.title)}</h1>${o.prem ? '<span class="pbadge big">★ Materi Premium · terbuka untukmu</span>' : ''}${o.sub ? `<p class="mute lead2">${o.sub}</p>` : ''}</header>`;
 }
 function ring(pct, size = 132) {
   const r = 54, c = 2 * Math.PI * r;
@@ -320,7 +320,7 @@ function fcDecks() {
 }
 V.flashcard = () => `${head({ jp: '単語カード', kana: 'たんごカード', romaji: 'tango kādo', title: 'Flashcard Kotoba', sub: 'Hafalkan kosakata setiap modul. Tandai "Sudah hafal" atau "Belum", lalu ulangi kartu yang belum hafal sampai semuanya hafal. Progres tersimpan di perangkat ini.' })}
   ${fcDecks().map(([name, ms]) => `<section class="sec"><h2 class="h20">${esc(name)}</h2><div class="fcdecks">${ms.map(m => { const n = m.locked ? m.counts.items : m.items.length, k = m.locked ? 0 : m.items.filter((_, i) => fcKnown(m.id, i)).length;
-    return `<a class="card fcdeck ${m.locked ? 'lockd' : ''}" href="#fc-${m.id}"><b>${esc(m.title.split(': ')[1] || m.title)}</b><span class="jp tiny">${esc(m.jp)}</span><span class="row" style="gap:6px;margin-top:6px">${m.locked ? `<span class="chip prem">${ic('lock', 12)}Premium</span><span class="chip">${n} kartu</span>` : `<span class="chip ${k === n ? 'done' : k ? 'prog' : ''}">${k}/${n} hafal</span>`}</span>${m.locked ? '' : bar(Math.round(k / n * 100))}</a>`; }).join('')}</div></section>`).join('')}${foot()}`;
+    return `<a class="card fcdeck ${m.locked ? 'lockd' : ''}" href="#fc-${m.id}"><span class="mkd">${MK.kimg(MK.modKey(m))}</span><b>${esc(m.title.split(': ')[1] || m.title)}</b><span class="jp tiny">${esc(m.jp)}</span><span class="row" style="gap:6px;margin-top:6px">${m.locked ? `<span class="chip prem">${ic('lock', 12)}Premium</span><span class="chip">${n} kartu</span>` : `<span class="chip ${k === n ? 'done' : k ? 'prog' : ''}">${k}/${n} hafal</span>`}</span>${m.locked ? '' : bar(Math.round(k / n * 100))}</a>`; }).join('')}</div></section>`).join('')}${foot()}`;
 function fcStart(id, only) {
   const m = D.mods[id]; FC.id = id; FC.only = !!only; FC.flip = false; FC.i = 0;
   const idx = m.items.map((_, i) => i).filter(i => !only || !fcKnown(id, i));
@@ -334,7 +334,7 @@ function fcCard() {
   const idFace = `<div class="fcid">${esc(it.arti)}</div>`;
   const back = `<div class="fcjp jp sm">${it.furi ? furi(it.furi) : esc(it.jp)}</div>${it.kana !== it.jp ? `<div class="jp mute">${esc(it.kana)}</div>` : ''}<div class="mute rmj">${esc(it.romaji)} · ${esc(it.baca)}</div><div class="fcid" style="margin-top:8px">${esc(it.arti)}</div>${it.ex ? `<div class="fcex"><div class="jp">${furi(it.ex.furi)}</div><div class="tiny mute rmj">${esc(it.ex.romaji)}</div><div class="tiny">${esc(it.ex.arti)}</div></div>` : ''}`;
   return `<div class="fcmeta tiny"><span>Kartu ${FC.i + 1} dari ${FC.order.length}${FC.only ? ' (yang belum hafal)' : ''}</span><span>${known}/${n} hafal</span></div>${bar(Math.round(FC.i / FC.order.length * 100))}
-    <button type="button" class="fc ${FC.flip ? 'flipped' : ''}" data-act="fcflip" aria-label="Balik kartu">${FC.flip ? back : (FC.rev ? idFace : jpFace)}<span class="fchint tiny">${FC.flip ? (k ? 'Sudah ditandai hafal' : '') : 'Ketuk untuk melihat jawaban'}</span></button>
+    <button type="button" class="fc ${FC.flip ? 'flipped' : ''}" data-act="fcflip" aria-label="Balik kartu">${MK.wordArt(m, it)}${FC.flip ? back : (FC.rev ? idFace : jpFace)}<span class="fchint tiny">${FC.flip ? (k ? 'Sudah ditandai hafal' : '') : 'Ketuk untuk melihat jawaban'}</span></button>
     <div class="row fcbtns"><button class="btn" data-act="fcmark" data-v="0">✗ Belum hafal</button><button class="btn" data-act="say" data-t="${esc(String(it.kana).split(' / ')[0])}" aria-label="Dengarkan">${ic('sound', 16)}</button><button class="btn pri" data-act="fcmark" data-v="1">✓ Sudah hafal</button></div>`;
 }
 V.fc = id => {
@@ -343,7 +343,7 @@ V.fc = id => {
   if (!m.items || !m.items.length) return V.notfound();
   if (FC.id !== id) fcStart(id, false);
   Store.markStudy();
-  return `${head({ crumb: m.deck ? `<a href="#flashcard">Flashcard</a>` : `<a href="#flashcard">Flashcard</a> / <a href="#mod-${id}">${esc(m.title)}</a>`, jp: m.jp, kana: m.kana, romaji: m.romaji, title: 'Flashcard · ' + (m.title.split(': ')[1] || m.title) })}
+  return `${head({ crumb: m.deck ? `<a href="#flashcard">Flashcard</a>` : `<a href="#flashcard">Flashcard</a> / <a href="#mod-${id}">${esc(m.title)}</a>`, jp: m.jp, kana: m.kana, romaji: m.romaji, title: 'Flashcard · ' + (m.title.split(': ')[1] || m.title), art: MK.headArt(m) })}
   <div class="row" style="margin:12px 0 4px"><button class="btn ghost sm" data-act="fcrev">${FC.rev ? 'Depan: Bahasa Jepang' : 'Depan: Bahasa Indonesia'}</button><button class="btn ghost sm" data-act="fcagain" data-v="0">Acak ulang</button><button class="btn ghost sm" data-act="fcreset">Reset hafalan</button></div>
   <p class="tiny" style="margin-bottom:10px">Spasi = balik kartu · → sudah hafal · ← belum hafal</p>
   <div id="fcbox">${fcCard()}</div>${foot()}`;
@@ -487,14 +487,14 @@ V.mod = id => {
   /* batas lulus per modul: m.pass (mis. 60 = benar 2 dari 3 soal di modul sebelum Hiragana), selain itu 70% */
   const passMk = m.pass || 70, nQ = qs().length, passLbl = m.pass && nQ ? `benar minimal ${Math.ceil(passMk * nQ / 100)} dari ${nQ} soal` : '';
   setTimeout(() => { const b = $('#quiz'); if (b) Engine.start(b, qs(), { step: true, title: m.title, regen: qs, pass: passMk, passLabel: passLbl, next: next ? '#mod-' + next : (L ? '#level-' + L.id : '#belajar'), onDone: sc => { if (sc >= passMk) { Store.finishLesson(id, sc); return 'Modul ditandai selesai.'; } return ''; } }); });
-  return `${head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title, prem: m.premium })}
+  return `${head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title, prem: m.premium, art: MK.headArt(m) })}
   <div class="row" style="margin:12px 0 8px"><span class="chip">${esc(m.estimate)}</span><span class="chip ${s && s.status === 'done' ? 'done' : 'prog'}">${s && s.status === 'done' ? 'Selesai' : 'Sedang dipelajari'}</span></div>
   ${m.goal ? `<p class="lead2"><b>Tujuan:</b>${FMT_MODS.has(id) ? '<br>' : ' '}${goalBody(id, m.goal)}</p>` : ''}${m.credit ? `<p class="tiny">${esc(m.credit)}</p>` : ''}
   <div class="secs" style="margin-top:14px">${(m.sections || []).map((x, k) => { if (x.tag === 'maskot') return MK.tip(id, x, { h: rb(TJ(id, x.h)), p: secBody(id, x.p) }, k);
     const t = TAG[x.tag || 'tip'], pn = m.premium ? ' pneon' : '';
     /* kotak contoh kalimat tertutup dulu: hanya judul dan tombol, isinya muncul setelah tombol ditekan */
     if (/contoh (kalimat|soal)|perubahan kata/i.test(x.h || '')) { const n = (String(x.p || '').match(/^\d{1,2}\)/gm) || []).length; const kw = /perubahan kata/i.test(x.h || '') ? 'kata' : 'contoh'; return `<details class="card exm${pn}"><summary class="row between"><h3>${rb(TJ(id, x.h))}</h3><span class="exm-b"><span class="exm-o">Lihat ${n ? n + ' ' : ''}${kw}</span><span class="exm-c">Sembunyikan</span></span></summary><div class="exm-in"><span class="chip ${t[1]}">${t[0]}</span>${secBody(id, x.p)}${srcLinks(x.src)}</div></details>`; }
-    return `<div class="card${pn}"><div class="row between"><h3>${rb(TJ(id, x.h))}</h3><span class="chip ${t[1]}">${t[0]}</span></div>${secBody(id, x.p)}${srcLinks(x.src)}</div>`; }).join('')}</div>
+    const art = MK.secArt(m, x, k); return `<div class="card${pn}${art ? ' has-mks' : ''}"><div class="row between"><h3>${rb(TJ(id, x.h))}</h3><span class="chip ${t[1]}">${t[0]}</span></div>${art}${secBody(id, x.p)}${srcLinks(x.src)}</div>`; }).join('')}</div>
   ${m.kanaRows ? `<section class="sec"><h2>Tabel ${esc(m.script)}</h2><p class="tiny" style="margin-bottom:10px">Ketuk huruf untuk mendengarkan (suara sintetis perangkat, bukan rekaman resmi).</p>${kgrid(m.kanaRows.flat())}<h3 style="margin:22px 0 10px">Tenten ゛ & maru ゜</h3>${kgrid(m.kanaExtra.flat())}<h3 style="margin:22px 0 10px">Gabungan (yōon)</h3>${kgrid(m.kanaYoon, 'yo')}</section>` : ''}
   ${m.kanaRows && D.strokes ? strokeSection(m, id) : ''}
   ${m.writing ? `<section class="sec"><h2>Latihan menulis</h2><p class="tiny" style="margin-bottom:8px">Tulis setiap huruf di kertas minimal 5 kali sambil mengucapkannya. Centang baris yang sudah dilatih.</p><div class="card"><div class="tiny" id="wcount">${m.writing.filter((_, k) => Store.check('w-' + id, k)).length} dari ${m.writing.length} baris dilatih</div><ul class="check">${m.writing.map((w, k) => `<li><label><input type="checkbox" data-act="wcheck" data-k="w-${id}" data-i="${k}" data-len="${m.writing.length}" ${Store.check('w-' + id, k) ? 'checked' : ''}><span class="jp" style="font-size:20px;letter-spacing:.12em">${esc(w)}</span>${isRR(id) ? `<span class="rmj rr" style="display:block;letter-spacing:.04em">${esc(JR.perKana(w))}</span>` : ''}</label></li>`).join('')}</ul></div></section>` : ''}
