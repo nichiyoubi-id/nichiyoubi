@@ -43,7 +43,7 @@
 .h4-chibi{right:40%;bottom:2%;width:min(30%,290px)}
 .h4-miya{right:1%;bottom:2%;width:min(38%,330px)}
 .h4-chibi .mk,.h4-miya .mk{margin:0}
-.h4-chibi .mk{flex-direction:column;align-items:flex-start;gap:10px}
+.h4-chibi .mk{flex-direction:column-reverse;align-items:flex-start;gap:12px}
 .h4-chibi .mk-img{height:130px;margin-left:10px}
 .h4-miya .mk-img{height:180px}
 .h4-chibi .mk-b,.h4-miya .mk-b{background:rgba(245,239,227,.96);border-color:rgba(85,213,244,.45);font-size:13.5px}
