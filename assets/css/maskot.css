@@ -245,3 +245,8 @@
 .mkn-row .mkn-t{color:var(--tx,#17283E)}
 /* beranda: garis tepi putih bergaya stiker di sekeliling Chibi dan Miya (art tidak diubah, hanya efek tampilan) */
 .hk-sl .mk-img{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1.5px 1.5px 0 #fff) drop-shadow(-1.5px -1.5px 0 #fff) drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+/* ukuran maskot mengikuti gambar konsep awal (layar HP 390px) */
+.mkr .mk-img{height:190px}
+.mkr-chibi .mk-img{height:130px}
+.mkt .mk-img{height:190px}
+.mkj-ask .mk-img{height:130px}
