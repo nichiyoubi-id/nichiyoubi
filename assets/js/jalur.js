@@ -134,7 +134,7 @@ window.JALUR = (function () {
     const pathBtn = R.path ? `<button type="button" class="btn ghost" data-act="path" data-v="${R.path}">${ic('check', 18)}Jadikan jalur Roadmap saya</button>` : '';
     return `${UIx().head({ crumb: '<a href="#cek-jalur" data-jact="home">Cek Jalur ke Jepang</a> / Hasil', jp: R.jp, kana: R.kana, romaji: R.romaji, title: 'Saran: ' + R.name, sub: esc(R.sub) })}
     ${young ? `<div class="note" style="margin-bottom:12px"><b>Kamu belum 18 tahun.</b> Semua jalur di sini butuh usia minimal 18 tahun saat mendaftar atau tes. Pakai waktu sekarang untuk belajar bahasa Jepang. Saran di bawah untuk nanti.</div>` : ''}
-    ${MK.say('chibi-traveler', `<b class="mk-t">Dari jawabanmu, Chibi sarankan ${esc(R.name)}.</b><span>Yang pertama perlu kamu perhatikan: ${esc(x.prep[0] || R.sub)}</span>`, { cls: 'mk-jalur' })}
+    ${MK.say('chibi-traveler', `<b class="mk-t">Dari jawabanmu, Chibi sarankan ${esc(R.name)}.</b><span>${esc(x.why[0] || 'Dari jawabanmu, jalur ini yang syaratnya paling dekat.')} Detailnya ada di bawah, ya.</span>`, { cls: 'mk-jalur' })}
     <section class="sec"><div class="card">
       <h3>Kenapa ${esc(R.name)}?</h3>${li(x.why.length ? x.why : ['Dari jawabanmu, jalur ini yang syaratnya paling dekat.'])}
       <h3 style="margin-top:14px">Yang perlu kamu siapkan</h3>${li(x.prep)}
