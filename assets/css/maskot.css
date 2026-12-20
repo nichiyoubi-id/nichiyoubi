@@ -299,3 +299,8 @@
 .mkd{position:absolute;right:10px;bottom:6px;pointer-events:none}
 .mkd .mk-img{display:block;height:86px;width:auto;max-width:78px;object-fit:contain;object-position:bottom}
 @media (max-width:520px){.phead.has-art{padding-right:100px}.phead .mkh .mk-img{height:120px}.mks .mk-img{height:108px}}
+/* kostum yang lebar (samurai, papan detektif) dibatasi lebarnya agar tidak menutupi judul */
+.phead .mkh .mk-img,.mks .mk-img,.mkw .mk-img{object-fit:contain;object-position:bottom center}
+.phead .mkh .mk-img{width:104px;max-width:104px}
+.mks .mk-img{width:auto;max-width:104px}
+@media (max-width:520px){.phead .mkh .mk-img{width:92px;max-width:92px}}
