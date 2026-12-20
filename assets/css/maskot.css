@@ -268,12 +268,12 @@
 .mkt-b::before{bottom:calc(var(--fh)*(1 - var(--r)) - 7px)}
 /* latihan: Miya dan kotak sejajar di atas */
 .mkr{align-items:start;--fh:190px;--r:.16}
-.mkr-chibi{--fh:130px;--r:.38}
+.mkr-chibi{--fh:150px;--r:.38}
 .mkr .mk-img{height:var(--fh);align-self:start}
 .mkr-b{align-self:start}
 .mkr-b::after{bottom:auto;top:max(14px,calc(var(--fh)*var(--r) - 7px))}
 /* cek jalur */
-.mkj-ask{align-items:flex-start;--fh:130px;--r:.4}
+.mkj-ask{align-items:flex-start;--fh:150px;--r:.4}
 .mkj-ask .mk-img{height:var(--fh)}
 .mkj-b::before{top:max(14px,calc(var(--fh)*var(--r) - 7px))}
 /* beranda */
