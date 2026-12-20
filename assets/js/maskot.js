@@ -31,26 +31,28 @@ window.MK = (function () {
     return JP.test(txt) ? 'miya' : 'chibi';
   };
 
-  /* reaksi latihan */
+  /* reaksi latihan (mode belajar): panel berwarna, gelembung putih berisi pembahasan, maskot di kanan,
+     chip XP sesi ini dan jawaban benar beruntun. XP hanya dihitung selama latihan ini (tidak disimpan). */
   const GOOD = {
-    miya: ['Sugoi! 正解! <span class="mk-ro">(seikai, jawaban benar)</span>', 'Ii ne! Jawabanmu tepat.', 'Yatta! Benar sekali.'],
-    chibi: ['Mantap, jawabanmu benar!', 'Tepat sekali!', 'Keren, lanjut terus!']
+    miya: [['Sugoi! 正解!', 'seikai = jawaban benar'], ['Ii ne! いいね!', 'ii ne = bagus'], ['Yatta! やった!', 'yatta = berhasil']],
+    chibi: [['Mantap, benar!', ''], ['Tepat sekali!', ''], ['Keren, lanjut terus!', '']]
   };
   const BAD = {
-    miya: ['Daijoubu! Salah itu bagian dari belajar. Baca pembahasannya, ya.', 'Hampir! Coba lihat pembahasan di bawah.'],
-    chibi: ['Tidak apa-apa, baca pembahasannya dulu, ya.', 'Belum tepat. Pembahasan di bawah membantu.']
+    miya: [['Daijoubu! 大丈夫!', 'daijōbu = tidak apa-apa']],
+    chibi: [['Tidak apa-apa, coba lagi!', '']]
   };
-  function react(q, good, combo, n) {
-    const who = forQ(q), list = good ? GOOD[who] : BAD[who], msg = list[n % list.length];
+  function react(q, good, combo, n, why, answer) {
+    const who = forQ(q), list = good ? GOOD[who] : BAD[who], [t, ro] = list[n % list.length];
     const art = who === 'miya' ? 'miya-kimono' : 'chibi-guru';
-    return say(art, `<b class="mk-t">${msg}</b>${good && combo >= 3 ? `<span class="mk-chip">${combo} benar beruntun</span>` : ''}`, { side: 'r', cls: 'mk-react ' + (good ? 'ok' : 'no') });
+    return `<div class="mkr mkr-${who} ${good ? 'ok' : 'no'}"><div class="mkr-b"><b class="mkr-t">${t}</b>${ro ? `<span class="mkr-ro">${esc(ro)}</span>` : ''}${!good && answer ? `<span class="mkr-ans">Jawaban yang benar: ${answer}</span>` : ''}${why ? `<div class="mkr-why">${why}</div>` : ''}</div>${img(art)}<div class="mkr-chips">${good ? '<span class="mk-chip xp">+10 XP</span>' : ''}${good && combo >= 2 ? `<span class="mk-chip gold">${combo} benar beruntun</span>` : ''}</div></div>`;
   }
-  function done(qs, pass) {
+  function done(qs, pass, xp) {
     const miya = qs.filter(q => forQ(q) === 'miya').length >= qs.length / 2;
-    const art = miya ? 'miya-kimono' : 'chibi-guru';
-    const msg = pass ? (miya ? 'Omedetou! おめでとう <span class="mk-ro">(omedetō, selamat)</span>. Kamu lulus latihan ini.' : 'Selamat, kamu lulus! Satu langkah lagi lebih dekat ke Jepang.')
-      : (miya ? 'Ganbatte! がんばって <span class="mk-ro">(ganbatte, semangat)</span>. Ulangi materinya, lalu coba lagi.' : 'Belum lulus, tapi tidak apa-apa. Ulangi materinya, lalu coba lagi.');
-    return say(art, `<b class="mk-t">${msg}</b>`, { cls: 'mk-done' });
+    const art = miya ? 'miya-kimono' : 'chibi-guru', who = miya ? 'miya' : 'chibi';
+    const t = pass ? (miya ? 'Omedetou! おめでとう' : 'Selamat, kamu lulus!') : (miya ? 'Ganbatte! がんばって' : 'Belum lulus, tidak apa-apa.');
+    const ro = miya ? (pass ? 'omedetō = selamat' : 'ganbatte = semangat') : '';
+    const p = pass ? 'Kamu lulus latihan ini.' : 'Ulangi materinya, lalu coba lagi.';
+    return `<div class="mkr mkr-${who} ${pass ? 'ok' : 'no'}"><div class="mkr-b"><b class="mkr-t">${t}</b>${ro ? `<span class="mkr-ro">${esc(ro)}</span>` : ''}<div class="mkr-why">${p}</div></div>${img(art)}<div class="mkr-chips">${xp ? `<span class="mk-chip xp">+${xp} XP dari latihan ini</span>` : ''}</div></div>`;
   }
 
   /* jumlah hari belajar berturut-turut sampai hari ini (atau kemarin, kalau hari ini belum belajar) */
@@ -70,12 +72,34 @@ window.MK = (function () {
     return say('chibi-guru', `<span>${esc(t)}</span>`, { cls: 'mk-mini' });
   }
 
-  /* gelembung tips di materi: section { tag: 'maskot', h, p, who? } */
-  function tip(modId, sec, body) {
+  /* tips di materi: section { tag: 'maskot', h, p, who? }. Tombol Dengar membacakan teks Jepang pertama (jika ada),
+     Paham menandai tips sudah dibaca (disimpan di perangkat). */
+  const TK = 'nichiyoubi.mk.paham';
+  const pahamSet = () => { try { return JSON.parse(localStorage.getItem(TK) || '[]'); } catch (_) { return []; } };
+  function tip(modId, sec, body, k) {
     const who = sec.who || forMod(modId);
     const art = who === 'miya' ? 'miya-sekolah' : 'chibi-guru';
-    return say(art, `<span class="mk-tag">Tips ${NAME[who].split(' ')[0]}</span><b class="mk-t">${body.h}</b><div class="mk-p">${body.p}</div>`, { cls: 'mk-tip' });
+    const key = modId + ':' + k, ok = pahamSet().includes(key);
+    const jp = (String(sec.h || '') + ' ' + String(sec.p || '')).replace(/\[[^\]]*\]/g, '').match(/[\u3041-\u30ff\u4e00-\u9fff][\u3041-\u30ff\u4e00-\u9fffー]*/);
+    return `<div class="mkt mkt-${who}">${img(art)}<div class="mkt-b"><span class="mk-tag">Tips ${NAME[who].split(' ')[0]}</span><b class="mkt-t">${body.h}</b><div class="mkt-p">${body.p}</div><div class="mkt-btns">${jp ? `<button type="button" class="mkt-say" data-act="say" data-t="${esc(jp[0])}">▶ Dengar</button>` : ''}<button type="button" class="mkt-ok ${ok ? 'on' : ''}" data-mact="paham" data-k="${esc(key)}" aria-pressed="${ok}">${ok ? 'Sudah paham ✓' : 'Paham ✓'}</button></div></div></div>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-mact="paham"]'); if (!b) return;
+    const set = pahamSet(), k = b.dataset.k, on = !set.includes(k);
+    const next = on ? set.concat(k) : set.filter(x => x !== k);
+    try { localStorage.setItem(TK, JSON.stringify(next.slice(-300))); } catch (_) { }
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Sudah paham ✓' : 'Paham ✓';
+  });
+
+  /* materi: kartu "Berikutnya di roadmap" dengan pesan maskot */
+  function next(modId, items) {
+    if (!items.length) return '';
+    const who = forMod(modId), name = NAME[who].split(' ')[0];
+    const rows = items.map(x => `<a class="mkn-row" href="#mod-${esc(x.id)}">${x.locked ? '<span class="mkn-ic lock" aria-hidden="true"></span>' : '<span class="mkn-ic" aria-hidden="true"></span>'}<span class="mkn-t">${esc(x.title)}</span><span class="mkn-chip ${x.locked ? 'prem' : 'free'}">${x.locked ? 'Premium' : 'Gratis'}</span></a>`).join('');
+    const firstFree = items.find(x => !x.locked);
+    const msg = firstFree ? `Selesaikan materi ini dulu, lalu lanjut ke ${esc(firstFree.title)}, ya.` : `Materi berikutnya ada di Premium. Materi gratis lain tetap bisa kamu pelajari.`;
+    return `<section class="sec mkn"><div class="tiny">Berikutnya di roadmap</div>${rows}<div class="mkn-say mkn-${who}"><b>${name}:</b> ${msg}</div></section>`;
   }
 
-  return { img, say, forMod, forQ, react, done, streak, streakMsg, tip, NAME };
+  return { img, say, forMod, forQ, react, done, streak, streakMsg, tip, next, NAME };
 })();

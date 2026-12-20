@@ -91,7 +91,7 @@ window.JALUR = (function () {
     if (fld) { r.ssw.s += 1; r.ssw.why.push('Kamu sudah punya bidang tujuan: ' + fld + '.'); }
     if (a.jp === 'other') r.ssw.s += 1;
     r.ssw.prep = [
-      a.jp === 'done' ? 'Siapkan sertifikat atau bukti selesai magang. Jika pindah ke bidang lain, kamu tetap perlu lulus ujian keterampilan bidang itu.' : 'Lulus ujian bahasa: JFT-Basic A2 atau JLPT N4.',
+      a.jp === 'done' ? 'Siapkan sertifikat atau bukti selesai magang. Jika pindah ke bidang lain, kamu tetap perlu lulus ujian keterampilan bidang itu.' : a.lang === 'n4' ? 'Siapkan sertifikat N4 atau JFT-Basic A2 yang sudah kamu punya.' : 'Lulus ujian bahasa: JFT-Basic A2 atau JLPT N4.',
       a.jp === 'done' ? 'Cari perusahaan penerima lewat lembaga penempatan resmi.' : 'Lulus ujian keterampilan bidang' + (fld ? ' ' + fld : ' yang kamu pilih') + '.',
       'SSW 1 maksimal total 5 tahun, dan keluarga pada dasarnya tidak boleh ikut.'
     ];
@@ -117,12 +117,11 @@ window.JALUR = (function () {
   }
   function question(i) {
     const q = Q[i], cur = st.a[q.k], pct = Math.round(i / Q.length * 100);
-    return `<header class="phead"><div class="crumb"><a href="#cek-jalur" data-jact="home">Cek Jalur ke Jepang</a></div></header>
-    <section class="sec" style="margin-top:4px">
-      <div class="row between"><span class="small mute">Pertanyaan ${i + 1} dari ${Q.length}</span><span class="tiny">${pct}%</span></div>
-      ${UIx().bar(pct)}
-      ${MK.say('chibi-guru', `<span class="mk-tag">Chibi bertanya</span><h2 class="h20 mk-q">${esc(q.q)}</h2><span class="tiny">${esc(q.why)}</span>`, { cls: 'mk-jalur mk-ask' })}
-      <div class="pathpick" style="grid-template-columns:1fr;gap:10px;margin-top:14px">${q.o.map(([v, t]) => `<button type="button" data-jact="ans" data-k="${q.k}" data-v="${v}" class="${cur === v ? 'on' : ''}"><b>${esc(t)}</b></button>`).join('')}</div>
+    return `<section class="mkj-head"><a class="mkj-crumb" href="#cek-jalur" data-jact="home"><span class="jp">進路診断</span> Cek Jalur ke Jepang</a>
+      <div class="mkj-prog"><span class="mkj-bar"><i style="width:${pct}%"></i></span><span class="mkj-n">${i + 1} / ${Q.length}</span></div></section>
+    <section class="sec" style="margin-top:14px">
+      <div class="mkj-ask">${MK.img('chibi-guru')}<div class="mkj-b"><span class="mkj-lbl">Chibi bertanya:</span><h2 class="mkj-q">${esc(q.q)}</h2><span class="mkj-why">${esc(q.why)}</span></div></div>
+      <div class="mkj-opts" role="list">${q.o.map(([v, t]) => `<button type="button" role="listitem" data-jact="ans" data-k="${q.k}" data-v="${v}" class="${cur === v ? 'on' : ''}" aria-pressed="${cur === v}"><span class="mkj-dot" aria-hidden="true"></span><b>${esc(t)}</b></button>`).join('')}</div>
       <div class="row" style="margin-top:16px"><button type="button" class="btn ghost sm" data-jact="back">${i ? 'Kembali' : 'Batal'}</button></div>
     </section>`;
   }
@@ -134,7 +133,10 @@ window.JALUR = (function () {
     const pathBtn = R.path ? `<button type="button" class="btn ghost" data-act="path" data-v="${R.path}">${ic('check', 18)}Jadikan jalur Roadmap saya</button>` : '';
     return `${UIx().head({ crumb: '<a href="#cek-jalur" data-jact="home">Cek Jalur ke Jepang</a> / Hasil', jp: R.jp, kana: R.kana, romaji: R.romaji, title: 'Saran: ' + R.name, sub: esc(R.sub) })}
     ${young ? `<div class="note" style="margin-bottom:12px"><b>Kamu belum 18 tahun.</b> Semua jalur di sini butuh usia minimal 18 tahun saat mendaftar atau tes. Pakai waktu sekarang untuk belajar bahasa Jepang. Saran di bawah untuk nanti.</div>` : ''}
-    ${MK.say('chibi-traveler', `<b class="mk-t">Dari jawabanmu, Chibi sarankan ${esc(R.name)}.</b><span>${esc(x.why[0] || 'Dari jawabanmu, jalur ini yang syaratnya paling dekat.')} Detailnya ada di bawah, ya.</span>`, { cls: 'mk-jalur' })}
+    <section class="mkj-res"><span class="mkj-lbl2">Jalur yang paling cocok untukmu</span><div class="mkj-name">${R.jp !== R.name ? `<span class="jp">${esc(R.jp)}</span>` : ''}<b>${esc(R.name)}</b></div>
+      <ul class="mkj-why2">${(x.why.length ? x.why : ['Dari jawabanmu, jalur ini yang syaratnya paling dekat.']).slice(0, 2).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <div class="mkj-chibi">${MK.img('chibi-traveler')}<span><b>Chibi:</b> Langkah berikutnya, ${esc((x.prep[0] || R.sub).replace(/^./, c => c.toLowerCase()))}</span></div>
+      <a class="mkj-cta" href="${R.href}">${esc(R.btn)} ${ic('arrow', 16)}</a></section>
     <section class="sec"><div class="card">
       <h3>Kenapa ${esc(R.name)}?</h3>${li(x.why.length ? x.why : ['Dari jawabanmu, jalur ini yang syaratnya paling dekat.'])}
       <h3 style="margin-top:14px">Yang perlu kamu siapkan</h3>${li(x.prep)}
