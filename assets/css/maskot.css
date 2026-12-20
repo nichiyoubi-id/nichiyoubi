@@ -244,9 +244,42 @@
 @media (prefers-reduced-motion:reduce){.hk-track{scroll-behavior:auto}}
 .mkn-row .mkn-t{color:var(--tx,#17283E)}
 /* beranda: garis tepi putih bergaya stiker di sekeliling Chibi dan Miya (art tidak diubah, hanya efek tampilan) */
-.hk-sl .mk-img{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1.5px 1.5px 0 #fff) drop-shadow(-1.5px -1.5px 0 #fff) drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.hk-sl .mk-img{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 8px 12px rgba(0,0,0,.45))}
 /* ukuran maskot mengikuti gambar konsep awal (layar HP 390px) */
 .mkr .mk-img{height:190px}
 .mkr-chibi .mk-img{height:130px}
 .mkt .mk-img{height:190px}
 .mkj-ask .mk-img{height:130px}
+
+/* ekor kotak bicara menunjuk ke antara pundak dan kepala karakter.
+   --fh = tinggi gambar, --r = letak titik itu dari atas gambar (bagian dari tinggi) */
+.mk{align-items:flex-start}
+.mk .mk-b,.mk-react .mk-b,.mk-tip .mk-b,.mk-mini .mk-b{margin-bottom:0}
+.mk{--fh:96px;--r:.38}
+.mk-miya{--fh:132px;--r:.17}
+.mk-react{--fh:84px}.mk-react.mk-miya{--fh:110px}
+.mk-mini{--fh:56px}
+.mk-b::before{bottom:auto;top:max(14px,calc(var(--fh)*var(--r) - 7px))}
+/* materi: Miya lebih besar, berdiri di dasar kartu, kotak ikut setinggi kartu */
+.mkt{align-items:stretch;gap:8px;padding:12px 14px 12px 6px;--fh:230px;--r:.17}
+.mkt-chibi{--fh:150px;--r:.38}
+.mkt .mk-img{height:var(--fh);align-self:flex-end}
+.mkt-b{margin-bottom:0}
+.mkt-b::before{bottom:calc(var(--fh)*(1 - var(--r)) - 7px)}
+/* latihan: Miya dan kotak sejajar di atas */
+.mkr{align-items:start;--fh:190px;--r:.16}
+.mkr-chibi{--fh:130px;--r:.38}
+.mkr .mk-img{height:var(--fh);align-self:start}
+.mkr-b{align-self:start}
+.mkr-b::after{bottom:auto;top:max(14px,calc(var(--fh)*var(--r) - 7px))}
+/* cek jalur */
+.mkj-ask{align-items:flex-start;--fh:130px;--r:.4}
+.mkj-ask .mk-img{height:var(--fh)}
+.mkj-b::before{top:max(14px,calc(var(--fh)*var(--r) - 7px))}
+/* beranda */
+.hk-sl{align-items:flex-start;--fh:150px;--r:.3}
+.hk-miya{--fh:178px;--r:.16}
+.hk-sl .mk-img{height:var(--fh)}
+.hk-b{margin-top:4px}
+.hk-b::before{top:max(14px,calc(var(--fh)*var(--r) - 11px))}
+@media (min-width:761px){.hk-sl{--fh:170px}.hk-miya{--fh:190px}}
