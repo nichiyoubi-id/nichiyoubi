@@ -245,6 +245,11 @@
           "p": "5 menit pagi dan 5 menit malam lebih efektif daripada 1 jam tapi jarang.\nGunakan kertas kotak (genkō yōshi) atau cetak tabel kosong untuk latihan menulis."
         },
         {
+          "h": "Hati-hati huruf yang mirip",
+          "tag": "maskot",
+          "p": "Pasangan ini sering tertukar:\n- ぬ (nu) dan め (me): ぬ punya lingkaran kecil di ujung\n- ね (ne), れ (re), dan わ (wa): lihat ujung goresan terakhirnya\n- さ (sa) dan ち (chi): bentuknya seperti bayangan cermin\nTulis pasangan ini berdampingan supaya bedanya cepat teringat."
+        },
+        {
           "h": "Tanda tenten ゛ dan maru ゜",
           "p": "Tenten mengubah bunyi:\n- か ka → が ga\n- さ sa → ざ za\n- た ta → だ da\n- は ha → ば ba\nMaru:\n- は ha → ぱ pa"
         },
@@ -967,6 +972,11 @@
         {
           "h": "Partikel yang dibaca berbeda",
           "p": "Sebagai partikel:\n- は dibaca 'wa'\n- へ dibaca 'e'\n- を dibaca 'o'"
+        },
+        {
+          "h": "Latih telinga dulu",
+          "tag": "maskot",
+          "p": "Dengarkan pasangan kata seperti きて (kite) dan きって (kitte) berulang kali, lalu tirukan. Kalau telinga sudah bisa membedakan, ucapanmu akan ikut rapi."
         }
       ],
       "items": [
@@ -1491,6 +1501,11 @@
         {
           "h": "Salam adalah keterampilan kerja",
           "p": "Di tempat kerja Jepang, salam yang jelas dan tepat waktu dinilai sebagai sikap kerja.\nお疲[つか]れ様[さま]です dipakai berkali-kali setiap hari."
+        },
+        {
+          "h": "おつかれさまです bukan hanya saat pulang",
+          "tag": "maskot",
+          "p": "Kalimat ini juga dipakai saat berpapasan dengan rekan, sebelum rapat, atau saat menelepon rekan kerja. Anggap saja sapaan serbaguna di tempat kerja."
         },
         {
           "h": "Pola perkenalan diri (自己紹介[じこしょうかい])",

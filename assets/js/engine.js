@@ -48,6 +48,8 @@ window.Engine = (function () {
     const w = box.querySelector('.why'); w.hidden = false;
     const pre = (good ? '✓ Benar. ' : ans == null || (Array.isArray(ans) && !ans.length) ? 'Tidak dijawab. ' : '✗ Kurang tepat. ') + (q.t === 'order' ? 'Jawaban: ' : '');
     w.innerHTML = esc(pre) + rb(q.rr ? JR.annotate(q.why || '', { below: true }) : esc(q.why || ''));
+    /* reaksi maskot hanya di mode belajar (umpan balik langsung), bukan saat ujian dikumpulkan */
+    if (Q.mode !== 'exam' && window.MK) { Q.combo = good ? (Q.combo || 0) + 1 : 0; Q.nr = (Q.nr || 0) + 1; w.insertAdjacentHTML('beforebegin', MK.react(q, good, Q.combo, Q.nr)); }
     Q.done[i] = true;
   }
   function finish() {
@@ -59,7 +61,7 @@ window.Engine = (function () {
     const passTxt = Q.pass != null && Q.pass !== 70 ? Q.pass : 70;
     const passMsg = Q.passLabel ? (pass ? `Lulus: ${Q.passLabel}.` : `Belum lulus: perlu ${Q.passLabel}. Ulangi materi lalu coba lagi.`) : (pass ? `Lulus ambang ${passTxt}%.` : `Belum mencapai ${passTxt}%. Ulangi materi lalu coba lagi.`);
     const msg = Q.onDone ? Q.onDone(score, pass, Math.round((Date.now() - Q.t0) / 1000), Q.qs.map((q, i) => ({ topic: q.topic, ok: ok(q, Q.ans[i]) }))) : '';
-    Q.box.querySelector('.qzend').innerHTML = `<div class="card result"><div class="score">${score}%</div><p>${passMsg} ${msg || ''}</p><div class="row"><button class="btn" data-act="retry">${ic('play', 16)}Ulangi dengan soal diacak</button>${Q.next ? `<a class="btn pri" href="${Q.next}">Lanjut ${ic('arrow', 16)}</a>` : ''}</div></div>`;
+    Q.box.querySelector('.qzend').innerHTML = `${window.MK ? MK.done(Q.qs, pass) : ''}<div class="card result"><div class="score">${score}%</div><p>${passMsg} ${msg || ''}</p><div class="row"><button class="btn" data-act="retry">${ic('play', 16)}Ulangi dengan soal diacak</button>${Q.next ? `<a class="btn pri" href="${Q.next}">Lanjut ${ic('arrow', 16)}</a>` : ''}</div></div>`;
   }
   function start(box, raw, opts = {}) {
     stop();

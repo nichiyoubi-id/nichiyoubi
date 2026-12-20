@@ -90,6 +90,15 @@ Materi premium (Level 3, 4, 6, 7, 8) TIDAK ada di folder ini — isinya ada di d
 
 Di hosting HTTPS (GitHub/Cloudflare Pages), NICHIYOUBI bisa dipasang ke layar utama dan dibuka offline. Ini web app, bukan aplikasi Play Store/App Store. Saat merilis versi baru, ubah `CACHE` di `sw.js` agar pengguna mendapat file terbaru.
 
+## Perubahan v0.8.1 · Maskot Chibi Chan & Miya Chan
+
+- Aturan maskot: topik bahasa Jepang memakai **Miya Chan**, topik lain memakai **Chibi Chan**. Gambar ada di `assets/img/maskot/` (WebP tanpa kompresi rusak, latar sudah dihapus). Art maskot tidak boleh diubah atau diperbesar.
+- `assets/js/maskot.js` (gelembung bicara, reaksi latihan, streak) dan `assets/css/maskot.css`.
+- **Beranda:** Chibi menyapa di area peta (peta Jepang dan pesawat tetap tampil), plus pesan streak hari belajar di kotak progres.
+- **Latihan (mode belajar):** Miya atau Chibi bereaksi setiap jawaban benar/salah dan saat latihan selesai. Mode ujian tidak diberi reaksi.
+- **Materi:** section dengan `"tag": "maskot"` tampil sebagai gelembung tips maskot (maskot dipilih otomatis dari jenis modul, atau isi `"who": "miya"` / `"chibi"`). Halaman materi Premium juga diberi pesan maskot.
+- **Cek Jalur:** Chibi membuka kuis, menanyakan setiap pertanyaan, dan menyampaikan saran di hasil akhir.
+
 ## Perubahan v0.8.0
 
 - Tombol **Dukung Kami** di bilah atas dan di halaman Dukung Kami (`#dukung`) tersambung ke produk dukungan di Lynk (`donate.lynkUrl` di `assets/js/config.js`). Tautan lama `#donasi` diarahkan ke `#dukung`.

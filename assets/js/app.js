@@ -389,7 +389,7 @@ function homeHero(nx) {
         <p class="h4-p">Platform pembelajaran dan persiapan karier ke Jepang. Pelajari bahasa, pahami jalur IM Japan, Ikusei Shuro dan Tokutei Ginou, serta persiapkan dirimu untuk dunia kerja di Jepang.</p>
         <a class="h4-cta" href="${nx.href}"><b>${ic('play', 18)}Mulai Perjalananmu</b><small>Temukan langkah pertama yang harus kamu pelajari.</small></a>
       </div>
-      <div class="h4-visual">${H4_MAP}</div>
+      <div class="h4-visual">${H4_MAP}<div class="h4-chibi">${MK.say('chibi-traveler', '<b class="mk-t">Hai, aku Chibi Chan!</b><span>Aku pemandumu di NichiYoubi. Pilih tujuanmu di bawah, aku temani sampai Jepang.</span>')}</div></div>
     </div>
     <nav class="h4-cats" aria-label="Kategori utama">${H4_CATS.map(h4Cat).join('')}</nav>
     <p class="h4-tag">Kenali Jalurnya. Kuasai Ilmunya. Raih Kesempatannya.</p>
@@ -405,7 +405,7 @@ V.home = () => {
   return `${homeHero(nx)}
   ${!Auth.state.entitled && shopOn() ? `<a class="card pcstrip sec" href="#premium"><span><b>Gratis atau Premium?</b><br><span class="small mute">Lihat apa saja yang kamu dapat di tiap paket.</span></span>${ic('arrow', 20)}</a>` : ''}
   <section class="sec ringbox">${ring(pct, 116)}<div style="flex:1"><div class="tiny">Progres keseluruhan</div><h3 style="margin:4px 0 10px">${D.levels.levels.filter(L => levelPct(L) >= 100).length} dari 8 level selesai</h3>
-      <div class="tiny" style="margin-bottom:6px">Hari belajar 7 hari terakhir</div><div class="days">${days7.map(d => `<span class="${d.on ? 'on' : ''}" title="${d.k}">${d.l}</span>`).join('')}</div>
+      <div class="tiny" style="margin-bottom:6px">Hari belajar 7 hari terakhir</div><div class="days">${days7.map(d => `<span class="${d.on ? 'on' : ''}" title="${d.k}">${d.l}</span>`).join('')}</div>${MK.streakMsg(st.days)}
       ${st.target ? (() => { const left = Math.ceil((new Date(st.target.date + 'T00:00') - new Date(Store.today() + 'T00:00')) / 864e5); return `<a class="tcard" href="#catatan">${ic('target', 18)}<span><b>${esc(st.target.label)}</b><br><span class="tiny">${left >= 0 ? left + ' hari lagi' : 'Tanggal target lewat'} · ${fmtDate(st.target.date)}</span></span></a>`; })() : `<a class="tcard" href="#catatan">${ic('target', 18)}<span>Pasang target belajar<br><span class="tiny">mis. JLPT N4 Juli 2027</span></span></a>`}
   </div></section>
   <a class="card imbanner sec" href="#im"><span class="imbadge">${ic('flag', 22)}</span><span><b>Jalur IM Japan — Panduan dari Nol Sampai ke Jepang</b><br><span class="small mute">Info resmi program Kemnaker–IM Japan, roadmap seleksi interaktif, latihan matematika, fisik, bahasa, wawancara, dan cerita alumni.</span></span>${ic('arrow', 20)}</a>
@@ -483,7 +483,8 @@ V.mod = id => {
   return `${head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title, prem: m.premium })}
   <div class="row" style="margin:12px 0 8px"><span class="chip">${esc(m.estimate)}</span><span class="chip ${s && s.status === 'done' ? 'done' : 'prog'}">${s && s.status === 'done' ? 'Selesai' : 'Sedang dipelajari'}</span></div>
   ${m.goal ? `<p class="lead2"><b>Tujuan:</b>${FMT_MODS.has(id) ? '<br>' : ' '}${goalBody(id, m.goal)}</p>` : ''}${m.credit ? `<p class="tiny">${esc(m.credit)}</p>` : ''}
-  <div class="secs" style="margin-top:14px">${(m.sections || []).map(x => { const t = TAG[x.tag || 'tip'], pn = m.premium ? ' pneon' : '';
+  <div class="secs" style="margin-top:14px">${(m.sections || []).map(x => { if (x.tag === 'maskot') return MK.tip(id, x, { h: rb(TJ(id, x.h)), p: secBody(id, x.p) });
+    const t = TAG[x.tag || 'tip'], pn = m.premium ? ' pneon' : '';
     /* kotak contoh kalimat tertutup dulu: hanya judul dan tombol, isinya muncul setelah tombol ditekan */
     if (/contoh (kalimat|soal)|perubahan kata/i.test(x.h || '')) { const n = (String(x.p || '').match(/^\d{1,2}\)/gm) || []).length; const kw = /perubahan kata/i.test(x.h || '') ? 'kata' : 'contoh'; return `<details class="card exm${pn}"><summary class="row between"><h3>${rb(TJ(id, x.h))}</h3><span class="exm-b"><span class="exm-o">Lihat ${n ? n + ' ' : ''}${kw}</span><span class="exm-c">Sembunyikan</span></span></summary><div class="exm-in"><span class="chip ${t[1]}">${t[0]}</span>${secBody(id, x.p)}${srcLinks(x.src)}</div></details>`; }
     return `<div class="card${pn}"><div class="row between"><h3>${rb(TJ(id, x.h))}</h3><span class="chip ${t[1]}">${t[0]}</span></div>${secBody(id, x.p)}${srcLinks(x.src)}</div>`; }).join('')}</div>
@@ -633,6 +634,7 @@ function paywall(m, Lv) {
     : !A.user ? `<a class="btn pri" href="#akun">${ic('user', 18)}Masuk / Daftar</a>`
     : `<a class="btn pri" href="#akun">${ic('lock', 18)}Masukkan kode aktivasi</a>`;
   return `${m ? head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title }) : head({ crumb: `<a href="#level-${L.id}">Level ${L.no}</a> / Evaluasi`, jp: '評価', romaji: 'hyōka', title: 'Evaluasi · ' + L.title })}
+  ${m ? MK.say(MK.forMod(m.id) === 'miya' ? 'miya-sekolah' : 'chibi-guru', `<b class="mk-t">Materi ini ada di Premium.</b><span>Sambil menunggu, materi gratis seperti Level 1, hiragana, dan jalur kerja tetap bisa kamu pelajari.</span>`, { cls: 'mk-pay' }) : ''}
   <div class="card premcard sec"><div class="row" style="gap:12px">${ic('lock', 28)}<div><h2 class="h20" style="margin:0">Materi ${esc(Auth.productName())}</h2><p class="small mute">${m ? `${esc(m.estimate)} · ${(m.counts && m.counts.items) || 0} kosakata/kalimat · ${(m.counts && m.counts.ex) || 0} soal latihan` : 'Evaluasi level ini memakai soal dari modul premium.'}</p></div></div>
   ${m && m.goal ? `<p style="margin-top:12px"><b>Yang kamu pelajari:</b> ${rb(esc(m.goal))}</p>` : ''}
   <div class="tiny" style="margin-top:14px">Premium membuka</div><ul class="planned" style="margin:8px 0 14px"><li>Katakana di Level 2</li>${prem.map(x => `<li>Level ${x.no} · ${esc(x.title)}</li>`).join('')}<li>${nMods} modul · ${nEx} soal tambahan</li><li>Sinkron progres antar perangkat</li></ul>

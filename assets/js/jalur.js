@@ -107,6 +107,7 @@ window.JALUR = (function () {
   const H = () => UIx().head({ jp: '進路診断', kana: 'しんろしんだん', romaji: 'shinro shindan', title: 'Cek Jalur ke Jepang', sub: 'Jawab 9 pertanyaan singkat. Kami sarankan satu jalur yang paling cocok beserta alasannya.' });
   function intro() {
     return `${H()}
+    ${MK.say('chibi-guru', '<b class="mk-t">Aku bantu cari jalur yang paling cocok untukmu.</b><span>Jawab 9 pertanyaan dengan jujur, nanti Chibi jelaskan alasannya.</span>', { cls: 'mk-jalur' })}
     <section class="sec"><div class="card">
       <h3 class="h20">Jalur yang dibandingkan</h3>
       <ul class="planned" style="margin-top:10px">${['im', 'ikusei', 'ssw'].map(k => `<li><b>${esc(ROUTE[k].name)}</b> · ${esc(ROUTE[k].sub)}</li>`).join('')}</ul>
@@ -120,8 +121,7 @@ window.JALUR = (function () {
     <section class="sec" style="margin-top:4px">
       <div class="row between"><span class="small mute">Pertanyaan ${i + 1} dari ${Q.length}</span><span class="tiny">${pct}%</span></div>
       ${UIx().bar(pct)}
-      <h2 class="h20" style="margin-top:16px">${esc(q.q)}</h2>
-      <p class="tiny" style="margin-top:4px">${esc(q.why)}</p>
+      ${MK.say('chibi-guru', `<span class="mk-tag">Chibi bertanya</span><h2 class="h20 mk-q">${esc(q.q)}</h2><span class="tiny">${esc(q.why)}</span>`, { cls: 'mk-jalur mk-ask' })}
       <div class="pathpick" style="grid-template-columns:1fr;gap:10px;margin-top:14px">${q.o.map(([v, t]) => `<button type="button" data-jact="ans" data-k="${q.k}" data-v="${v}" class="${cur === v ? 'on' : ''}"><b>${esc(t)}</b></button>`).join('')}</div>
       <div class="row" style="margin-top:16px"><button type="button" class="btn ghost sm" data-jact="back">${i ? 'Kembali' : 'Batal'}</button></div>
     </section>`;
@@ -134,6 +134,7 @@ window.JALUR = (function () {
     const pathBtn = R.path ? `<button type="button" class="btn ghost" data-act="path" data-v="${R.path}">${ic('check', 18)}Jadikan jalur Roadmap saya</button>` : '';
     return `${UIx().head({ crumb: '<a href="#cek-jalur" data-jact="home">Cek Jalur ke Jepang</a> / Hasil', jp: R.jp, kana: R.kana, romaji: R.romaji, title: 'Saran: ' + R.name, sub: esc(R.sub) })}
     ${young ? `<div class="note" style="margin-bottom:12px"><b>Kamu belum 18 tahun.</b> Semua jalur di sini butuh usia minimal 18 tahun saat mendaftar atau tes. Pakai waktu sekarang untuk belajar bahasa Jepang. Saran di bawah untuk nanti.</div>` : ''}
+    ${MK.say('chibi-traveler', `<b class="mk-t">Dari jawabanmu, Chibi sarankan ${esc(R.name)}.</b><span>Yang pertama perlu kamu perhatikan: ${esc(x.prep[0] || R.sub)}</span>`, { cls: 'mk-jalur' })}
     <section class="sec"><div class="card">
       <h3>Kenapa ${esc(R.name)}?</h3>${li(x.why.length ? x.why : ['Dari jawabanmu, jalur ini yang syaratnya paling dekat.'])}
       <h3 style="margin-top:14px">Yang perlu kamu siapkan</h3>${li(x.prep)}

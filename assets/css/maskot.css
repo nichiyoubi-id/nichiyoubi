@@ -1,0 +1,62 @@
+/* NICHIYOUBI — maskot Chibi Chan & Miya Chan (gelembung bicara).
+   Gambar maskot tidak pernah ditampilkan lebih besar dari setengah ukuran aslinya, supaya tetap tajam di layar HP. */
+.mk{display:flex;align-items:flex-end;gap:10px;margin:14px 0}
+.mk-r{flex-direction:row-reverse}
+.mk-img{flex:none;width:auto;height:96px;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.mk-miya .mk-img{height:132px}
+.mk-b{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:16px;background:var(--wh,#fff);border:1px solid var(--line,#E2D7C5);color:var(--tx,#17283E);font-size:14.5px;line-height:1.5;box-shadow:0 8px 20px -16px rgba(16,30,50,.45);margin-bottom:22px}
+.mk-b::before{content:"";position:absolute;left:-7px;bottom:18px;width:12px;height:12px;background:inherit;border-left:1px solid var(--line,#E2D7C5);border-bottom:1px solid var(--line,#E2D7C5);transform:rotate(45deg)}
+.mk-r .mk-b::before{left:auto;right:-7px;border-left:0;border-bottom:0;border-right:1px solid var(--line,#E2D7C5);border-top:1px solid var(--line,#E2D7C5)}
+.mk-miya .mk-b{background:#FDF4F2;border-color:#EBC9C4}
+.mk-miya .mk-b::before{border-color:#EBC9C4}
+.mk-n{font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--cyt,#0B6F90);text-transform:uppercase}
+.mk-miya .mk-n{color:#A8566A}
+.mk-t{font-weight:600;font-size:15px;color:inherit}
+.mk-ro{font-weight:400;font-size:12.5px;color:var(--tx2,#55657A)}
+.mk-tag{align-self:flex-start;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--nv1,#14263F);color:#fff}
+.mk-miya .mk-tag{background:#C77F86}
+.mk-chip{align-self:flex-start;margin-top:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E3F5EC;color:#16704A}
+.mk-p{color:var(--tx2,#55657A)}
+.mk-p p{margin:0}
+@media (prefers-reduced-motion:no-preference){.mk-react,.mk-done{animation:mkPop .35s cubic-bezier(.2,.9,.3,1.3) both}}
+@keyframes mkPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+
+/* latihan: reaksi kecil di bawah soal */
+.mk-react{margin:10px 0 0}
+.mk-react .mk-img{height:84px}
+.mk-react.mk-miya .mk-img{height:110px}
+.mk-react .mk-b{margin-bottom:16px;padding:10px 12px}
+.mk-react.no .mk-b{background:#FBF8F2}
+
+/* materi: tips */
+.mk-tip{margin:0}
+.mk-tip .mk-b{margin-bottom:28px}
+
+/* beranda: streak di kotak progres */
+.mk-mini{margin:12px 0 4px}
+.mk-mini .mk-img{height:56px}
+.mk-mini .mk-b{margin-bottom:6px;padding:8px 12px;font-size:13.5px}
+.mk-mini .mk-n{display:none}
+
+/* beranda: Chibi di area peta, peta dan pesawat tetap tampil */
+.h4-chibi{position:absolute;right:2%;bottom:4%;width:min(46%,330px);z-index:2}
+.h4-chibi .mk{margin:0;flex-direction:row-reverse}
+.h4-chibi .mk-img{height:150px}
+.h4-chibi .mk-b{background:rgba(245,239,227,.96);border-color:rgba(85,213,244,.45);margin-bottom:44px;font-size:13.5px}
+.h4-chibi .mk-b::before{left:auto;right:-7px;border-left:0;border-bottom:0;border-right:1px solid rgba(85,213,244,.45);border-top:1px solid rgba(85,213,244,.45)}
+
+/* Cek Jalur */
+.mk-jalur{margin:6px 0 14px}
+.mk-ask .mk-img{height:112px}
+.mk-q{margin:2px 0 0!important;font-size:18px;line-height:1.35}
+.mk-pay{margin:14px 0 0}
+
+@media(max-width:760px){
+  .h4-visual{aspect-ratio:640/560!important}
+  .h4-visual .h4-map{left:2%!important;width:104%!important}
+  .h4-chibi{left:0;right:auto;bottom:2%;width:100%}
+  .h4-chibi .mk{flex-direction:row;align-items:flex-end}
+  .h4-chibi .mk-img{height:132px}
+  .h4-chibi .mk-b{flex:0 1 58%;margin-bottom:70px}
+  .h4-chibi .mk-b::before{left:-7px;right:auto;border-right:0;border-top:0;border-left:1px solid rgba(85,213,244,.45);border-bottom:1px solid rgba(85,213,244,.45)}
+}
