@@ -116,7 +116,7 @@ window.JALUR = (function () {
     </div></section>${UIx().foot()}`;
   }
   function question(i) {
-    const q = Q[i], cur = st.a[q.k], pct = Math.round(i / Q.length * 100);
+    const q = Q[i], cur = st.a[q.k], pct = Math.round((i + 1) / Q.length * 100);
     return `<section class="mkj-head"><a class="mkj-crumb" href="#cek-jalur" data-jact="home"><span class="jp">進路診断</span> Cek Jalur ke Jepang</a>
       <div class="mkj-prog"><span class="mkj-bar"><i style="width:${pct}%"></i></span><span class="mkj-n">${i + 1} / ${Q.length}</span></div></section>
     <section class="sec" style="margin-top:14px">
