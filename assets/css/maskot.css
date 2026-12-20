@@ -242,3 +242,4 @@
 .hk-sb::after{content:"";position:absolute;right:32px;bottom:-7px;width:12px;height:12px;background:#1D3B5E;transform:rotate(45deg)}
 @media (min-width:761px){.hk,.hk-st{max-width:720px}.hk-sl .mk-img{height:170px}.hk-miya .mk-img{height:190px}.hk-map{width:70%;right:-6%}}
 @media (prefers-reduced-motion:reduce){.hk-track{scroll-behavior:auto}}
+.mkn-row .mkn-t{color:var(--tx,#17283E)}
