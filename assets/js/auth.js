@@ -60,7 +60,7 @@ window.Auth = (function () {
   async function loadPremium() {
     const { data, error } = await sb.from('premium_modules').select('id, body').order('sort');
     if (error) throw error;
-    (data || []).forEach(r => { N.D.mods[r.id] = Object.assign({ premium: true }, r.body, { locked: false }); if (window.JR) JR.learnModule(N.D.mods[r.id]); });
+    (data || []).forEach(r => { if (N.D.mods[r.id] && !N.D.mods[r.id].premium) return; /* modul yang sudah gratis (mis. Katakana) tidak ditimpa baris lama di database */ N.D.mods[r.id] = Object.assign({ premium: true }, r.body, { locked: false }); if (window.JR) JR.learnModule(N.D.mods[r.id]); });
     st.premiumLoaded = (data || []).length > 0;
   }
   const hasData = d => d && (Object.keys(d.lessons || {}).length || Object.keys(d.checks || {}).length || (d.exams || []).length || Object.keys(d.notes || {}).length);

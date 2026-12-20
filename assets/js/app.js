@@ -461,7 +461,7 @@ V.level = id => {
 
 V.eval = id => {
   const L = level(id); if (!L) return V.notfound();
-  if (L.premium && levelMods(L).some(locked)) return paywall(null, L); /* level gratis dengan sebagian modul premium (Level 2: Katakana): evaluasi tetap terbuka, soal dari modul yang terbuka */
+  if (L.premium && levelMods(L).some(locked)) return paywall(null, L); /* level gratis dengan sebagian modul premium: evaluasi tetap terbuka, soal dari modul yang terbuka */
   if ((L.branches && !S().path) || (L.tracks && !trackOf())) return `${head({ crumb: `<a href="#level-${id}">Level ${L.no}</a> / Evaluasi`, jp: '評価', romaji: 'hyōka', title: 'Evaluasi Level ' + L.no })}<div class="note">Pilih ${L.branches ? 'jalur' : 'spesialisasi'} dulu di <a href="#level-${id}">halaman level</a>.</div>`;
   const gen = () => { const p = shuffle(levelPool(L)); return L.branches ? p : p.slice(0, 10); };
   setTimeout(() => Engine.start($('#evq'), gen(), { mode: 'exam', regen: gen, next: '#level-' + id, onDone: sc => { Store.setEval(id, sc); return sc >= D.levels.passScore ? 'Evaluasi level tercatat lulus.' : ''; } }));
@@ -635,9 +635,9 @@ function paywall(m, Lv) {
   return `${m ? head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title }) : head({ crumb: `<a href="#level-${L.id}">Level ${L.no}</a> / Evaluasi`, jp: '評価', romaji: 'hyōka', title: 'Evaluasi · ' + L.title })}
   <div class="card premcard sec"><div class="row" style="gap:12px">${ic('lock', 28)}<div><h2 class="h20" style="margin:0">Materi ${esc(Auth.productName())}</h2><p class="small mute">${m ? `${esc(m.estimate)} · ${(m.counts && m.counts.items) || 0} kosakata/kalimat · ${(m.counts && m.counts.ex) || 0} soal latihan` : 'Evaluasi level ini memakai soal dari modul premium.'}</p></div></div>
   ${m && m.goal ? `<p style="margin-top:12px"><b>Yang kamu pelajari:</b> ${rb(esc(m.goal))}</p>` : ''}
-  <div class="tiny" style="margin-top:14px">Premium membuka</div><ul class="planned" style="margin:8px 0 14px"><li>Katakana di Level 2</li>${prem.map(x => `<li>Level ${x.no} · ${esc(x.title)}</li>`).join('')}<li>${nMods} modul · ${nEx} soal tambahan</li><li>Sinkron progres antar perangkat</li></ul>
+  <div class="tiny" style="margin-top:14px">Premium membuka</div><ul class="planned" style="margin:8px 0 14px">${prem.map(x => `<li>Level ${x.no} · ${esc(x.title)}</li>`).join('')}<li>${nMods} modul · ${nEx} soal tambahan</li><li>Sinkron progres antar perangkat</li></ul>
   <div class="row">${cta}${buyLink('btn')}</div>
-  <p class="tiny" style="margin-top:12px">Level 1, 5, Level 2 (kecuali Katakana), dan modul anti-penipuan tetap gratis tanpa akun.</p></div>${foot()}`;
+  <p class="tiny" style="margin-top:12px">Level 1, 2, dan 5 (termasuk hiragana dan katakana) serta modul anti-penipuan tetap gratis tanpa akun.</p></div>${foot()}`;
 }
 let authTab = 'masuk';
 function newPwForm(intro, msg) {
@@ -700,11 +700,10 @@ const pcShort = p => String(p.name_id || p.id).replace(/^Premium\s+/i, '');
 function pcRows() {
   const nMods = D.catalog.length, nEx = D.catalog.reduce((a, c) => a + ((c.counts && c.counts.ex) || 0), 0);
   return [
-    ['Level 1, 2, dan 5', 'Kenal Jepang, hiragana, memilih jalur kerja', 1, 1],
+    ['Level 1, 2, dan 5', 'Kenal Jepang, hiragana dan katakana, memilih jalur kerja', 1, 1],
     ['Panduan IM Japan & lowongan', 'Termasuk modul anti-penipuan', 1, 1],
     ['Latihan & flashcard materi gratis', 'Kuis, Exam Center, simulasi dasar', 1, 1],
     ['Simpan progres di akun', 'Sinkron antar perangkat, perlu akun gratis', 1, 1],
-    ['Katakana lengkap', 'Level 2: tabel huruf, urutan menulis, latihan', 0, 1],
     ['JLPT N5 dan N4', 'Level 3 dan 4, kosakata, kanji, tata bahasa', 0, 1],
     ['Bab 1–50: pola kalimat N5–N4', 'Disusun per situasi kerja, dengan romaji', 0, 1],
     ['Bidang kerja, seleksi, siap kerja', 'Materi SSW: Level 6, 7, dan 8', 0, 1],
@@ -777,7 +776,7 @@ V.premium = () => {
   return `${intro}${who}${refBox}<div class="sec">${planCompare('page')}</div>${msg}
     ${ordersCard(A)}
     <div class="card sec"><h2 class="h20">Cara kerja</h2><ol class="steps"><li>Pilih paket di atas. Kamu dibawa ke halaman paket itu di Lynk.id, lengkap dengan gambar dan deskripsinya.</li><li>Tekan <b>Buy Now</b>, lalu bayar dengan metode yang tersedia di Lynk.</li><li>Premium aktif otomatis di akunmu setelah Lynk mengonfirmasi pembayaran ke sistem kami. Halaman "berhasil" di browser saja tidak mengaktifkan Premium.</li><li>Kembali ke situs ini. Jika status belum berubah, tekan <b>Cek status pembayaran</b>.</li></ol>
-    <p class="tiny">Harga dalam rupiah dan dibayar sekali. Premium membuka Katakana di Level 2 dan semua modul di Level 3, 4, 6, 7, dan 8. Materi gratis tetap gratis.${ADMIN_WA() ? ` Ada kendala? <a href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya mau bertanya tentang pembelian Premium.'))}" target="_blank" rel="noopener">Tanya admin lewat WhatsApp</a>.` : ''}</p></div>${foot()}`;
+    <p class="tiny">Harga dalam rupiah dan dibayar sekali. Premium membuka semua modul di Level 3, 4, 6, 7, dan 8. Materi gratis tetap gratis.${ADMIN_WA() ? ` Ada kendala? <a href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya mau bertanya tentang pembelian Premium.'))}" target="_blank" rel="noopener">Tanya admin lewat WhatsApp</a>.` : ''}</p></div>${foot()}`;
 };
 /* ---------- Kelola Premium (khusus admin; server menolak selain admin) ---------- */
 const ADM = { data: null, loading: false, user: null };
@@ -897,7 +896,7 @@ V.akun = () => {
       <p>${memberChip(A)}</p>
       <p class="small mute" id="syncStatus">${A.conflict ? 'Sinkron dijeda sampai kamu memilih versi progres.' : A.syncErr ? 'Gagal sinkron: ' + esc(A.syncErr) : 'Progres tersinkron: ' + fmtTime(A.syncAt)}</p>
       <div class="row"><button class="btn sm" data-act="syncnow" ${A.conflict ? 'disabled' : ''}>${ic('cloud', 16)}Sinkron sekarang</button><button class="btn ghost sm" data-act="logout">Keluar</button></div></div>
-    ${A.entitled ? `<div class="card"><h2 class="h20">Materi premium terbuka</h2><p class="small mute">${D.catalog.length} modul premium (Katakana di Level 2, lalu Level 3, 4, 6, 7, dan 8) sekarang bisa dipelajari.</p><div class="row"><a class="btn pri" href="${nextAction().href}">Lanjutkan belajar</a>${shopOn() && !(A.membership && A.membership.lifetime) ? '<a class="btn" href="#premium">Perpanjang atau ganti paket</a>' : ''}</div></div>`
+    ${A.entitled ? `<div class="card"><h2 class="h20">Materi premium terbuka</h2><p class="small mute">${D.catalog.length} modul di Level 3, 4, 6, 7, dan 8 sekarang bisa dipelajari.</p><div class="row"><a class="btn pri" href="${nextAction().href}">Lanjutkan belajar</a>${shopOn() && !(A.membership && A.membership.lifetime) ? '<a class="btn" href="#premium">Perpanjang atau ganti paket</a>' : ''}</div></div>`
       : `${trialCard(A)}<div class="card auth"><h2 class="h20">Aktivasi Premium</h2><form id="fRedeem" class="stackf"><label class="tiny">Kode aktivasi<input class="inp code" name="code" placeholder="NCY-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" required></label><button class="btn pri" type="submit">Aktifkan</button></form>${msg}${shopOn() ? '<p class="tiny">Belum membeli? <a href="#premium">Pilih paket Premium</a>. Premium aktif otomatis setelah pembayaran terverifikasi.</p>' : Auth.buyUrl() ? `<p class="tiny">Belum membeli? <a href="${escUrl(Auth.buyUrl())}" target="_blank" rel="noopener">Beli di sini</a>. Setelah membayar dengan email ini, muat ulang halaman: Premium aktif otomatis.</p>` : ''}${ADMIN_WA() ? `<p class="tiny">Sudah membeli tapi belum aktif (misalnya memakai email lain saat membayar)? <a href="${escUrl(waAdmin('Halo admin NICHIYOUBI, saya sudah membeli Premium tapi belum aktif. Email akun saya: ' + A.user.email))}" target="_blank" rel="noopener">Hubungi admin lewat WhatsApp</a>.</p>` : ''}</div>`}
   </div>${A.entitled ? msg : ''}${ordersCard(A)}${foot()}`;
 };
