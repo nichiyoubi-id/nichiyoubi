@@ -380,6 +380,9 @@ const H4_MAP = `<svg class="h4-map" viewBox="0 0 640 560" role="img" aria-label=
   <path class="h4-spark" d="M171 284Q320 296 436 112" fill="none" stroke="#E8FBFF" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="26 520" pathLength="546"/>
   <g transform="translate(448 104) rotate(-33)"><g class="h4-plane"><path d="M30 0C28-2 24-3 18-3H5L-7-21h-6l5 18H-19l-6-8h-4l2 9-1 1 1 1-2 9h4l6-8H-8l-5 18h6L5 3H18C24 3 28 2 30 0Z" fill="#55D5F4" filter="url(#h4Soft)" opacity=".8" transform="scale(1.15)"/><path d="M30 0C28-2 24-3 18-3H5L-7-21h-6l5 18H-19l-6-8h-4l2 9-1 1 1 1-2 9h4l6-8H-8l-5 18h6L5 3H18C24 3 28 2 30 0Z" fill="#EFFCFF" transform="scale(1.15)"/></g></g>
 </g></svg>`;
+/* Chibi & Miya memperkenalkan diri. HP: di area peta. Layar lebar: berdampingan di bawah tombol mulai. */
+const H4_CHIBI = () => MK.say('chibi-traveler', '<b class="mk-t">Hai, aku Chibi Chan!</b><span>Aku pemandu jalurmu: kerja, seleksi, sampai berangkat ke Jepang.</span>');
+const H4_MIYA = side => MK.say('miya-kimono', '<b class="mk-t">Hajimemashite, aku Miya Chan!</b><span>Aku temani kamu belajar bahasa Jepang, dari hiragana sampai N4.</span>', { side });
 function homeHero(nx) {
   return `<section class="h4" aria-labelledby="h4H">
     <div class="h4-grid">
@@ -388,8 +391,9 @@ function homeHero(nx) {
         <h1 class="h4-h" id="h4H">Selamat datang<br>di <span>NichiYoubi.</span></h1>
         <p class="h4-p">Platform pembelajaran dan persiapan karier ke Jepang. Pelajari bahasa, pahami jalur IM Japan, Ikusei Shuro dan Tokutei Ginou, serta persiapkan dirimu untuk dunia kerja di Jepang.</p>
         <a class="h4-cta" href="${nx.href}"><b>${ic('play', 18)}Mulai Perjalananmu</b><small>Temukan langkah pertama yang harus kamu pelajari.</small></a>
+        <div class="h4-duo">${H4_CHIBI()}${H4_MIYA()}</div>
       </div>
-      <div class="h4-visual">${H4_MAP}<div class="h4-chibi">${MK.say('chibi-traveler', '<b class="mk-t">Hai, aku Chibi Chan!</b><span>Aku pemandu jalurmu: kerja, seleksi, sampai berangkat ke Jepang.</span>')}</div><div class="h4-miya">${MK.say('miya-kimono', '<b class="mk-t">Hajimemashite, aku Miya Chan!</b><span>Aku temani kamu belajar bahasa Jepang, dari hiragana sampai N4.</span>', { side: 'r' })}</div></div>
+      <div class="h4-visual">${H4_MAP}<div class="h4-chibi">${H4_CHIBI()}</div><div class="h4-miya">${H4_MIYA('r')}</div></div>
     </div>
     <nav class="h4-cats" aria-label="Kategori utama">${H4_CATS.map(h4Cat).join('')}</nav>
     <p class="h4-tag">Kenali Jalurnya. Kuasai Ilmunya. Raih Kesempatannya.</p>
