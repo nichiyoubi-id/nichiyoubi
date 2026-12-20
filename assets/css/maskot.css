@@ -53,10 +53,10 @@
 
 @media(max-width:760px){
   .h4-visual{aspect-ratio:640/560!important}
-  .h4-visual .h4-map{left:2%!important;width:104%!important}
-  .h4-chibi{left:0;right:auto;bottom:2%;width:100%}
-  .h4-chibi .mk{flex-direction:row;align-items:flex-end}
-  .h4-chibi .mk-img{height:132px}
-  .h4-chibi .mk-b{flex:0 1 58%;margin-bottom:70px}
-  .h4-chibi .mk-b::before{left:-7px;right:auto;border-right:0;border-top:0;border-left:1px solid rgba(85,213,244,.45);border-bottom:1px solid rgba(85,213,244,.45)}
+  .h4-visual .h4-map{left:6%!important;width:96%!important}
+  .h4-chibi{left:0;right:auto;top:4%;bottom:auto;width:48%}
+  .h4-chibi .mk{flex-direction:column;align-items:flex-start;gap:12px}
+  .h4-chibi .mk-b{margin:0;align-self:stretch}
+  .h4-chibi .mk-b::before{left:34px;right:auto;bottom:-7px;border-right:1px solid rgba(85,213,244,.45);border-bottom:1px solid rgba(85,213,244,.45);border-left:0;border-top:0}
+  .h4-chibi .mk-img{height:120px;margin-left:12px}
 }
