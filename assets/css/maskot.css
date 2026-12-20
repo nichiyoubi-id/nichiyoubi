@@ -243,3 +243,5 @@
 @media (min-width:761px){.hk,.hk-st{max-width:720px}.hk-sl .mk-img{height:170px}.hk-miya .mk-img{height:190px}.hk-map{width:70%;right:-6%}}
 @media (prefers-reduced-motion:reduce){.hk-track{scroll-behavior:auto}}
 .mkn-row .mkn-t{color:var(--tx,#17283E)}
+/* beranda: garis tepi putih bergaya stiker di sekeliling Chibi dan Miya (art tidak diubah, hanya efek tampilan) */
+.hk-sl .mk-img{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1.5px 1.5px 0 #fff) drop-shadow(-1.5px -1.5px 0 #fff) drop-shadow(0 8px 12px rgba(0,0,0,.45))}

@@ -57,8 +57,10 @@ window.Engine = (function () {
     /* reaksi maskot hanya di mode belajar (umpan balik langsung), bukan saat ujian dikumpulkan */
     if (Q.mode !== 'exam' && window.MK) {
       Q.combo = good ? (Q.combo || 0) + 1 : 0; Q.nr = (Q.nr || 0) + 1; if (good) Q.xp = (Q.xp || 0) + 10;
-      const whyH = rb(q.rr ? JR.annotate(q.why || '', { below: true }) : esc(q.why || ''));
-      const ansH = q.t === 'order' ? q.tiles.map(t => TO(q, t)).join(' ') : TO(q, q.opts[q.a]);
+      /* di panel reaksi romaji ditulis dalam kurung di belakang kalimat Jepang supaya gelembungnya rapi */
+      const inl = t => rb(q.rr ? JR.annotate(t || '') : esc(t || ''));
+      const whyH = inl(q.why);
+      const ansH = q.t === 'order' ? inl(q.tiles.join('')) : inl(q.opts[q.a]);
       w.hidden = true;
       if (Q.step) {
         const last = i === Q.qs.length - 1;
