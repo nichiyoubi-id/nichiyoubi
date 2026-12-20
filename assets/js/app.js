@@ -406,10 +406,13 @@ V.home = () => {
   const learning = Object.entries(st.lessons).filter(([id, v]) => v.status === 'prog' && D.mods[id]).sort((a, b) => b[1].at - a[1].at).slice(0, 4).map(([id]) => id);
   const days7 = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; return { k, on: !!st.days[k], l: ['M', 'S', 'S', 'R', 'K', 'J', 'S'][d.getDay()] }; });
   const lv5 = level('lv5'), lv6 = level('lv6');
-  return `${homeHero(nx)}
+  const hkOpts = [{ ic: 'あ', t: 'Belajar bahasa Jepang dari nol', href: '#belajar' }, { ic: '道', t: 'Cari jalur kerja yang cocok', href: '#cek-jalur' }, { ic: '▶', t: learning.length ? 'Lanjutkan materi terakhirku' : 'Mulai dari langkah pertama', href: learning.length ? '#mod-' + learning[0] : nx.href }];
+  setTimeout(() => MK.helloInit());
+  return `${MK.hello({ map: H4_MAP, opts: hkOpts, sel: learning.length ? 2 : 1 })}
+  ${MK.helloStreak(days7, st.days)}
   ${!Auth.state.entitled && shopOn() ? `<a class="card pcstrip sec" href="#premium"><span><b>Gratis atau Premium?</b><br><span class="small mute">Lihat apa saja yang kamu dapat di tiap paket.</span></span>${ic('arrow', 20)}</a>` : ''}
   <section class="sec ringbox">${ring(pct, 116)}<div style="flex:1"><div class="tiny">Progres keseluruhan</div><h3 style="margin:4px 0 10px">${D.levels.levels.filter(L => levelPct(L) >= 100).length} dari 8 level selesai</h3>
-      <div class="tiny" style="margin-bottom:6px">Hari belajar 7 hari terakhir</div><div class="days">${days7.map(d => `<span class="${d.on ? 'on' : ''}" title="${d.k}">${d.l}</span>`).join('')}</div>${MK.streakMsg(st.days)}
+      
       ${st.target ? (() => { const left = Math.ceil((new Date(st.target.date + 'T00:00') - new Date(Store.today() + 'T00:00')) / 864e5); return `<a class="tcard" href="#catatan">${ic('target', 18)}<span><b>${esc(st.target.label)}</b><br><span class="tiny">${left >= 0 ? left + ' hari lagi' : 'Tanggal target lewat'} · ${fmtDate(st.target.date)}</span></span></a>`; })() : `<a class="tcard" href="#catatan">${ic('target', 18)}<span>Pasang target belajar<br><span class="tiny">mis. JLPT N4 Juli 2027</span></span></a>`}
   </div></section>
   <a class="card imbanner sec" href="#im"><span class="imbadge">${ic('flag', 22)}</span><span><b>Jalur IM Japan — Panduan dari Nol Sampai ke Jepang</b><br><span class="small mute">Info resmi program Kemnaker–IM Japan, roadmap seleksi interaktif, latihan matematika, fisik, bahasa, wawancara, dan cerita alumni.</span></span>${ic('arrow', 20)}</a>
@@ -483,7 +486,7 @@ V.mod = id => {
   const qs = () => modQs(m);
   /* batas lulus per modul: m.pass (mis. 60 = benar 2 dari 3 soal di modul sebelum Hiragana), selain itu 70% */
   const passMk = m.pass || 70, nQ = qs().length, passLbl = m.pass && nQ ? `benar minimal ${Math.ceil(passMk * nQ / 100)} dari ${nQ} soal` : '';
-  setTimeout(() => { const b = $('#quiz'); if (b) Engine.start(b, qs(), { regen: qs, pass: passMk, passLabel: passLbl, next: next ? '#mod-' + next : (L ? '#level-' + L.id : '#belajar'), onDone: sc => { if (sc >= passMk) { Store.finishLesson(id, sc); return 'Modul ditandai selesai.'; } return ''; } }); });
+  setTimeout(() => { const b = $('#quiz'); if (b) Engine.start(b, qs(), { step: true, title: m.title, regen: qs, pass: passMk, passLabel: passLbl, next: next ? '#mod-' + next : (L ? '#level-' + L.id : '#belajar'), onDone: sc => { if (sc >= passMk) { Store.finishLesson(id, sc); return 'Modul ditandai selesai.'; } return ''; } }); });
   return `${head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title, prem: m.premium })}
   <div class="row" style="margin:12px 0 8px"><span class="chip">${esc(m.estimate)}</span><span class="chip ${s && s.status === 'done' ? 'done' : 'prog'}">${s && s.status === 'done' ? 'Selesai' : 'Sedang dipelajari'}</span></div>
   ${m.goal ? `<p class="lead2"><b>Tujuan:</b>${FMT_MODS.has(id) ? '<br>' : ' '}${goalBody(id, m.goal)}</p>` : ''}${m.credit ? `<p class="tiny">${esc(m.credit)}</p>` : ''}

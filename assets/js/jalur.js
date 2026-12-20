@@ -135,7 +135,7 @@ window.JALUR = (function () {
     ${young ? `<div class="note" style="margin-bottom:12px"><b>Kamu belum 18 tahun.</b> Semua jalur di sini butuh usia minimal 18 tahun saat mendaftar atau tes. Pakai waktu sekarang untuk belajar bahasa Jepang. Saran di bawah untuk nanti.</div>` : ''}
     <section class="mkj-res"><span class="mkj-lbl2">Jalur yang paling cocok untukmu</span><div class="mkj-name">${R.jp !== R.name ? `<span class="jp">${esc(R.jp)}</span>` : ''}<b>${esc(R.name)}</b></div>
       <ul class="mkj-why2">${(x.why.length ? x.why : ['Dari jawabanmu, jalur ini yang syaratnya paling dekat.']).slice(0, 2).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      <div class="mkj-chibi">${MK.img('chibi-traveler')}<span><b>Chibi:</b> Langkah berikutnya, ${esc((x.prep[0] || R.sub).replace(/^./, c => c.toLowerCase()))}</span></div>
+      <div class="mkj-chibi"><span><b>Chibi:</b> Langkah berikutnya, ${esc((x.prep[0] || R.sub).replace(/^./, c => c.toLowerCase()))}</span></div>
       <a class="mkj-cta" href="${R.href}">${esc(R.btn)} ${ic('arrow', 16)}</a></section>
     <section class="sec"><div class="card">
       <h3>Kenapa ${esc(R.name)}?</h3>${li(x.why.length ? x.why : ['Dari jawabanmu, jalur ini yang syaratnya paling dekat.'])}

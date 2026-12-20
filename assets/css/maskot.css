@@ -162,3 +162,82 @@
 .mkj-chibi .mk-img{height:64px;flex:none}
 .mkj-chibi b{color:#fff}
 .mkj-cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;background:linear-gradient(180deg,#7BE3F8,#2BB3DD);color:var(--nv0,#101E32)!important;font-weight:700;text-decoration:none}
+
+/* ===== penyesuaian agar sama dengan gambar konsep awal (20 Des 2026, ronde 3) ===== */
+/* materi: pesan maskot di kartu berikutnya = gelembung biru, label di baris sendiri */
+.mkn-say,.mkn-miya{position:relative;display:flex;flex-direction:column;gap:4px;background:#EAF6FB;border-color:#BFE3F1;margin-bottom:8px}
+.mkn-say b,.mkn-miya b{color:var(--cy,#19A9D6);font-size:15px}
+.mkn-say::after{content:"";position:absolute;right:26px;bottom:-7px;width:12px;height:12px;background:#EAF6FB;border-right:1px solid #BFE3F1;border-bottom:1px solid #BFE3F1;transform:rotate(45deg)}
+/* cek jalur: pesan Chibi di hasil = gelembung tanpa gambar, ekor kiri bawah */
+.mkj-chibi{position:relative;display:block;padding:12px 14px;margin-bottom:8px;color:var(--cy2,#55D5F4)}
+.mkj-chibi b{color:var(--cy2,#55D5F4);font-weight:600}
+.mkj-chibi::after{content:"";position:absolute;left:28px;bottom:-7px;width:12px;height:12px;background:#1D3B5E;transform:rotate(45deg)}
+
+/* latihan di materi: satu soal per layar */
+.mkq .mkq-head{padding:16px 18px 18px;border-radius:18px;background:linear-gradient(160deg,#1B3456,#0F1D31);color:#fff;margin-bottom:16px}
+.mkq-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.mkq-jp{display:flex;align-items:baseline;gap:8px}
+.mkq-jp .jp{font-size:20px;color:var(--cy2,#55D5F4)}
+.mkq-jp small{font-size:12px;color:#A9B8CB}
+.mkq-n{font-size:12.5px;font-weight:600;color:#C9D6E6}
+.mkq-title{margin-top:6px;font-size:18px;font-weight:700;line-height:1.3}
+.mkq-bar{margin-top:12px;height:6px;border-radius:3px;background:#2A4566;overflow:hidden}
+.mkq-bar i{display:block;height:100%;background:var(--cy2,#55D5F4);border-radius:3px;transition:width .3s}
+.mkq .q{padding:18px;border-radius:18px;background:#fff;border:1px solid var(--line,#E2D7C5);box-shadow:0 10px 24px -20px rgba(16,30,50,.5)}
+.mkq .q .qh{display:none}
+.mkq .q .qt{font-size:20px;line-height:1.45;margin-bottom:14px}
+.mkq .opts{grid-template-columns:1fr;gap:10px}
+.mkq .opts button{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 14px;border-radius:14px;background:#FBF8F2;font-weight:600}
+.mkq-l{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;background:#EFE7DA;color:#5C6B7E;font:700 13px/1 var(--font,inherit)}
+.mkq .opts button.ok{border:2px solid #2FB37A;background:#E9F7EF}
+.mkq .opts button.ok .mkq-l{background:#2FB37A;color:#fff}
+.mkq .opts button.ok::after{content:"✓";margin-left:auto;color:#2FB37A;font-weight:800;font-size:18px}
+.mkq .opts button.no{border:2px solid #D9534F;background:#FBEEEE}
+.mkq .opts button.no .mkq-l{background:#D9534F;color:#fff}
+.mkq .opts button.no::after{content:"✕";margin-left:auto;color:#D9534F;font-weight:800;font-size:16px}
+.mkq-after{margin:14px 0 18px}
+.mkq-after .mkr{margin:0 0 14px}
+.mkq-next{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--nv1,#14263F);color:#fff;font:700 16px/1 inherit;cursor:pointer}
+
+/* beranda: kartu sambutan Chibi ↔ Miya dengan peta samar */
+.hk{position:relative;overflow:hidden;margin:0 0 16px;padding:18px 16px 18px;border-radius:22px;background:linear-gradient(170deg,#17304F,#0F1D31);border:1px solid #24405F;color:#fff;isolation:isolate}
+.hk-map{position:absolute;z-index:-1;right:-22%;top:-2%;width:96%;max-width:560px;opacity:.34;filter:blur(1px);pointer-events:none}
+.hk-map svg{display:block;width:100%;height:auto}
+.hk-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hk-lbl{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--cy2,#55D5F4)}
+.hk-dots{display:flex;gap:6px}
+.hk-dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:#35577D;cursor:pointer;transition:width .25s,background .25s}
+.hk-dots button.on{width:22px;background:var(--cy2,#55D5F4)}
+.hk-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:10px -4px 0;outline:none}
+.hk-track::-webkit-scrollbar{display:none}
+.hk-sl{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;gap:12px;padding:4px;min-height:176px}
+.hk-sl .mk-img{flex:none;height:150px;width:auto}
+.hk-miya{flex-direction:row-reverse}
+.hk-miya .mk-img{height:178px}
+.hk-b{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:18px;background:#F5EFE3;color:#14263F;font-size:14px;line-height:1.5;box-shadow:0 10px 24px -16px rgba(0,0,0,.6)}
+.hk-b span{color:#33455C}
+.hk-t{font-size:16px;font-weight:800;color:#14263F}
+.hk-jp{color:#B0566A!important;font-size:14px;font-weight:700}
+.hk-b::before{content:"";position:absolute;left:-7px;top:46%;width:14px;height:14px;background:#F5EFE3;transform:rotate(45deg)}
+.hk-miya .hk-b::before{left:auto;right:-7px}
+.hk-hint{font-size:11px;color:#5F7D9E;text-align:right;margin:2px 4px 0}
+.hk-opts{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.hk-opt{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px 8px 10px;border-radius:14px;background:#162C47;border:1px solid #2A4566;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px}
+.hk-opt.on{background:#1C3A5C;border:2px solid var(--cy2,#55D5F4)}
+.hk-ic{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:#0E2A44;border:1px solid #2E5A80;color:var(--cy2,#55D5F4);font-size:16px}
+.hk-ot{flex:1;min-width:0}
+.hk-ar{font-size:22px;line-height:1;color:#8EA3BD}
+.hk-opt.on .hk-ar{color:var(--cy2,#55D5F4)}
+.hk-note{margin:12px 2px 8px;font-size:12.5px;color:#8EA3BD}
+.hk-cta{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:linear-gradient(180deg,#5BD8F5,#1DA9D6);color:#101E32!important;font-weight:800;font-size:15px;text-decoration:none}
+.hk-st{margin:0 0 16px;padding:18px 16px;border-radius:20px;background:#142740;border:1px solid #24405F;color:#fff}
+.hk-stl{font-size:13px;font-weight:600;color:#8EA3BD}
+.hk-days{display:flex;gap:8px;margin:12px 0 14px;flex-wrap:wrap}
+.hk-days span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#1C3350;color:#8EA3BD;font-weight:700;font-size:13px}
+.hk-days span.on{background:var(--cy,#19A9D6);color:#101E32}
+.hk-days span.now{box-shadow:0 0 0 2px var(--cy2,#55D5F4)}
+.hk-sb{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:14px;background:#1D3B5E;font-size:14px;line-height:1.5;color:#C9D6E6}
+.hk-sb b{font-size:15px;color:var(--cy2,#55D5F4)}
+.hk-sb::after{content:"";position:absolute;right:32px;bottom:-7px;width:12px;height:12px;background:#1D3B5E;transform:rotate(45deg)}
+@media (min-width:761px){.hk,.hk-st{max-width:720px}.hk-sl .mk-img{height:170px}.hk-miya .mk-img{height:190px}.hk-map{width:70%;right:-6%}}
+@media (prefers-reduced-motion:reduce){.hk-track{scroll-behavior:auto}}

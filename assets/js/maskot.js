@@ -4,10 +4,10 @@
 window.MK = (function () {
   const { esc } = N;
   const ART = {
-    'chibi-traveler': { w: 230, h: 302, who: 'chibi' },
+    'chibi-traveler': { w: 229, h: 300, who: 'chibi' },
     'chibi-guru': { w: 361, h: 400, who: 'chibi' },
-    'miya-kimono': { w: 187, h: 382, who: 'miya' },
-    'miya-sekolah': { w: 181, h: 382, who: 'miya' }
+    'miya-kimono': { w: 185, h: 380, who: 'miya' },
+    'miya-sekolah': { w: 179, h: 379, who: 'miya' }
   };
   const NAME = { chibi: 'Chibi Chan', miya: 'Miya Chan' };
   const DEF = { chibi: 'chibi-guru', miya: 'miya-kimono' };
@@ -98,8 +98,56 @@ window.MK = (function () {
     const rows = items.map(x => `<a class="mkn-row" href="#mod-${esc(x.id)}">${x.locked ? '<span class="mkn-ic lock" aria-hidden="true"></span>' : '<span class="mkn-ic" aria-hidden="true"></span>'}<span class="mkn-t">${esc(x.title)}</span><span class="mkn-chip ${x.locked ? 'prem' : 'free'}">${x.locked ? 'Premium' : 'Gratis'}</span></a>`).join('');
     const firstFree = items.find(x => !x.locked);
     const msg = firstFree ? `Selesaikan materi ini dulu, lalu lanjut ke ${esc(firstFree.title)}, ya.` : `Materi berikutnya ada di Premium. Materi gratis lain tetap bisa kamu pelajari.`;
-    return `<section class="sec mkn"><div class="tiny">Berikutnya di roadmap</div>${rows}<div class="mkn-say mkn-${who}"><b>${name}:</b> ${msg}</div></section>`;
+    return `<section class="sec mkn"><div class="tiny">Berikutnya di roadmap</div>${rows}<div class="mkn-say mkn-${who}"><b>${name}:</b><span>${msg}</span></div></section>`;
   }
 
-  return { img, say, forMod, forQ, react, done, streak, streakMsg, tip, next, NAME };
+
+  /* beranda: kartu sambutan. Chibi menyapa lalu bergeser ke Miya (otomatis ±6 detik, bisa digeser jari). */
+  function hello(o) {
+    const opts = o.opts.map((x, i) => `<a class="hk-opt ${i === o.sel ? 'on' : ''}" href="${x.href}" data-hk="opt"><span class="hk-ic jp" aria-hidden="true">${x.ic}</span><span class="hk-ot">${esc(x.t)}</span><span class="hk-ar" aria-hidden="true">›</span></a>`).join('');
+    const slide = (who, art, t, p) => `<div class="hk-sl hk-${who}" role="group" aria-roledescription="slide" aria-label="${NAME[who]}">${img(art)}<div class="hk-b"><b class="hk-t">${t}</b><span>${p}</span></div></div>`;
+    return `<section class="hk" aria-labelledby="hkH">
+      <div class="hk-map" aria-hidden="true">${o.map}</div>
+      <div class="hk-top"><span class="hk-lbl" id="hkH">PERSIAPAN KARIER KE JEPANG</span><span class="hk-dots" role="tablist"><button type="button" class="on" data-hk="dot" data-i="0" aria-label="Chibi Chan"></button><button type="button" data-hk="dot" data-i="1" aria-label="Miya Chan"></button></span></div>
+      <div class="hk-track" tabindex="0" aria-live="polite">${slide('chibi', 'chibi-traveler', 'Hai, aku Chibi Chan!', 'Aku pemandumu di NichiYoubi. Mau mulai dari mana hari ini?')}${slide('miya', 'miya-kimono', 'Aku Miya Chan! <span class="jp hk-jp">みや</span>', 'Aku temani kamu belajar bahasa Jepang, dari hiragana sampai N4. Yoroshiku ne!')}</div>
+      <div class="hk-hint" aria-hidden="true">‹ geser ›</div>
+      <div class="hk-opts">${opts}</div>
+      <p class="hk-note">Pilih satu, lalu tekan tombol di bawah untuk mulai.</p>
+      <a class="hk-cta" href="${o.opts[o.sel].href}" data-hk="cta">Buat Rute Belajarku</a>
+    </section>`;
+  }
+  function helloStreak(days7, days) {
+    const n = streak(days || {}), today = !!(days || {})[key(new Date())];
+    const t = n >= 2 ? `${n} hari berturut-turut!` : n === 1 ? (today ? 'Hari ini kamu sudah belajar!' : 'Kemarin kamu belajar.') : 'Yuk mulai hari ini!';
+    const p = n >= 2 ? (today ? 'Chibi senang kamu konsisten. Chibi tunggu besok ya.' : 'Belajar hari ini supaya rantainya tidak putus.') : n === 1 ? (today ? 'Besok lanjut lagi, Chibi tunggu ya.' : 'Lanjutkan hari ini supaya tidak putus.') : 'Cukup 10 menit sehari, Chibi temani.';
+    return `<section class="hk-st"><div class="hk-stl">Hari belajar 7 hari terakhir</div><div class="hk-days">${days7.map((d, i) => `<span class="${d.on ? 'on' : ''} ${i === 6 ? 'now' : ''}" title="${d.k}">${d.l}</span>`).join('')}</div><div class="hk-sb"><b>${esc(t)}</b><span>${esc(p)}</span></div></section>`;
+  }
+  let hkTimer = null;
+  function helloInit() {
+    clearInterval(hkTimer);
+    const tr = document.querySelector('.hk-track'); if (!tr) return;
+    const dots = [...document.querySelectorAll('.hk-dots button')];
+    let idle = Date.now();
+    const cur = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+    const go = i => tr.scrollTo({ left: i * tr.clientWidth, behavior: 'smooth' });
+    const mark = () => { const i = cur(); dots.forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-selected', k === i); }); };
+    tr.addEventListener('scroll', () => { clearTimeout(tr._t); tr._t = setTimeout(mark, 60); }, { passive: true });
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(ev => tr.addEventListener(ev, () => { idle = Date.now(); }, { passive: true }));
+    dots.forEach(d => d.addEventListener('click', () => { idle = Date.now(); go(+d.dataset.i); }));
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    hkTimer = setInterval(() => {
+      if (!document.body.contains(tr)) { clearInterval(hkTimer); return; }
+      if (reduce || document.hidden || Date.now() - idle < 8000) return;
+      go((cur() + 1) % 2);
+    }, 6000);
+    const box = tr.closest('.hk');
+    box.addEventListener('click', e => {
+      const o = e.target.closest('[data-hk="opt"]'); if (!o) return;
+      e.preventDefault();
+      box.querySelectorAll('.hk-opt').forEach(x => x.classList.toggle('on', x === o));
+      box.querySelector('[data-hk="cta"]').setAttribute('href', o.getAttribute('href'));
+    });
+  }
+
+  return { img, say, forMod, forQ, react, done, streak, streakMsg, tip, next, hello, helloStreak, helloInit, NAME };
 })();

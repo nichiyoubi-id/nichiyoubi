@@ -34,11 +34,17 @@ window.Engine = (function () {
     const qt = q.t === 'fill' ? TQ(q, q.q).replace(/＿+/, '<span class="blank">＿＿</span>') : TQ(q, q.q);
     body += `<div class="qt jp">${qt}</div>`;
     if (q.t === 'order') body += `<div class="ordans" data-q="${i}" aria-label="Jawabanmu"><span class="tiny ph">Ketuk potongan di bawah sesuai urutan</span></div><div class="pool" data-q="${i}">${q.perm.map(k => `<button type="button" class="tile jp" data-act="tile" data-q="${i}" data-k="${k}">${TO(q, q.tiles[k])}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button type="button" class="btn ghost sm" data-act="resetorder" data-q="${i}">Ulang</button>${Q.mode === 'learn' ? `<button type="button" class="btn sm" data-act="checkorder" data-q="${i}">Cek jawaban</button>` : ''}</div>`;
-    else body += `<div class="opts">${q.opts.map((o, j) => `<button type="button" class="jp" data-act="ans" data-q="${i}" data-o="${j}">${TO(q, o)}</button>`).join('')}</div>`;
-    return `<div class="q" data-q="${i}">${head}${body}<div class="why" hidden></div></div>`;
+    else body += `<div class="opts">${q.opts.map((o, j) => `<button type="button" class="jp" data-act="ans" data-q="${i}" data-o="${j}">${Q.step ? `<span class="mkq-l" aria-hidden="true">${'ABCDEF'[j]}</span>` : ''}${TO(q, o)}</button>`).join('')}</div>`;
+    return `<div class="q" data-q="${i}" ${Q.step && i !== Q.cur ? 'hidden' : ''}>${head}${body}<div class="why" hidden></div></div>`;
   }
+  /* mode bertahap (latihan di materi): satu soal per layar, kepala latihan dengan progres, tombol Soal berikutnya */
+  function stepHead() {
+    const n = Q.qs.length, k = Math.min(Q.cur + 1, n), done = Object.keys(Q.done).length;
+    return `<div class="mkq-head"><div class="mkq-row"><span class="mkq-jp"><span class="jp">練習</span><small>れんしゅう · renshuu</small></span><span class="mkq-n">Soal ${k}/${n}</span></div>${Q.title ? `<div class="mkq-title">Latihan ${esc(Q.title)}</div>` : ''}<div class="mkq-bar"><i style="width:${Math.round(done / n * 100)}%"></i></div></div>`;
+  }
+  function drawHead() { const h = Q.box.querySelector('.mkq-head'); if (h) h.outerHTML = stepHead(); }
   function render() {
-    Q.box.innerHTML = Q.qs.map(qHTML).join('') + `<div class="qzend">${Q.mode === 'exam' ? '<button class="btn pri" data-act="submit">Kumpulkan jawaban</button>' : ''}</div>`;
+    Q.box.innerHTML = (Q.step ? stepHead() : '') + Q.qs.map(qHTML).join('') + `<div class="qzend">${Q.mode === 'exam' ? '<button class="btn pri" data-act="submit">Kumpulkan jawaban</button>' : ''}</div>`;
   }
   function showWhy(i) {
     const q = Q.qs[i], box = Q.box.querySelector(`.q[data-q="${i}"]`), ans = Q.ans[i], good = ok(q, ans);
@@ -53,14 +59,20 @@ window.Engine = (function () {
       Q.combo = good ? (Q.combo || 0) + 1 : 0; Q.nr = (Q.nr || 0) + 1; if (good) Q.xp = (Q.xp || 0) + 10;
       const whyH = rb(q.rr ? JR.annotate(q.why || '', { below: true }) : esc(q.why || ''));
       const ansH = q.t === 'order' ? q.tiles.map(t => TO(q, t)).join(' ') : TO(q, q.opts[q.a]);
-      w.hidden = true; w.insertAdjacentHTML('beforebegin', MK.react(q, good, Q.combo, Q.nr, whyH, ansH));
+      w.hidden = true;
+      if (Q.step) {
+        const last = i === Q.qs.length - 1;
+        box.insertAdjacentHTML('afterend', `<div class="mkq-after" data-q="${i}">${MK.react(q, good, Q.combo, Q.nr, whyH, ansH)}<button type="button" class="mkq-next" data-act="qnext" data-q="${i}">${last ? 'Lihat hasil' : 'Soal berikutnya'} <span aria-hidden="true">→</span></button></div>`);
+      } else w.insertAdjacentHTML('beforebegin', MK.react(q, good, Q.combo, Q.nr, whyH, ansH));
     }
     Q.done[i] = true;
+    if (Q.step) drawHead();
   }
   function finish() {
     if (Q.over) return; Q.over = true;
     if (Q.timer) clearInterval(Q.timer);
     if (Q.mode === 'exam') Q.qs.forEach((_, i) => { if (!Q.done[i]) showWhy(i); });
+    if (Q.step) Q.box.querySelectorAll('.q, .mkq-after').forEach(el => { el.hidden = true; });
     const score = Math.round(Q.qs.filter((q, i) => ok(q, Q.ans[i])).length / Q.qs.length * 100);
     const pass = score >= (Q.pass ?? 70);
     const passTxt = Q.pass != null && Q.pass !== 70 ? Q.pass : 70;
@@ -71,7 +83,9 @@ window.Engine = (function () {
   function start(box, raw, opts = {}) {
     stop();
     const qs = raw.map(norm);
-    Q = Object.assign({ box, raw, qs, ans: {}, done: {}, mode: 'learn', t0: Date.now(), over: false }, opts);
+    Q = Object.assign({ box, raw, qs, ans: {}, done: {}, mode: 'learn', t0: Date.now(), over: false, cur: 0 }, opts);
+    if (Q.mode === 'exam') Q.step = false;
+    box.classList.toggle('mkq', !!Q.step);
     if (!qs.length) { box.innerHTML = '<div class="empty">Belum ada soal untuk pilihan ini.</div>'; return; }
     render();
     if (Q.limit) {
@@ -92,20 +106,26 @@ window.Engine = (function () {
   function handle(b) {
     if (!Q) return false;
     const a = b.dataset.act, i = +b.dataset.q, q = Q.qs[i];
-    if (a === 'retry') { start(Q.box, Q.regen ? Q.regen() : Q.raw, { mode: Q.mode, limit: Q.limit, onDone: Q.onDone, next: Q.next, regen: Q.regen, pass: Q.pass, passLabel: Q.passLabel }); Q.box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
+    if (a === 'retry') { start(Q.box, Q.regen ? Q.regen() : Q.raw, { mode: Q.mode, limit: Q.limit, onDone: Q.onDone, next: Q.next, regen: Q.regen, pass: Q.pass, passLabel: Q.passLabel, step: Q.step, title: Q.title }); Q.box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
     if (Q.over && a !== 'playdlg') return a === 'ans' || a === 'tile' || a === 'untile' || a === 'submit';
     if (a === 'playdlg') { say(q.lines.map(l => l[1])); return true; }
     if (a === 'ans') {
       if (Q.done[i]) return true;
       Q.ans[i] = +b.dataset.o;
       if (Q.mode === 'exam') b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b));
-      else { showWhy(i); if (allDone()) finish(); }
+      else { showWhy(i); if (allDone() && !Q.step) finish(); }
       return true;
     }
     if (a === 'tile') { if (Q.done[i]) return true; (Q.ans[i] = Q.ans[i] || []).push(+b.dataset.k); drawOrder(i); return true; }
     if (a === 'untile') { if (Q.done[i]) return true; Q.ans[i].splice(+b.dataset.n, 1); drawOrder(i); return true; }
     if (a === 'resetorder') { if (Q.done[i]) return true; Q.ans[i] = []; drawOrder(i); return true; }
-    if (a === 'checkorder') { if ((Q.ans[i] || []).length < q.tiles.length) { toast('Susun semua potongan dulu'); return true; } showWhy(i); if (allDone()) finish(); return true; }
+    if (a === 'checkorder') { if ((Q.ans[i] || []).length < q.tiles.length) { toast('Susun semua potongan dulu'); return true; } showWhy(i); if (allDone() && !Q.step) finish(); return true; }
+    if (a === 'qnext') {
+      if (i >= Q.qs.length - 1) { finish(); Q.box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
+      Q.box.querySelectorAll(`.q[data-q="${i}"], .mkq-after[data-q="${i}"]`).forEach(el => { el.hidden = true; });
+      Q.cur = i + 1; const nq = Q.box.querySelector(`.q[data-q="${Q.cur}"]`); if (nq) nq.hidden = false;
+      drawHead(); Q.box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true;
+    }
     if (a === 'submit') {
       const left = Q.qs.filter((qq, k) => qq.t === 'order' ? (Q.ans[k] || []).length < qq.tiles.length : Q.ans[k] == null).length;
       if (left && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = `${left} soal belum dijawab — ketuk lagi untuk mengumpulkan`; return true; }
