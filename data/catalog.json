@@ -2,21 +2,6 @@
   "note": "Daftar modul premium (tanpa isi). Isi modul disimpan di database Supabase dan hanya bisa dibaca akun yang sudah aktivasi.",
   "modules": [
     {
-      "id": "l0-katakana",
-      "title": "Katakana",
-      "jp": "片仮名",
-      "kana": "かたかな",
-      "romaji": "katakana",
-      "estimate": "1–2 minggu",
-      "kind": "kana",
-      "goal": "Membaca dan menulis seluruh huruf katakana: tabel dasar, tenten-maru, gabungan, tanda panjang ー, dan kata serapan untuk kerja.",
-      "level": "lv2",
-      "counts": {
-        "items": 13,
-        "ex": 18
-      }
-    },
-    {
       "id": "n5-kosakata",
       "title": "Kosakata N5 Inti",
       "jp": "N5 語彙",

@@ -102,7 +102,10 @@
         {
           "h": "Trik 1 · Kartu memori (flashcard)",
           "p": "Latih huruf setiap hari di Kartu Huruf NICHIYOUBI.\nLihat hurufnya, ingat cara bacanya, lalu ketuk kartu untuk melihat jawaban.\nPilih Lagi, Sulit, Bisa, atau Mudah. Huruf yang sulit muncul lebih sering, yang sudah hafal muncul lagi beberapa hari kemudian.",
-          "go": { "href": "#kartu-huruf-h1", "t": "Buka Kartu Huruf Hiragana" }
+          "go": {
+            "href": "#kartu-huruf-h1",
+            "t": "Buka Kartu Huruf Hiragana"
+          }
         },
         {
           "h": "Trik 2 · Mnemonik gambar",
@@ -813,6 +816,754 @@
           ],
           "a": 0,
           "why": "じゃ ditulis ja; 'jya' hanya cara mengetik di keyboard."
+        }
+      ]
+    },
+    {
+      "id": "l0-katakana",
+      "title": "Katakana",
+      "jp": "片仮名",
+      "kana": "かたかな",
+      "romaji": "katakana",
+      "estimate": "1–2 minggu",
+      "kind": "kana",
+      "script": "katakana",
+      "goal": "Membaca dan menulis seluruh huruf katakana: tabel dasar, tenten-maru, gabungan, tanda panjang ー, dan kata serapan untuk kerja.",
+      "sections": [
+        {
+          "h": "Cara belajar",
+          "p": "Katakana dipakai untuk kata serapan asing, nama asing, dan banyak istilah di tempat kerja.\nBunyinya sama dengan hiragana, hanya bentuknya yang berbeda.\nHafalkan per baris, ketuk huruf di tabel untuk mendengar suaranya, lalu latih setiap hari di Kartu Huruf.",
+          "go": {
+            "href": "#kartu-huruf-k1",
+            "t": "Buka Kartu Huruf Katakana"
+          }
+        },
+        {
+          "h": "Tanda panjang ー",
+          "p": "Di katakana, bunyi panjang ditulis dengan garis ー.\n- コーヒー (kōhī) = kopi\n- エレベーター (erebētā) = lift\nPada tulisan mendatar garisnya mendatar, pada tulisan tegak garisnya tegak."
+        },
+        {
+          "h": "Tsu kecil ッ (bunyi ditekan)",
+          "p": "ッ kecil membuat konsonan sesudahnya ditekan, seperti ada jeda singkat.\n- ヘルメット (herumetto) = helm\n- トラック (torakku) = truk"
+        },
+        {
+          "h": "Hati-hati huruf yang mirip",
+          "tag": "maskot",
+          "p": "Pasangan ini sering tertukar:\n- シ (shi) dan ツ (tsu): goresan panjang シ naik dari bawah, ツ turun dari atas\n- ソ (so) dan ン (n): goresan panjang ソ turun dari atas, ン naik dari bawah\n- ク (ku) dan ケ (ke), ウ (u) dan ワ (wa)\nTulis pasangan ini berdampingan supaya bedanya cepat teringat."
+        },
+        {
+          "h": "Tanda tenten ゛ dan maru ゜",
+          "p": "Sama seperti hiragana:\n- カ ka → ガ ga\n- サ sa → ザ za\n- タ ta → ダ da\n- ハ ha → バ ba\nMaru:\n- ハ ha → パ pa"
+        },
+        {
+          "h": "Gabungan khusus kata asing",
+          "p": "Untuk bunyi asing, katakana memakai huruf kecil ァ ィ ゥ ェ ォ:\n- ファ fa · フィ fi · フェ fe · フォ fo\n- ティ ti · ディ di\n- ウィ wi · ウェ we · ウォ wo\n- シェ she · ジェ je · チェ che"
+        }
+      ],
+      "kanaRows": [
+        [
+          [
+            "ア",
+            "a"
+          ],
+          [
+            "イ",
+            "i"
+          ],
+          [
+            "ウ",
+            "u"
+          ],
+          [
+            "エ",
+            "e"
+          ],
+          [
+            "オ",
+            "o"
+          ]
+        ],
+        [
+          [
+            "カ",
+            "ka"
+          ],
+          [
+            "キ",
+            "ki"
+          ],
+          [
+            "ク",
+            "ku"
+          ],
+          [
+            "ケ",
+            "ke"
+          ],
+          [
+            "コ",
+            "ko"
+          ]
+        ],
+        [
+          [
+            "サ",
+            "sa"
+          ],
+          [
+            "シ",
+            "shi"
+          ],
+          [
+            "ス",
+            "su"
+          ],
+          [
+            "セ",
+            "se"
+          ],
+          [
+            "ソ",
+            "so"
+          ]
+        ],
+        [
+          [
+            "タ",
+            "ta"
+          ],
+          [
+            "チ",
+            "chi"
+          ],
+          [
+            "ツ",
+            "tsu"
+          ],
+          [
+            "テ",
+            "te"
+          ],
+          [
+            "ト",
+            "to"
+          ]
+        ],
+        [
+          [
+            "ナ",
+            "na"
+          ],
+          [
+            "ニ",
+            "ni"
+          ],
+          [
+            "ヌ",
+            "nu"
+          ],
+          [
+            "ネ",
+            "ne"
+          ],
+          [
+            "ノ",
+            "no"
+          ]
+        ],
+        [
+          [
+            "ハ",
+            "ha"
+          ],
+          [
+            "ヒ",
+            "hi"
+          ],
+          [
+            "フ",
+            "fu"
+          ],
+          [
+            "ヘ",
+            "he"
+          ],
+          [
+            "ホ",
+            "ho"
+          ]
+        ],
+        [
+          [
+            "マ",
+            "ma"
+          ],
+          [
+            "ミ",
+            "mi"
+          ],
+          [
+            "ム",
+            "mu"
+          ],
+          [
+            "メ",
+            "me"
+          ],
+          [
+            "モ",
+            "mo"
+          ]
+        ],
+        [
+          [
+            "ヤ",
+            "ya"
+          ],
+          null,
+          [
+            "ユ",
+            "yu"
+          ],
+          null,
+          [
+            "ヨ",
+            "yo"
+          ]
+        ],
+        [
+          [
+            "ラ",
+            "ra"
+          ],
+          [
+            "リ",
+            "ri"
+          ],
+          [
+            "ル",
+            "ru"
+          ],
+          [
+            "レ",
+            "re"
+          ],
+          [
+            "ロ",
+            "ro"
+          ]
+        ],
+        [
+          [
+            "ワ",
+            "wa"
+          ],
+          null,
+          null,
+          null,
+          [
+            "ヲ",
+            "o (wo)"
+          ]
+        ],
+        [
+          [
+            "ン",
+            "n"
+          ],
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "kanaExtra": [
+        [
+          [
+            "ガ",
+            "ga"
+          ],
+          [
+            "ギ",
+            "gi"
+          ],
+          [
+            "グ",
+            "gu"
+          ],
+          [
+            "ゲ",
+            "ge"
+          ],
+          [
+            "ゴ",
+            "go"
+          ]
+        ],
+        [
+          [
+            "ザ",
+            "za"
+          ],
+          [
+            "ジ",
+            "ji"
+          ],
+          [
+            "ズ",
+            "zu"
+          ],
+          [
+            "ゼ",
+            "ze"
+          ],
+          [
+            "ゾ",
+            "zo"
+          ]
+        ],
+        [
+          [
+            "ダ",
+            "da"
+          ],
+          [
+            "ヂ",
+            "ji"
+          ],
+          [
+            "ヅ",
+            "zu"
+          ],
+          [
+            "デ",
+            "de"
+          ],
+          [
+            "ド",
+            "do"
+          ]
+        ],
+        [
+          [
+            "バ",
+            "ba"
+          ],
+          [
+            "ビ",
+            "bi"
+          ],
+          [
+            "ブ",
+            "bu"
+          ],
+          [
+            "ベ",
+            "be"
+          ],
+          [
+            "ボ",
+            "bo"
+          ]
+        ],
+        [
+          [
+            "パ",
+            "pa"
+          ],
+          [
+            "ピ",
+            "pi"
+          ],
+          [
+            "プ",
+            "pu"
+          ],
+          [
+            "ペ",
+            "pe"
+          ],
+          [
+            "ポ",
+            "po"
+          ]
+        ]
+      ],
+      "kanaYoon": [
+        [
+          "キャ",
+          "kya"
+        ],
+        [
+          "キュ",
+          "kyu"
+        ],
+        [
+          "キョ",
+          "kyo"
+        ],
+        [
+          "シャ",
+          "sha"
+        ],
+        [
+          "シュ",
+          "shu"
+        ],
+        [
+          "ショ",
+          "sho"
+        ],
+        [
+          "チャ",
+          "cha"
+        ],
+        [
+          "チュ",
+          "chu"
+        ],
+        [
+          "チョ",
+          "cho"
+        ],
+        [
+          "ニャ",
+          "nya"
+        ],
+        [
+          "ニュ",
+          "nyu"
+        ],
+        [
+          "ニョ",
+          "nyo"
+        ],
+        [
+          "ヒャ",
+          "hya"
+        ],
+        [
+          "ヒュ",
+          "hyu"
+        ],
+        [
+          "ヒョ",
+          "hyo"
+        ],
+        [
+          "ミャ",
+          "mya"
+        ],
+        [
+          "ミュ",
+          "myu"
+        ],
+        [
+          "ミョ",
+          "myo"
+        ],
+        [
+          "リャ",
+          "rya"
+        ],
+        [
+          "リュ",
+          "ryu"
+        ],
+        [
+          "リョ",
+          "ryo"
+        ],
+        [
+          "ギャ",
+          "gya"
+        ],
+        [
+          "ギュ",
+          "gyu"
+        ],
+        [
+          "ギョ",
+          "gyo"
+        ],
+        [
+          "ジャ",
+          "ja"
+        ],
+        [
+          "ジュ",
+          "ju"
+        ],
+        [
+          "ジョ",
+          "jo"
+        ],
+        [
+          "ビャ",
+          "bya"
+        ],
+        [
+          "ビュ",
+          "byu"
+        ],
+        [
+          "ビョ",
+          "byo"
+        ],
+        [
+          "ピャ",
+          "pya"
+        ],
+        [
+          "ピュ",
+          "pyu"
+        ],
+        [
+          "ピョ",
+          "pyo"
+        ]
+      ],
+      "items": [
+        {
+          "jp": "ヘルメット",
+          "kana": "ヘルメット",
+          "romaji": "herumetto",
+          "baca": "he-ru-met-to",
+          "arti": "helm"
+        },
+        {
+          "jp": "マスク",
+          "kana": "マスク",
+          "romaji": "masuku",
+          "baca": "ma-su-ku",
+          "arti": "masker"
+        },
+        {
+          "jp": "テープ",
+          "kana": "テープ",
+          "romaji": "tēpu",
+          "baca": "tee-pu",
+          "arti": "selotip / pita perekat"
+        },
+        {
+          "jp": "ハンマー",
+          "kana": "ハンマー",
+          "romaji": "hanmā",
+          "baca": "han-maa",
+          "arti": "palu"
+        },
+        {
+          "jp": "ボルト",
+          "kana": "ボルト",
+          "romaji": "boruto",
+          "baca": "bo-ru-to",
+          "arti": "baut"
+        },
+        {
+          "jp": "スイッチ",
+          "kana": "スイッチ",
+          "romaji": "suicchi",
+          "baca": "su-it-chi",
+          "arti": "sakelar"
+        },
+        {
+          "jp": "トラック",
+          "kana": "トラック",
+          "romaji": "torakku",
+          "baca": "to-rak-ku",
+          "arti": "truk"
+        },
+        {
+          "jp": "エレベーター",
+          "kana": "エレベーター",
+          "romaji": "erebētā",
+          "baca": "e-re-bee-taa",
+          "arti": "lift"
+        },
+        {
+          "jp": "コンクリート",
+          "kana": "コンクリート",
+          "romaji": "konkurīto",
+          "baca": "kon-ku-rii-to",
+          "arti": "beton"
+        },
+        {
+          "jp": "パソコン",
+          "kana": "パソコン",
+          "romaji": "pasokon",
+          "baca": "pa-so-kon",
+          "arti": "komputer"
+        },
+        {
+          "jp": "チェック",
+          "kana": "チェック",
+          "romaji": "chekku",
+          "baca": "chek-ku",
+          "arti": "pemeriksaan / cek"
+        },
+        {
+          "jp": "ミーティング",
+          "kana": "ミーティング",
+          "romaji": "mītingu",
+          "baca": "mii-tin-gu",
+          "arti": "rapat"
+        },
+        {
+          "jp": "コーヒー",
+          "kana": "コーヒー",
+          "romaji": "kōhī",
+          "baca": "koo-hii",
+          "arti": "kopi"
+        }
+      ],
+      "credit": "Diadaptasi dari modul “Panduan Hiragana Katakana dari Nol” — @ATFINAS.",
+      "writing": [
+        "アイウエオ",
+        "カキクケコ",
+        "サシスセソ",
+        "タチツテト",
+        "ナニヌネノ",
+        "ハヒフヘホ",
+        "マミムメモ",
+        "ヤユヨ",
+        "ラリルレロ",
+        "ワヲン",
+        "ガギグゲゴ · ザジズゼゾ",
+        "ダヂヅデド · バビブベボ · パピプペポ"
+      ],
+      "randomCount": 5,
+      "quiz": [
+        {
+          "q": "ア dibaca…",
+          "opts": [
+            "a",
+            "ma",
+            "u",
+            "o"
+          ],
+          "a": 0,
+          "why": "ア = a."
+        },
+        {
+          "q": "シ dibaca…",
+          "opts": [
+            "tsu",
+            "shi",
+            "so",
+            "n"
+          ],
+          "a": 1,
+          "why": "シ = shi. Goresan panjangnya naik dari bawah; ツ (tsu) turun dari atas."
+        },
+        {
+          "q": "ツ dibaca…",
+          "opts": [
+            "shi",
+            "so",
+            "tsu",
+            "n"
+          ],
+          "a": 2,
+          "why": "ツ = tsu."
+        },
+        {
+          "q": "ソ dibaca…",
+          "opts": [
+            "n",
+            "so",
+            "ri",
+            "tsu"
+          ],
+          "a": 1,
+          "why": "ソ = so. Bedakan dengan ン (n) yang goresan panjangnya naik dari bawah."
+        },
+        {
+          "q": "ン dibaca…",
+          "opts": [
+            "so",
+            "shi",
+            "n",
+            "re"
+          ],
+          "a": 2,
+          "why": "ン = n."
+        },
+        {
+          "q": "ク dibaca…",
+          "opts": [
+            "ke",
+            "ta",
+            "ku",
+            "wa"
+          ],
+          "a": 2,
+          "why": "ク = ku. Bedakan dengan ケ (ke) dan ワ (wa)."
+        },
+        {
+          "q": "Huruf katakana untuk “me”?",
+          "opts": [
+            "メ",
+            "ヌ",
+            "ナ",
+            "ノ"
+          ],
+          "a": 0,
+          "why": "me = メ."
+        },
+        {
+          "q": "Huruf katakana untuk “ru”?",
+          "opts": [
+            "レ",
+            "ル",
+            "ロ",
+            "リ"
+          ],
+          "a": 1,
+          "why": "ru = ル."
+        },
+        {
+          "q": "ヘルメット artinya…",
+          "opts": [
+            "Sarung tangan",
+            "Helm",
+            "Sepatu",
+            "Kacamata"
+          ],
+          "a": 1,
+          "why": "ヘルメット (herumetto) = helm."
+        },
+        {
+          "q": "ハンマー artinya…",
+          "opts": [
+            "Palu",
+            "Gergaji",
+            "Obeng",
+            "Bor"
+          ],
+          "a": 0,
+          "why": "ハンマー (hanmā) = palu."
+        },
+        {
+          "q": "Garis ー di コーヒー berfungsi untuk…",
+          "opts": [
+            "Memanjangkan bunyi",
+            "Mengulang huruf",
+            "Menandai pertanyaan",
+            "Memisahkan kata"
+          ],
+          "a": 0,
+          "why": "ー memanjangkan bunyi sebelumnya: kō-hī."
+        },
+        {
+          "q": "ッ kecil di トラック membuat…",
+          "opts": [
+            "Bunyi k ditekan (to-rak-ku)",
+            "Bunyi jadi panjang",
+            "Huruf tidak dibaca",
+            "Bunyi jadi sengau"
+          ],
+          "a": 0,
+          "why": "ッ kecil membuat konsonan sesudahnya ditekan: to-rak-ku."
         }
       ]
     },
