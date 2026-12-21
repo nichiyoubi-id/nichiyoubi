@@ -345,12 +345,12 @@
 .ksdone .mkw .mk-img{height:120px}
 .fcdeck.ksdeck{padding-right:16px!important;min-height:0}
 /* Kartu Huruf: tumpukan kartu (kartu aktif di depan, 2 kartu berikutnya miring di belakang) */
-#ksbox{overflow-x:clip}
-.ks-stack{position:relative;margin:22px 10px 18px;isolation:isolate}
-.ks-stack::before,.ks-stack::after{content:"";position:absolute;inset:0;border-radius:18px;border:1px solid #e2d9c8;background:#f7f2e8;box-shadow:0 6px 18px rgba(16,30,50,.10);z-index:-1}
-.ks-stack::before{transform:rotate(-3deg) translate(-4px,6px)}
-.ks-stack::after{transform:rotate(2.5deg) translate(5px,4px);background:#efe8da}
+#ksbox{overflow-x:clip;padding:0 2px}
+.ks-stack{position:relative;margin:30px 26px 28px;isolation:isolate}
+.ks-stack::before,.ks-stack::after{content:"";position:absolute;inset:0;border-radius:20px;border:2px solid #d9d1c1;background:#ece6da;box-shadow:0 10px 24px rgba(16,30,50,.16);z-index:-1}
+.ks-stack::before{transform:rotate(-6deg) translate(-10px,4px)}
+.ks-stack::after{transform:rotate(5deg) translate(12px,10px);background:#e2dccf;z-index:-2}
 .ks-stack.ks-n1::after,.ks-stack.ks-n0::after,.ks-stack.ks-n0::before{display:none}
-.ks-stack .fc.ks{margin:0;background:#fff;box-shadow:0 10px 26px rgba(16,30,50,.14);animation:ksIn .22s ease-out}
+.ks-stack .fc.ks{margin:0;background:#fff;border:2px solid #d9d1c1;border-radius:20px;box-shadow:0 14px 30px rgba(16,30,50,.18);animation:ksIn .22s ease-out}
 .ks-stack .fc.ks.flipped{background:radial-gradient(120% 100% at 50% 0%,rgba(61,139,253,.08),transparent 60%),#fff}
 @keyframes ksIn{from{transform:translateY(8px) scale(.985);opacity:.6}to{transform:none;opacity:1}}
