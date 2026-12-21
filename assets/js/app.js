@@ -408,7 +408,7 @@ function ksBox() {
   if (!c) {
     const tot = KS.cnt.reduce((a, b) => a + b, 0), t = Store.dayNo();
     const tomorrow = ksCards(dk).filter(x => { const s = Store.srsCard(x.id); return s && s.u <= t + 1; }).length;
-    return `<div class="card fcdone ksdone"><span class="mkw">${MK.kimg(ksArt(dk))}</span>
+    return `<div class="card fcdone ksdone">
       <p class="jp" style="font-size:20px;margin:6px 0 2px">${tot ? 'お疲れさま！' : 'よくできました！'}</p>
       <p>${tot ? `Sesi selesai: ${tot} jawaban.` : 'Tidak ada kartu untuk diulang sekarang.'} ${tomorrow ? `Besok ada ${tomorrow} kartu yang perlu diulang.` : 'Kembali lagi besok untuk mengulang.'}</p>
       ${tot ? `<div class="row ks-sum" style="justify-content:center"><span class="chip ks-c0">Lagi ${KS.cnt[0]}</span><span class="chip ks-c1">Sulit ${KS.cnt[1]}</span><span class="chip ks-c2">Bisa ${KS.cnt[2]}</span><span class="chip ks-c3">Mudah ${KS.cnt[3]}</span></div>` : ''}
@@ -421,7 +421,7 @@ function ksBox() {
   const tag = KS.fresh.has(c.id) ? '<span class="chip ks-new">Huruf baru</span>' : !s || s.i === 0 ? '<span class="chip ks-lrn">Sedang dihafal</span>' : `<span class="chip ks-rev">Ulangan · ${s.u < t ? 'terlambat ' + (t - s.u) + ' hari' : 'hari ini'}</span>`;
   const ans = [0, 1, 2, 3].map(a => { const r = ksNext(s, a); return `<button class="btn ks-a ks-a${a}" data-act="ksans" data-v="${a}"><b>${['Lagi', 'Sulit', 'Bisa', 'Mudah'][a]}</b><small>${ksLbl(r)}</small></button>`; }).join('');
   return `<div class="fcmeta tiny"><span class="ks-cnt"><b class="ks-new-t">${nNew}</b> baru · <b class="ks-lrn-t">${nLearn}</b> dihafal · <b class="ks-rev-t">${nRev}</b> diulang</span><span>${st.seen}/${st.n} dipelajari</span></div>
-    <button type="button" class="fc ks ${KS.flip ? 'flipped' : ''}" data-act="ksflip" aria-label="${KS.flip ? 'Jawaban' : 'Lihat jawaban'}">${tag}<span class="mkw">${MK.kimg(ksArt(dk))}</span>${KS.flip ? back : front}<span class="fchint tiny">${KS.flip ? 'Seberapa mudah kamu mengingatnya?' : 'Ketuk untuk melihat jawaban'}</span></button>
+    <button type="button" class="fc ks ${KS.flip ? 'flipped' : ''}" data-act="ksflip" aria-label="${KS.flip ? 'Jawaban' : 'Lihat jawaban'}">${tag}${KS.flip ? back : front}<span class="fchint tiny">${KS.flip ? 'Seberapa mudah kamu mengingatnya?' : 'Ketuk untuk melihat jawaban'}</span></button>
     ${KS.flip ? `<div class="ks-ans">${ans}</div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost sm" data-act="say" data-t="${esc(c.k)}">${ic('sound', 16)}Dengarkan</button></div>` : `<div class="row fcbtns"><button class="btn pri" data-act="ksflip">Lihat jawaban</button><button class="btn" data-act="say" data-t="${esc(c.k)}" aria-label="Dengarkan">${ic('sound', 16)}</button></div>`}`;
 }
 function ksRedraw() { const b = $('#ksbox'); if (b) b.innerHTML = ksBox(); }
@@ -435,7 +435,7 @@ function ksAnswer(a) {
   ksRedraw();
 }
 const ksDeckCard = dk => { const lk = ksLocked(dk), st = lk ? null : ksStats(dk);
-  return `<a class="card fcdeck ksdeck ${lk ? 'lockd' : ''}" href="${lk ? '#mod-' + dk.mod : '#kartu-huruf-' + dk.id}"><span class="mkd">${MK.kimg(ksArt(dk))}</span><b>${esc(dk.t)}</b><span class="jp tiny">${esc(dk.s)}</span><span class="row" style="gap:6px;margin-top:6px">${lk ? `<span class="chip prem">${ic('lock', 12)}Premium</span>` : `${st.due ? `<span class="chip ks-rev">${st.due} perlu diulang</span>` : ''}${st.fresh ? `<span class="chip ks-new">${st.fresh} huruf baru</span>` : ''}${!st.due && !st.fresh ? '<span class="chip done">Selesai untuk hari ini</span>' : ''}`}</span>${lk ? '' : `<span class="tiny mute" style="margin-top:4px">${st.seen}/${st.n} dipelajari</span>${bar(Math.round(st.seen / st.n * 100))}`}</a>`; };
+  return `<a class="card fcdeck ksdeck ${lk ? 'lockd' : ''}" href="${lk ? '#mod-' + dk.mod : '#kartu-huruf-' + dk.id}"><b>${esc(dk.t)}</b><span class="jp tiny">${esc(dk.s)}</span><span class="row" style="gap:6px;margin-top:6px">${lk ? `<span class="chip prem">${ic('lock', 12)}Premium</span>` : `${st.due ? `<span class="chip ks-rev">${st.due} perlu diulang</span>` : ''}${st.fresh ? `<span class="chip ks-new">${st.fresh} huruf baru</span>` : ''}${!st.due && !st.fresh ? '<span class="chip done">Selesai untuk hari ini</span>' : ''}`}</span>${lk ? '' : `<span class="tiny mute" style="margin-top:4px">${st.seen}/${st.n} dipelajari</span>${bar(Math.round(st.seen / st.n * 100))}`}</a>`; };
 V.ks = id => {
   const cfg = Store.srsCfg();
   if (!id) return `${head({ jp: '文字カード', kana: 'もじカード', romaji: 'moji kādo', title: 'Kartu Huruf', art: `<span class="mkh">${MK.kimg('miya-seragam-sekolah')}</span>`, sub: 'Hafalkan hiragana dan katakana dengan pengulangan berjarak. Huruf yang sulit muncul lebih sering, yang sudah hafal muncul lagi beberapa hari kemudian. Cukup 5–10 menit setiap hari.' })}
