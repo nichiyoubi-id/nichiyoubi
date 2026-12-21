@@ -7,13 +7,13 @@ const NAV = [
   { h: 'home', t: 'Beranda', i: 'home' }, { h: 'roadmap', t: 'Roadmap 8 Level', i: 'map' }, { h: 'belajar', t: 'Bahasa Jepang', i: 'book' }, { h: 'cek-jalur', t: 'Cek Jalur yang Cocok', i: 'target' },
   { g: 'Jalur IM Japan' }, { h: 'im', t: 'IM Japan · Panduan', i: 'flag' }, { h: 'im-roadmap', t: 'Roadmap IM Japan', i: 'map' }, { h: 'im-latihan', t: 'Latihan Seleksi IM', i: 'pen' }, { h: 'im-seleksi', t: 'Info Seleksi IM', i: 'pin' },
   { g: 'Jalur & bidang' }, { h: 'ikusei', t: 'Ikusei Shuro', i: 'leaf' }, { h: 'ssw', t: 'Tokutei Ginou', i: 'badge' }, { h: 'bidang', t: 'Bidang & Spesialisasi', i: 'helmet' }, { h: 'karier', t: 'Japan Career · Lowongan', i: 'brief' },
-  { g: 'Latihan' }, { h: 'flashcard', t: 'Flashcard Kotoba', i: 'cards' }, { h: 'ujian', t: 'Exam Center', i: 'pen' }, { h: 'simulasi', t: 'Simulasi Kerja', i: 'chat' }, { h: 'kesiapan', t: 'Career Readiness', i: 'gauge' },
+  { g: 'Latihan' }, { h: 'flashcard', t: 'Flashcard Kotoba', i: 'cards' }, { h: 'kartu-huruf', t: 'Kartu Huruf', i: 'cards' }, { h: 'ujian', t: 'Exam Center', i: 'pen' }, { h: 'simulasi', t: 'Simulasi Kerja', i: 'chat' }, { h: 'kesiapan', t: 'Career Readiness', i: 'gauge' },
   { g: 'Milik saya' }, { h: 'akun', t: 'Akun & Premium', i: 'user' }, { h: 'catatan', t: 'Target & Catatan', i: 'note' }, { h: 'progres', t: 'Progres & Data', i: 'chart' },
   { g: 'Info' }, { h: 'sumber', t: 'Sumber Resmi', i: 'link' }, { h: 'dukung', t: 'Dukung Kami', i: 'heart' }
 ];
 function drawNav(cur) {
   const top = cur.split('-')[0];
-  const map = { mod: 'belajar', level: 'roadmap', eval: 'roadmap', job: 'karier', fc: 'flashcard' };
+  const map = { mod: 'belajar', level: 'roadmap', eval: 'roadmap', job: 'karier', fc: 'flashcard', kartu: 'kartu-huruf' };
   let active = map[top] || cur;
   if (top === 'im') { const im = { 'im-step': 'im-roadmap', 'im-tracker': 'im-roadmap', 'im-mod': 'im-latihan' }; const k = Object.keys(im).find(p => cur === p || cur.startsWith(p + '-')); active = k ? im[k] : (NAV.some(n => n.h === cur) ? cur : (/^im-(mtk|bank|sim|gabungan|jepang|fisik|wawancara|kurikulum|evaluasi)/.test(cur) ? 'im-latihan' : 'im')); }
   if (top === 'mod' && /^mod-im-/.test(cur)) active = 'im-latihan';
@@ -319,6 +319,7 @@ function fcDecks() {
   return out;
 }
 V.flashcard = () => `${head({ jp: '単語カード', kana: 'たんごカード', romaji: 'tango kādo', title: 'Flashcard Kotoba', art: `<span class="mkh">${MK.kimg('miya-seragam-sekolah')}</span>`, sub: 'Hafalkan kosakata setiap modul. Tandai "Sudah hafal" atau "Belum", lalu ulangi kartu yang belum hafal sampai semuanya hafal. Progres tersimpan di perangkat ini.' })}
+  <a class="card ks-link" href="#kartu-huruf"><b>Mau hafal huruf hiragana dan katakana?</b><span class="small mute">Buka Kartu Huruf: latihan huruf dengan pengulangan berjarak.</span></a>
   ${fcDecks().map(([name, ms]) => `<section class="sec"><h2 class="h20">${esc(name)}</h2><div class="fcdecks">${ms.map(m => { const n = m.locked ? m.counts.items : m.items.length, k = m.locked ? 0 : m.items.filter((_, i) => fcKnown(m.id, i)).length;
     return `<a class="card fcdeck ${m.locked ? 'lockd' : ''}" href="#fc-${m.id}"><span class="mkd">${MK.kimg(MK.modKey(m))}</span><b>${esc(m.title.split(': ')[1] || m.title)}</b><span class="jp tiny">${esc(m.jp)}</span><span class="row" style="gap:6px;margin-top:6px">${m.locked ? `<span class="chip prem">${ic('lock', 12)}Premium</span><span class="chip">${n} kartu</span>` : `<span class="chip ${k === n ? 'done' : k ? 'prog' : ''}">${k}/${n} hafal</span>`}</span>${m.locked ? '' : bar(Math.round(k / n * 100))}</a>`; }).join('')}</div></section>`).join('')}${foot()}`;
 function fcStart(id, only) {
@@ -349,6 +350,112 @@ V.fc = id => {
   <div id="fcbox">${fcCard()}</div>${foot()}`;
 };
 function fcRedraw() { const b = $('#fcbox'); if (b) { b.innerHTML = fcCard(); applySettings(); } }
+
+/* ---------- Kartu Huruf: pengulangan berjarak (mirip Anki) untuk hiragana & katakana ----------
+   Tiap kartu punya interval (hari) dan kemudahan. Setelah jawaban dibuka, pengguna menilai dirinya:
+   Lagi (ulang di sesi ini), Sulit, Bisa, Mudah. Huruf yang sulit muncul lebih sering, yang hafal makin jarang. */
+const KS_DECKS = [
+  { id: 'h1', mod: 'l0-hiragana', part: 'kanaRows', t: 'Hiragana dasar', s: 'あ い う え お …' },
+  { id: 'h2', mod: 'l0-hiragana', part: 'kanaExtra', t: 'Hiragana tenten & maru', s: 'が ざ だ ば ぱ …' },
+  { id: 'h3', mod: 'l0-hiragana', part: 'kanaYoon', t: 'Hiragana gabungan', s: 'きゃ しゅ ちょ …' },
+  { id: 'k1', mod: 'l0-katakana', part: 'kanaRows', t: 'Katakana dasar', s: 'ア イ ウ エ オ …' },
+  { id: 'k2', mod: 'l0-katakana', part: 'kanaExtra', t: 'Katakana tenten & maru', s: 'ガ ザ ダ バ パ …' },
+  { id: 'k3', mod: 'l0-katakana', part: 'kanaYoon', t: 'Katakana gabungan', s: 'キャ シュ チョ …' }
+];
+const ksDeck = id => KS_DECKS.find(d => d.id === id);
+const ksArt = dk => dk.id[0] === 'k' ? 'miya-harajuku' : 'miya-seragam-sekolah';
+const ksLocked = dk => { const m = D.mods[dk.mod]; return !m || !!m.locked; };
+const ksHex = s => [...s].map(c => c.codePointAt(0).toString(16)).join('-');
+const ksKata = s => s.replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+function ksCards(dk) {
+  if (ksLocked(dk)) return [];
+  const own = D.mods[dk.mod], hira = D.mods['l0-hiragana'];
+  /* katakana premium yang tidak membawa tabelnya sendiri: dibentuk dari tabel hiragana */
+  const src = own && own[dk.part] ? own : hira, conv = src === hira && dk.id[0] === 'k' ? ksKata : (s => s);
+  if (!src || !src[dk.part]) return [];
+  const rows = dk.part === 'kanaYoon' ? src[dk.part] : src[dk.part].flat();
+  return rows.filter(c => c && c[0]).map(c => { const k = conv(c[0]); return { id: dk.id[0] + '-' + ksHex(k), k, r: c[1] }; });
+}
+function ksStats(dk) {
+  const cs = ksCards(dk), t = Store.dayNo(); let fresh = 0, due = 0, seen = 0, mature = 0;
+  cs.forEach(c => { const s = Store.srsCard(c.id); if (!s) fresh++; else { if (s.u <= t) due++; if (s.i >= 1) seen++; if (s.i >= 21) mature++; } });
+  return { n: cs.length, fresh, due, seen, mature, newLeft: Math.min(fresh, Math.max(0, Store.srsCfg().n - Store.srsNewToday())) };
+}
+/* jadwal berikutnya untuk jawaban a (0 Lagi, 1 Sulit, 2 Bisa, 3 Mudah) */
+function ksNext(c, a) {
+  const e0 = c ? c.e : 250, i0 = c ? c.i : 0, r0 = c ? c.r : 0, l0 = c ? c.l : 0;
+  if (!c || c.i === 0) {
+    if (a < 2) return { re: a === 0 ? 3 : 6, c: { i: 0, e: e0, u: 0, r: r0, l: l0 } };
+    return { c: { i: a === 2 ? 1 : (l0 ? 2 : 4), e: e0, u: 0, r: r0 + 1, l: l0 } };
+  }
+  if (a === 0) return { re: 3, c: { i: 0, e: Math.max(130, e0 - 20), u: 0, r: r0 + 1, l: l0 + 1 } };
+  if (a === 1) return { c: { i: Math.max(i0 + 1, Math.round(i0 * 1.2)), e: Math.max(130, e0 - 15), u: 0, r: r0 + 1, l: l0 } };
+  if (a === 2) return { c: { i: Math.max(i0 + 1, Math.round(i0 * e0 / 100)), e: e0, u: 0, r: r0 + 1, l: l0 } };
+  return { c: { i: Math.max(i0 + 2, Math.round(i0 * e0 / 100 * 1.3)), e: Math.min(500, e0 + 15), u: 0, r: r0 + 1, l: l0 } };
+}
+const ksLbl = r => r.re ? (r.re === 3 ? 'ulang segera' : 'ulang nanti') : r.c.i < 30 ? `${r.c.i} hari` : r.c.i < 365 ? `${Math.round(r.c.i / 30)} bulan` : `${(r.c.i / 365).toFixed(1).replace('.', ',')} tahun`;
+const KS = { deck: '', q: [], fresh: new Set(), flip: false, cnt: [0, 0, 0, 0], arm: false };
+function ksStart(dk, extra) {
+  const cs = ksCards(dk), t = Store.dayNo();
+  const due = shuffle(cs.filter(c => { const s = Store.srsCard(c.id); return s && s.u <= t; }));
+  const take = extra ? extra : Math.max(0, Store.srsCfg().n - Store.srsNewToday());
+  const fresh = cs.filter(c => !Store.srsCard(c.id)).slice(0, take);
+  KS.deck = dk.id; KS.q = due.concat(fresh); KS.fresh = new Set(fresh.map(c => c.id)); KS.flip = false; KS.arm = false;
+  if (!extra) KS.cnt = [0, 0, 0, 0];
+}
+function ksBox() {
+  const dk = ksDeck(KS.deck), c = KS.q[0], st = ksStats(dk);
+  if (!c) {
+    const tot = KS.cnt.reduce((a, b) => a + b, 0), t = Store.dayNo();
+    const tomorrow = ksCards(dk).filter(x => { const s = Store.srsCard(x.id); return s && s.u <= t + 1; }).length;
+    return `<div class="card fcdone ksdone"><span class="mkw">${MK.kimg(ksArt(dk))}</span>
+      <p class="jp" style="font-size:20px;margin:6px 0 2px">${tot ? 'お疲れさま！' : 'よくできました！'}</p>
+      <p>${tot ? `Sesi selesai: ${tot} jawaban.` : 'Tidak ada kartu untuk diulang sekarang.'} ${tomorrow ? `Besok ada ${tomorrow} kartu yang perlu diulang.` : 'Kembali lagi besok untuk mengulang.'}</p>
+      ${tot ? `<div class="row ks-sum" style="justify-content:center"><span class="chip ks-c0">Lagi ${KS.cnt[0]}</span><span class="chip ks-c1">Sulit ${KS.cnt[1]}</span><span class="chip ks-c2">Bisa ${KS.cnt[2]}</span><span class="chip ks-c3">Mudah ${KS.cnt[3]}</span></div>` : ''}
+      <div class="row" style="justify-content:center;margin-top:12px">${st.fresh ? '<button class="btn pri" data-act="ksmore">Tambah 5 huruf baru</button>' : ''}<a class="btn" href="#kartu-huruf">Pilih dek lain</a><a class="btn ghost" href="#mod-${dk.mod}">Kembali ke modul</a></div></div>`;
+  }
+  const t = Store.dayNo(), s = Store.srsCard(c.id), rj = Store.srsCfg().dir === 'rj';
+  const nNew = KS.q.filter(x => KS.fresh.has(x.id)).length, nLearn = KS.q.filter(x => { const y = Store.srsCard(x.id); return !KS.fresh.has(x.id) && (!y || y.i === 0); }).length, nRev = KS.q.length - nNew - nLearn;
+  const front = rj ? `<div class="ksrm">${esc(c.r)}</div><div class="tiny mute">Huruf apa yang dibaca seperti ini?</div>` : `<div class="kschar jp">${esc(c.k)}</div><div class="tiny mute">Bagaimana cara membacanya?</div>`;
+  const back = `<div class="kschar jp sm">${esc(c.k)}</div><div class="ksrm">${esc(c.r)}</div>`;
+  const tag = KS.fresh.has(c.id) ? '<span class="chip ks-new">Huruf baru</span>' : !s || s.i === 0 ? '<span class="chip ks-lrn">Sedang dihafal</span>' : `<span class="chip ks-rev">Ulangan · ${s.u < t ? 'terlambat ' + (t - s.u) + ' hari' : 'hari ini'}</span>`;
+  const ans = [0, 1, 2, 3].map(a => { const r = ksNext(s, a); return `<button class="btn ks-a ks-a${a}" data-act="ksans" data-v="${a}"><b>${['Lagi', 'Sulit', 'Bisa', 'Mudah'][a]}</b><small>${ksLbl(r)}</small></button>`; }).join('');
+  return `<div class="fcmeta tiny"><span class="ks-cnt"><b class="ks-new-t">${nNew}</b> baru · <b class="ks-lrn-t">${nLearn}</b> dihafal · <b class="ks-rev-t">${nRev}</b> diulang</span><span>${st.seen}/${st.n} dipelajari</span></div>
+    <button type="button" class="fc ks ${KS.flip ? 'flipped' : ''}" data-act="ksflip" aria-label="${KS.flip ? 'Jawaban' : 'Lihat jawaban'}">${tag}<span class="mkw">${MK.kimg(ksArt(dk))}</span>${KS.flip ? back : front}<span class="fchint tiny">${KS.flip ? 'Seberapa mudah kamu mengingatnya?' : 'Ketuk untuk melihat jawaban'}</span></button>
+    ${KS.flip ? `<div class="ks-ans">${ans}</div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost sm" data-act="say" data-t="${esc(c.k)}">${ic('sound', 16)}Dengarkan</button></div>` : `<div class="row fcbtns"><button class="btn pri" data-act="ksflip">Lihat jawaban</button><button class="btn" data-act="say" data-t="${esc(c.k)}" aria-label="Dengarkan">${ic('sound', 16)}</button></div>`}`;
+}
+function ksRedraw() { const b = $('#ksbox'); if (b) b.innerHTML = ksBox(); }
+function ksAnswer(a) {
+  const c = KS.q[0]; if (!c || !KS.flip) return;
+  const r = ksNext(Store.srsCard(c.id), a), t = Store.dayNo();
+  if (KS.fresh.has(c.id)) { KS.fresh.delete(c.id); Store.srsAddNew(); }
+  KS.q.shift(); KS.flip = false; KS.cnt[a]++;
+  r.c.u = t + r.c.i; Store.srsSet(c.id, r.c);
+  if (r.re) KS.q.splice(Math.min(r.re, KS.q.length), 0, c);
+  ksRedraw();
+}
+const ksDeckCard = dk => { const lk = ksLocked(dk), st = lk ? null : ksStats(dk);
+  return `<a class="card fcdeck ksdeck ${lk ? 'lockd' : ''}" href="${lk ? '#mod-' + dk.mod : '#kartu-huruf-' + dk.id}"><span class="mkd">${MK.kimg(ksArt(dk))}</span><b>${esc(dk.t)}</b><span class="jp tiny">${esc(dk.s)}</span><span class="row" style="gap:6px;margin-top:6px">${lk ? `<span class="chip prem">${ic('lock', 12)}Premium</span>` : `${st.due ? `<span class="chip ks-rev">${st.due} perlu diulang</span>` : ''}${st.fresh ? `<span class="chip ks-new">${st.fresh} huruf baru</span>` : ''}${!st.due && !st.fresh ? '<span class="chip done">Selesai untuk hari ini</span>' : ''}`}</span>${lk ? '' : `<span class="tiny mute" style="margin-top:4px">${st.seen}/${st.n} dipelajari</span>${bar(Math.round(st.seen / st.n * 100))}`}</a>`; };
+V.ks = id => {
+  const cfg = Store.srsCfg();
+  if (!id) return `${head({ jp: '文字カード', kana: 'もじカード', romaji: 'moji kādo', title: 'Kartu Huruf', art: `<span class="mkh">${MK.kimg('miya-seragam-sekolah')}</span>`, sub: 'Hafalkan hiragana dan katakana dengan pengulangan berjarak. Huruf yang sulit muncul lebih sering, yang sudah hafal muncul lagi beberapa hari kemudian. Cukup 5–10 menit setiap hari.' })}
+    <div class="card ks-how"><h3>Cara pakai</h3><ol class="small"><li>Lihat hurufnya dan ingat cara bacanya.</li><li>Ketuk kartu untuk melihat jawaban.</li><li>Nilai dirimu: <b class="ks-t0">Lagi</b> kalau lupa, <b class="ks-t1">Sulit</b>, <b class="ks-t2">Bisa</b>, atau <b class="ks-t3">Mudah</b>.</li></ol></div>
+    <div class="card ks-set"><div class="small"><b>Huruf baru per hari</b></div><div class="row" style="gap:6px;margin:6px 0 12px">${[5, 10, 20, 30].map(n => `<button class="btn sm ${cfg.n === n ? 'pri' : 'ghost'}" data-act="ksnew" data-v="${n}">${n}</button>`).join('')}</div>
+      <div class="small"><b>Arah kartu</b></div><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm ${cfg.dir === 'jr' ? 'pri' : 'ghost'}" data-act="ksdir" data-v="jr">Huruf → bacaan</button><button class="btn sm ${cfg.dir === 'rj' ? 'pri' : 'ghost'}" data-act="ksdir" data-v="rj">Bacaan → huruf</button></div></div>
+    <section class="sec"><h2 class="h20">Hiragana</h2><div class="fcdecks">${KS_DECKS.filter(d => d.id[0] === 'h').map(ksDeckCard).join('')}</div></section>
+    <section class="sec"><h2 class="h20">Katakana</h2><div class="fcdecks">${KS_DECKS.filter(d => d.id[0] === 'k').map(ksDeckCard).join('')}</div></section>
+    <p class="tiny" style="margin-top:10px">Progres tersimpan di perangkat ini dan ikut tersinkron jika kamu masuk ke akun.</p>${foot()}`;
+  const dk = ksDeck(id); if (!dk) return V.notfound();
+  if (ksLocked(dk)) return paywall(D.mods[dk.mod]);
+  if (!ksCards(dk).length) return V.notfound();
+  if (KS.deck !== id || !KS.q.length) ksStart(dk);
+  Store.markStudy();
+  const m = D.mods[dk.mod];
+  return `${head({ crumb: `<a href="#kartu-huruf">Kartu Huruf</a> / <a href="#mod-${dk.mod}">${esc(m.title)}</a>`, jp: '文字カード', kana: 'もじカード', romaji: 'moji kādo', title: 'Kartu Huruf · ' + dk.t, art: `<span class="mkh">${MK.kimg(ksArt(dk))}</span>` })}
+  <div class="row" style="margin:12px 0 4px"><button class="btn ghost sm" data-act="ksdir" data-v="${cfg.dir === 'rj' ? 'jr' : 'rj'}">${cfg.dir === 'rj' ? 'Depan: bacaan' : 'Depan: huruf'}</button><button class="btn ghost sm" data-act="ksreset">${KS.arm ? 'Ketuk lagi untuk reset' : 'Reset dek ini'}</button></div>
+  <p class="tiny" style="margin-bottom:10px">Spasi = lihat jawaban · 1 Lagi · 2 Sulit · 3 Bisa · 4 Mudah</p>
+  <div id="ksbox">${ksBox()}</div>${foot()}`;
+};
 
 /* ---------- Tema 4A: hero beranda "Japan Digital Map" (komponen reusable) ---------- */
 const H4_IC = d => `<svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -512,8 +619,8 @@ V.mod = id => {
     const t = TAG[x.tag || 'tip'], pn = m.premium ? ' pneon' : '';
     /* kotak contoh kalimat tertutup dulu: hanya judul dan tombol, isinya muncul setelah tombol ditekan */
     if (/contoh (kalimat|soal)|perubahan kata/i.test(x.h || '')) { const n = (String(x.p || '').match(/^\d{1,2}\)/gm) || []).length; const kw = /perubahan kata/i.test(x.h || '') ? 'kata' : 'contoh'; return `<details class="card exm${pn}"><summary class="row between"><h3>${rb(TJ(id, x.h))}</h3><span class="exm-b"><span class="exm-o">Lihat ${n ? n + ' ' : ''}${kw}</span><span class="exm-c">Sembunyikan</span></span></summary><div class="exm-in"><span class="chip ${t[1]}">${t[0]}</span>${secBody(id, x.p)}${srcLinks(x.src)}</div></details>`; }
-    const art = MK.secArt(m, x, k); return `<div class="card${pn}${art ? ' has-mks' : ''}"><div class="row between"><h3>${rb(TJ(id, x.h))}</h3><span class="chip ${t[1]}">${t[0]}</span></div>${art}${secBody(id, x.p)}${srcLinks(x.src)}</div>`; }).join('')}</div>
-  ${m.kanaRows ? `<section class="sec"><h2>Tabel ${esc(m.script)}</h2><p class="tiny" style="margin-bottom:10px">Ketuk huruf untuk mendengarkan (suara sintetis perangkat, bukan rekaman resmi).</p>${kgrid(m.kanaRows.flat())}<h3 style="margin:22px 0 10px">Tenten ゛ & maru ゜</h3>${kgrid(m.kanaExtra.flat())}<h3 style="margin:22px 0 10px">Gabungan (yōon)</h3>${kgrid(m.kanaYoon, 'yo')}</section>` : ''}
+    const art = MK.secArt(m, x, k); return `<div class="card${pn}${art ? ' has-mks' : ''}"><div class="row between"><h3>${rb(TJ(id, x.h))}</h3><span class="chip ${t[1]}">${t[0]}</span></div>${art}${secBody(id, x.p)}${x.go && /^#[a-z0-9-]+$/.test(x.go.href || '') ? `<a class="btn pri sm ks-go" href="${x.go.href}">${ic('cards', 16)}${esc(x.go.t)}</a>` : ''}${srcLinks(x.src)}</div>`; }).join('')}</div>
+  ${m.kanaRows ? `<section class="sec"><div class="row between"><h2>Tabel ${esc(m.script)}</h2><a class="btn sm" href="#kartu-huruf-${m.script === 'katakana' ? 'k1' : 'h1'}">${ic('cards', 16)}Latih di Kartu Huruf</a></div><p class="tiny" style="margin-bottom:10px">Ketuk huruf untuk mendengarkan (suara sintetis perangkat, bukan rekaman resmi).</p>${kgrid(m.kanaRows.flat())}<h3 style="margin:22px 0 10px">Tenten ゛ & maru ゜</h3>${kgrid(m.kanaExtra.flat())}<h3 style="margin:22px 0 10px">Gabungan (yōon)</h3>${kgrid(m.kanaYoon, 'yo')}</section>` : ''}
   ${m.kanaRows && D.strokes ? strokeSection(m, id) : ''}
   ${m.writing ? `<section class="sec"><h2>Latihan menulis</h2><p class="tiny" style="margin-bottom:8px">Tulis setiap huruf di kertas minimal 5 kali sambil mengucapkannya. Centang baris yang sudah dilatih.</p><div class="card"><div class="tiny" id="wcount">${m.writing.filter((_, k) => Store.check('w-' + id, k)).length} dari ${m.writing.length} baris dilatih</div><ul class="check">${m.writing.map((w, k) => `<li><label><input type="checkbox" data-act="wcheck" data-k="w-${id}" data-i="${k}" data-len="${m.writing.length}" ${Store.check('w-' + id, k) ? 'checked' : ''}><span class="jp" style="font-size:20px;letter-spacing:.12em">${esc(w)}</span>${isRR(id) ? `<span class="rmj rr" style="display:block;letter-spacing:.04em">${esc(JR.perKana(w))}</span>` : ''}</label></li>`).join('')}</ul></div></section>` : ''}
   ${m.items ? `<section class="sec"><div class="row between"><h2>${m.kind === 'kana' ? 'Contoh kata' : 'Kosakata & contoh kalimat'}</h2><span class="row small"><a class="btn sm" href="#fc-${id}">${ic('cards', 16)}Flashcard</a><button class="btn ghost sm" data-act="togfuri">${S().settings.furi ? 'Sembunyikan' : 'Tampilkan'} furigana</button><button class="btn ghost sm" data-act="togromaji">${S().settings.romaji ? 'Sembunyikan' : 'Tampilkan'} romaji</button></span></div><div class="vocab">${m.items.map(it => `<div class="vc"><div><div class="w jp">${it.furi ? furi(it.furi) : esc(it.jp)}</div>${!it.furi && it.kana !== it.jp ? `<div class="jp mute small">${esc(it.kana)}</div>` : ''}</div><button type="button" class="say" data-act="say" data-t="${esc(String(it.kana).split(' / ')[0])}" aria-label="Dengarkan">${ic('sound', 18)}</button><div class="meta"><span class="rmj">Romaji: <b>${esc(it.romaji)}</b> · Cara baca: <b>${esc(it.baca)}</b><br></span>Arti: <b>${TJ(id, it.arti)}</b></div></div>`).join('')}</div></section>` : ''}
@@ -1034,6 +1141,7 @@ function render() {
   else if (h.startsWith('level-')) html = V.level(h.slice(6));
   else if (h.startsWith('eval-')) html = V.eval(h.slice(5));
   else if (h.startsWith('job-')) html = V.job(decodeURIComponent(h.slice(4)));
+  else if (h === 'kartu-huruf' || h.startsWith('kartu-huruf-')) html = V.ks(h.slice(12));
   else if (h.startsWith('fc-')) html = V.fc(h.slice(3));
   else html = (Object.prototype.hasOwnProperty.call(V, h) ? V[h] : V.notfound)();
   $('#view').innerHTML = html;
@@ -1085,6 +1193,12 @@ document.addEventListener('click', e => {
   else if (a === 'svch') { SV.i = (SV.i + +b.dataset.v + SV.list.length) % SV.list.length; svDraw(); svPlay(); }
   else if (a === 'svtrace') { SV.trace = !SV.trace; svDraw(); svShow(SV.trace ? 0 : D.strokes[SV.script][SV.list[SV.i][0]].p.length); }
   else if (a === 'svwipe') { const cv = $('#svcv'); if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); }
+  else if (a === 'ksflip') { KS.flip = !KS.flip; ksRedraw(); }
+  else if (a === 'ksans') ksAnswer(+b.dataset.v);
+  else if (a === 'ksmore') { ksStart(ksDeck(KS.deck), 5); ksRedraw(); }
+  else if (a === 'ksnew') { Store.srsCfg('n', +b.dataset.v); toast(b.dataset.v + ' huruf baru per hari'); rerender(); }
+  else if (a === 'ksdir') { Store.srsCfg('dir', b.dataset.v === 'rj' ? 'rj' : 'jr'); KS.flip = false; rerender(); }
+  else if (a === 'ksreset') { if (!KS.arm) { KS.arm = true; rerender(); setTimeout(() => { if (KS.arm) { KS.arm = false; rerender(); } }, 4000); } else { const dk = ksDeck(KS.deck); ksCards(dk).forEach(c => Store.srsSet(c.id, null)); KS.deck = ''; toast('Progres dek direset'); rerender(); } }
   else if (a === 'fcflip') { FC.flip = !FC.flip; fcRedraw(); }
   else if (a === 'fcmark') { Store.toggleCheck('fc-' + FC.id, FC.order[FC.i], b.dataset.v === '1'); FC.i++; FC.flip = false; fcRedraw(); }
   else if (a === 'fcagain') { fcStart(FC.id, b.dataset.v === '1'); fcRedraw(); }
@@ -1156,7 +1270,7 @@ document.addEventListener('submit', e => {
   if (id !== 'tform') return; e.preventDefault();
   Store.set('target', { label: String(f.get('label')).trim(), date: f.get('date'), minutes: +f.get('minutes') || 30 }); toast('Target disimpan'); rerender();
 });
-addEventListener('keydown', e => { if ($('#fcbox') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { if (e.key === ' ') { e.preventDefault(); FC.flip = !FC.flip; fcRedraw(); return; } if (FC.i < FC.order.length && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { Store.toggleCheck('fc-' + FC.id, FC.order[FC.i], e.key === 'ArrowRight'); FC.i++; FC.flip = false; fcRedraw(); return; } } if (e.key === 'Escape') { if ($('#pcSheet')) pcClose(true); svClear(); $('#side').classList.remove('open'); document.querySelector('.overlay')?.remove(); } if ($('#sv') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const n = document.querySelectorAll('#sv .spaths path').length; svShow(Math.min(n, Math.max(0, SV.k + (e.key === 'ArrowRight' ? 1 : -1)))); } });
+addEventListener('keydown', e => { if ($('#ksbox') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!KS.flip && KS.q.length) { KS.flip = true; ksRedraw(); } return; } if (KS.flip && /^[1-4]$/.test(e.key)) { ksAnswer(+e.key - 1); return; } } if ($('#fcbox') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { if (e.key === ' ') { e.preventDefault(); FC.flip = !FC.flip; fcRedraw(); return; } if (FC.i < FC.order.length && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { Store.toggleCheck('fc-' + FC.id, FC.order[FC.i], e.key === 'ArrowRight'); FC.i++; FC.flip = false; fcRedraw(); return; } } if (e.key === 'Escape') { if ($('#pcSheet')) pcClose(true); svClear(); $('#side').classList.remove('open'); document.querySelector('.overlay')?.remove(); } if ($('#sv') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const n = document.querySelectorAll('#sv .spaths path').length; svShow(Math.min(n, Math.max(0, SV.k + (e.key === 'ArrowRight' ? 1 : -1)))); } });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installUI(); });
 
 /* ---------- boot ---------- */

@@ -101,7 +101,8 @@
         },
         {
           "h": "Trik 1 · Kartu memori (flashcard)",
-          "p": "Tulis huruf di satu sisi kartu dan cara bacanya di sisi lain.\nMainkan seperti tebak-tebakan setiap hari.\nBisa juga pakai aplikasi flashcard gratis seperti Anki atau Quizlet."
+          "p": "Latih huruf setiap hari di Kartu Huruf NICHIYOUBI.\nLihat hurufnya, ingat cara bacanya, lalu ketuk kartu untuk melihat jawaban.\nPilih Lagi, Sulit, Bisa, atau Mudah. Huruf yang sulit muncul lebih sering, yang sudah hafal muncul lagi beberapa hari kemudian.",
+          "go": { "href": "#kartu-huruf-h1", "t": "Buka Kartu Huruf Hiragana" }
         },
         {
           "h": "Trik 2 · Mnemonik gambar",

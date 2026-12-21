@@ -13,6 +13,9 @@ window.Store = (function () {
     days: {},             // hari belajar: { 'YYYY-MM-DD': true }
     settings: { furi: true, romaji: true },
     last: null,           // modul terakhir dibuka
+    srs: {},              // Kartu Huruf: { kartuId: { i: interval hari, e: kemudahan x100, u: hari jatuh tempo, r: kali diulang, l: kali lupa } }
+    srsDay: { d: '', n: 0 }, // jumlah kartu baru yang dibuka hari ini
+    srsCfg: { n: 10, dir: 'jr' }, // batas kartu baru per hari, arah kartu (jr = huruf→bacaan, rj = bacaan→huruf)
     createdAt: new Date().toISOString(), updatedAt: null
   });
   /* Keamanan: semua data progres (LocalStorage, file impor, sinkron cloud) dibersihkan
@@ -40,6 +43,9 @@ window.Store = (function () {
     Object.keys(obj(d.days)).forEach(k => { if (/^\d{4}-\d{2}-\d{2}$/.test(k) && d.days[k] === true) b.days[k] = true; });
     const s = obj(d.settings); b.settings = { furi: s.furi !== false, romaji: s.romaji !== false };
     b.last = KEY_OK(d.last) ? d.last : null;
+    b.srs = each(d.srs, c => { c = obj(c); const i = num(c.i, 0, 36500), u = num(c.u, 0, 9999999); if (i === null || u === null) return undefined; return { i, e: num(c.e, 130, 500) ?? 250, u, r: num(c.r, 0, 99999) ?? 0, l: num(c.l, 0, 99999) ?? 0 }; });
+    const sd = obj(d.srsDay); b.srsDay = { d: dateStr(sd.d) ? sd.d.slice(0, 10) : '', n: num(sd.n, 0, 9999) ?? 0 };
+    const sc = obj(d.srsCfg); b.srsCfg = { n: [5, 10, 20, 30].includes(sc.n) ? sc.n : 10, dir: sc.dir === 'rj' ? 'rj' : 'jr' };
     b.createdAt = dateStr(d.createdAt) || b.createdAt; b.updatedAt = dateStr(d.updatedAt);
     return b;
   }
@@ -67,6 +73,14 @@ window.Store = (function () {
     note(id) { return (mem.notes[id] && mem.notes[id].text) || ''; },
     setNote(id, text) { if (text.trim()) mem.notes[id] = { text, at: new Date().toISOString() }; else delete mem.notes[id]; save(); },
     markStudy() { studied(); save(); },
+    /* Kartu Huruf (pengulangan berjarak) */
+    dayNo() { const [y, m, d] = today().split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); },
+    srsCard(id) { return mem.srs[id] || null; },
+    srsSet(id, c) { if (c) mem.srs[id] = c; else delete mem.srs[id]; studied(); save(); },
+    srsNewToday() { return mem.srsDay.d === today() ? mem.srsDay.n : 0; },
+    srsAddNew() { if (mem.srsDay.d !== today()) mem.srsDay = { d: today(), n: 0 }; mem.srsDay.n++; save(); },
+    srsCfg(k, v) { if (k) { mem.srsCfg[k] = v; save(); } return mem.srsCfg; },
+    srsReset(prefix) { Object.keys(mem.srs).forEach(k => { if (k.startsWith(prefix)) delete mem.srs[k]; }); save(); },
     exportText() { return JSON.stringify({ app: 'NICHIYOUBI', exportedAt: new Date().toISOString(), data: mem }, null, 1); },
     importText(txt) {
       if (typeof txt !== 'string' || txt.length > MAX_IMPORT) throw new Error('File terlalu besar (maks. 1 MB)');

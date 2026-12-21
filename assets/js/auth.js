@@ -63,7 +63,7 @@ window.Auth = (function () {
     (data || []).forEach(r => { N.D.mods[r.id] = Object.assign({ premium: true }, r.body, { locked: false }); if (window.JR) JR.learnModule(N.D.mods[r.id]); });
     st.premiumLoaded = (data || []).length > 0;
   }
-  const hasData = d => d && (Object.keys(d.lessons || {}).length || Object.keys(d.checks || {}).length || (d.exams || []).length || Object.keys(d.notes || {}).length);
+  const hasData = d => d && (Object.keys(d.lessons || {}).length || Object.keys(d.checks || {}).length || (d.exams || []).length || Object.keys(d.notes || {}).length || Object.keys(d.srs || {}).length);
   async function pull() {
     const { data, error } = await sb.from('progress').select('data, updated_at').eq('user_id', st.user.id).maybeSingle();
     if (error) throw error;

@@ -323,3 +323,23 @@
 .mkm-t span{font-size:13px;line-height:1.45;color:var(--tx2,#55657A)}
 .mkm-t .mkm-m{font-size:12px;color:var(--cy,#19A9D6);font-weight:600}
 .mkm-ar{font-size:22px;color:#9AA9BB;flex:none}
+
+/* ---------- Kartu Huruf (pengulangan berjarak) ---------- */
+.kschar{font-size:clamp(64px,22vw,110px);line-height:1.1;font-weight:500}
+.kschar.sm{font-size:clamp(48px,15vw,76px)}
+.ksrm{font-size:clamp(26px,7vw,36px);font-weight:700;letter-spacing:.02em}
+.fc.ks{min-height:clamp(300px,52vh,420px)}
+.fc.ks>.chip{position:absolute;top:12px;left:12px}
+.ks-ans{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.ks-a{flex-direction:column;gap:2px;padding:10px 4px;min-height:58px;line-height:1.15}
+.ks-a small{font-size:11px;font-weight:500;opacity:.8}
+.ks-a0{border-color:#E5394F;color:#c0283c}.ks-a1{border-color:#e0a030;color:#a9700f}.ks-a2{border-color:#2fb37a;color:#1d8a5b}.ks-a3{border-color:#3d8bfd;color:#2367c9}
+.ks-t0{color:#c0283c}.ks-t1{color:#a9700f}.ks-t2{color:#1d8a5b}.ks-t3{color:#2367c9}
+.chip.ks-new{border-color:#3d8bfd;color:#2367c9}.chip.ks-lrn{border-color:#E5394F;color:#c0283c}.chip.ks-rev{border-color:#2fb37a;color:#1d8a5b}
+.chip.ks-c0{color:#c0283c}.chip.ks-c1{color:#a9700f}.chip.ks-c2{color:#1d8a5b}.chip.ks-c3{color:#2367c9}
+.ks-new-t{color:#2367c9}.ks-lrn-t{color:#c0283c}.ks-rev-t{color:#1d8a5b}
+.ks-go{margin-top:12px;align-self:flex-start;display:inline-flex}
+.ks-link{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit;margin:14px 0 4px;border-color:#3d8bfd}
+.ks-how ol{margin:6px 0 0 18px;display:grid;gap:4px}
+.ks-set{margin-top:10px}
+.ksdone .mkw .mk-img{height:120px}
