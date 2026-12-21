@@ -33,7 +33,6 @@
       "goal": "Membaca hiragana dan katakana, mengucapkan dengan benar, memakai angka, waktu, salam, kosakata sehari-hari, dan pola kalimat dasar.",
       "modules": [
         "l0-pengenalan",
-        "l0-tulisan",
         "l0-hiragana",
         "l0-katakana",
         "l0-ucapan",

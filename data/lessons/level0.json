@@ -12,7 +12,11 @@
       "sections": [
         {
           "h": "Kenapa bahasa Jepang penting?",
-          "p": "Peluang kerja dan studi: bahasa Jepang menjadi syarat utama banyak seleksi kerja dan beasiswa.\nBonusnya:\n- budaya populer (anime, drama, musik) bisa dinikmati tanpa subtitle\n- perjalanan di Jepang jadi lebih mudah (membaca papan, memesan makanan)\n- banyak ide usaha digital lahir dari konten Jepang"
+          "p": "Bahasa Jepang menjadi syarat utama banyak seleksi kerja dan beasiswa ke Jepang.\nKabar baik: pengucapannya mirip bahasa Indonesia, jadi mudah ditiru."
+        },
+        {
+          "h": "Tiga jenis huruf dipakai bersamaan",
+          "p": "- Hiragana\n  kata asli Jepang & partikel\n- Katakana\n  kata serapan asing dan nama asing\n- Kanji\n  makna inti kata\nSatu kalimat biasanya berisi ketiganya."
         },
         {
           "h": "Struktur kalimat: Subjek – Objek – Predikat",
@@ -20,19 +24,11 @@
         },
         {
           "h": "Partikel = penanda fungsi kata",
-          "p": "Kata kecil ini diletakkan SETELAH kata untuk menunjukkan perannya:\n- は (wa)\n  topik\n- を (o)\n  objek\n- に (ni)\n  tujuan\n- で (de)\n  tempat"
+          "p": "Kata kecil ini diletakkan SETELAH kata untuk menunjukkan perannya:\n- は (wa)\n  topik\n- を (o)\n  objek\n- で (de)\n  tempat"
         },
         {
-          "h": "Tidak ada bentuk jamak dan tidak ada perubahan untuk orang",
-          "p": "本[ほん] (hon) bisa berarti satu buku atau banyak buku.\nKata kerja tidak berubah untuk saya/kamu/dia — mirip bahasa Indonesia."
-        },
-        {
-          "h": "Tingkat kesopanan",
-          "p": "Di tempat kerja Jepang, gunakan bentuk sopan です (desu) dan 〜ます (-masu).\nBentuk santai hanya untuk teman dekat.\nMulai sekarang biasakan bentuk sopan."
-        },
-        {
-          "h": "Tips belajar efektif untuk pemula",
-          "p": "- Sedikit tapi konsisten: 10–15 menit per hari.\n- Mulai dari hiragana dan katakana, jangan langsung ke kanji.\n- Hubungkan huruf dengan gambar (mnemonik).\n- Jangan cuma hafal — tulis dan baca kata sederhana.\n- Pakai media yang kamu suka (anime, lagu) sebagai latihan mendengar."
+          "h": "Bentuk sopan dan romaji",
+          "p": "Di tempat kerja, biasakan bentuk sopan です (desu) dan 〜ます (-masu).\nRomaji hanya alat bantu. Ujian JLPT dan JFT-Basic memakai huruf Jepang, jadi lanjutkan ke hiragana setelah modul ini."
         }
       ],
       "items": [
@@ -42,20 +38,6 @@
           "romaji": "watashi wa kōhī o nomimasu.",
           "baca": "wa-ta-shi wa koo-hii o no-mi-mas",
           "arti": "Saya minum kopi. (Satu kalimat berisi kanji, hiragana, dan katakana.)"
-        },
-        {
-          "jp": "私は ブディです。",
-          "kana": "わたしは ブディです。",
-          "romaji": "watashi wa budi desu.",
-          "baca": "wa-ta-shi wa bu-di des",
-          "arti": "Saya Budi."
-        },
-        {
-          "jp": "ご飯を 食べます。",
-          "kana": "ごはんを たべます。",
-          "romaji": "gohan o tabemasu.",
-          "baca": "go-han o ta-be-mas",
-          "arti": "(Saya) makan nasi."
         },
         {
           "jp": "工場で 働きます。",
@@ -89,95 +71,6 @@
           "why": "De menandai tempat terjadinya kegiatan: bekerja DI pabrik."
         },
         {
-          "q": "Bentuk mana yang dipakai kepada atasan?",
-          "opts": [
-            "Bentuk santai",
-            "Bentuk sopan desu/masu",
-            "Keduanya sama",
-            "Tidak perlu kata kerja"
-          ],
-          "a": 1,
-          "why": "Di tempat kerja gunakan bentuk sopan desu dan -masu."
-        }
-      ],
-      "credit": "Diadaptasi dari modul “Panduan Hiragana Katakana dari Nol” — @ATFINAS.",
-      "pass": 60
-    },
-    {
-      "id": "l0-tulisan",
-      "title": "Sistem Penulisan Jepang",
-      "jp": "文字",
-      "kana": "もじ",
-      "romaji": "moji",
-      "estimate": "20 menit",
-      "kind": "text",
-      "sections": [
-        {
-          "h": "Tiga jenis huruf dipakai bersamaan",
-          "p": "- Hiragana\n  kata asli Jepang & partikel\n- Katakana\n  kata serapan asing dan nama asing\n- Kanji\n  makna inti kata\nSatu kalimat biasanya berisi ketiganya."
-        },
-        {
-          "h": "Romaji hanya alat bantu",
-          "p": "Romaji (huruf Latin) membantu pemula, tetapi ujian JLPT dan JFT-Basic ditulis dalam huruf Jepang.\nTargetkan lepas dari romaji setelah menguasai hiragana & katakana."
-        },
-        {
-          "h": "Arah tulisan",
-          "p": "Bisa:\n- horizontal (kiri ke kanan)\n- vertikal (atas ke bawah, kolom dari kanan)\nDokumen kerja dan layar umumnya horizontal."
-        }
-      ],
-      "items": [
-        {
-          "jp": "ねこ",
-          "kana": "ねこ",
-          "romaji": "neko",
-          "baca": "ne-ko",
-          "arti": "kucing — contoh kata asli Jepang (hiragana)"
-        },
-        {
-          "jp": "コーヒー",
-          "kana": "コーヒー",
-          "romaji": "kōhī",
-          "baca": "koo-hii",
-          "arti": "kopi — contoh kata serapan (katakana)"
-        },
-        {
-          "jp": "山",
-          "kana": "やま",
-          "romaji": "yama",
-          "baca": "ya-ma",
-          "arti": "gunung — contoh kanji (huruf bermakna)"
-        },
-        {
-          "jp": "ひらがな",
-          "kana": "ひらがな",
-          "romaji": "hiragana",
-          "baca": "hi-ra-ga-na",
-          "arti": "Huruf dasar untuk kata asli Jepang. Contoh: さくら (sakura)."
-        },
-        {
-          "jp": "カタカナ",
-          "kana": "かたかな",
-          "romaji": "katakana",
-          "baca": "ka-ta-ka-na",
-          "arti": "Huruf untuk kata serapan. Contoh: インドネシア (Indoneshia)."
-        },
-        {
-          "jp": "漢字",
-          "kana": "かんじ",
-          "romaji": "kanji",
-          "baca": "kan-ji",
-          "arti": "Huruf bermakna. Contoh: 日 (hari/matahari)."
-        },
-        {
-          "jp": "日曜日",
-          "kana": "にちようび",
-          "romaji": "nichiyōbi",
-          "baca": "ni-chi-yoo-bi",
-          "arti": "Hari Minggu — nama platform ini: hari untuk mempersiapkan diri."
-        }
-      ],
-      "quiz": [
-        {
           "q": "Nama negara Indonesia dalam bahasa Jepang ditulis dengan huruf…",
           "opts": [
             "Hiragana",
@@ -187,28 +80,6 @@
           ],
           "a": 1,
           "why": "Nama negara asing dan kata serapan ditulis dengan katakana."
-        },
-        {
-          "q": "Partikel seperti wa dan o ditulis dengan huruf…",
-          "opts": [
-            "Hiragana",
-            "Katakana",
-            "Kanji",
-            "Romaji"
-          ],
-          "a": 0,
-          "why": "Partikel selalu ditulis dengan hiragana."
-        },
-        {
-          "q": "Apakah soal JLPT ditulis dalam romaji?",
-          "opts": [
-            "Ya",
-            "Tidak, huruf Jepang",
-            "Hanya N5",
-            "Bisa pilih"
-          ],
-          "a": 1,
-          "why": "Ujian memakai huruf Jepang. Romaji hanya alat bantu belajar."
         }
       ],
       "credit": "Diadaptasi dari modul “Panduan Hiragana Katakana dari Nol” — @ATFINAS.",

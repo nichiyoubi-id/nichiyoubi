@@ -1022,6 +1022,7 @@ function render() {
      Dulu ini jatuh ke "Halaman tidak ditemukan". Sekarang diarahkan ke halaman atur ulang kata sandi. */
   if (/(^|&)(error|error_code|access_token|type)=/.test(h)) { history.replaceState(null, '', location.pathname + '#reset'); h = 'reset'; }
   if (h.startsWith('lesson-')) { location.replace('#mod-' + h.slice(7)); return; }
+  if (/^(mod|fc)-l0-tulisan$/.test(h)) { location.replace('#' + h.replace('l0-tulisan', 'l0-pengenalan')); return; } // modul lama, sudah digabung ke Pengenalan
   if (h.startsWith('node-')) { location.replace('#roadmap'); return; }
   if (h === 'persiapan') { location.replace('#level-lv7'); return; }
   if (h === 'donasi') { location.replace('#dukung'); return; } // tautan lama
