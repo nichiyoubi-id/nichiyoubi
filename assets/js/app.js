@@ -1211,9 +1211,28 @@ function statDemo(days) {
     daily, signups, accounts: { total: 412, new_range: sum(signups, x => x.n), new_today: last && signups[signups.length - 1].n, premium: 23 },
     pages: [['home', 920], ['mod-l0-hiragana', 610], ['kartu-huruf', 540], ['cek-jalur', 410], ['fc-fc-kerja', 330], ['mod-l0-pengenalan', 290], ['ssw', 240], ['ikusei', 205]].map(([path, views]) => ({ path, views, visitors: Math.round(views * 0.6) })),
     sources: [['langsung', 520], ['google.com', 310], ['youtube.com', 140], ['facebook.com', 95], ['tiktok.com', 60]].map(([source, visitors]) => ({ source, visitors })),
-    devices: [{ device: 'hp', visitors: 810 }, { device: 'komputer', visitors: 190 }, { device: 'tablet', visitors: 25 }] };
+    devices: [{ device: 'hp', visitors: 810 }, { device: 'komputer', visitors: 190 }, { device: 'tablet', visitors: 25 }], archived: 0 };
 }
 const fmtN = n => Number(n || 0).toLocaleString('id-ID');
+/* Backup semua catatan kunjungan (aktif + arsip) sebagai CSV, disimpan lewat unduhan browser */
+async function statBackup() {
+  if (STAT.saving) return; STAT.saving = true; toast('Menyiapkan backup…');
+  try {
+    let rows = [], after = 0;
+    if (STAT.demo) rows = [[1, '2026-12-21T01:02:03Z', '2026-12-21', '00000000-0000-4000-8000-000000000001', 'home', false, 'hp', 'langsung', false]];
+    else for (let i = 0; i < 400; i++) { const r = await Auth.siteBackup(after); const b = (r && r.rows) || []; rows = rows.concat(b); if (b.length < 5000) break; after = b[b.length - 1][0]; }
+    const q = v => { const t = String(v == null ? '' : v); return /[",;\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+    const head = ['id', 'waktu_utc', 'tanggal_wib', 'kode_pengunjung', 'halaman', 'nama_halaman', 'masuk_akun', 'perangkat', 'asal', 'dari_arsip'];
+    const lines = [head.join(',')].concat(rows.map(r => [r[0], r[1], r[2], r[3], r[4], pageName(r[4]), r[5] ? 'ya' : 'tidak', DEVN[r[6]] || r[6], r[7], r[8] ? 'ya' : 'tidak'].map(q).join(',')));
+    const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const d = new Date(), pad = n => String(n).padStart(2, '0');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `nichiyoubi-backup-kunjungan-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.csv`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast(`Backup ${fmtN(rows.length)} catatan diunduh`);
+  } catch (e) { toast(/admin_site_backup|function|schema cache/i.test(String(e && e.message)) ? 'Backup belum aktif. Jalankan file SQL arsip di Supabase dulu.' : 'Backup gagal: ' + (e && e.message || e)); }
+  STAT.saving = false;
+}
 V.statistik = () => {
   const A = Auth.state;
   const intro = head({ jp: '統計', kana: 'とうけい', romaji: 'tōkei', title: 'Statistik Situs', sub: 'Khusus admin. Pengunjung dihitung per browser, tanpa IP, email, atau lokasi. Kunjunganmu sendiri sebagai admin tidak dihitung.' });
@@ -1252,7 +1271,11 @@ V.statistik = () => {
   <section class="sec"><h2 class="h20">Halaman paling sering dibuka</h2><div class="card">${list(S0.pages, r => pageName(r.path), 'views', 'kali')}</div></section>
   <div class="grid g2 sec" style="align-items:start">
     <div><h2 class="h20">Asal pengunjung</h2><div class="card">${list(S0.sources, r => r.source === 'langsung' ? 'Langsung / aplikasi' : r.source, 'visitors', 'orang')}</div></div>
-    <div><h2 class="h20">Perangkat</h2><div class="card">${list(S0.devices, r => (DEVN[r.device] || r.device) + ' · ' + Math.round(r.visitors / devTot * 100) + '%', 'visitors', 'orang')}</div></div></div>${foot()}`;
+    <div><h2 class="h20">Perangkat</h2><div class="card">${list(S0.devices, r => (DEVN[r.device] || r.device) + ' · ' + Math.round(r.visitors / devTot * 100) + '%', 'visitors', 'orang')}</div></div></div>
+  <section class="sec"><h2 class="h20">Backup data kunjungan</h2><div class="card stbak">
+    <p class="small" style="margin:0 0 10px">Semua catatan kunjungan disimpan sebagai satu file CSV yang bisa dibuka di Excel atau Google Sheets. Catatan yang lebih dari 400 hari tidak dihapus, tetapi dipindah ke arsip dan ikut masuk ke file ini.</p>
+    <div class="row between" style="gap:10px;flex-wrap:wrap"><span class="tiny mute">Di arsip: ${fmtN(S0.archived)} catatan</span><button type="button" class="btn pri" data-act="statbackup">Unduh backup</button></div>
+    <p class="tiny mute" style="margin:10px 0 0">Supaya bisa memilih folder NichiYoubi-Backup di laptop: buka pengaturan Chrome, bagian Downloads, lalu nyalakan "Ask where to save each file before downloading".</p></div></section>${foot()}`;
 };
 
 /* ---------- router ---------- */
@@ -1349,6 +1372,7 @@ document.addEventListener('click', e => {
   else if (a === 'gate') { authTab = b.dataset.v === 'daftar' ? 'daftar' : 'masuk'; try { sessionStorage.setItem('ncy_next', location.hash.slice(1)); } catch (_) { } if (location.hash === '#akun') rerender(); }
   else if (a === 'statdays') { const n = +b.dataset.v; if ([7, 30, 90].includes(n)) { if (STAT.demo) { STAT.days = n; rerender(); } else statLoad(n); } }
   else if (a === 'statrefresh') { if (!STAT.demo) statLoad(STAT.days); }
+  else if (a === 'statbackup') statBackup();
   else if (a === 'cancelrec') { e.preventDefault(); authTab = 'lupa'; Auth.cancelRecovery(); location.hash = 'akun'; }
   else if (a === 'logout') authDo(Auth.signOut());
   else if (a === 'syncnow') authDo(Auth.syncNow());

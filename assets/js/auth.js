@@ -268,6 +268,7 @@ window.Auth = (function () {
     },
     /* Statistik pengunjung sendiri: hanya kode acak browser, halaman, perangkat, dan asal kunjungan. Status masuk akun dibaca server. */
     track: (vid, path, device, source) => { if (!sb) return Promise.resolve(); return sb.rpc('track_visit', { p_vid: vid, p_path: path, p_device: device, p_source: source }).then(() => { }, () => { }); },
+    siteBackup: async after => { const { data, error } = await sb.rpc('admin_site_backup', { p_after: after || 0 }); if (error) throw new Error(tr(error)); return data; },
     siteStats: days => run(async () => must(await sb.rpc('admin_site_stats', { p_days: days }))),
     syncNow: () => run(async () => { paused = false; await push(); return 'Progres tersinkron.'; }),
     resolve: useCloud => { if (!st.conflict) return; paused = true; if (useCloud) Store.replace(st.conflict.remote); st.conflict = null; paused = false; push(); emit(); },
