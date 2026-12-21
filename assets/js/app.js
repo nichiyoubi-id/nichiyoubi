@@ -424,7 +424,7 @@ V.home = () => {
   /* 3 pilihan sambutan: langsung membuka halaman sesuai labelnya */
   const firstJp = level('lv2').modules.find(id => D.mods[id]) || 'l0-pengenalan';
   const lastMod = st.last && D.mods[st.last] ? st.last : (learning[0] || null);
-  const hkOpts = [{ ic: 'あ', t: 'Belajar bahasa Jepang dari nol', href: '#mulai-bahasa' }, { ic: '道', t: 'Cari jalur kerja yang cocok', href: '#cek-jalur' }, { ic: '▶', t: 'Lanjutkan materi terakhirku', href: '#mod-' + (lastMod || firstJp) }];
+  const hkOpts = [{ ic: 'あ', t: 'Mulai belajar bahasa Jepang', href: '#mulai-bahasa' }, { ic: '道', t: 'Cari jalur kerja yang cocok', href: '#cek-jalur' }, { ic: '▶', t: 'Lanjutkan materi terakhirku', href: '#mod-' + (lastMod || firstJp) }];
   setTimeout(() => MK.helloInit());
   return `${MK.hello({ map: H4_MAP, opts: hkOpts, sel: lastMod ? 2 : 0 })}
   ${MK.helloStreak(days7, st.days)}
