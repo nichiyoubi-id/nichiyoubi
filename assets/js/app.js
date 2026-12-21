@@ -400,6 +400,21 @@ function homeHero(nx) {
   </section>`;
 }
 
+/* ---------- pilih titik mulai belajar bahasa (dari kartu sambutan Beranda) ---------- */
+V['mulai-bahasa'] = () => {
+  const first = L => (level(L).modules || []).find(id => D.mods[id]);
+  const opts = [
+    { ic: 'あ', t: 'Mulai dari awal', p: 'Belum bisa sama sekali. Mulai dari pengenalan, hiragana, dan katakana.', lid: 'lv2' },
+    { ic: 'N5', t: 'Level N5', p: 'Sudah bisa hiragana dan katakana. Lanjut kosakata, kanji, dan tata bahasa N5.', lid: 'lv3' },
+    { ic: 'N4', t: 'Level N4', p: 'Sudah setara N5. Lanjut tata bahasa, kanji, dan percakapan N4 atau JFT-Basic.', lid: 'lv4' }
+  ].map(o => Object.assign(o, { id: first(o.lid) })).filter(o => o.id);
+  return `<section class="mkj-head"><a class="mkj-crumb" href="#home"><span class="jp">日本語</span> Belajar Bahasa Jepang</a></section>
+  <section class="sec" style="margin-top:14px">
+    <div class="mkj-ask">${MK.img('chibi-guru')}<div class="mkj-b"><span class="mkj-lbl">Chibi bertanya:</span><h2 class="mkj-q">Mau mulai dari level mana?</h2><span class="mkj-why">Pilih yang sesuai kemampuanmu sekarang. Kamu bisa pindah level kapan saja.</span></div></div>
+    <div class="mkm-opts">${opts.map(o => { const m = D.mods[o.id]; return `<a class="mkm-opt" href="#mod-${o.id}"><span class="mkm-ic jp" aria-hidden="true">${o.ic}</span><span class="mkm-t"><b>${esc(o.t)}</b><span>${esc(o.p)}</span><span class="mkm-m">Modul pertama: ${esc(m.title)}${m.locked ? ' · Premium' : ''}</span></span><span class="mkm-ar" aria-hidden="true">›</span></a>`; }).join('')}</div>
+  </section>${foot()}`;
+};
+
 /* ---------- halaman ---------- */
 V.home = () => {
   const pct = overallPct(), nx = nextAction(), st = S();
@@ -409,7 +424,7 @@ V.home = () => {
   /* 3 pilihan sambutan: langsung membuka halaman sesuai labelnya */
   const firstJp = level('lv2').modules.find(id => D.mods[id]) || 'l0-pengenalan';
   const lastMod = st.last && D.mods[st.last] ? st.last : (learning[0] || null);
-  const hkOpts = [{ ic: 'あ', t: 'Belajar bahasa Jepang dari nol', href: '#mod-' + firstJp }, { ic: '道', t: 'Cari jalur kerja yang cocok', href: '#cek-jalur' }, { ic: '▶', t: 'Lanjutkan materi terakhirku', href: '#mod-' + (lastMod || firstJp) }];
+  const hkOpts = [{ ic: 'あ', t: 'Belajar bahasa Jepang dari nol', href: '#mulai-bahasa' }, { ic: '道', t: 'Cari jalur kerja yang cocok', href: '#cek-jalur' }, { ic: '▶', t: 'Lanjutkan materi terakhirku', href: '#mod-' + (lastMod || firstJp) }];
   setTimeout(() => MK.helloInit());
   return `${MK.hello({ map: H4_MAP, opts: hkOpts, sel: lastMod ? 2 : 0 })}
   ${MK.helloStreak(days7, st.days)}

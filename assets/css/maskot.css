@@ -312,3 +312,14 @@
 .phead .mkh .mkc-c.mkc-hd,.mks .mkc-c.mkc-hd,.mkw .mkc-c.mkc-hd{height:120px}
 .fc.flipped .mkw .mk-img{height:88px}
 @media (max-width:520px){.phead .mkh .mkc-m{height:120px}.mks .mkc-m{height:112px}}
+
+/* pilih titik mulai belajar bahasa (#mulai-bahasa) */
+.mkm-opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.mkm-opt{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line,#E2D7C5);color:var(--tx,#17283E);text-decoration:none}
+.mkm-opt:hover,.mkm-opt:focus-visible{border-color:var(--cy,#19A9D6);background:#F2FAFD}
+.mkm-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:#E6F5FB;color:#0E7FA6;font-weight:700;font-size:16px}
+.mkm-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mkm-t b{font-size:16px}
+.mkm-t span{font-size:13px;line-height:1.45;color:var(--tx2,#55657A)}
+.mkm-t .mkm-m{font-size:12px;color:var(--cy,#19A9D6);font-weight:600}
+.mkm-ar{font-size:22px;color:#9AA9BB;flex:none}
