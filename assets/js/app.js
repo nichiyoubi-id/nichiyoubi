@@ -318,10 +318,10 @@ function fcDecks() {
   });
   return out;
 }
-V.flashcard = () => `${head({ jp: '単語カード', kana: 'たんごカード', romaji: 'tango kādo', title: 'Flashcard Kotoba', art: `<span class="mkh">${MK.kimg('miya-seragam-sekolah')}</span>`, sub: 'Hafalkan kosakata setiap modul. Tandai "Sudah hafal" atau "Belum", lalu ulangi kartu yang belum hafal sampai semuanya hafal. Progres tersimpan di perangkat ini.' })}
+V.flashcard = () => `${head({ jp: '単語カード', kana: 'たんごカード', romaji: 'tango kādo', title: 'Flashcard Kotoba', art: `<span class="mkh">${MK.kimg('miya-seragam-sekolah')}</span>`, sub: 'Hafalkan kosakata setiap modul. Ketuk kartu untuk melihat arti dan cara baca, geser ke kanan kalau sudah hafal, ke kiri kalau belum. Kata yang sulit muncul lebih sering.' })}
   <a class="card ks-link" href="#kartu-huruf"><b>Mau hafal huruf hiragana dan katakana?</b><span class="small mute">Buka Kartu Huruf: latihan huruf dengan pengulangan berjarak.</span></a>
-  ${fcDecks().map(([name, ms]) => `<section class="sec"><h2 class="h20">${esc(name)}</h2><div class="fcdecks">${ms.map(m => { const n = m.locked ? m.counts.items : m.items.length, k = m.locked ? 0 : m.items.filter((_, i) => fcKnown(m.id, i)).length;
-    return `<a class="card fcdeck ${m.locked ? 'lockd' : ''}" href="#fc-${m.id}"><span class="mkd">${MK.kimg(MK.modKey(m))}</span><b>${esc(m.title.split(': ')[1] || m.title)}</b><span class="jp tiny">${esc(m.jp)}</span><span class="row" style="gap:6px;margin-top:6px">${m.locked ? `<span class="chip prem">${ic('lock', 12)}Premium</span><span class="chip">${n} kartu</span>` : `<span class="chip ${k === n ? 'done' : k ? 'prog' : ''}">${k}/${n} hafal</span>`}</span>${m.locked ? '' : bar(Math.round(k / n * 100))}</a>`; }).join('')}</div></section>`).join('')}${foot()}`;
+  ${fcDecks().map(([name, ms]) => `<section class="sec"><h2 class="h20">${esc(name)}</h2><div class="fcdecks">${ms.map(m => { const n = m.locked ? m.counts.items : m.items.length, k = m.locked ? 0 : m.items.filter((_, i) => { const c = Store.srsCard('w-' + m.id + '-' + i); return (c && c.i >= 1) || fcKnown(m.id, i); }).length;
+    return `<a class="card fcdeck ksdeck ${m.locked ? 'lockd' : ''}" href="#fc-${m.id}"><b>${esc(m.title.split(': ')[1] || m.title)}</b><span class="jp tiny">${esc(m.jp)}</span><span class="row" style="gap:6px;margin-top:6px">${m.locked ? `<span class="chip prem">${ic('lock', 12)}Premium</span><span class="chip">${n} kartu</span>` : `<span class="chip ${k === n ? 'done' : k ? 'prog' : ''}">${k}/${n} dipelajari</span>`}</span>${m.locked ? '' : bar(Math.round(k / n * 100))}</a>`; }).join('')}</div></section>`).join('')}${foot()}`;
 function fcStart(id, only) {
   const m = D.mods[id]; FC.id = id; FC.only = !!only; FC.flip = false; FC.i = 0;
   const idx = m.items.map((_, i) => i).filter(i => !only || !fcKnown(id, i));
@@ -342,12 +342,14 @@ V.fc = id => {
   const m = D.mods[id]; if (!m) return V.notfound();
   if (m.locked) return paywall(m);
   if (!m.items || !m.items.length) return V.notfound();
-  if (FC.id !== id) fcStart(id, false);
-  Store.markStudy();
-  return `${head({ crumb: m.deck ? `<a href="#flashcard">Flashcard</a>` : `<a href="#flashcard">Flashcard</a> / <a href="#mod-${id}">${esc(m.title)}</a>`, jp: m.jp, kana: m.kana, romaji: m.romaji, title: 'Flashcard · ' + (m.title.split(': ')[1] || m.title), art: MK.headArt(m) })}
-  <div class="row" style="margin:12px 0 4px"><button class="btn ghost sm" data-act="fcrev">${FC.rev ? 'Depan: Bahasa Jepang' : 'Depan: Bahasa Indonesia'}</button><button class="btn ghost sm" data-act="fcagain" data-v="0">Acak ulang</button><button class="btn ghost sm" data-act="fcreset">Reset hafalan</button></div>
-  <p class="tiny" style="margin-bottom:10px">Spasi = balik kartu · → sudah hafal · ← belum hafal</p>
-  <div id="fcbox">${fcCard()}</div>${foot()}`;
+  /* Flashcard Kotoba memakai konsep Kartu Huruf: kartu bertumpuk, ketuk untuk jawaban, geser kanan hafal, kiri belum */
+  const dk = { id: 'fc-' + id, mod: id, word: true, t: m.title.split(': ')[1] || m.title };
+  if (KS.deck !== dk.id || !KS.q.length) ksStart(dk);
+  Store.markStudy(); const cfg = Store.srsCfg();
+  return `${head({ crumb: m.deck ? `<a href="#flashcard">Flashcard</a>` : `<a href="#flashcard">Flashcard</a> / <a href="#mod-${id}">${esc(m.title)}</a>`, jp: m.jp, kana: m.kana, romaji: m.romaji, title: 'Flashcard · ' + dk.t, art: MK.headArt(m) })}
+  <div class="row" style="margin:12px 0 4px"><button class="btn ghost sm" data-act="ksdir" data-v="${cfg.dir === 'rj' ? 'jr' : 'rj'}">${cfg.dir === 'rj' ? 'Depan: Bahasa Indonesia' : 'Depan: Bahasa Jepang'}</button><button class="btn ghost sm" data-act="ksreset">${KS.arm ? 'Ketuk lagi untuk reset' : 'Reset dek ini'}</button></div>
+  <p class="tiny" style="margin-bottom:10px">Ketuk = lihat jawaban · geser kanan = hafal · geser kiri = belum</p>
+  <div id="ksbox">${ksBox()}</div>${foot()}`;
 };
 function fcRedraw() { const b = $('#fcbox'); if (b) { b.innerHTML = fcCard(); applySettings(); } }
 
@@ -369,6 +371,7 @@ const ksHex = s => [...s].map(c => c.codePointAt(0).toString(16)).join('-');
 const ksKata = s => s.replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
 function ksCards(dk) {
   if (ksLocked(dk)) return [];
+  if (dk.word) return (D.mods[dk.mod].items || []).map((it, i) => ({ id: 'w-' + dk.mod + '-' + i, k: it.jp, r: it.romaji, it }));
   const own = D.mods[dk.mod], hira = D.mods['l0-hiragana'];
   /* katakana premium yang tidak membawa tabelnya sendiri: dibentuk dari tabel hiragana */
   const src = own && own[dk.part] ? own : hira, conv = src === hira && dk.id[0] === 'k' ? ksKata : (s => s);
@@ -397,14 +400,16 @@ const ksLbl = r => r.re ? (r.re === 3 ? 'ulang segera' : 'ulang nanti') : r.c.i 
 const KS = { deck: '', q: [], fresh: new Set(), flip: false, cnt: [0, 0, 0, 0], arm: false };
 function ksStart(dk, extra) {
   const cs = ksCards(dk), t = Store.dayNo();
+  /* tanda "Sudah hafal" dari flashcard lama dibawa jadi kartu ulangan */
+  if (dk.word) cs.forEach((c, i) => { if (!Store.srsCard(c.id) && fcKnown(dk.mod, i)) Store.srsSet(c.id, { i: 1, e: 250, u: t, r: 1, l: 0 }); });
   const due = shuffle(cs.filter(c => { const s = Store.srsCard(c.id); return s && s.u <= t; }));
-  const take = extra ? extra : Math.max(0, Store.srsCfg().n - Store.srsNewToday());
+  const take = extra ? extra : dk.word ? cs.length : Math.max(0, Store.srsCfg().n - Store.srsNewToday());
   const fresh = cs.filter(c => !Store.srsCard(c.id)).slice(0, take);
-  KS.deck = dk.id; KS.q = due.concat(fresh); KS.fresh = new Set(fresh.map(c => c.id)); KS.flip = false; KS.arm = false;
+  KS.deck = dk.id; KS.dk = dk; KS.q = due.concat(fresh); KS.fresh = new Set(fresh.map(c => c.id)); KS.flip = false; KS.arm = false;
   if (!extra) KS.cnt = [0, 0, 0, 0];
 }
 function ksBox() {
-  const dk = ksDeck(KS.deck), c = KS.q[0], st = ksStats(dk);
+  const dk = KS.dk || ksDeck(KS.deck), c = KS.q[0], st = ksStats(dk), W = !!dk.word, it = c && c.it;
   if (!c) {
     const tot = KS.cnt.reduce((a, b) => a + b, 0), t = Store.dayNo();
     const tomorrow = ksCards(dk).filter(x => { const s = Store.srsCard(x.id); return s && s.u <= t + 1; }).length;
@@ -412,20 +417,23 @@ function ksBox() {
       <p class="jp" style="font-size:20px;margin:6px 0 2px">${tot ? 'お疲れさま！' : 'よくできました！'}</p>
       <p>${tot ? `Sesi selesai: ${tot} jawaban.` : 'Tidak ada kartu untuk diulang sekarang.'} ${tomorrow ? `Besok ada ${tomorrow} kartu yang perlu diulang.` : 'Kembali lagi besok untuk mengulang.'}</p>
       ${tot ? `<div class="row ks-sum" style="justify-content:center"><span class="chip ks-c0">Lagi ${KS.cnt[0]}</span><span class="chip ks-c1">Sulit ${KS.cnt[1]}</span><span class="chip ks-c2">Bisa ${KS.cnt[2]}</span><span class="chip ks-c3">Mudah ${KS.cnt[3]}</span></div>` : ''}
-      <div class="row" style="justify-content:center;margin-top:12px">${st.fresh ? '<button class="btn pri" data-act="ksmore">Tambah 5 huruf baru</button>' : ''}<a class="btn" href="#kartu-huruf">Pilih dek lain</a><a class="btn ghost" href="#mod-${dk.mod}">Kembali ke modul</a></div></div>`;
+      <div class="row" style="justify-content:center;margin-top:12px">${st.fresh ? '<button class="btn pri" data-act="ksmore">Tambah 5 huruf baru</button>' : ''}<a class="btn" href="${W ? '#flashcard' : '#kartu-huruf'}">Pilih dek lain</a><a class="btn ghost" href="${W && D.mods[dk.mod].deck ? '#flashcard' : '#mod-' + dk.mod}">${W && D.mods[dk.mod].deck ? 'Kembali ke daftar dek' : 'Kembali ke modul'}</a></div></div>`;
   }
   const t = Store.dayNo(), s = Store.srsCard(c.id), rj = Store.srsCfg().dir === 'rj';
   const nNew = KS.q.filter(x => KS.fresh.has(x.id)).length, nLearn = KS.q.filter(x => { const y = Store.srsCard(x.id); return !KS.fresh.has(x.id) && (!y || y.i === 0); }).length, nRev = KS.q.length - nNew - nLearn;
-  const front = rj ? `<div class="ksrm">${esc(c.r)}</div><div class="tiny mute">Huruf apa yang dibaca seperti ini?</div>` : `<div class="kschar jp">${esc(c.k)}</div><div class="tiny mute">Bagaimana cara membacanya?</div>`;
-  const back = `<div class="kschar jp sm">${esc(c.k)}</div><div class="ksrm">${esc(c.r)}</div>`;
-  const tag = KS.fresh.has(c.id) ? '<span class="chip ks-new">Huruf baru</span>' : !s || s.i === 0 ? '<span class="chip ks-lrn">Sedang dihafal</span>' : `<span class="chip ks-rev">Ulangan · ${s.u < t ? 'terlambat ' + (t - s.u) + ' hari' : 'hari ini'}</span>`;
+  const front = W ? (rj ? `<div class="ksarti">${esc(it.arti)}</div><div class="tiny mute">Bahasa Jepangnya apa?</div>` : `<div class="ksword jp">${esc(it.jp)}</div><div class="tiny mute">Apa artinya dan bagaimana membacanya?</div>`)
+    : rj ? `<div class="ksrm">${esc(c.r)}</div><div class="tiny mute">Huruf apa yang dibaca seperti ini?</div>` : `<div class="kschar jp">${esc(c.k)}</div><div class="tiny mute">Bagaimana cara membacanya?</div>`;
+  const back = W ? `<div class="ksword jp sm">${it.furi ? furi(it.furi) : esc(it.jp)}</div>${it.kana !== it.jp ? `<div class="jp mute">${esc(it.kana)}</div>` : ''}<div class="mute rmj">${esc(it.romaji)} · ${esc(it.baca)}</div><div class="ksarti">${esc(it.arti)}</div>${it.ex ? `<div class="fcex ks-ex"><div class="jp">${furi(it.ex.furi)}</div><div class="tiny mute rmj">${esc(it.ex.romaji)}</div><div class="tiny">${esc(it.ex.arti)}</div></div>` : ''}`
+    : `<div class="kschar jp sm">${esc(c.k)}</div><div class="ksrm">${esc(c.r)}</div>`;
+  const sayT = W ? String(it.kana).split(' / ')[0] : c.k;
+  const tag = KS.fresh.has(c.id) ? `<span class="chip ks-new">${W ? 'Kata baru' : 'Huruf baru'}</span>` : !s || s.i === 0 ? '<span class="chip ks-lrn">Sedang dihafal</span>' : `<span class="chip ks-rev">Ulangan · ${s.u < t ? 'terlambat ' + (t - s.u) + ' hari' : 'hari ini'}</span>`;
   const ans = [0, 1, 2, 3].map(a => { const r = ksNext(s, a); return `<button class="btn ks-a ks-a${a}" data-act="ksans" data-v="${a}"><b>${['Lagi', 'Sulit', 'Bisa', 'Mudah'][a]}</b><small>${ksLbl(r)}</small></button>`; }).join('');
   return `<div class="fcmeta tiny"><span class="ks-cnt"><b class="ks-new-t">${nNew}</b> baru · <b class="ks-lrn-t">${nLearn}</b> dihafal · <b class="ks-rev-t">${nRev}</b> diulang</span><span>${st.seen}/${st.n} dipelajari</span></div>
     <div class="ks-stack ks-n${Math.min(2, KS.q.length - 1)}"><button type="button" class="fc ks ${KS.flip ? 'flipped' : ''}" data-act="ksflip" aria-label="${KS.flip ? 'Jawaban' : 'Lihat jawaban'}">${tag}<span class="ks-sw ks-sw-r">Hafal ✓</span><span class="ks-sw ks-sw-l">Belum ✗</span>${KS.flip ? back : front}<span class="fchint tiny">${KS.flip ? 'Geser ke kanan kalau hafal, ke kiri kalau belum' : 'Ketuk kartu untuk melihat jawaban'}</span></button></div>
     <p class="ks-swhint tiny">← Belum hafal · geser kartu · Sudah hafal →</p>
-    ${KS.flip ? `<div class="ks-ans">${ans}</div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost sm" data-act="say" data-t="${esc(c.k)}">${ic('sound', 16)}Dengarkan</button></div>` : `<div class="row" style="justify-content:center"><button class="btn ghost sm" data-act="say" data-t="${esc(c.k)}">${ic('sound', 16)}Dengarkan</button></div>`}`;
+    ${KS.flip ? `<div class="ks-ans">${ans}</div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost sm" data-act="say" data-t="${esc(sayT)}">${ic('sound', 16)}Dengarkan</button></div>` : `<div class="row" style="justify-content:center"><button class="btn ghost sm" data-act="say" data-t="${esc(sayT)}">${ic('sound', 16)}Dengarkan</button></div>`}`;
 }
-function ksRedraw() { const b = $('#ksbox'); if (b) b.innerHTML = ksBox(); }
+function ksRedraw() { const b = $('#ksbox'); if (b) { b.innerHTML = ksBox(); applySettings(); } }
 /* geser kartu: kanan = sudah hafal (Bisa), kiri = belum hafal (Lagi); kartu terlempar lalu kartu berikutnya maju */
 (() => {
   let g = null;
@@ -1212,10 +1220,10 @@ document.addEventListener('click', e => {
   else if (a === 'svwipe') { const cv = $('#svcv'); if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); }
   else if (a === 'ksflip') { if (KS.drag) return; KS.flip = !KS.flip; ksRedraw(); }
   else if (a === 'ksans') ksAnswer(+b.dataset.v);
-  else if (a === 'ksmore') { ksStart(ksDeck(KS.deck), 5); ksRedraw(); }
+  else if (a === 'ksmore') { ksStart(KS.dk || ksDeck(KS.deck), 5); ksRedraw(); }
   else if (a === 'ksnew') { Store.srsCfg('n', +b.dataset.v); toast(b.dataset.v + ' huruf baru per hari'); rerender(); }
   else if (a === 'ksdir') { Store.srsCfg('dir', b.dataset.v === 'rj' ? 'rj' : 'jr'); KS.flip = false; rerender(); }
-  else if (a === 'ksreset') { if (!KS.arm) { KS.arm = true; rerender(); setTimeout(() => { if (KS.arm) { KS.arm = false; rerender(); } }, 4000); } else { const dk = ksDeck(KS.deck); ksCards(dk).forEach(c => Store.srsSet(c.id, null)); KS.deck = ''; toast('Progres dek direset'); rerender(); } }
+  else if (a === 'ksreset') { if (!KS.arm) { KS.arm = true; rerender(); setTimeout(() => { if (KS.arm) { KS.arm = false; rerender(); } }, 4000); } else { const dk = KS.dk || ksDeck(KS.deck); ksCards(dk).forEach(c => Store.srsSet(c.id, null)); if (dk.word) D.mods[dk.mod].items.forEach((_, i) => Store.toggleCheck('fc-' + dk.mod, i, false)); KS.deck = ''; toast('Progres dek direset'); rerender(); } }
   else if (a === 'fcflip') { FC.flip = !FC.flip; fcRedraw(); }
   else if (a === 'fcmark') { Store.toggleCheck('fc-' + FC.id, FC.order[FC.i], b.dataset.v === '1'); FC.i++; FC.flip = false; fcRedraw(); }
   else if (a === 'fcagain') { fcStart(FC.id, b.dataset.v === '1'); fcRedraw(); }

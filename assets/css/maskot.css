@@ -362,3 +362,9 @@
 .fc.ks.sw-r .ks-sw-r,.fc.ks.sw-l .ks-sw-l{opacity:1}
 .fc.ks.sw-r{border-color:#2fb37a}.fc.ks.sw-l{border-color:#E5394F}
 .ks-swhint{text-align:center;color:var(--dim,#6b778b);margin:-8px 0 10px}
+/* Flashcard Kotoba di kartu bertumpuk */
+.ksword{font-size:clamp(34px,10vw,52px);font-weight:500;line-height:1.25}
+.ksword.sm{font-size:clamp(26px,7.5vw,38px)}
+.ksword ruby rt{font-size:.42em}
+.ksarti{font-size:clamp(20px,5.4vw,26px);font-weight:700;margin-top:6px}
+.ks-ex{margin-top:10px;max-width:100%}
