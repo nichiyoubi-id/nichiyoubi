@@ -1,5 +1,5 @@
 -- NICHIYOUBI: statistik pengunjung sendiri (tanpa layanan luar).
--- Jalankan SEKALI di Supabase → SQL Editor → New query → tempel seluruh isi file ini → Run.
+-- Jalankan SEKALI di Supabase -> SQL Editor -> New query -> tempel seluruh isi file ini -> Run.
 -- Aman dijalankan ulang.
 --
 -- Yang dicatat per halaman yang dibuka: tanggal (WIB), kode pengunjung acak dari browser,
