@@ -112,7 +112,7 @@ window.MK = (function () {
       <div class="hk-track" tabindex="0" aria-live="polite">${slide('chibi', 'chibi-traveler', 'Hai, aku Chibi Chan!', 'Aku pemandumu di NichiYoubi. Mau mulai dari mana hari ini?')}${slide('miya', 'miya-kimono', 'Aku Miya Chan! <span class="jp hk-jp">みや</span>', 'Aku temani kamu belajar bahasa Jepang, dari hiragana sampai N4. Yoroshiku ne!')}</div>
       <div class="hk-hint" aria-hidden="true">‹ geser ›</div>
       <div class="hk-opts">${opts}</div>
-      <p class="hk-note">Pilih satu, lalu tekan tombol di bawah untuk mulai.</p>
+      <p class="hk-note">Ketuk salah satu untuk langsung mulai, atau tekan tombol di bawah.</p>
       <a class="hk-cta" href="${o.opts[o.sel].href}" data-hk="cta">Buat Rute Belajarku</a>
     </section>`;
   }
@@ -143,7 +143,7 @@ window.MK = (function () {
     const box = tr.closest('.hk');
     box.addEventListener('click', e => {
       const o = e.target.closest('[data-hk="opt"]'); if (!o) return;
-      e.preventDefault();
+      /* tidak dicegah: ketuk pilihan langsung membuka halamannya */
       box.querySelectorAll('.hk-opt').forEach(x => x.classList.toggle('on', x === o));
       box.querySelector('[data-hk="cta"]').setAttribute('href', o.getAttribute('href'));
     });

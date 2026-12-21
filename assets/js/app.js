@@ -406,9 +406,12 @@ V.home = () => {
   const learning = Object.entries(st.lessons).filter(([id, v]) => v.status === 'prog' && D.mods[id]).sort((a, b) => b[1].at - a[1].at).slice(0, 4).map(([id]) => id);
   const days7 = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; return { k, on: !!st.days[k], l: ['M', 'S', 'S', 'R', 'K', 'J', 'S'][d.getDay()] }; });
   const lv5 = level('lv5'), lv6 = level('lv6');
-  const hkOpts = [{ ic: 'あ', t: 'Belajar bahasa Jepang dari nol', href: '#belajar' }, { ic: '道', t: 'Cari jalur kerja yang cocok', href: '#cek-jalur' }, { ic: '▶', t: learning.length ? 'Lanjutkan materi terakhirku' : 'Mulai dari langkah pertama', href: learning.length ? '#mod-' + learning[0] : nx.href }];
+  /* 3 pilihan sambutan: langsung membuka halaman sesuai labelnya */
+  const firstJp = level('lv2').modules.find(id => D.mods[id]) || 'l0-pengenalan';
+  const lastMod = st.last && D.mods[st.last] ? st.last : (learning[0] || null);
+  const hkOpts = [{ ic: 'あ', t: 'Belajar bahasa Jepang dari nol', href: '#mod-' + firstJp }, { ic: '道', t: 'Cari jalur kerja yang cocok', href: '#cek-jalur' }, { ic: '▶', t: 'Lanjutkan materi terakhirku', href: '#mod-' + (lastMod || firstJp) }];
   setTimeout(() => MK.helloInit());
-  return `${MK.hello({ map: H4_MAP, opts: hkOpts, sel: learning.length ? 2 : 1 })}
+  return `${MK.hello({ map: H4_MAP, opts: hkOpts, sel: lastMod ? 2 : 0 })}
   ${MK.helloStreak(days7, st.days)}
   ${!Auth.state.entitled && shopOn() ? `<a class="card pcstrip sec" href="#premium"><span><b>Gratis atau Premium?</b><br><span class="small mute">Lihat apa saja yang kamu dapat di tiap paket.</span></span>${ic('arrow', 20)}</a>` : ''}
   <section class="sec ringbox">${ring(pct, 116)}<div style="flex:1"><div class="tiny">Progres keseluruhan</div><h3 style="margin:4px 0 10px">${D.levels.levels.filter(L => levelPct(L) >= 100).length} dari 8 level selesai</h3>
