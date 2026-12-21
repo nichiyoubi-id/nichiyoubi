@@ -354,3 +354,11 @@
 .ks-stack .fc.ks{margin:0;background:#fff;border:2px solid #d9d1c1;border-radius:20px;box-shadow:0 14px 30px rgba(16,30,50,.18);animation:ksIn .22s ease-out}
 .ks-stack .fc.ks.flipped{background:radial-gradient(120% 100% at 50% 0%,rgba(61,139,253,.08),transparent 60%),#fff}
 @keyframes ksIn{from{transform:translateY(8px) scale(.985);opacity:.6}to{transform:none;opacity:1}}
+/* Kartu Huruf: geser kartu */
+.fc.ks{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.ks-sw{position:absolute;top:14px;right:14px;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .12s;pointer-events:none}
+.ks-sw-r{background:#e3f6ec;color:#1d8a5b;border:2px solid #2fb37a}
+.ks-sw-l{background:#fde8eb;color:#c0283c;border:2px solid #E5394F}
+.fc.ks.sw-r .ks-sw-r,.fc.ks.sw-l .ks-sw-l{opacity:1}
+.fc.ks.sw-r{border-color:#2fb37a}.fc.ks.sw-l{border-color:#E5394F}
+.ks-swhint{text-align:center;color:var(--dim,#6b778b);margin:-8px 0 10px}

@@ -421,10 +421,28 @@ function ksBox() {
   const tag = KS.fresh.has(c.id) ? '<span class="chip ks-new">Huruf baru</span>' : !s || s.i === 0 ? '<span class="chip ks-lrn">Sedang dihafal</span>' : `<span class="chip ks-rev">Ulangan · ${s.u < t ? 'terlambat ' + (t - s.u) + ' hari' : 'hari ini'}</span>`;
   const ans = [0, 1, 2, 3].map(a => { const r = ksNext(s, a); return `<button class="btn ks-a ks-a${a}" data-act="ksans" data-v="${a}"><b>${['Lagi', 'Sulit', 'Bisa', 'Mudah'][a]}</b><small>${ksLbl(r)}</small></button>`; }).join('');
   return `<div class="fcmeta tiny"><span class="ks-cnt"><b class="ks-new-t">${nNew}</b> baru · <b class="ks-lrn-t">${nLearn}</b> dihafal · <b class="ks-rev-t">${nRev}</b> diulang</span><span>${st.seen}/${st.n} dipelajari</span></div>
-    <div class="ks-stack ks-n${Math.min(2, KS.q.length - 1)}"><button type="button" class="fc ks ${KS.flip ? 'flipped' : ''}" data-act="ksflip" aria-label="${KS.flip ? 'Jawaban' : 'Lihat jawaban'}">${tag}${KS.flip ? back : front}<span class="fchint tiny">${KS.flip ? 'Seberapa mudah kamu mengingatnya?' : 'Ketuk untuk melihat jawaban'}</span></button></div>
-    ${KS.flip ? `<div class="ks-ans">${ans}</div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost sm" data-act="say" data-t="${esc(c.k)}">${ic('sound', 16)}Dengarkan</button></div>` : `<div class="row fcbtns"><button class="btn pri" data-act="ksflip">Lihat jawaban</button><button class="btn" data-act="say" data-t="${esc(c.k)}" aria-label="Dengarkan">${ic('sound', 16)}</button></div>`}`;
+    <div class="ks-stack ks-n${Math.min(2, KS.q.length - 1)}"><button type="button" class="fc ks ${KS.flip ? 'flipped' : ''}" data-act="ksflip" aria-label="${KS.flip ? 'Jawaban' : 'Lihat jawaban'}">${tag}<span class="ks-sw ks-sw-r">Hafal ✓</span><span class="ks-sw ks-sw-l">Belum ✗</span>${KS.flip ? back : front}<span class="fchint tiny">${KS.flip ? 'Geser ke kanan kalau hafal, ke kiri kalau belum' : 'Ketuk kartu untuk melihat jawaban'}</span></button></div>
+    <p class="ks-swhint tiny">← Belum hafal · geser kartu · Sudah hafal →</p>
+    ${KS.flip ? `<div class="ks-ans">${ans}</div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost sm" data-act="say" data-t="${esc(c.k)}">${ic('sound', 16)}Dengarkan</button></div>` : `<div class="row" style="justify-content:center"><button class="btn ghost sm" data-act="say" data-t="${esc(c.k)}">${ic('sound', 16)}Dengarkan</button></div>`}`;
 }
 function ksRedraw() { const b = $('#ksbox'); if (b) b.innerHTML = ksBox(); }
+/* geser kartu: kanan = sudah hafal (Bisa), kiri = belum hafal (Lagi); kartu terlempar lalu kartu berikutnya maju */
+(() => {
+  let g = null;
+  addEventListener('pointerdown', e => { const c = e.target.closest && e.target.closest('.fc.ks'); if (!c || !KS.q.length || e.button > 0) return; g = { x: e.clientX, y: e.clientY, c, dx: 0, on: false, id: e.pointerId }; });
+  addEventListener('pointermove', e => {
+    if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.on) { if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { g = null; return; } if (Math.abs(dx) < 10) return; g.on = true; g.c.style.transition = 'none'; g.c.style.animation = 'none'; try { g.c.setPointerCapture(g.id); } catch (_) { } }
+    g.dx = dx; g.c.style.transform = `translateX(${dx}px) rotate(${dx / 16}deg)`; g.c.classList.toggle('sw-r', dx > 40); g.c.classList.toggle('sw-l', dx < -40);
+  });
+  const end = () => {
+    if (!g) return; const s = g; g = null; if (!s.on) return;
+    KS.drag = true; setTimeout(() => { KS.drag = false; }, 350);
+    if (Math.abs(s.dx) > 80) { const d = s.dx > 0 ? 1 : -1; s.c.style.transition = 'transform .24s ease-in, opacity .24s'; s.c.style.transform = `translateX(${d * 560}px) rotate(${d * 26}deg)`; s.c.style.opacity = '0'; setTimeout(() => { KS.flip = true; ksAnswer(d > 0 ? 2 : 0); }, 210); }
+    else { s.c.style.transition = 'transform .2s ease-out'; s.c.style.transform = ''; s.c.classList.remove('sw-r', 'sw-l'); }
+  };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+})();
 function ksAnswer(a) {
   const c = KS.q[0]; if (!c || !KS.flip) return;
   const r = ksNext(Store.srsCard(c.id), a), t = Store.dayNo();
@@ -439,7 +457,7 @@ const ksDeckCard = dk => { const lk = ksLocked(dk), st = lk ? null : ksStats(dk)
 V.ks = id => {
   const cfg = Store.srsCfg();
   if (!id) return `${head({ jp: '文字カード', kana: 'もじカード', romaji: 'moji kādo', title: 'Kartu Huruf', art: `<span class="mkh">${MK.kimg('miya-seragam-sekolah')}</span>`, sub: 'Hafalkan hiragana dan katakana dengan pengulangan berjarak. Huruf yang sulit muncul lebih sering, yang sudah hafal muncul lagi beberapa hari kemudian. Cukup 5–10 menit setiap hari.' })}
-    <div class="card ks-how"><h3>Cara pakai</h3><ol class="small"><li>Lihat hurufnya dan ingat cara bacanya.</li><li>Ketuk kartu untuk melihat jawaban.</li><li>Nilai dirimu: <b class="ks-t0">Lagi</b> kalau lupa, <b class="ks-t1">Sulit</b>, <b class="ks-t2">Bisa</b>, atau <b class="ks-t3">Mudah</b>.</li></ol></div>
+    <div class="card ks-how"><h3>Cara pakai</h3><ol class="small"><li>Lihat hurufnya dan ingat cara bacanya.</li><li>Ketuk kartu untuk melihat cara baca.</li><li>Geser kartu ke kanan kalau sudah hafal, ke kiri kalau belum. Kartu berikutnya langsung muncul.</li><li>Mau lebih tepat? Setelah kartu dibuka, pilih <b class="ks-t0">Lagi</b>, <b class="ks-t1">Sulit</b>, <b class="ks-t2">Bisa</b>, atau <b class="ks-t3">Mudah</b>.</li></ol></div>
     <div class="card ks-set"><div class="small"><b>Huruf baru per hari</b></div><div class="row" style="gap:6px;margin:6px 0 12px">${[5, 10, 20, 30].map(n => `<button class="btn sm ${cfg.n === n ? 'pri' : 'ghost'}" data-act="ksnew" data-v="${n}">${n}</button>`).join('')}</div>
       <div class="small"><b>Arah kartu</b></div><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm ${cfg.dir === 'jr' ? 'pri' : 'ghost'}" data-act="ksdir" data-v="jr">Huruf → bacaan</button><button class="btn sm ${cfg.dir === 'rj' ? 'pri' : 'ghost'}" data-act="ksdir" data-v="rj">Bacaan → huruf</button></div></div>
     <section class="sec"><h2 class="h20">Hiragana</h2><div class="fcdecks">${KS_DECKS.filter(d => d.id[0] === 'h').map(ksDeckCard).join('')}</div></section>
@@ -453,7 +471,7 @@ V.ks = id => {
   const m = D.mods[dk.mod];
   return `${head({ crumb: `<a href="#kartu-huruf">Kartu Huruf</a> / <a href="#mod-${dk.mod}">${esc(m.title)}</a>`, jp: '文字カード', kana: 'もじカード', romaji: 'moji kādo', title: 'Kartu Huruf · ' + dk.t, art: `<span class="mkh">${MK.kimg(ksArt(dk))}</span>` })}
   <div class="row" style="margin:12px 0 4px"><button class="btn ghost sm" data-act="ksdir" data-v="${cfg.dir === 'rj' ? 'jr' : 'rj'}">${cfg.dir === 'rj' ? 'Depan: bacaan' : 'Depan: huruf'}</button><button class="btn ghost sm" data-act="ksreset">${KS.arm ? 'Ketuk lagi untuk reset' : 'Reset dek ini'}</button></div>
-  <p class="tiny" style="margin-bottom:10px">Spasi = lihat jawaban · 1 Lagi · 2 Sulit · 3 Bisa · 4 Mudah</p>
+  <p class="tiny" style="margin-bottom:10px">Ketuk = lihat jawaban · geser kanan = hafal · geser kiri = belum</p>
   <div id="ksbox">${ksBox()}</div>${foot()}`;
 };
 
@@ -1192,7 +1210,7 @@ document.addEventListener('click', e => {
   else if (a === 'svch') { SV.i = (SV.i + +b.dataset.v + SV.list.length) % SV.list.length; svDraw(); svPlay(); }
   else if (a === 'svtrace') { SV.trace = !SV.trace; svDraw(); svShow(SV.trace ? 0 : D.strokes[SV.script][SV.list[SV.i][0]].p.length); }
   else if (a === 'svwipe') { const cv = $('#svcv'); if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); }
-  else if (a === 'ksflip') { KS.flip = !KS.flip; ksRedraw(); }
+  else if (a === 'ksflip') { if (KS.drag) return; KS.flip = !KS.flip; ksRedraw(); }
   else if (a === 'ksans') ksAnswer(+b.dataset.v);
   else if (a === 'ksmore') { ksStart(ksDeck(KS.deck), 5); ksRedraw(); }
   else if (a === 'ksnew') { Store.srsCfg('n', +b.dataset.v); toast(b.dataset.v + ' huruf baru per hari'); rerender(); }
@@ -1269,7 +1287,7 @@ document.addEventListener('submit', e => {
   if (id !== 'tform') return; e.preventDefault();
   Store.set('target', { label: String(f.get('label')).trim(), date: f.get('date'), minutes: +f.get('minutes') || 30 }); toast('Target disimpan'); rerender();
 });
-addEventListener('keydown', e => { if ($('#ksbox') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!KS.flip && KS.q.length) { KS.flip = true; ksRedraw(); } return; } if (KS.flip && /^[1-4]$/.test(e.key)) { ksAnswer(+e.key - 1); return; } } if ($('#fcbox') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { if (e.key === ' ') { e.preventDefault(); FC.flip = !FC.flip; fcRedraw(); return; } if (FC.i < FC.order.length && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { Store.toggleCheck('fc-' + FC.id, FC.order[FC.i], e.key === 'ArrowRight'); FC.i++; FC.flip = false; fcRedraw(); return; } } if (e.key === 'Escape') { if ($('#pcSheet')) pcClose(true); svClear(); $('#side').classList.remove('open'); document.querySelector('.overlay')?.remove(); } if ($('#sv') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const n = document.querySelectorAll('#sv .spaths path').length; svShow(Math.min(n, Math.max(0, SV.k + (e.key === 'ArrowRight' ? 1 : -1)))); } });
+addEventListener('keydown', e => { if ($('#ksbox') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!KS.flip && KS.q.length) { KS.flip = true; ksRedraw(); } return; } if (KS.flip && /^[1-4]$/.test(e.key)) { ksAnswer(+e.key - 1); return; } if (KS.q.length && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { KS.flip = true; ksAnswer(e.key === 'ArrowRight' ? 2 : 0); return; } } if ($('#fcbox') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { if (e.key === ' ') { e.preventDefault(); FC.flip = !FC.flip; fcRedraw(); return; } if (FC.i < FC.order.length && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { Store.toggleCheck('fc-' + FC.id, FC.order[FC.i], e.key === 'ArrowRight'); FC.i++; FC.flip = false; fcRedraw(); return; } } if (e.key === 'Escape') { if ($('#pcSheet')) pcClose(true); svClear(); $('#side').classList.remove('open'); document.querySelector('.overlay')?.remove(); } if ($('#sv') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const n = document.querySelectorAll('#sv .spaths path').length; svShow(Math.min(n, Math.max(0, SV.k + (e.key === 'ArrowRight' ? 1 : -1)))); } });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installUI(); });
 
 /* ---------- boot ---------- */
