@@ -266,6 +266,9 @@ window.Auth = (function () {
       markCommission: (order, status, note) => run(async () => { must(await sb.rpc('admin_referral_mark', { p_order: order, p_status: status, p_note: note })); return 'Status komisi diperbarui.'; }),
       payCode: (code, note) => run(async () => { const n = must(await sb.rpc('admin_referral_pay_code', { p_code: code, p_note: note })); return `Komisi ${code} ditandai sudah dibayar: Rp${Number(n || 0).toLocaleString('id-ID')}.`; })
     },
+    /* Statistik pengunjung sendiri: hanya kode acak browser, halaman, perangkat, dan asal kunjungan. Status masuk akun dibaca server. */
+    track: (vid, path, device, source) => { if (!sb) return Promise.resolve(); return sb.rpc('track_visit', { p_vid: vid, p_path: path, p_device: device, p_source: source }).then(() => { }, () => { }); },
+    siteStats: days => run(async () => must(await sb.rpc('admin_site_stats', { p_days: days }))),
     syncNow: () => run(async () => { paused = false; await push(); return 'Progres tersinkron.'; }),
     resolve: useCloud => { if (!st.conflict) return; paused = true; if (useCloud) Store.replace(st.conflict.remote); st.conflict = null; paused = false; push(); emit(); },
     client: () => sb,

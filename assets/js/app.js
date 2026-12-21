@@ -18,7 +18,7 @@ function drawNav(cur) {
   if (top === 'im') { const im = { 'im-step': 'im-roadmap', 'im-tracker': 'im-roadmap', 'im-mod': 'im-latihan' }; const k = Object.keys(im).find(p => cur === p || cur.startsWith(p + '-')); active = k ? im[k] : (NAV.some(n => n.h === cur) ? cur : (/^im-(mtk|bank|sim|gabungan|jepang|fisik|wawancara|kurikulum|evaluasi)/.test(cur) ? 'im-latihan' : 'im')); }
   if (top === 'mod' && /^mod-im-/.test(cur)) active = 'im-latihan';
   if (top === 'mod') { const lv = D.modLevel[cur.slice(4)]; active = ['lv2', 'lv3', 'lv4'].includes(lv) ? 'belajar' : lv === 'lv6' ? 'bidang' : 'roadmap'; }
-  const navList = (window.IM && IM.isAdmin() ? NAV.concat([{ h: 'im-admin', t: 'Admin IM Japan', i: 'gear' }]) : NAV).concat(Auth.state.admin ? [{ h: 'kelola-premium', t: 'Kelola Premium', i: 'gear' }] : []);
+  const navList = (window.IM && IM.isAdmin() ? NAV.concat([{ h: 'im-admin', t: 'Admin IM Japan', i: 'gear' }]) : NAV).concat(Auth.state.admin ? [{ h: 'kelola-premium', t: 'Kelola Premium', i: 'gear' }, { h: 'statistik', t: 'Statistik Situs', i: 'gauge' }] : []);
   $('#nav').innerHTML = navList.map(n => n.g ? `<div class="navgrp">${n.g}</div>` : `<a href="#${n.h}" class="${n.h === active ? 'on' : ''}">${ic(n.i)}<span>${n.t}</span></a>`).join('');
   const tabs = [['home', 'Beranda', 'home'], ['roadmap', 'Roadmap', 'map'], ['belajar', 'Belajar', 'book'], ['kesiapan', 'Kesiapan', 'gauge']];
   $('#tabbar').innerHTML = tabs.map(([h, t, i]) => `<a href="#${h}" class="${h === active ? 'on' : ''}">${ic(i, 22)}${t}</a>`).join('') + `<button type="button" data-act="menu">${ic('menu', 22)}Menu</button>`;
@@ -798,7 +798,7 @@ function paywall(m, Lv) {
   ${m && m.goal ? `<p style="margin-top:12px"><b>Yang kamu pelajari:</b> ${rb(esc(m.goal))}</p>` : ''}
   <div class="tiny" style="margin-top:14px">Premium membuka</div><ul class="planned" style="margin:8px 0 14px">${prem.map(x => `<li>Level ${x.no} · ${esc(x.title)}</li>`).join('')}<li>${nMods} modul · ${nEx} soal tambahan</li><li>Sinkron progres antar perangkat</li></ul>
   <div class="row">${cta}${buyLink('btn')}</div>
-  <p class="tiny" style="margin-top:12px">Level 1, 2, 5, termasuk huruf Jepang lengkap, dan modul anti-penipuan tetap gratis tanpa akun.</p></div>${foot()}`;
+  <p class="tiny" style="margin-top:12px">Level 1, 2, 5, termasuk huruf Jepang lengkap, dan modul anti-penipuan tetap gratis. Cukup daftar akun gratis.</p></div>${foot()}`;
 }
 let authTab = 'masuk';
 function newPwForm(intro, msg) {
@@ -882,7 +882,7 @@ function planCompare(mode) {
   const tabs = [['free', 'Gratis']].concat(plans.map(x => [x.id, pcShort(x)]));
   const ok = `<span class="pcok" aria-label="Termasuk">${ic('check', 20)}</span>`, no = '<span class="pcno" aria-label="Tidak termasuk">–</span>';
   const price = free
-    ? `<p class="pcprice">Rp0</p><p class="pcsub">Tanpa batas waktu. Bisa langsung dipakai tanpa akun.</p>`
+    ? `<p class="pcprice">Rp0</p><p class="pcsub">Tanpa batas waktu. Cukup daftar akun gratis.</p>`
     : `${refOk(p) ? `<p class="pcwas"><s>${money(p.price_amount, p.price_currency)}</s> · potongan kode ${esc(R.code)}</p>` : ''}<p class="pcprice">${money(pay, p.price_currency)}<span>${p.duration_months == null ? ' sekali bayar' : p.duration_months === 1 ? ' / bulan' : ` / ${p.duration_months} bulan`}</span></p><p class="pcsub">${p.duration_months == null ? 'Berlaku tanpa batas waktu selama NICHIYOUBI berjalan.' : p.duration_months > 1 ? `Setara ${money(Math.round(pay / p.duration_months), p.price_currency)} per bulan. Masa aktif ${p.duration_months} bulan.` : 'Masa aktif 1 bulan.'}</p>`;
   const cta = free
     ? `<button class="pcbtn" data-act="pcfree">${A.entitled ? 'Lanjutkan belajar' : 'Mulai belajar gratis'}</button>`
@@ -1039,7 +1039,7 @@ async function admSubmit(id, f, form) {
 }
 V.akun = () => {
   const A = Auth.state;
-  const intro = head({ jp: 'アカウント', kana: 'アカウント', romaji: 'akaunto', title: 'Akun & Premium', sub: 'Akun hanya dibutuhkan untuk materi premium dan sinkron progres antar perangkat. Materi gratis tetap bisa dipakai tanpa akun.' });
+  const intro = head({ jp: 'アカウント', kana: 'アカウント', romaji: 'akaunto', title: 'Akun & Premium', sub: 'Akun gratis dipakai untuk membuka materi, latihan, Kartu Huruf, dan Flashcard, sekaligus menyimpan progres di semua perangkat. Materi gratis tetap gratis.' });
   const msg = '<p id="authMsg" class="authmsg" role="status" aria-live="polite"></p>';
   if (!A.configured) return `${intro}<div class="card sec"><h2 class="h20">Login belum aktif di versi ini</h2><p class="small mute">${A.msg ? esc(A.msg) + ' ' : ''}Fitur akun berjalan di website NICHIYOUBI yang di-hosting pemiliknya (mis. GitHub Pages) setelah Supabase dikonfigurasi. Di penampil Claude, login tidak tersedia.</p>${Auth.buyUrl() ? `<a class="btn" href="${escUrl(Auth.buyUrl())}" target="_blank" rel="noopener">Info pembelian</a>` : ''}</div>${foot()}`;
   if (!A.ready) return `${intro}<p class="loading">Memeriksa sesi…</p>`;
@@ -1142,6 +1142,119 @@ V.job = id => {
 
 V.notfound = () => `<div class="empty"><h2>Halaman tidak ditemukan</h2><p><a href="#home">Kembali ke beranda</a></p></div>`;
 
+/* ---------- wajib akun: Beranda, Cek Jalur, dan halaman info tetap terbuka; materi, latihan, Kartu Huruf, Flashcard perlu masuk ---------- */
+const IM_PRACTICE = /^im-(latihan|mod|mtk|bank|sim|gabungan|jepang|fisik|wawancara|kurikulum|evaluasi)/;
+function needLogin(h) { return /^(mod|eval|fc)-/.test(h) || h === 'flashcard' || h === 'kartu-huruf' || h.startsWith('kartu-huruf-') || h === 'ujian' || h === 'simulasi' || IM_PRACTICE.test(h); }
+function gateWhat(h) {
+  if (h.startsWith('fc-') || h === 'flashcard') return 'Flashcard Kotoba';
+  if (h.startsWith('kartu-huruf')) return 'Kartu Huruf';
+  if (h === 'ujian' || h.startsWith('eval-')) return 'latihan ujian';
+  if (h === 'simulasi') return 'Simulasi Kerja';
+  if (IM_PRACTICE.test(h)) return 'Latihan Seleksi IM';
+  const m = h.startsWith('mod-') && D.mods[h.slice(4)];
+  return m ? 'materi “' + (m.title.split(': ')[1] || m.title) + '”' : 'materi ini';
+}
+V.gate = h => {
+  const what = gateWhat(h), lang = h.startsWith('fc-') || h.startsWith('kartu-huruf') || /^mod-(l0|lv2|lv3|lv4)/.test(h);
+  return `${head({ jp: 'ログイン', kana: 'ろぐいん', romaji: 'roguin', title: 'Masuk dulu, ya', sub: 'Daftar gratis, cukup email dan kata sandi. Materi gratis tetap gratis.' })}
+  <div class="sec">${MK.say(lang ? 'miya-sekolah' : 'chibi-guru', `Untuk membuka ${esc(what)}, masuk ke akun NICHIYOUBI dulu. Progres belajarmu jadi tersimpan dan bisa dilanjutkan di HP mana pun.`)}</div>
+  <div class="card sec gatecard"><div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn pri" href="#akun" data-act="gate" data-v="daftar">Daftar gratis</a><a class="btn" href="#akun" data-act="gate" data-v="masuk">Sudah punya akun? Masuk</a></div>
+  <p class="tiny mute" style="margin:12px 0 0">Beranda dan Cek Jalur tetap bisa dibuka tanpa akun.</p></div>${foot()}`;
+};
+
+/* ---------- statistik pengunjung (tanpa layanan luar; lihat supabase/migrations/20261222_01_site_stats.sql) ---------- */
+const TRK = { last: '', at: 0, wait: null };
+function visitorId() {
+  try { let v = localStorage.getItem('ncy_vid'); if (!/^[0-9a-f-]{36}$/.test(v || '')) { v = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }); localStorage.setItem('ncy_vid', v); } return v; } catch (_) { return null; }
+}
+function visitSource() {
+  try { let s = sessionStorage.getItem('ncy_src'); if (s) return s;
+    let host = ''; try { host = document.referrer ? new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '') : ''; } catch (_) { }
+    s = !host || host === location.hostname.replace(/^www\./, '') ? 'langsung' : host.replace(/[^a-z0-9.-]/g, '').slice(0, 80) || 'lainnya';
+    sessionStorage.setItem('ncy_src', s); return s; } catch (_) { return 'langsung'; }
+}
+function visitDevice() {
+  const ua = navigator.userAgent || '', w = Math.min(screen.width || 0, screen.height || 0);
+  if (/iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua))) return 'tablet';
+  if (/Mobi|iPhone|Android/i.test(ua) || (w && w < 600)) return 'hp';
+  return 'komputer';
+}
+function trackView(h) {
+  const A = Auth.state; if (!A.configured) return;
+  if (!A.ready) { TRK.wait = h; return; }
+  if (A.admin || /\.pages\.dev$/.test(location.hostname)) return; // kunjungan admin dan salinan pratinjau tidak dihitung
+  const path = String(h || 'home').toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 64) || 'home';
+  if (path === 'reset' || (path === TRK.last && Date.now() - TRK.at < 1500)) return;
+  TRK.last = path; TRK.at = Date.now();
+  const vid = visitorId(); if (vid) Auth.track(vid, path, visitDevice(), visitSource());
+}
+const STAT = { days: 7, data: null, err: null, busy: false, demo: false };
+const DEVN = { hp: 'HP', tablet: 'Tablet', komputer: 'Komputer' };
+function pageName(p) {
+  const n = NAV.find(x => x.h === p); if (n) return n.t;
+  if (p === 'home') return 'Beranda';
+  const sub = (pre, f) => { if (!p.startsWith(pre)) return null; const m = D.mods[p.slice(pre.length)]; return m ? f(m.title.split(': ')[1] || m.title) : null; };
+  return sub('mod-', t => 'Materi · ' + t) || sub('fc-', t => 'Flashcard · ' + t) || sub('eval-', t => 'Evaluasi · ' + t)
+    || (p.startsWith('kartu-huruf') ? 'Kartu Huruf' + (p.length > 11 ? ' · ' + p.slice(12) : '') : null)
+    || (p.startsWith('level-lv') ? 'Level ' + p.slice(8) : null) || p;
+}
+function statLoad(days) {
+  STAT.days = days; STAT.busy = true; STAT.err = null;
+  Auth.siteStats(days).then(r => { STAT.busy = false; if (r.error) { STAT.err = r.error; STAT.data = null; } else STAT.data = r.data; if (location.hash === '#statistik') rerender(); });
+}
+function statDemo(days) {
+  const t = new Date(), daily = [], signups = [];
+  for (let i = days - 1; i >= 0; i--) { const d = new Date(t - i * 864e5), k = d.toISOString().slice(0, 10), v = 38 + ((i * 37) % 29) + (i < 3 ? 15 : 0), sg = Math.round(v * 0.42); daily.push({ day: k, visitors: v, signed: sg, views: v * 4 + (i % 5) * 7 }); signups.push({ day: k, n: 2 + (i * 7) % 5 }); }
+  const sum = (a, f) => a.reduce((x, y) => x + f(y), 0), last = daily[daily.length - 1];
+  return { days, today: { visitors: last.visitors, signed: last.signed, anon: last.visitors - last.signed, views: last.views },
+    range: { visitors: Math.round(sum(daily, x => x.visitors) * 0.7), signed: Math.round(sum(daily, x => x.signed) * 0.6), views: sum(daily, x => x.views) },
+    daily, signups, accounts: { total: 412, new_range: sum(signups, x => x.n), new_today: last && signups[signups.length - 1].n, premium: 23 },
+    pages: [['home', 920], ['mod-l0-hiragana', 610], ['kartu-huruf', 540], ['cek-jalur', 410], ['fc-fc-kerja', 330], ['mod-l0-pengenalan', 290], ['ssw', 240], ['ikusei', 205]].map(([path, views]) => ({ path, views, visitors: Math.round(views * 0.6) })),
+    sources: [['langsung', 520], ['google.com', 310], ['youtube.com', 140], ['facebook.com', 95], ['tiktok.com', 60]].map(([source, visitors]) => ({ source, visitors })),
+    devices: [{ device: 'hp', visitors: 810 }, { device: 'komputer', visitors: 190 }, { device: 'tablet', visitors: 25 }] };
+}
+const fmtN = n => Number(n || 0).toLocaleString('id-ID');
+V.statistik = () => {
+  const A = Auth.state;
+  const intro = head({ jp: '統計', kana: 'とうけい', romaji: 'tōkei', title: 'Statistik Situs', sub: 'Khusus admin. Pengunjung dihitung per browser, tanpa IP, email, atau lokasi. Kunjunganmu sendiri sebagai admin tidak dihitung.' });
+  STAT.demo = /\.pages\.dev$/.test(location.hostname) && /[?&]contoh=1/.test(location.search);
+  if (!STAT.demo) {
+    if (A.configured && !A.ready) return `${intro}<p class="loading">Memeriksa sesi…</p>`;
+    if (!A.user || !A.admin) return `${intro}<div class="card sec"><p class="small mute">Halaman ini khusus admin. <a href="#akun">Masuk</a> dengan akun admin.</p></div>${foot()}`;
+    if (!STAT.data && !STAT.err && !STAT.busy) { statLoad(STAT.days); return `${intro}<p class="loading">Mengambil statistik…</p>`; }
+    if (STAT.busy && !STAT.data) return `${intro}<p class="loading">Mengambil statistik…</p>`;
+    if (STAT.err) return `${intro}<div class="card sec note red"><p class="small" style="margin:0">${/admin_site_stats|function|does not exist|schema cache/i.test(STAT.err) ? 'Statistik belum aktif. Jalankan file <b>supabase/migrations/20261222_01_site_stats.sql</b> sekali di Supabase → SQL Editor, lalu buka halaman ini lagi.' : esc(STAT.err)}</p></div>${foot()}`;
+  }
+  const S0 = STAT.demo ? statDemo(STAT.days) : STAT.data, d = STAT.days;
+  const tabs = [7, 30, 90].map(n => `<button type="button" class="${n === d ? 'on' : ''}" data-act="statdays" data-v="${n}">${n} hari</button>`).join('');
+  const T = S0.today || {}, R = S0.range || {}, AC = S0.accounts || {};
+  const max = Math.max(1, ...(S0.daily || []).map(x => x.visitors));
+  const lbl = k => { const p = String(k).split('-'); return `${+p[2]}/${+p[1]}`; };
+  const bars = (S0.daily || []).map(x => `<div class="stb" title="${lbl(x.day)}: ${x.visitors} pengunjung, ${x.signed} dengan akun"><div class="stb-c"><span class="stb-a" style="height:${(x.visitors - x.signed) / max * 100}%"></span><span class="stb-s" style="height:${x.signed / max * 100}%"></span></div>${d <= 30 ? `<span class="stb-l">${(S0.daily.length <= 7 || x === S0.daily[0] || x === S0.daily[S0.daily.length - 1]) ? lbl(x.day) : ''}</span>` : ''}</div>`).join('');
+  const list = (rows, name, val, unit) => rows && rows.length ? `<div class="stl">${rows.map(r => { const mx = rows[0][val] || 1; return `<div class="stl-r"><span class="stl-n">${esc(name(r))}</span><span class="stl-v">${fmtN(r[val])}${unit ? ' ' + unit : ''}</span><span class="stl-b" style="width:${r[val] / mx * 100}%"></span></div>`; }).join('')}</div>` : '<p class="small mute">Belum ada data.</p>';
+  const devTot = (S0.devices || []).reduce((a, x) => a + x.visitors, 0) || 1;
+  return `${intro}${STAT.demo ? '<p class="note small">Contoh tampilan dengan angka karangan (hanya di salinan pratinjau).</p>' : ''}
+  <div class="tabs sttabs">${tabs}<button type="button" data-act="statrefresh">Muat ulang</button></div>
+  <section class="sec"><h2 class="h20">Hari ini</h2><div class="stc">
+    <div class="card stk"><b>${fmtN(T.visitors)}</b><span>Pengunjung</span></div>
+    <div class="card stk"><b class="st-s">${fmtN(T.signed)}</b><span>Dengan akun</span></div>
+    <div class="card stk"><b class="st-a">${fmtN(T.anon)}</b><span>Tanpa akun</span></div>
+    <div class="card stk"><b>${fmtN(T.views)}</b><span>Halaman dibuka</span></div></div></section>
+  <section class="sec"><h2 class="h20">Pengunjung per hari · ${d} hari</h2><div class="card">
+    <div class="stbars ${d > 30 ? 'dense' : ''}">${bars}</div>
+    <p class="tiny" style="margin:10px 0 0"><span class="dot st-s"></span> Dengan akun <span class="dot st-a" style="margin-left:10px"></span> Tanpa akun</p>
+    <p class="small" style="margin:8px 0 0">${fmtN(R.visitors)} pengunjung berbeda, ${fmtN(R.signed)} di antaranya masuk akun, ${fmtN(R.views)} halaman dibuka.</p></div></section>
+  <section class="sec"><h2 class="h20">Akun</h2><div class="stc">
+    <div class="card stk"><b>${fmtN(AC.total)}</b><span>Total akun</span></div>
+    <div class="card stk"><b>${fmtN(AC.new_today)}</b><span>Daftar hari ini</span></div>
+    <div class="card stk"><b>${fmtN(AC.new_range)}</b><span>Daftar ${d} hari</span></div>
+    <div class="card stk"><b>${fmtN(AC.premium)}</b><span>Premium aktif</span></div></div></section>
+  <section class="sec"><h2 class="h20">Halaman paling sering dibuka</h2><div class="card">${list(S0.pages, r => pageName(r.path), 'views', 'kali')}</div></section>
+  <div class="grid g2 sec" style="align-items:start">
+    <div><h2 class="h20">Asal pengunjung</h2><div class="card">${list(S0.sources, r => r.source === 'langsung' ? 'Langsung / aplikasi' : r.source, 'visitors', 'orang')}</div></div>
+    <div><h2 class="h20">Perangkat</h2><div class="card">${list(S0.devices, r => (DEVN[r.device] || r.device) + ' · ' + Math.round(r.visitors / devTot * 100) + '%', 'visitors', 'orang')}</div></div></div>${foot()}`;
+};
+
 /* ---------- router ---------- */
 let deferredPrompt = null;
 function installUI() {
@@ -1160,7 +1273,9 @@ function render() {
   if (h === 'donasi') { location.replace('#dukung'); return; } // tautan lama
   Engine.stop(); svClear(); $('#sv')?.remove();
   let html;
-  if ((h === 'im' || h.startsWith('im-')) && window.IM) html = IM.route(h) || V.notfound();
+  const gate = Auth.state.configured && needLogin(h) && !Auth.state.user;
+  if (gate) html = Auth.state.ready ? V.gate(h) : '<p class="loading">Memeriksa akun…</p>';
+  else if ((h === 'im' || h.startsWith('im-')) && window.IM) html = IM.route(h) || V.notfound();
   else if (h === 'cek-jalur' && window.JALUR) html = JALUR.route();
   else if (h.startsWith('mod-')) html = V.mod(h.slice(4));
   else if (h.startsWith('level-')) html = V.level(h.slice(6));
@@ -1175,7 +1290,7 @@ function render() {
   /* Tema 4A: label kolom untuk tabel bertumpuk di HP (tampilan saja) */
   document.querySelectorAll('#view table.stack').forEach(t => { const hs = [...t.querySelectorAll('thead th')].map(th => th.textContent); t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (!td.dataset.l && hs[i]) td.dataset.l = hs[i]; })); });
   document.body.dataset.page = h.split('-')[0];
-  drawNav(h); applySettings(); installUI(); pcMaybe(h);
+  drawNav(h); applySettings(); installUI(); pcMaybe(h); trackView(h);
   $('#side').classList.remove('open');
 }
 function rerender() { const y = scrollY; render(); scrollTo(0, y); }
@@ -1231,6 +1346,9 @@ document.addEventListener('click', e => {
   else if (a === 'fcreset') { const m = D.mods[FC.id]; m.items.forEach((_, i) => Store.toggleCheck('fc-' + FC.id, i, false)); fcStart(FC.id, false); toast('Hafalan direset'); fcRedraw(); }
   else if (a === 'copyjob') { const u = location.href; try { navigator.clipboard.writeText(u).then(() => toast('Tautan disalin'), () => toast(u)); } catch (_) { toast(u); } }
   else if (a === 'authtab') { authTab = b.dataset.v; rerender(); }
+  else if (a === 'gate') { authTab = b.dataset.v === 'daftar' ? 'daftar' : 'masuk'; try { sessionStorage.setItem('ncy_next', location.hash.slice(1)); } catch (_) { } if (location.hash === '#akun') rerender(); }
+  else if (a === 'statdays') { const n = +b.dataset.v; if ([7, 30, 90].includes(n)) { if (STAT.demo) { STAT.days = n; rerender(); } else statLoad(n); } }
+  else if (a === 'statrefresh') { if (!STAT.demo) statLoad(STAT.days); }
   else if (a === 'cancelrec') { e.preventDefault(); authTab = 'lupa'; Auth.cancelRecovery(); location.hash = 'akun'; }
   else if (a === 'logout') authDo(Auth.signOut());
   else if (a === 'syncnow') authDo(Auth.syncNow());
@@ -1306,6 +1424,8 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPromp
     let sig = '';
     Auth.onChange(A => {
       if (!A.admin) { ADM.data = null; ADM.user = null; }
+      if (A.ready && TRK.wait != null) { const w = TRK.wait; TRK.wait = null; setTimeout(() => trackView(w), 0); }
+      if (A.user) { let nx = null; try { nx = sessionStorage.getItem('ncy_next'); if (nx) sessionStorage.removeItem('ncy_next'); } catch (_) { } if (nx && /^[a-z0-9-]{1,80}$/.test(nx) && location.hash === '#akun') { location.hash = nx; return; } }
       if (A.user) { let pl = null; try { pl = sessionStorage.getItem('ncy_plan'); sessionStorage.removeItem('ncy_plan'); } catch (_) { } if (pl && location.hash === '#akun') { location.hash = 'premium'; return; } }
       const k = [A.ready, A.user && A.user.id, A.entitled, A.premiumLoaded, !!A.conflict, A.recovery, A.msg, (A.plans || []).length, (A.orders || []).map(o => o.id + o.status).join(','), A.membership && A.membership.expires_at, A.admin, A.ref && A.ref.code, A.refMsg].join('|');
       if (k !== sig) { sig = k; const typing = document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName) && !document.activeElement.closest('.auth'); if (!typing) rerender(); }

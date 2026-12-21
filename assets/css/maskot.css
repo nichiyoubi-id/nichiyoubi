@@ -368,3 +368,33 @@
 .ksword ruby rt{font-size:.42em}
 .ksarti{font-size:clamp(20px,5.4vw,26px);font-weight:700;margin-top:6px}
 .ks-ex{margin-top:10px;max-width:100%}
+
+/* ---------- halaman wajib akun ---------- */
+.gatecard{padding:18px}
+.gatecard .btn{flex:1 1 auto;justify-content:center}
+
+/* ---------- Statistik Situs (khusus admin) ---------- */
+.sttabs{max-width:420px}
+.stc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:760px){.stc{grid-template-columns:repeat(4,1fr)}}
+.stk{display:flex;flex-direction:column;gap:2px;padding:14px 16px;margin:0}
+.stk b{font-size:28px;line-height:1.1;color:var(--ink)}
+.stk span{font-size:13px;color:var(--mute)}
+.st-s{color:var(--blue)!important}
+.st-a{color:var(--amber)!important}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.dot.st-s{background:var(--blue)}.dot.st-a{background:var(--amber)}
+.stbars{display:flex;align-items:flex-end;gap:6px;height:170px}
+.stbars.dense{gap:1px}
+.stb{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;min-width:0}
+.stb-c{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:1px}
+.stb-c span{display:block;width:100%;border-radius:3px 3px 0 0}
+.stb-a{background:var(--amber);opacity:.75}
+.stb-s{background:var(--blue);border-radius:0!important}
+.stb-l{font-size:11px;color:var(--mute);margin-top:4px;white-space:nowrap;height:14px}
+.stl{display:flex;flex-direction:column;gap:6px}
+.stl-r{position:relative;display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:8px;overflow:hidden;font-size:14px}
+.stl-r>span{position:relative;z-index:1}
+.stl-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stl-v{color:var(--mute);white-space:nowrap}
+.stl-b{position:absolute!important;left:0;top:0;bottom:0;z-index:0!important;background:var(--card2);border-radius:8px}
