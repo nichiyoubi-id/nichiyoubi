@@ -133,7 +133,7 @@ window.JOBS = (function () {
     const sectors = {}; [...st.jobs, ...st.teasers].forEach(j => { sectors[j.sector] = (sectors[j.sector] || 0) + 1; });
     const openN = st.jobs.filter(isOpen).length, any = st.jobs.length || st.teasers.length;
     const hero = UIx().head({ jp: '日本で働く仕事', kana: 'にほんで はたらく しごと', romaji: 'nihon de hataraku shigoto', title: 'Japan Career',
-      sub: `<b class="jc-subt">Lowongan Tokutei Ginou</b><br>Temukan peluang kerja di Jepang berdasarkan bidang pekerjaan, jenis shokai, dan persyaratan yang sesuai. Informasi lowongan berasal dari lembaga atau mitra perekrut yang tercantum di setiap lowongan.` });
+      sub: `<b class="jc-subt">Lowongan Tokutei Ginou</b><br>Temukan peluang kerja di Jepang berdasarkan bidang pekerjaan, jenis shokai, dan persyaratan yang sesuai. Informasi lowongan berasal dari lembaga atau mitra perekrut. Rincian perekrut dijelaskan admin lewat WhatsApp.` });
     const stats = `<div class="jc-stats"><div><b>${openN}</b><span>lowongan dibuka</span></div><div><b>${st.teasers.length + st.jobs.filter(early).length}</b><span>akses awal Premium</span></div><div><b>72 jam</b><span>lebih awal untuk Premium</span></div></div>`;
     const prem = isPrem() ? `<div class="note sec"><b>Kamu Premium.</b> Lowongan baru langsung terbuka untukmu sejak terbit.</div>`
       : `<div class="card jc-upsell sec"><div><b>Lihat lowongan baru 72 jam lebih awal</b><p class="small mute">Akun gratis bisa membuka lowongan yang sama 72 jam setelah terbit. Premium membukanya sejak menit pertama.</p></div><a class="btn pri" href="#premium">Lihat Premium</a></div>`;
