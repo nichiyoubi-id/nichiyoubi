@@ -9,7 +9,7 @@
 --   public.has_premium()    -> true jika akun yang login punya hak akses Premium aktif (termasuk trial)
 --
 -- Isi:
---   job_partners    : mitra perekrut (TSK/agen/P3MI). Hanya admin yang bisa membaca & mengubah.
+--   job_partners    : mitra perekrut (TSK/agen/P3MI), catatan internal. Hanya admin yang bisa membaca & mengubah.
 --   jobs            : lowongan. Aturan baca dijaga RLS (lihat bagian 4).
 --   job_settings    : nomor WhatsApp resmi untuk tombol "Minat Lowongan" (diubah admin).
 --   job_alert_prefs : bidang yang ingin dikabari tiap anggota (fondasi notifikasi).
@@ -65,13 +65,11 @@ create table if not exists public.jobs (
   selection_method           text check (selection_method is null or length(selection_method) <= 300),
   benefits                   text[] not null default '{}' check (cardinality(benefits) <= 20),
   vacancies                  int check (vacancies is null or vacancies between 1 and 999),
+  -- Sumber/TSK/P3MI TIDAK ditampilkan di website (keputusan Andrian 22 Des 2026: ditanyakan lewat chat WhatsApp).
+  -- Catatan internal sumber disimpan di job_partners (hanya admin) dan dihubungkan lewat partner_id.
   partner_id                 uuid references public.job_partners(id) on delete set null,
-  source_name                text check (source_name is null or length(source_name) <= 160),
-  source_type                text check (source_type is null or source_type in ('tsk','agen','p3mi','perusahaan','lainnya')),
-  tsk_name                   text check (tsk_name is null or length(tsk_name) <= 160),
-  p3mi_name                  text check (p3mi_name is null or length(p3mi_name) <= 160),
-  p3mi_license_reference     text check (p3mi_license_reference is null or length(p3mi_license_reference) <= 200),
-  source_verification_status text not null default 'belum' check (source_verification_status in ('belum','terverifikasi')),
+  -- Lowongan yang dimasukkan admin = sudah diverifikasi admin; tanggal verifikasi = tanggal dimasukkan ke website.
+  source_verification_status text not null default 'terverifikasi' check (source_verification_status in ('belum','terverifikasi')),
   source_verified_at         timestamptz,
   published_at               timestamptz,   -- waktu terbit. Free baru bisa membaca 72 jam setelahnya. Terkunci setelah lewat.
   free_access_at             timestamptz,   -- selalu published_at + 72 jam, diisi trigger jobs_guard (tidak bisa diisi manual)

@@ -86,8 +86,8 @@ window.JOBS = (function () {
   const chipShokai = s => `<span class="chip jc-sh ${s === 'free' ? 'free' : 'paid'}">${esc(SHOKAI[s] || s)}</span>`;
   const chipStatus = j => { const l = statusLabel(j); return `<span class="chip ${l === 'Dibuka' ? 'done' : l === 'Terjadwal' || l === 'Draf' ? 'prog' : 'pending'}">${l}</span>`; };
   const chipVerif = j => j.source_verification_status === 'terverifikasi'
-    ? `<span class="chip set">${ic('shield', 12)}Sumber diverifikasi${j.source_verified_at ? ' ' + esc(fDate(j.source_verified_at)) : ''}</span>`
-    : '<span class="chip jc-unv">Sumber belum diverifikasi</span>';
+    ? `<span class="chip set">${ic('shield', 12)}Diverifikasi${j.source_verified_at ? ' ' + esc(fDate(j.source_verified_at)) : ''}</span>`
+    : '<span class="chip jc-unv">Belum diverifikasi</span>';
   const chipEarly = j => early(j) ? `<span class="chip prem">★ Akses awal Premium</span>` : '';
 
   function card(j) {
@@ -200,11 +200,9 @@ window.JOBS = (function () {
     <section class="card sec"><h2 class="h20">4. Shokai & biaya</h2>${tbl([
       ['Jenis shokai', esc(SHOKAI[j.shokai_type])], ['Rincian biaya shokai', shokaiFee], ['Informasi biaya lainnya', val(j.other_costs)]])}
       <p class="tiny mute">Biaya shokai bukan seluruh biaya penempatan. Periksa semua biaya secara tertulis langsung ke pihak perekrut resmi, dan jangan transfer ke rekening pribadi.</p></section>
-    <section class="card sec"><h2 class="h20">5. Sumber & verifikasi</h2>${tbl([
-      ['Sumber lowongan', val(j.source_name)], ['Jenis sumber', j.source_type ? esc(SRC[j.source_type]) : NA], ['TSK / agen', val(j.tsk_name)],
-      ['P3MI / pelaksana penempatan', val(j.p3mi_name)], ['Izin P3MI', val(j.p3mi_license_reference)],
-      ['Status verifikasi', j.source_verification_status === 'terverifikasi' ? 'Sumber sudah diverifikasi admin' : 'Belum diverifikasi'], ['Tanggal verifikasi', j.source_verified_at ? esc(fDate(j.source_verified_at)) : NA]])}
-      <p class="tiny mute">TSK Jepang tidak otomatis memiliki izin penempatan PMI di Indonesia. Cek izin P3MI di situs resmi KP2MI.</p></section>
+    <section class="card sec"><h2 class="h20">5. Verifikasi</h2>${tbl([
+      ['Status verifikasi', j.source_verification_status === 'terverifikasi' ? 'Sudah diverifikasi admin NichiYoubi' : 'Belum diverifikasi'], ['Tanggal verifikasi', j.source_verified_at ? esc(fDate(j.source_verified_at)) : NA]])}
+      <p class="tiny mute">Informasi perekrut dijelaskan admin lewat chat WhatsApp setelah kamu menekan Minat Lowongan.</p></section>
     <section class="card sec"><h2 class="h20">6. Waktu & status</h2>${tbl([
       ['Terbit', esc(fTime(j.published_at))], ['Terbuka untuk akun gratis', esc(fTime(j.free_access_at))], ['Batas pendaftaran', j.application_deadline ? esc(fTime(j.application_deadline)) : NA], ['Status lowongan', esc(statusLabel(j))]])}</section>
     ${cta('bottom')}
@@ -264,14 +262,9 @@ window.JOBS = (function () {
         ${sel('shokai_type', 'Jenis shokai', e.shokai_type, Object.entries(SHOKAI), { req: true })}
         ${inp('shokai_fee', 'Rincian biaya shokai', e.shokai_fee, { area: true, hint: 'Wajib jelas untuk Non-Free Shokai.' })}
         ${inp('other_costs', 'Informasi biaya lainnya', e.other_costs, { area: true, wide: true })}</div></fieldset>
-      <fieldset><legend>Sumber lowongan</legend><div class="jc-fg">
-        ${sel('partner_id', 'Mitra tersimpan', e.partner_id, ADM.partners.map(p => [p.id, `${p.name} · ${SRC[p.partner_type] || p.partner_type}`]), { blank: '— Tidak dipilih —', hint: 'Kosongkan nama sumber di bawah untuk memakai nama mitra.' })}
-        ${inp('source_name', 'Nama sumber', e.source_name, { max: 160 })}
-        ${sel('source_type', 'Jenis sumber', e.source_type, Object.entries(SRC), { blank: '— Belum tersedia —' })}
-        ${inp('tsk_name', 'Nama TSK / agen', e.tsk_name, { max: 160 })}
-        ${inp('p3mi_name', 'Nama P3MI / pelaksana penempatan', e.p3mi_name, { max: 160 })}
-        ${inp('p3mi_license_reference', 'Nomor izin P3MI', e.p3mi_license_reference, { max: 200 })}
-        ${sel('source_verification_status', 'Verifikasi sumber', e.source_verification_status, [['belum', 'Belum diverifikasi'], ['terverifikasi', 'Sudah diverifikasi admin']], { hint: 'Tanggal verifikasi dicatat otomatis.' })}</div></fieldset>
+      <fieldset><legend>Perekrut (catatan internal)</legend><div class="jc-fg">
+        ${sel('partner_id', 'Mitra perekrut', e.partner_id, ADM.partners.map(p => [p.id, `${p.name} · ${SRC[p.partner_type] || p.partner_type}`]), { blank: '— Tidak dipilih —', hint: 'Tidak tampil di website. Tambah mitra di bagian Mitra perekrut di bawah.' })}
+        <p class="tiny mute wide" style="margin:0">${j ? `Diverifikasi ${esc(fDate(e.source_verified_at))} (tanggal lowongan dimasukkan).` : 'Lowongan otomatis tercatat diverifikasi admin pada tanggal dimasukkan.'}</p></div></fieldset>
       <fieldset><legend>Terbit & status</legend><div class="jc-fg">
         ${sel('status', 'Status', e.status, STATUS_OPT, { req: true, hint: 'Memilih Dibuka tanpa waktu terbit = terbit sekarang.' })}
         ${locked ? `<label class="jc-f"><span>Waktu terbit</span><input class="inp" value="${esc(fTime(e.published_at))}" disabled><small>Terkunci karena sudah terbit. Akun gratis terbuka ${esc(fTime(e.free_access_at))}.</small></label>`
@@ -306,7 +299,7 @@ window.JOBS = (function () {
       <section class="card sec"><h2 class="h20">Semua lowongan (${ADM.list.length})</h2>${ADM.loading && !ADM.list.length ? '<p class="loading">Memuat…</p>' : ADM.list.length ? `<ul class="jc-alist">${rows}</ul>` : '<p class="mute small">Belum ada lowongan.</p>'}</section>
       <section class="card sec"><h2 class="h20">Nomor WhatsApp resmi</h2><p class="small mute">Dipakai tombol Minat Lowongan di semua lowongan.</p>
         <form class="row jc-waf" data-lform="wa" style="gap:8px;align-items:end"><label class="jc-f" style="flex:1"><span>Nomor (format 62…)</span><input class="inp" name="wa" inputmode="numeric" pattern="62[0-9]{8,13}" required value="${esc(waNumber())}"></label><button class="btn" type="submit">Simpan nomor</button></form></section>
-      <section class="card sec"><h2 class="h20">Mitra perekrut (${ADM.partners.length})</h2><p class="tiny mute">TSK Jepang tidak otomatis punya izin penempatan PMI di Indonesia. Catat P3MI yang bertanggung jawab bila jalurnya mengharuskan.</p>
+      <section class="card sec"><h2 class="h20">Mitra perekrut (${ADM.partners.length})</h2><p class="tiny mute">Catatan internal, hanya admin yang bisa melihat. TSK Jepang tidak otomatis punya izin penempatan PMI di Indonesia. Catat P3MI yang bertanggung jawab bila jalurnya mengharuskan.</p>
         ${ADM.partners.length ? `<ul class="plain">${ADM.partners.map(p => `<li><b>${esc(p.name)}</b> · ${esc(SRC[p.partner_type] || p.partner_type)} · ${esc(p.country)}${p.license_reference ? ' · izin ' + esc(p.license_reference) : ''} · ${esc(p.verification_status)}</li>`).join('')}</ul>` : '<p class="mute small">Belum ada mitra.</p>'}
         ${partnerForm()}</section>
       <div class="note sec small">Grup WhatsApp kandidat, PIC perekrut, dan admin bukan pengganti proses penempatan resmi. Lihat docs/JAPAN-CAREER.md untuk alur admin.</div>${UIx().foot()}`;
@@ -326,13 +319,12 @@ window.JOBS = (function () {
   function jobPayload(f) {
     const o = {};
     ['job_code', 'title', 'title_jp', 'sector', 'position', 'job_description', 'location', 'visa', 'shokai_type', 'shokai_fee', 'other_costs', 'salary', 'salary_system', 'work_hours', 'holidays', 'overtime', 'accommodation',
-      'language_requirements', 'skill_requirements', 'experience_requirements', 'other_requirements', 'candidate_domicile', 'selection_method', 'partner_id', 'source_name', 'source_type', 'tsk_name', 'p3mi_name', 'p3mi_license_reference', 'source_verification_status', 'status'].forEach(k => { if (f.has(k)) o[k] = clean(f.get(k)); });
+      'language_requirements', 'skill_requirements', 'experience_requirements', 'other_requirements', 'candidate_domicile', 'selection_method', 'partner_id', 'status'].forEach(k => { if (f.has(k)) o[k] = clean(f.get(k)); });
     o.job_code = (o.job_code || '').toUpperCase();
     o.vacancies = f.get('vacancies') ? Math.round(+f.get('vacancies')) : null;
     o.benefits = String(f.get('benefits') || '').split('\n').map(s => s.trim()).filter(Boolean).slice(0, 20);
     if (f.has('published_at')) o.published_at = f.get('published_at') ? new Date(f.get('published_at')).toISOString() : null;
     o.application_deadline = f.get('application_deadline') ? new Date(f.get('application_deadline')).toISOString() : null;
-    if (o.partner_id && !o.source_name) { const p = ADM.partners.find(x => x.id === o.partner_id); if (p) { o.source_name = p.name; o.source_type = o.source_type || p.partner_type; } }
     return o;
   }
 

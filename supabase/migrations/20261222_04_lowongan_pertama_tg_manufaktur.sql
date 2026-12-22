@@ -3,7 +3,8 @@
 -- Masuk sebagai DRAF: belum tampil ke siapa pun selain admin. Terbitkan dari halaman Kelola Lowongan
 -- (waktu terbit = saat tombol Terbitkan ditekan; Free bisa membaca 72 jam kemudian).
 -- Kolom yang tidak ada di gambar sengaja dikosongkan (tampil "Belum tersedia"):
---   nama TSK/agen, P3MI, rincian biaya shokai, biaya lain, batas pendaftaran, jenis Tokutei Ginou (1/2).
+--   rincian biaya shokai, biaya lain, batas pendaftaran, jenis Tokutei Ginou (1/2).
+-- Status verifikasi otomatis "terverifikasi" dengan tanggal = saat baris ini dimasukkan.
 insert into public.jobs (
   job_code, title, sector, position, job_description, location, visa, shokai_type,
   salary, salary_system, work_hours, holidays, overtime, accommodation,

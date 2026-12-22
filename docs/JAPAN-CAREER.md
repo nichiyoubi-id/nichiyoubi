@@ -60,7 +60,8 @@ Website tidak menyimpan CV, dokumen, foto, KTP/paspor, atau nomor telepon kandid
 - **+ Tambah lowongan**: isi hanya yang tertulis di sumber. Kolom kosong tampil "Belum tersedia" di halaman detail.
 - **Status**: Draf (tidak tampil), Dibuka, Ditutup. Memilih Dibuka tanpa jadwal = terbit sekarang. Jadwal terbit boleh di masa depan, tidak boleh di masa lalu.
 - **Terbitkan sekarang**: untuk draf.
-- **Verifikasi sumber**: "Sudah diverifikasi admin" mencatat tanggal otomatis. Lowongan baru selalu mulai "Belum diverifikasi".
+- **Verifikasi**: setiap lowongan yang dimasukkan admin otomatis tercatat "Sudah diverifikasi admin NichiYoubi" dengan tanggal = tanggal lowongan dimasukkan. Jadi masukkan hanya lowongan yang sumbernya sudah kamu cek.
+- **Sumber, TSK/agen, P3MI**: tidak ditampilkan di website; dijelaskan admin lewat chat WhatsApp. Catatan internalnya disimpan di Mitra perekrut (hanya admin).
 - **Non-Free Shokai** wajib mencantumkan rincian biaya shokai.
 - **Mitra perekrut**: daftar TSK/agen/P3MI dengan nomor izin dan kontak PIC (kontak hanya terlihat admin).
 

@@ -18,6 +18,9 @@ async function as(role, uid, sql) {
   await ex(`reset role; select set_config('test.uid', '${uid||''}', false); set role ${role};`);
   try { const r = await db.query(sql); return r.rows; } catch (e) { return { err: e.message }; } finally { await ex('reset role'); }
 }
+// verifikasi = tanggal dimasukkan
+let v0 = (await db.query("select source_verification_status s, source_verified_at v, created_at c from jobs where job_code='JC-0001'")).rows[0];
+ok(v0.s === 'terverifikasi' && v0.v && Math.abs(new Date(v0.v) - new Date(v0.c)) < 1000, 'lowongan baru otomatis terverifikasi dengan tanggal input');
 // draft invisible
 ok((await as('anon',null,'select job_code from jobs')).length===0, 'tamu tidak lihat draf');
 ok((await as('authenticated',U.prem,'select job_code from jobs')).length===0, 'premium tidak lihat draf');
@@ -32,7 +35,7 @@ r = await as('authenticated',U.free,'select job_teasers() t'); ok(r[0].t.items.l
 r = await as('anon',null,'select job_teasers() t'); ok(r[0].t.items.length===1, 'tamu dapat kartu terkunci');
 r = await as('authenticated',U.prem,'select job_teasers() t'); ok(r[0].t.items.length===0, 'premium tidak perlu kartu terkunci');
 // edit must not change published_at
-r = await as('authenticated',U.admin,"update jobs set salary='x' where job_code='JC-0001' returning published_at"); ok(r.length===1, 'edit biasa boleh');
+r = await as('authenticated',U.admin,"update jobs set salary='x' where job_code='JC-0001' returning published_at, source_verified_at"); ok(r.length===1 && new Date(r[0].source_verified_at).getTime()===new Date(v0.v).getTime(), 'edit biasa boleh, tanggal verifikasi tetap');
 r = await as('authenticated',U.admin,"update jobs set published_at=now()-interval '4 days' where job_code='JC-0001'"); ok(r.err && /terkunci/.test(r.err), 'waktu terbit tidak bisa dimundurkan: '+r.err);
 r = await as('authenticated',U.admin,"update jobs set published_at=now()+interval '1 day' where job_code='JC-0001'"); ok(r.err && /terkunci/.test(r.err), 'waktu terbit tidak bisa diubah setelah terbit');
 // non-admin cannot write
