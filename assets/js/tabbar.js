@@ -1,23 +1,50 @@
-/* Tampilan HP: halaman tidak lagi menggulir jendela browser, tapi menggulir kotak .shell.
-   Bilah menu bawah berada di luar kotak itu, jadi Safari iPhone tidak pernah memindahkannya
-   saat bilah alamat mengecil (bug iOS 26 yang membuat bilah melayang dan berkedip).
-   pageY() / pageTo() dipakai semua kode yang dulu memakai scrollY / scrollTo(0, y).
-   Di layar lebar (laptop) .shell tidak menggulir, jadi keduanya tetap memakai jendela. */
+/* Bilah menu bawah di HP.
+   Safari iPhone (iOS 26) salah menaruh elemen fixed di bawah layar saat bilah alamat mengecil
+   (bilah menu melayang). Jadi bilah menu turun dan hilang saat halaman digulir ke bawah,
+   dan muncul lagi saat digulir ke atas, di puncak halaman, atau saat pindah halaman.
+   Setelah turun, bilah diberi display:none agar Safari tidak lagi menghitungnya.
+   Bilah juga disembunyikan saat layar diperbesar (cubit) atau keyboard terbuka.
+   pageY() / pageTo() dipakai kode lain untuk posisi gulir halaman. */
 (function () {
-  const box = () => { const s = document.querySelector('.shell'); return s && getComputedStyle(s).overflowY === 'auto' ? s : null; };
-  window.pageY = () => { const s = box(); return s ? s.scrollTop : window.scrollY; };
-  window.pageTo = (x, y) => { const s = box(); if (s) s.scrollTop = y; else window.scrollTo(x, y); };
+  window.pageY = () => window.scrollY;
+  window.pageTo = (x, y) => window.scrollTo(x, y);
 
-  /* Bilah disembunyikan saat layar diperbesar (cubit) atau keyboard terbuka, agar tidak menutupi isian.
-     Tidak ada lagi penggeseran posisi saat menggulir. */
+  const bar = () => document.getElementById('tabbar');
+  const mobile = matchMedia('(max-width:860px)');
+  let lastY = window.scrollY;
+
+  function show() {
+    const b = bar(); if (!b) return;
+    if (b.classList.contains('tb-gone')) { b.classList.remove('tb-gone'); void b.offsetWidth; }
+    b.classList.remove('tb-hide');
+  }
+  function hide() {
+    const b = bar(); if (!b || b.classList.contains('tb-hide')) return;
+    if (document.getElementById('side')?.classList.contains('open')) return;
+    b.classList.add('tb-hide');
+  }
+  document.addEventListener('transitionend', e => {
+    const b = bar();
+    if (e.target === b && e.propertyName === 'transform' && b.classList.contains('tb-hide')) b.classList.add('tb-gone');
+  });
+  addEventListener('scroll', () => {
+    if (!mobile.matches) return;
+    const y = window.scrollY;
+    if (y <= 40) { show(); lastY = y; return; }
+    if (Math.abs(y - lastY) < 8) return;
+    if (y > lastY) hide(); else show();
+    lastY = y;
+  }, { passive: true });
+  addEventListener('hashchange', () => { lastY = 0; show(); });
+  mobile.addEventListener('change', () => { const b = bar(); if (b) b.classList.remove('tb-hide', 'tb-gone'); });
+
   const vv = window.visualViewport;
   if (!vv) return;
   const typing = () => { const a = document.activeElement; return !!a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable) && !/^(checkbox|radio|button|submit|range|file)$/i.test(a.type || ''); };
   let raf = 0;
   function fit() {
     raf = 0;
-    const b = document.getElementById('tabbar');
-    if (!b) return;
+    const b = bar(); if (!b) return;
     b.classList.toggle('tb-off', vv.scale > 1.02 || (typing() && vv.height < window.innerHeight * 0.8));
   }
   const ask = () => { if (!raf) raf = requestAnimationFrame(fit); };
