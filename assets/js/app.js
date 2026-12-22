@@ -18,7 +18,7 @@ function drawNav(cur) {
   if (top === 'im') { const im = { 'im-step': 'im-roadmap', 'im-tracker': 'im-roadmap', 'im-mod': 'im-latihan' }; const k = Object.keys(im).find(p => cur === p || cur.startsWith(p + '-')); active = k ? im[k] : (NAV.some(n => n.h === cur) ? cur : (/^im-(mtk|bank|sim|gabungan|jepang|fisik|wawancara|kurikulum|evaluasi)/.test(cur) ? 'im-latihan' : 'im')); }
   if (top === 'mod' && /^mod-im-/.test(cur)) active = 'im-latihan';
   if (top === 'mod') { const lv = D.modLevel[cur.slice(4)]; active = ['lv2', 'lv3', 'lv4'].includes(lv) ? 'belajar' : lv === 'lv6' ? 'bidang' : 'roadmap'; }
-  const navList = (window.IM && IM.isAdmin() ? NAV.concat([{ h: 'im-admin', t: 'Admin IM Japan', i: 'gear' }]) : NAV).concat(Auth.state.admin ? [{ h: 'kelola-premium', t: 'Kelola Premium', i: 'gear' }, { h: 'statistik', t: 'Statistik Situs', i: 'gauge' }] : []);
+  const navList = (window.IM && IM.isAdmin() ? NAV.concat([{ h: 'im-admin', t: 'Admin IM Japan', i: 'gear' }]) : NAV).concat(Auth.state.admin ? [{ h: 'kelola-premium', t: 'Kelola Premium', i: 'gear' }, { h: 'kelola-lowongan', t: 'Kelola Lowongan', i: 'brief' }, { h: 'statistik', t: 'Statistik Situs', i: 'gauge' }] : []);
   $('#nav').innerHTML = navList.map(n => n.g ? `<div class="navgrp">${n.g}</div>` : `<a href="#${n.h}" class="${n.h === active ? 'on' : ''}">${ic(n.i)}<span>${n.t}</span></a>`).join('');
   const tabs = [['home', 'Beranda', 'home'], ['roadmap', 'Roadmap', 'map'], ['belajar', 'Belajar', 'book'], ['kesiapan', 'Kesiapan', 'gauge']];
   $('#tabbar').innerHTML = tabs.map(([h, t, i]) => `<a href="#${h}" class="${h === active ? 'on' : ''}">${ic(i, 22)}${t}</a>`).join('') + `<button type="button" data-act="menu">${ic('menu', 22)}Menu</button>`;
@@ -868,6 +868,7 @@ function pcRows() {
     ['JLPT N5 dan N4', 'Level 3 dan 4, kosakata, kanji, tata bahasa', 0, 1],
     ['Bab 1–50: pola kalimat N5–N4', 'Disusun per situasi kerja, dengan romaji', 0, 1],
     ['Bidang kerja, seleksi, siap kerja', 'Materi SSW: Level 6, 7, dan 8', 0, 1],
+    ['Lowongan Tokutei Ginou 72 jam lebih awal', 'Buka lowongan baru sejak terbit. Akun gratis bisa membukanya 72 jam kemudian.', 0, 1],
     ['Notifikasi job Tokutei Ginou', 'Akan hadir · Jadi yang pertama tahu saat job incaranmu masuk.', 0, 1],
     [`${nMods} modul premium`, `Sekitar ${nEx} soal latihan tambahan dan evaluasi level`, 0, 1]
   ];
@@ -1090,76 +1091,29 @@ V.dukung = () => {
   </div>${foot()}`;
 };
 
-/* ---------- Japan Career: lowongan Tokutei Ginou (diisi pemilik di data/jobs.json) ---------- */
-const VISA = { SSW1: 'Tokutei Ginou 1', SSW2: 'Tokutei Ginou 2', Ikusei: 'Ikusei Shuro' };
-const jobOpen = j => j.status !== 'closed' && !(j.deadline && j.deadline < Store.today());
-const fieldName = id => { const f = D.fields.fields.find(x => x.id === id); return f ? `${f.id_name} · ${f.jp}` : (id || '—'); };
-let jobF = { q: '', field: 'all', visa: 'all', open: true };
-function jobCard(j) {
-  const op = jobOpen(j);
-  return `<a class="card jobcard ${op ? '' : 'closed'}" href="#job-${esc(j.id)}"><div class="row between"><span class="chip ${op ? 'done' : ''}">${op ? 'Dibuka' : 'Ditutup'}</span>${j.verified ? `<span class="chip set">${ic('shield', 12)} Lembaga dicek ${fmtDate(j.verified)}</span>` : '<span class="chip pending">BELUM TERVERIFIKASI</span>'}</div>
-    <h3 style="margin-top:8px">${esc(j.title)}${j.titleJp ? ` <span class="jp mute" style="font-weight:400">${esc(j.titleJp)}</span>` : ''}</h3>
-    <div class="jobmeta small"><span>${ic('brief', 14)}${esc(fieldName(j.field))}</span><span>${ic('badge', 14)}${esc(VISA[j.visa] || j.visa || '—')}</span><span>${ic('pin', 14)}${esc(j.location || '—')}</span></div>
-    ${j.salary ? `<p class="small" style="margin-top:6px"><b>Gaji:</b> ${esc(j.salary)}</p>` : ''}<p class="tiny">${j.deadline ? 'Batas ' + fmtDate(j.deadline) : 'Tanpa batas tanggal'}${j.agency && j.agency.name ? ' · ' + esc(j.agency.name) : ''}</p></a>`;
-}
-V.karier = () => {
-  const all = (D.jobs.jobs || []).slice().sort((a, b) => String(b.posted || '').localeCompare(String(a.posted || '')));
-  const q = jobF.q.trim().toLowerCase();
-  const list = all.filter(j => (!jobF.open || jobOpen(j)) && (jobF.field === 'all' || j.field === jobF.field) && (jobF.visa === 'all' || j.visa === jobF.visa) && (!q || [j.title, j.titleJp, j.location, j.category, j.agency && j.agency.name].join(' ').toLowerCase().includes(q)));
-  const fieldsUsed = [...new Set(all.map(j => j.field).filter(Boolean))];
-  return `${head({ jp: '日本で働く仕事', kana: 'にほんで はたらく しごと', romaji: 'nihon de hataraku shigoto', title: 'Japan Career · Lowongan Tokutei Ginou', sub: `Informasi lowongan dari lembaga penempatan. Diperbarui ${fmtDate(D.jobs.updated)}.` })}
-  <div class="note red" style="margin:16px 0"><b>NICHIYOUBI bukan agen penyalur kerja</b> dan tidak memungut biaya apa pun untuk lowongan. Lamaran diproses langsung oleh lembaga yang tercantum. Sebelum mendaftar atau membayar, cek izin lembaganya di <a href="https://siskop2mi.bp2mi.go.id/" target="_blank" rel="noopener">SISKOP2MI</a>/<a href="https://www.kp2mi.go.id/" target="_blank" rel="noopener">KP2MI</a>, dan jangan pernah transfer ke rekening pribadi.</div>
-  ${all.length ? `<div class="card jobfilter"><label class="tiny">Cari<input class="inp" type="search" data-act="jobq" value="${esc(jobF.q)}" placeholder="Judul, lokasi, lembaga…"></label>
-    <label class="tiny">Bidang<select class="inp" data-act="jobf" data-k="field"><option value="all">Semua bidang</option>${fieldsUsed.map(f => `<option value="${esc(f)}" ${jobF.field === f ? 'selected' : ''}>${esc(fieldName(f))}</option>`).join('')}</select></label>
-    <label class="tiny">Jalur<select class="inp" data-act="jobf" data-k="visa"><option value="all">Semua jalur</option>${Object.entries(VISA).map(([k, v]) => `<option value="${k}" ${jobF.visa === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
-    <label class="chk"><input type="checkbox" data-act="jobopen" ${jobF.open ? 'checked' : ''}> Hanya yang masih dibuka</label></div>
-    <p class="tiny" style="margin:12px 0">${list.length} dari ${all.length} lowongan</p>
-    ${list.length ? `<div class="grid g2">${list.map(jobCard).join('')}</div>` : '<div class="empty">Tidak ada lowongan yang cocok dengan filter.</div>'}`
-  : `<div class="empty sec">${ic('brief', 28)}<h3 style="margin:8px 0 4px">Belum ada lowongan saat ini</h3><p class="small">Sambil menunggu, siapkan dirimu: cek <a href="#kesiapan">Career Readiness</a> dan lanjutkan <a href="#roadmap">roadmap belajar</a>.</p></div>`}
-  <section class="sec card"><h2 class="h20">Siapkan sebelum melamar</h2><ul class="plain"><li>Sertifikat bahasa setara A2 (JLPT N4 atau JFT-Basic) untuk SSW 1</li><li>Ujian keterampilan bidang yang sesuai</li><li>Paspor, ijazah, rirekisho — lihat <a href="#level-lv7">Level 7</a></li><li>Cara mengenali penipuan — modul <a href="#mod-s-legal">Cek Legalitas Lembaga</a></li></ul>${srcLinks(['mhlw-shimane', 'kp2mi', 'siskop2mi'])}</section>${foot()}`;
-};
-V.job = id => {
-  const j = (D.jobs.jobs || []).find(x => String(x.id) === id); if (!j) return V.notfound();
-  const op = jobOpen(j), r = j.requirements || {}, ag = j.agency || {}, ap = j.apply || {};
-  const req = [['Bahasa', r.language], ['Ujian keterampilan', r.skillTest], ['Pengalaman', r.experience], ['Lainnya', r.other]].filter(x => x[1]);
-  return `${head({ crumb: '<a href="#karier">Japan Career</a> / Lowongan', jp: j.titleJp || '求人', romaji: '', title: j.title })}
-  <div class="row" style="margin:12px 0 16px"><span class="chip ${op ? 'done' : ''}">${op ? 'Dibuka' : 'Ditutup'}</span>${j.verified ? `<span class="chip set">${ic('shield', 12)} Izin lembaga dicek ${fmtDate(j.verified)}</span>` : '<span class="chip pending">BELUM TERVERIFIKASI</span>'}<span class="chip">${esc(VISA[j.visa] || j.visa || '—')}</span></div>
-  <div class="grid g2" style="align-items:start">
-    <div class="card"><h2 class="h20">Ringkasan</h2><table class="stack"><tbody>
-      ${[['Bidang', fieldName(j.field)], ['Kategori kerja', j.category], ['Lokasi', j.location], ['Gaji', j.salary], ['Kuota', j.quota], ['Diumumkan', j.posted && fmtDate(j.posted)], ['Batas lamaran', j.deadline && fmtDate(j.deadline)], ['Perusahaan', j.employer]].filter(x => x[1]).map(([k, v]) => `<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('')}
-    </tbody></table>${j.benefits && j.benefits.length ? `<h3 style="margin:14px 0 6px">Fasilitas</h3><ul class="plain">${j.benefits.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}</div>
-    <div class="card"><h2 class="h20">Persyaratan</h2>${req.length ? `<ul class="plain">${req.map(([k, v]) => `<li><b>${k}:</b> ${esc(v)}</li>`).join('')}</ul>` : '<p class="mute small">Lihat pengumuman asli.</p>'}
-      <p class="small" style="margin-top:10px">Cek kesiapanmu di <a href="#kesiapan">Career Readiness</a>. Skor di sana bukan jaminan lolos seleksi.</p></div>
-  </div>
-  <section class="sec card"><h2 class="h20">Lembaga & cara melamar</h2>
-    <p><b>${esc(ag.name || 'Lembaga belum dicantumkan')}</b>${ag.type ? ` · ${esc(ag.type)}` : ''}${ag.license ? `<br><span class="small">Izin: ${esc(ag.license)}</span>` : ''}</p>
-    ${!j.verified ? '<p class="note red small">Izin lembaga untuk lowongan ini belum dicek oleh NICHIYOUBI. Cek sendiri di SISKOP2MI/KP2MI sebelum mendaftar.</p>' : ''}
-    ${ap.note ? `<p class="small">${esc(ap.note)}</p>` : ''}
-    <div class="row" style="margin-top:10px">${op && ap.url ? `<a class="btn pri" href="${escUrl(ap.url)}" target="_blank" rel="noopener">Lamar di situs lembaga ${ic('arrow', 16)}</a>` : ''}${op && ap.wa ? `<a class="btn" href="${escUrl(ap.wa)}" target="_blank" rel="noopener">Hubungi via WhatsApp</a>` : ''}${ag.verifyUrl ? `<a class="btn ghost" href="${escUrl(ag.verifyUrl)}" target="_blank" rel="noopener">${ic('shield', 16)}Cek izin lembaga</a>` : ''}${j.source ? `<a class="btn ghost" href="${escUrl(j.source)}" target="_blank" rel="noopener">Pengumuman asli</a>` : ''}<button class="btn ghost" data-act="copyjob">Salin tautan lowongan</button></div>
-    ${!op ? '<p class="tiny" style="margin-top:8px">Lowongan ini sudah ditutup.</p>' : ''}</section>
-  <div class="note" style="margin-top:16px">Jangan membayar apa pun sebelum ada kontrak tertulis dan kuitansi resmi dari lembaga berizin. NICHIYOUBI tidak memungut biaya dan tidak menerima lamaran.</div>${foot()}`;
-};
+/* ---------- Japan Career: lowongan Tokutei Ginou — lihat assets/js/jobs.js (data di Supabase, akses Premium 72 jam dijaga RLS) ---------- */
 
 V.notfound = () => `<div class="empty"><h2>Halaman tidak ditemukan</h2><p><a href="#home">Kembali ke beranda</a></p></div>`;
 
 /* ---------- wajib akun: Beranda, Cek Jalur, dan halaman info tetap terbuka; materi, latihan, Kartu Huruf, Flashcard perlu masuk ---------- */
 const IM_PRACTICE = /^im-(latihan|mod|mtk|bank|sim|gabungan|jepang|fisik|wawancara|kurikulum|evaluasi)/;
-function needLogin(h) { return /^(mod|eval|fc)-/.test(h) || h === 'flashcard' || h === 'kartu-huruf' || h.startsWith('kartu-huruf-') || h === 'ujian' || h === 'simulasi' || IM_PRACTICE.test(h); }
+function needLogin(h) { return /^(mod|eval|fc|job)-/.test(h) || h === 'flashcard' || h === 'kartu-huruf' || h.startsWith('kartu-huruf-') || h === 'ujian' || h === 'simulasi' || IM_PRACTICE.test(h); }
 function gateWhat(h) {
   if (h.startsWith('fc-') || h === 'flashcard') return 'Flashcard Kotoba';
   if (h.startsWith('kartu-huruf')) return 'Kartu Huruf';
   if (h === 'ujian' || h.startsWith('eval-')) return 'latihan ujian';
   if (h === 'simulasi') return 'Simulasi Kerja';
   if (IM_PRACTICE.test(h)) return 'Latihan Seleksi IM';
+  if (h.startsWith('job-')) return 'detail lowongan';
   const m = h.startsWith('mod-') && D.mods[h.slice(4)];
   return m ? 'materi “' + (m.title.split(': ')[1] || m.title) + '”' : 'materi ini';
 }
 V.gate = h => {
   const what = gateWhat(h), lang = h.startsWith('fc-') || h.startsWith('kartu-huruf') || /^mod-(l0|lv2|lv3|lv4)/.test(h);
   return `${head({ jp: 'ログイン', kana: 'ろぐいん', romaji: 'roguin', title: 'Masuk dulu, ya', sub: 'Daftar gratis, cukup email dan kata sandi. Materi gratis tetap gratis.' })}
-  <div class="sec">${MK.say(lang ? 'miya-sekolah' : 'chibi-guru', `Untuk membuka ${esc(what)}, masuk ke akun NICHIYOUBI dulu. Progres belajarmu jadi tersimpan dan bisa dilanjutkan di HP mana pun.`)}</div>
+  <div class="sec">${MK.say(lang ? 'miya-sekolah' : 'chibi-guru', h.startsWith('job-') ? 'Untuk membuka detail lowongan dan tombol Minat Lowongan, masuk ke akun NichiYoubi dulu. Daftarnya gratis.' : `Untuk membuka ${esc(what)}, masuk ke akun NICHIYOUBI dulu. Progres belajarmu jadi tersimpan dan bisa dilanjutkan di HP mana pun.`)}</div>
   <div class="card sec gatecard"><div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn pri" href="#akun" data-act="gate" data-v="daftar">Daftar gratis</a><a class="btn" href="#akun" data-act="gate" data-v="masuk">Sudah punya akun? Masuk</a></div>
-  <p class="tiny mute" style="margin:12px 0 0">Beranda dan Cek Jalur tetap bisa dibuka tanpa akun.</p></div>${foot()}`;
+  <p class="tiny mute" style="margin:12px 0 0">${h.startsWith('job-') ? 'Daftar lowongan, Beranda, dan Cek Jalur tetap bisa dibuka tanpa akun.' : 'Beranda dan Cek Jalur tetap bisa dibuka tanpa akun.'}</p></div>${foot()}`;
 };
 
 /* ---------- statistik pengunjung (tanpa layanan luar; lihat supabase/migrations/20261222_01_site_stats.sql) ---------- */
@@ -1303,7 +1257,7 @@ function render() {
   else if (h.startsWith('mod-')) html = V.mod(h.slice(4));
   else if (h.startsWith('level-')) html = V.level(h.slice(6));
   else if (h.startsWith('eval-')) html = V.eval(h.slice(5));
-  else if (h.startsWith('job-')) html = V.job(decodeURIComponent(h.slice(4)));
+  else if ((h === 'karier' || h === 'kelola-lowongan' || h.startsWith('job-')) && window.JOBS) html = JOBS.route(h);
   else if (h === 'kartu-huruf' || h.startsWith('kartu-huruf-')) html = V.ks(h.slice(12));
   else if (h.startsWith('fc-')) html = V.fc(h.slice(3));
   else html = (Object.prototype.hasOwnProperty.call(V, h) ? V[h] : V.notfound)();
@@ -1324,10 +1278,11 @@ addEventListener('hashchange', () => { render(); pageTo(0, 0); });
 /* ---------- aksi ---------- */
 document.addEventListener('click', e => {
   const jp = e.target.closest('[data-jump]'); if (jp) { e.preventDefault(); const t = document.getElementById(jp.dataset.jump); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
-  const b = e.target.closest('[data-act],[data-imact]');
+  const b = e.target.closest('[data-act],[data-imact],[data-lact]');
   if (!b) { if ($('#side').classList.contains('open') && !e.target.closest('#side')) $('#side').classList.remove('open'); return; }
   if (Engine.handle(b)) return;
   if (window.IM && b.dataset.imact) { IM.click(b); return; }
+  if (window.JOBS && b.dataset.lact) { JOBS.click(b); return; }
   const a = b.dataset.act;
   if (a === 'menu') { $('#side').classList.toggle('open'); }
   else if (a === 'path') { Store.set('path', b.dataset.v); toast(b.dataset.v === 'ssw' ? 'Jalur Tokutei Ginou dipilih' : 'Jalur Ikusei Shuro dipilih'); rerender(); }
@@ -1367,7 +1322,6 @@ document.addEventListener('click', e => {
   else if (a === 'fcagain') { fcStart(FC.id, b.dataset.v === '1'); fcRedraw(); }
   else if (a === 'fcrev') { FC.rev = !FC.rev; FC.flip = false; rerender(); }
   else if (a === 'fcreset') { const m = D.mods[FC.id]; m.items.forEach((_, i) => Store.toggleCheck('fc-' + FC.id, i, false)); fcStart(FC.id, false); toast('Hafalan direset'); fcRedraw(); }
-  else if (a === 'copyjob') { const u = location.href; try { navigator.clipboard.writeText(u).then(() => toast('Tautan disalin'), () => toast(u)); } catch (_) { toast(u); } }
   else if (a === 'authtab') { authTab = b.dataset.v; rerender(); }
   else if (a === 'gate') { authTab = b.dataset.v === 'daftar' ? 'daftar' : 'masuk'; try { sessionStorage.setItem('ncy_next', location.hash.slice(1)); } catch (_) { } if (location.hash === '#akun') rerender(); }
   else if (a === 'statdays') { const n = +b.dataset.v; if ([7, 30, 90].includes(n)) { if (STAT.demo) { STAT.days = n; rerender(); } else statLoad(n); } }
@@ -1398,16 +1352,15 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const t = e.target, a = t.dataset.act;
   if (window.IM && t.dataset.imact && IM.change(t)) return;
+  if (window.JOBS && t.dataset.lact && JOBS.change(t)) return;
   if (a === 'check') { Store.toggleCheck(t.dataset.k, +t.dataset.i, t.checked); rerender(); }
   else if (a === 'wcheck') { Store.toggleCheck(t.dataset.k, +t.dataset.i, t.checked); const c = $('#wcount'), n = +t.dataset.len; if (c) { let k = 0; for (let i = 0; i < n; i++) if (Store.check(t.dataset.k, i)) k++; c.textContent = `${k} dari ${n} baris dilatih`; } }
   else if (a === 'fieldsel') { Store.set('field', t.value || null); toast(t.value ? 'Bidang disimpan' : 'Bidang dikosongkan'); }
   else if (a === 'bankf') { bankF[t.dataset.k] = t.value; rerender(); }
-  else if (a === 'jobf') { jobF[t.dataset.k] = t.value; rerender(); }
-  else if (a === 'jobopen') { jobF.open = t.checked; rerender(); }
   else if (t.id === 'impFile' && t.files[0]) { t.files[0].text().then(txt => { try { Store.importText(txt); toast('Progres berhasil diimpor'); rerender(); } catch (err) { toast('File tidak valid'); } }); }
 });
 let noteT;
-document.addEventListener('input', e => { const t = e.target; if (window.IM && IM.input(t)) return; if (t.dataset.act === 'jobq') { jobF.q = t.value; clearTimeout(noteT); noteT = setTimeout(() => { rerender(); const i = document.querySelector('[data-act=jobq]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 350); return; } if (t.dataset.note != null) { clearTimeout(noteT); noteT = setTimeout(() => { Store.setNote(t.dataset.note, t.value); toast('Catatan tersimpan'); }, 700); } });
+document.addEventListener('input', e => { const t = e.target; if (window.IM && IM.input(t)) return; if (window.JOBS && JOBS.input(t)) return; if (t.dataset.note != null) { clearTimeout(noteT); noteT = setTimeout(() => { Store.setNote(t.dataset.note, t.value); toast('Catatan tersimpan'); }, 700); } });
 /* Pilih paket: server membuat pesanan dan tautan checkout Lynk; browser hanya diarahkan ke sana. */
 async function buyPlan(id) {
   if (!Auth.state.user) { try { sessionStorage.setItem('ncy_plan', id); } catch (_) { } toast('Masuk atau daftar dulu, lalu pilih paketnya lagi.'); location.hash = 'akun'; return; }
@@ -1420,6 +1373,7 @@ async function buyPlan(id) {
 async function authDo(p) { const r = await p; const el = $('#authMsg'); const t = r.error || r.data || ''; if (el) { el.textContent = t; el.className = 'authmsg ' + (r.error ? 'err' : 'ok'); } toast(t); return r; }
 document.addEventListener('submit', e => {
   if (window.IM && IM.submit(e)) return;
+  if (window.JOBS && JOBS.submit(e)) return;
   const id = e.target.id; const f = new FormData(e.target);
   const adm = e.target.dataset && e.target.dataset.adm;
   if (adm && ['fPlan', 'fReapply', 'fFindUser', 'fAccess', 'fPlanRef', 'fRefSave', 'fPayCode', 'fCom'].includes(adm)) { e.preventDefault(); admSubmit(adm, f, e.target); return; }

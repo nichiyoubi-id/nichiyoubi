@@ -1,0 +1,83 @@
+/* NichiYoubi — Japan Career (assets/js/jobs.js). Ikut palet tema 4A: navy, cyan, ivory/cream, kartu putih. Dirancang untuk HP dulu. */
+.jc-subt{display:inline-block;margin-bottom:4px;color:var(--cy2);font-size:16px;font-weight:600;letter-spacing:.02em}
+.jc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+.jc-stats>div{background:var(--nv1);color:#fff;border-radius:14px;padding:12px 10px;text-align:center;border:1px solid #2B4A70}
+.jc-stats b{display:block;font-size:20px;line-height:1.1;color:var(--cy2)}
+.jc-stats span{display:block;margin-top:4px;font-size:11.5px;line-height:1.3;color:#C9D6E5}
+.jc-upsell{display:flex;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#14263F,#203B5B);color:#fff;border-color:#2B4A70}
+.main .jc-upsell .mute{color:#C9D6E5!important}.jc-upsell p{margin:4px 0 0}
+.main .jc-upsell .btn.pri{background:var(--cy);border-color:var(--cy);color:var(--nv0);flex:none}
+.jc-note{display:flex;gap:8px;align-items:center}
+
+.jc-filters{display:flex;flex-direction:column;gap:12px}
+.jc-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--nv1)}
+.jc-seg button{min-height:42px;border:0;border-radius:999px;background:transparent;color:#C9D6E5;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:0 4px;line-height:1.15}
+.jc-seg button.on{background:var(--cy2);color:var(--nv0)}
+.jc-seg button:focus-visible,.jc-fields button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.jc-search{position:relative;display:block}
+.jc-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--tx2);pointer-events:none}
+.jc-search .inp{padding-left:40px;background:#fff}
+.jc-fields{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.jc-fields button{flex:none;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--tx);font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.jc-fields button span{display:inline-block;min-width:20px;margin-left:4px;padding:0 6px;border-radius:99px;background:#EAF6FB;color:var(--cyt);font-size:12px;font-weight:600}
+.jc-fields button.on{background:var(--nv1);border-color:var(--nv1);color:#fff}
+.jc-fields button.on span{background:var(--cy2);color:var(--nv0)}
+.jc-pick{flex-wrap:wrap;overflow:visible}.jc-pick.dim{opacity:.45}
+.jc-help summary{cursor:pointer;color:var(--cyt);font-weight:500}
+.jc-help p{margin:6px 0 0}
+
+.jc-count{margin:14px 2px 8px}
+.jc-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.jc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jc-card{display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--cy)}
+.jc-card.closed{border-top-color:#B8C2CE}.jc-card.closed .jc-t,.jc-card.closed .jc-meta{opacity:.7}
+.jc-card.jc-lock{border-top-color:var(--sk);background:linear-gradient(180deg,#FBF0EE,#fff 60%)}
+.jc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.jc-t{margin:4px 0 0;font-size:17px;line-height:1.3}
+.jc-sec{margin:0;display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--cyt);font-size:14px;font-weight:500}
+.jc-meta{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14px}
+.jc-meta li{display:flex;gap:8px;align-items:flex-start}
+.jc-meta li svg{flex:none;margin-top:2px;color:var(--tx2)}
+.jc-meta li span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jc-foot{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.jc-dates{display:flex;gap:10px;flex-wrap:wrap;color:var(--tx2)}
+.jc-btn{margin-top:8px;width:100%}
+.main .chip.jc-sh.free{color:#0B6F90;border-color:rgba(25,169,214,.5);background:#EAF6FB;font-weight:600}
+.main .chip.jc-sh.paid{color:#8A5A10;border-color:rgba(154,100,18,.4);background:#FBF3E4;font-weight:600}
+.main .chip.jc-unv{color:var(--tx2);background:#F3F0EA}
+.jc-na{color:var(--tx2);font-style:italic}
+
+.jc-cta{display:flex;flex-direction:column;gap:6px}
+.jc-cta p{margin:0}
+.main .btn.jc-wa{width:100%;min-height:52px;font-size:16.5px;background:#1E8456;border-color:#1E8456;color:#fff}
+.main .btn.jc-wa:hover{background:#176B45;border-color:#176B45}.main .btn.jc-wa svg{color:#fff}
+.jc-tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.jc-tbl th,.jc-tbl td{text-align:left;vertical-align:top;padding:9px 0;border-bottom:1px solid var(--line)}
+.jc-tbl tr:last-child th,.jc-tbl tr:last-child td{border-bottom:0}
+.jc-tbl th{width:38%;padding-right:12px;color:var(--tx2);font-weight:500}
+@media(max-width:520px){.jc-tbl th,.jc-tbl td{display:block;width:auto;padding:0}.jc-tbl th{padding-top:10px;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}.jc-tbl td{padding:2px 0 10px;border-bottom:1px solid var(--line)}.jc-tbl th{border:0}}
+.jc-h3{margin:14px 0 6px;font-size:15px}
+.jc-disc{background:#FBF8F2;border-left:4px solid var(--nv1)}
+.jc-disc h2{display:flex;gap:6px;align-items:center}
+.jc-disc p{font-size:13.5px;line-height:1.55;margin:8px 0 0;color:var(--tx)}
+.jc-how ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.jc-alert .chk,.jc-all{display:flex;gap:8px;align-items:center;margin:10px 0 8px;font-size:14px}
+.jc-all input{width:20px;height:20px;accent-color:var(--nv1)}
+.jc-empty h3{margin:10px 0 4px;color:var(--tx)}
+
+/* Kelola Lowongan (admin) */
+.jc-alist{list-style:none;margin:8px 0 0;padding:0}
+.jc-ar{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.jc-ar:last-child{border-bottom:0}
+.jc-aa{display:flex;flex-wrap:wrap;gap:6px}
+.jc-form fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;margin:12px 0 0}
+.jc-form legend{padding:0 6px;font-weight:600;font-size:14px}
+.jc-fg{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.jc-fg{grid-template-columns:repeat(2,minmax(0,1fr))}.jc-fg .wide{grid-column:1/-1}}
+.jc-f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--tx2)}
+.jc-f>span{font-weight:500;color:var(--tx)}
+.jc-f small{font-size:12px}
+.jc-ta{font-family:inherit!important;font-size:15px!important;min-height:80px!important}
+.jc-waf{flex-wrap:wrap}
+@media(max-width:520px){.jc-upsell{flex-direction:column;align-items:stretch}.jc-upsell .btn{width:100%}.jc-stats b{font-size:18px}}
+.jc-pickd summary{cursor:pointer;color:var(--cyt);font-weight:500;font-size:14px;margin:2px 0 8px}

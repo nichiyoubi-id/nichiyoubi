@@ -22,6 +22,7 @@ nichiyoubi/
 │       ├── core.js          # utilitas, pemuatan data, perhitungan progres level
 │       ├── engine.js        # mesin latihan: pilihan ganda, kanji, melengkapi, susun kalimat, percakapan
 │       ├── app.js           # halaman, router (#hash), aksi
+│       ├── jobs.js          # Japan Career: lowongan (Supabase), filter, detail, WhatsApp, Kelola Lowongan
 │       └── imjapan.js       # Jalur IM Japan: panduan, roadmap 5 fase, latihan, FREE/PREMIUM, admin
 └── data/                    # SEMUA materi — edit di sini
     ├── levels.json          # 8 level: tujuan, modul, checklist, syarat lanjut, cabang jalur, trek spesialisasi
@@ -31,8 +32,6 @@ nichiyoubi/
     ├── curriculum.json      # fungsi sertifikat per jalur
     ├── regulations.json     # halaman Ikusei Shuro & Tokutei Ginou + label status
     ├── readiness.json       # item Career Readiness (auto/manual) dan ambang status
-    ├── jobs.json            # lowongan Japan Career (kamu isi sendiri)
-    ├── jobs.example.json    # contoh format lowongan (TIDAK ditampilkan)
     ├── strokes.json         # urutan goresan 142 kana (KanjiVG, CC BY-SA 3.0)
     ├── imjapan.json         # konten GRATIS IM Japan + daftar modul FREE/PREMIUM
     ├── fields.json · sources.json · news.json · config.json
@@ -90,6 +89,14 @@ Materi premium (Level 3, 4, 6, 7, 8) TIDAK ada di folder ini — isinya ada di d
 
 Di hosting HTTPS (GitHub/Cloudflare Pages), NICHIYOUBI bisa dipasang ke layar utama dan dibuka offline. Ini web app, bukan aplikasi Play Store/App Store. Saat merilis versi baru, ubah `CACHE` di `sw.js` agar pengguna mendapat file terbaru.
 
+## Perubahan v0.9.0 · Japan Career (lowongan Tokutei Ginou)
+
+- Lowongan pindah dari `data/jobs.json` ke Supabase (tabel `jobs`, `job_partners`, `job_settings`, `job_alert_prefs`). File `data/jobs.json` dan `data/jobs.example.json` dihapus.
+- Premium membuka lowongan baru sejak terbit; akun gratis dan tamu 72 jam kemudian. Aturan ini dijaga RLS di database.
+- Filter Free/Non-Free Shokai, filter bidang, pencarian, kartu terkunci untuk masa Premium, detail lowongan wajib masuk akun.
+- Tombol **Minat Lowongan** membuka WhatsApp admin dengan pesan otomatis. Nomor diatur di halaman admin **Kelola Lowongan** (`#kelola-lowongan`).
+- Fondasi notifikasi lowongan per bidang (pengiriman belum aktif). Rincian: `docs/JAPAN-CAREER.md`.
+
 ## Perubahan v0.8.1 · Maskot Chibi Chan & Miya Chan
 
 - Aturan maskot: topik bahasa Jepang memakai **Miya Chan**, topik lain memakai **Chibi Chan**. Gambar ada di `assets/img/maskot/` (WebP tanpa kompresi rusak, latar sudah dihapus). Art maskot tidak boleh diubah atau diperbesar.
@@ -124,22 +131,13 @@ Di hosting HTTPS (GitHub/Cloudflare Pages), NICHIYOUBI bisa dipasang ke layar ut
 
 ## Menambah lowongan (Japan Career)
 
-1. Di GitHub buka `data/jobs.json` → ikon pensil.
-2. Salin satu objek dari `data/jobs.example.json`, tempel di dalam `"jobs": [ ... ]` (pisahkan antar-lowongan dengan koma), ganti semua isinya.
-3. Ubah `"updated"` ke tanggal hari ini, Commit, lalu naikkan `CACHE` di `sw.js`.
+Lowongan TIDAK lagi ditulis di file JSON. Datanya ada di Supabase (tabel `jobs`) supaya aturan akses Premium 72 jam dijaga database.
 
-| Kolom | Isi |
-| --- | --- |
-| `id` | Unik, mis. `2027-01-001` (dipakai di alamat halaman) |
-| `status` | `open` atau `closed` (lewat `deadline` otomatis dianggap ditutup) |
-| `field` | id bidang dari `fields.json`, mis. `konstruksi`, `manufaktur` |
-| `visa` | `SSW1`, `SSW2`, atau `Ikusei` |
-| `salary` | Tulis persis seperti dokumen resmi lowongan |
-| `agency` | Nama lembaga, jenis, nomor izin, `verifyUrl` |
-| `verified` | Tanggal kamu mengecek izin lembaga (YYYY-MM-DD). Kosong = tampil "BELUM TERVERIFIKASI" |
-| `apply.url` / `apply.wa` | Tautan lamaran lembaga / `https://wa.me/62…` milik lembaga |
+1. Masuk dengan akun admin → menu **Kelola Lowongan** (`#kelola-lowongan`).
+2. **+ Tambah lowongan**, isi hanya yang tertulis di sumber lowongan (kolom kosong tampil "Belum tersedia").
+3. **Terbitkan sekarang** (atau isi jadwal terbit). Premium bisa membuka sejak terbit, akun gratis 72 jam kemudian.
 
-Hanya pasang lowongan dari lembaga penempatan resmi. NICHIYOUBI tidak menerima lamaran dan tidak memungut biaya.
+Rincian aturan, alur admin WhatsApp, dan cara menerapkan SQL: `docs/JAPAN-CAREER.md`.
 
 ## Dukung Kami
 

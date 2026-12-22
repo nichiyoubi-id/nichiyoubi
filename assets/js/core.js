@@ -54,6 +54,7 @@ window.N = (function () {
     play: 'M8 5l11 7-11 7z', dot: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0', sound: 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',
     menu: 'M4 7h16M4 12h16M4 17h16', flag: 'M5 21V4h11l-2 4 2 4H5', arrow: 'M5 12h14M13 6l6 6-6 6', target: 'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
     helmet: 'M4 16a8 8 0 0 1 16 0M2 16h20v3H2zM12 8v5', gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',
+    yen: 'M7 4l5 7 5-7M12 11v9M8 13h8M8 16.5h8', search: 'M11 11m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M16 16l5 5', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',
     download: 'M12 4v11M7 10l5 5 5-5M5 20h14', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', cloud: 'M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z', heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z', food: 'M3 12h18a9 9 0 0 1-18 0zM8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4', cards: 'M4 7h12v13H4zM8 4h12v13', brief: 'M3 8h18v12H3zM8 8V5h8v3M3 13h18M11 12h2v3h-2z', pin: 'M12 21s-6-5.7-6-11a6 6 0 0 1 12 0c0 5.3-6 11-6 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4', shield: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z'
   };
   const ic = (n, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
@@ -65,7 +66,7 @@ window.N = (function () {
 
   async function load() {
     const get = async f => { const r = await fetch(f, { cache: 'no-cache' }); if (!r.ok) throw new Error(f + ' (' + r.status + ')'); return r.json(); };
-    const names = ['config', 'levels', 'sources', 'regulations', 'fields', 'news', 'readiness', 'catalog', 'strokes', 'jobs', 'imjapan'];
+    const names = ['config', 'levels', 'sources', 'regulations', 'fields', 'news', 'readiness', 'catalog', 'strokes', 'imjapan'];
     const res = await Promise.all(names.map(n => get(`data/${n}.json`)));
     names.forEach((n, i) => D[n === 'regulations' ? 'regs' : n] = res[i]);
     D.catalog = D.catalog.modules;
