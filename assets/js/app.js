@@ -1316,10 +1316,10 @@ function render() {
   drawNav(h); applySettings(); installUI(); pcMaybe(h); trackView(h);
   $('#side').classList.remove('open');
 }
-function rerender() { const y = scrollY; render(); scrollTo(0, y); }
+function rerender() { const y = pageY(); render(); pageTo(0, y); }
 /* dipakai imjapan.js */
 window.UI = { head, foot, bar, chipSt, ring, rerender };
-addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+addEventListener('hashchange', () => { render(); pageTo(0, 0); });
 
 /* ---------- aksi ---------- */
 document.addEventListener('click', e => {

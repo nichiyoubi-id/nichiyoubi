@@ -1,43 +1,27 @@
-/* Bilah menu bawah (HP): jaga agar selalu menempel di bawah layar.
-   Safari iPhone (iOS 26) kadang salah menaruh elemen position:fixed bottom:0
-   setelah bilah alamat mengecil atau keyboard ditutup, sehingga bilah menu
-   melayang di tengah daftar. Di sini posisinya dibandingkan dengan layar yang
-   benar-benar terlihat (visualViewport) lalu digeser seperlunya.
-   Browser yang normal: selisihnya 0, jadi tidak ada yang berubah.
-   - Saat diperbesar (cubit layar): bilah disembunyikan, muncul lagi saat normal.
-   - Saat keyboard terbuka: bilah disembunyikan agar tidak menutupi kolom isian. */
+/* Tampilan HP: halaman tidak lagi menggulir jendela browser, tapi menggulir kotak .shell.
+   Bilah menu bawah berada di luar kotak itu, jadi Safari iPhone tidak pernah memindahkannya
+   saat bilah alamat mengecil (bug iOS 26 yang membuat bilah melayang dan berkedip).
+   pageY() / pageTo() dipakai semua kode yang dulu memakai scrollY / scrollTo(0, y).
+   Di layar lebar (laptop) .shell tidak menggulir, jadi keduanya tetap memakai jendela. */
 (function () {
+  const box = () => { const s = document.querySelector('.shell'); return s && getComputedStyle(s).overflowY === 'auto' ? s : null; };
+  window.pageY = () => { const s = box(); return s ? s.scrollTop : window.scrollY; };
+  window.pageTo = (x, y) => { const s = box(); if (s) s.scrollTop = y; else window.scrollTo(x, y); };
+
+  /* Bilah disembunyikan saat layar diperbesar (cubit) atau keyboard terbuka, agar tidak menutupi isian.
+     Tidak ada lagi penggeseran posisi saat menggulir. */
   const vv = window.visualViewport;
   if (!vv) return;
-  let shift = 0, raf = 0;
-  const bar = () => document.getElementById('tabbar');
   const typing = () => { const a = document.activeElement; return !!a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable) && !/^(checkbox|radio|button|submit|range|file)$/i.test(a.type || ''); };
+  let raf = 0;
   function fit() {
     raf = 0;
-    const b = bar();
-    if (!b || getComputedStyle(b).display === 'none') return;
-    const zoomed = vv.scale > 1.02;
-    const kb = typing() && vv.height < window.innerHeight * 0.8;
-    b.classList.toggle('tb-off', zoomed || kb);
-    if (zoomed || kb) { if (shift) { shift = 0; b.style.transform = ''; } return; }
-    /* bawah layar yang terlihat vs bawah bilah tanpa geseran */
-    const want = vv.offsetTop + vv.height;
-    const now = b.getBoundingClientRect().bottom - shift;
-    let d = Math.round(want - now);
-    if (!isFinite(d) || Math.abs(d) < 2 || Math.abs(d) > window.innerHeight) d = 0;
-    if (d !== shift) { shift = d; b.style.transform = d ? `translate3d(0,${d}px,0)` : ''; }
+    const b = document.getElementById('tabbar');
+    if (!b) return;
+    b.classList.toggle('tb-off', vv.scale > 1.02 || (typing() && vv.height < window.innerHeight * 0.8));
   }
   const ask = () => { if (!raf) raf = requestAnimationFrame(fit); };
   vv.addEventListener('resize', ask);
-  vv.addEventListener('scroll', ask);
-  addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', ask);
-  addEventListener('orientationchange', () => setTimeout(ask, 300));
-  addEventListener('pageshow', ask);
-  addEventListener('hashchange', () => setTimeout(ask, 50));
   document.addEventListener('focusin', ask);
   document.addEventListener('focusout', () => { ask(); setTimeout(ask, 350); });
-  /* setelah gulir berhenti, cek sekali lagi (bilah alamat selesai beranimasi) */
-  let t = 0; addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(ask, 180); }, { passive: true });
-  ask();
 })();

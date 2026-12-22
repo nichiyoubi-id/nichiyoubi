@@ -41,6 +41,11 @@ button,select,input,textarea{font:inherit;color:inherit}
   .tabbar .on{color:var(--ink)}.tabbar .on svg{color:var(--red)}
   .tabbar{transition:opacity .15s}
   .tabbar.tb-off{opacity:0;visibility:hidden;pointer-events:none}
+  /* HP: jendela tidak menggulir; yang menggulir kotak .shell. Bilah menu bawah di luar kotak ini,
+     jadi Safari iPhone tidak memindahkannya saat bilah alamat mengecil (lihat assets/js/tabbar.js). */
+  html,body{height:100%;overflow:hidden}
+  body{position:fixed;inset:0;width:100%}
+  .shell{height:100%;min-height:0;overflow-x:clip;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scroll-padding-top:72px;align-content:start}
 }
 
 /* building blocks */

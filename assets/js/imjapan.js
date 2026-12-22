@@ -306,11 +306,11 @@ window.IM = (function () {
     if (v === 'math') {
       const n = m.mathN || 20, secs = m.mathSecs || 720, gen = () => mathQs(shuffle(m.math || []).slice(0, n));
       $('#imtimer').innerHTML = `<div class="row between sec"><b>Bagian 1</b><span class="timer" id="timer">--:--</span></div>`;
-      Engine.start($('#imq'), gen(), { mode: 'exam', limit: secs, regen: gen, onDone: (sc, p, used, det) => { recordMath('gabungan', det, used); G.r.math = sc; setTimeout(() => { G.stage = 1; UIx().rerender(); scrollTo(0, 0); }, 1600); return 'Lanjut ke bagian 2…'; } });
+      Engine.start($('#imq'), gen(), { mode: 'exam', limit: secs, regen: gen, onDone: (sc, p, used, det) => { recordMath('gabungan', det, used); G.r.math = sc; setTimeout(() => { G.stage = 1; UIx().rerender(); pageTo(0, 0); }, 1600); return 'Lanjut ke bagian 2…'; } });
     }
     if (v === 'jp') {
       const gen = () => shuffle(m.jp || []).slice(0, 10).map(x => Object.assign({ t: 'mc' }, x));
-      Engine.start($('#imq'), gen(), { mode: 'exam', regen: gen, onDone: sc => { G.r.jp = sc; setTimeout(() => { G.stage = 2; UIx().rerender(); scrollTo(0, 0); }, 1600); return 'Lanjut ke bagian 3…'; } });
+      Engine.start($('#imq'), gen(), { mode: 'exam', regen: gen, onDone: sc => { G.r.jp = sc; setTimeout(() => { G.stage = 2; UIx().rerender(); pageTo(0, 0); }, 1600); return 'Lanjut ke bagian 3…'; } });
     }
   }
 
@@ -624,7 +624,7 @@ window.IM = (function () {
     else if (a === 'mockstop') { mock = null; clearInterval(mockTick.t); UIx().rerender(); }
     else if (a === 'admtab') { admTab = b.dataset.v; admEdit = null; UIx().rerender(); }
     else if (a === 'admcancel') { admEdit = null; UIx().rerender(); }
-    else if (a === 'admedit') { const arr = b.dataset.t === 'ann' ? (DB.ann || []) : DB.articles; const row = arr.find(x => String(x.id) === b.dataset.id); if (row) { admEdit = { t: b.dataset.t, row }; UIx().rerender(); scrollTo(0, 0); } }
+    else if (a === 'admedit') { const arr = b.dataset.t === 'ann' ? (DB.ann || []) : DB.articles; const row = arr.find(x => String(x.id) === b.dataset.id); if (row) { admEdit = { t: b.dataset.t, row }; UIx().rerender(); pageTo(0, 0); } }
     else if (a === 'admdel') { const t = b.dataset.t; if (!['im_announcements', 'im_articles'].includes(t)) return true; if (b.dataset.confirm !== '1') { b.dataset.confirm = '1'; b.textContent = 'Yakin hapus?'; return true; } admRun(sb => sb.from(t).delete().eq('id', b.dataset.id), 'Dihapus.'); }
     else if (a === 'tierset') { const id = b.dataset.id, v = b.dataset.v; if (!meta(id) || meta(id).fixed || !['free', 'premium'].includes(v)) return true; admRun(sb => sb.from('im_module_tiers').upsert({ id, tier: v }), `Modul dijadikan ${v.toUpperCase()}.`); }
     else if (a === 'srcdel') { const arr = (Array.isArray(DB.content.sources) ? DB.content.sources : []).filter(s => s.id !== b.dataset.id); admRun(sb => sb.from('im_content').upsert({ key: 'sources', body: arr }), 'Sumber dihapus (muat ulang halaman untuk menghilangkannya dari daftar).'); }
@@ -663,11 +663,11 @@ window.IM = (function () {
       e.preventDefault(); const d = new FormData(f), run = parseRun(d.get('run'));
       if (run == null) { toast('Format lari: menit:detik'); return true; }
       const pu = numIn(d.get('pu'), 0, 500) || 0, su = numIn(d.get('su'), 0, 500) || 0;
-      G.r.fit = fitScore(run, pu, su); L.fit.push({ d: Store.today(), run, pu, su }); saveL(); G.stage = 3; UIx().rerender(); scrollTo(0, 0); return true;
+      G.r.fit = fitScore(run, pu, su); L.fit.push({ d: Store.today(), run, pu, su }); saveL(); G.stage = 3; UIx().rerender(); pageTo(0, 0); return true;
     }
     if (fid === 'gabInt') {
       e.preventDefault(); const n = f.querySelectorAll('input[type=checkbox]').length, c = f.querySelectorAll('input:checked').length;
-      G.r.int = n ? Math.round(c / n * 100) : 0; G.stage = 4; UIx().rerender(); scrollTo(0, 0); return true;
+      G.r.int = n ? Math.round(c / n * 100) : 0; G.stage = 4; UIx().rerender(); pageTo(0, 0); return true;
     }
     if (fid === 'introForm') {
       e.preventDefault(); const d = new FormData(f); ['nama', 'asal', 'umur', 'sekolah', 'hobi', 'cita'].forEach(k => { L.intro[k] = txt(String(d.get(k) || '').trim(), 60); }); saveL(); UIx().rerender(); return true;

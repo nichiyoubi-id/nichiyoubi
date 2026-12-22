@@ -154,7 +154,7 @@ window.JALUR = (function () {
     if (st.i === Q.length && valid()) return result();
     return intro();
   }
-  function show() { $('#view').innerHTML = route(); scrollTo(0, 0); }
+  function show() { $('#view').innerHTML = route(); pageTo(0, 0); }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-jact]'); if (!b) return;
     e.preventDefault();
