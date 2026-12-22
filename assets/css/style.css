@@ -39,15 +39,11 @@ button,select,input,textarea{font:inherit;color:inherit}
   .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--bg2);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;font-size:11px;color:var(--mute);text-decoration:none;background:none;border:0;min-height:56px}
   .tabbar .on{color:var(--ink)}.tabbar .on svg{color:var(--red)}
-  .tabbar{transition:opacity .15s}
-  .tabbar.tb-off{opacity:0;visibility:hidden;pointer-events:none}
-  /* HP: jendela tidak menggulir; yang menggulir kotak .shell. Bilah menu bawah di luar kotak ini,
-     jadi Safari iPhone tidak memindahkannya saat bilah alamat mengecil (lihat assets/js/tabbar.js). */
-  html,body{height:100%;overflow:hidden}
-  body{position:fixed;inset:0;width:100%}
-  .side.open{box-shadow:none}
-  body:has(.side.open)::after{content:"";position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.55)}
-  .shell{height:100%;min-height:0;overflow-x:clip;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scroll-padding-top:72px;align-content:start}
+  .tabbar{transition:transform .22s ease,visibility .22s}
+  /* warna bilah diteruskan ke bawah: kalau Safari iPhone menaruh bilah sedikit terlalu tinggi, tidak ada celah kosong */
+  .tabbar::after{content:"";position:absolute;top:100%;left:0;right:0;height:120px;background:inherit;pointer-events:none}
+  /* tb-hide: sedang menggulir ke bawah; tb-off: layar diperbesar atau keyboard terbuka (lihat assets/js/tabbar.js) */
+  .tabbar.tb-hide,.tabbar.tb-off{transform:translateY(110%);visibility:hidden;pointer-events:none}
 }
 
 /* building blocks */
