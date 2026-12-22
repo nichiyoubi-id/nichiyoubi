@@ -45,6 +45,8 @@ button,select,input,textarea{font:inherit;color:inherit}
      jadi Safari iPhone tidak memindahkannya saat bilah alamat mengecil (lihat assets/js/tabbar.js). */
   html,body{height:100%;overflow:hidden}
   body{position:fixed;inset:0;width:100%}
+  .side.open{box-shadow:none}
+  body:has(.side.open)::after{content:"";position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.55)}
   .shell{height:100%;min-height:0;overflow-x:clip;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scroll-padding-top:72px;align-content:start}
 }
 
