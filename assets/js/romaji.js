@@ -202,5 +202,34 @@ window.JR = (function () {
   function perKana(s) {
     return String(s).split(/\s*[·・]\s*/).map(part => { const h = kata2hira(part).replace(/\s+/g, ''); const out = []; for (let i = 0; i < h.length; i++) { const two = h.slice(i, i + 2); if (K[two] && /[ゃゅょぁぃぅぇぉ]/.test(h[i + 1])) { out.push(K[two]); i++; } else out.push(K[h[i]] || h[i]); } return out.join(' '); }).join(' · ');
   }
-  return { perKana, toRomaji, sentenceRomaji, romajiOf, reading, annotate, stack, learn, learnModule, DICT };
+  /* ---------- tanpa romaji dalam kurung (N5 Bab 20 sampai modul SSW) ----------
+     "外食業[がいしょくぎょう] (gaishokugyō)" → "外食業[がいしょくぎょう]". Furigana tetap, arti dalam kurung tetap: "寸法 (ukuran)". */
+  const RSYL = /^(?:(?:(?:ch|sh|ts|[kgnhbpmrj]y|[kgsztdnhbpmrfvwyj])?[aiueoāīūēō]|n'?|kk(?=[aiueoyāīūēō])|k(?=k)|s(?=s)|t(?=t|ch|ts)|p(?=p)|g(?=g)|d(?=d)|b(?=b)|z(?=z))+|[~〜+/→=]|\d+)$/;
+  const TAG = /^(?:[A-Z]{1,3}|\.{3})$/;
+  /* kata Indonesia yang kebetulan berbentuk seperti romaji */
+  const INDO = new Set('aman ada apa atau baja basa bagian bentangan bensin besi beda berurutan biasa bisa buangan buah bubu buka bukan cabe cara coba dada dan dapat dari daun datang dengan desa dua daya diberi dingin gudang gula gerakan getaran hama harian hidangan induk ingin ini isi itu jadi jaga jarang juga kaku kaca kayu kegiatan kena ke kira kiri kota kuku kuitansi kuning kutu lada laba lama licin lima maka makan mana mata mati meja mesin minyak muda mudah mutu nama nasi nadi negatif noda obat padi pada paha pakan panas pasta pegangan pemandu perawatan peta pipa potongan puluhan ramai rapi rata rawai roda rongga rotasi rusa sama sampai satu sayuran sawi semua sepi serat siku siput suhu suatu sudah susu tangga tanpa tata tegangan teh tiga timun tua tuna tunggu tungau udara udang uji ujian ukuran ungu urutan usaha utama bedengan biji bijian penggemukan jantan betina ratu buku panduan bangunan budidaya buritan kanan anjungan kemudi tanaman hari saya ketua regu diare jadikan kebiasaan'.split(' '));
+  const rn = t => norm(t).replace(/ou|uu|aa|ii|ee/g, m => m[0]);
+  function isRomaji(x, before) {
+    const tk = String(x).trim().split(/[\s,、-]+/).map(t => t.replace(/^[.,!?~]+|(?!^\.\.\.$)[.,!?~;:]+$/g, '')).filter(Boolean);
+    if (!tk.length || !tk.some(t => /[a-zāīūēō]/.test(t))) return false;
+    const jp = (before.match(/[\u3040-\u30ff\u3005\u4e00-\u9fff\[\]・ー]+$/) || [''])[0];
+    if (jp) { const k = jp.replace(MK, (_, a, b) => b).replace(/[\[\]・]/g, ''), rd = KJ.test(k) ? reading(k) : k; if (rd && rn(toRomaji(rd)) === rn(x)) return true; }
+    if (!tk.every(t => TAG.test(t) || RSYL.test(t.toLowerCase()))) return false;
+    return /[āīūēō]/.test(x) || !tk.every(t => INDO.has(t.toLowerCase()));
+  }
+  const JPB = /[\u3040-\u30ff\u3005\u4e00-\u9fff][\]」』）。、？！?!.〜ー]*\s*$/;
+  function bare(text) {
+    return String(text ?? '')
+      .replace(/([ \t]*)\(([^()\n]*)\)/g, (all, sp, x, at, src) => {
+        const before = src.slice(0, at);
+        if ((JPB.test(before) || /[āīūēō]/.test(x)) && isRomaji(x, before)) return /[A-Za-z0-9]$/.test(before) && /^[A-Za-z0-9]/.test(src.slice(at + all.length)) ? ' ' : '';
+        /* "笑顔 (egao, senyum)" → "笑顔 (senyum)" */
+        const g = x.match(/^([A-Za-zāīūēō' -]+),\s*(.+)$/), jb = before.match(/[\u3040-\u30ff\u3005\u4e00-\u9fff\[\]・ー]+(?=\s*$)/);
+        if (g && jb && !isRomaji(g[2], '')) { const k = jb[0].replace(MK, (_, a, b) => b).replace(/[\[\]・]/g, ''), rd = KJ.test(k) ? reading(k) : k; if (/[āīūēō]/.test(g[1]) || (rd && rn(toRomaji(rd)) === rn(g[1]))) return `${sp}(${g[2]})`; }
+        /* "lansia (高齢者[こうれいしゃ], kōreisha)" → "lansia (高齢者[こうれいしゃ])" */
+        const m = x.match(/^(.*[\u3040-\u30ff\u3005\u4e00-\u9fff\]]),\s*([A-Za-zāīūēō' ,.-]+)$/);
+        return m && isRomaji(m[2], m[1]) ? `${sp}(${m[1]})` : all;
+      });
+  }
+  return { bare, perKana, toRomaji, sentenceRomaji, romajiOf, reading, annotate, stack, learn, learnModule, DICT };
 })();

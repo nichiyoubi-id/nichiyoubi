@@ -84,6 +84,19 @@ function kanaQuiz(m, n = 10) {
 }
 /* Level 2 (Bahasa Jepang Dasar) dan Bab 1–25: semua teks Jepang diberi romaji otomatis (assets/js/romaji.js) */
 const rrMod = (id, lv) => lv === 'lv2' || /^lv[24]-bab\d/.test(id || ''); /* Bab 1–25 (lv2-bab) dan Bab 26–50 (lv4-bab) diberi romaji otomatis */
+/* Mulai N5 Bab 20, semua N4, dan semua modul SSW: tanpa romaji dalam kurung dan tanpa romaji otomatis; furigana tetap.
+   Modul lv2-bab16 berisi Bab 16–20, jadi hanya bagian dan soal Bab 20 yang dirapikan. */
+const npMod = id => ['lv4', 'lv6'].includes(D.modLevel[id]) || /^(lv2-bab21|lv4-bab\d+)$/.test(id || '');
+function tidy(m) {
+  if (!m || m._np || m.locked || !window.JR || !(npMod(m.id) || m.id === 'lv2-bab16')) return m;
+  const all = npMod(m.id), b = JR.bare;
+  if (all) ['title', 'goal'].forEach(k => { if (m[k]) m[k] = b(m[k]); });
+  if (m.sections) m.sections = m.sections.map(x => all || /^Bab 20\b/.test(x.h || '') ? Object.assign({}, x, { h: b(x.h), p: b(x.p), np: 1 }) : x);
+  const q20 = q => /ことが\s*(あり|＿)|たり[、\s]/.test([q.q, q.why, ...(q.opts || []), ...(q.tiles || [])].join(' '));
+  ['quiz', 'ex'].forEach(k => { if (m[k]) m[k] = m[k].map(q => all || q20(q) ? Object.assign({}, q, { q: b(q.q), why: b(q.why), np: 1 }, q.opts ? { opts: q.opts.map(b) } : {}) : q); });
+  m._np = 1;
+  return m;
+}
 const isRR = id => rrMod(id, D.modLevel[id]) && !!window.JR;
 const TJ = (id, s, o) => isRR(id) ? JR.annotate(s, o) : esc(s);
 const TB = (id, s) => TJ(id, s, { below: true }); /* baris materi: romaji di bawah kalimat */
@@ -144,8 +157,8 @@ const secBody0 = (id, p) => FMT_MODS.has(id) ? `<div class="mute jp-mix fmt">${f
 /* teks yang sudah ditulis per baris (ada baris baru) memakai rich(); semua jalur diberi furigana dari tanda 漢字[かな] */
 const secBody = (id, p) => /\n/.test(p || '') ? `<div class="mute jp-mix fmt">${rich(p, s => TB(id, s))}</div>` : rb(secBody0(id, p));
 const goalBody = (id, g) => rb(FMT_MODS.has(id) ? esc(g).split(/\s*(?=Bab \d+:)/).filter(Boolean).join('<br>') : esc(g));
-const rrq = (m, list) => isRR(m.id) ? list.map(q => Object.assign({}, q, { rr: true })) : list;
-const modQs = m => m.locked ? [] : rrq(m, [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || []), ...(m.kanaRows ? kanaQuiz(m, m.randomCount || (m.quiz ? 5 : 10)) : [])]);
+const rrq = (m, list) => isRR(m.id) ? list.map(q => q.np ? q : Object.assign({}, q, { rr: true })) : list;
+const modQs = m => m.locked ? [] : tidy(m) && rrq(m, [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || []), ...(m.kanaRows ? kanaQuiz(m, m.randomCount || (m.quiz ? 5 : 10)) : [])]);
 function levelPool(L) {
   if (L.branches) return S().path ? L.branches[S().path].eval.slice() : [];
   return levelMods(L).flatMap(id => D.mods[id] ? modQs(D.mods[id]) : []);
@@ -217,7 +230,7 @@ function bankPool() {
   D.levels.levels.forEach(L => {
     const ids = [...L.modules, ...(L.bonus || []), ...(L.tracks ? Object.values(L.tracks).flatMap(t => t.modules) : [])];
     ids.forEach(id => { const m = D.mods[id]; if (!m || m.locked) return; const trk = trkOf(id);
-      [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || [])].forEach(q => out.push(Object.assign({ lv: L.id, mod: id, trk }, q, rrMod(id, L.id) ? { rr: true } : {})));
+      tidy(m); [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || [])].forEach(q => out.push(Object.assign({ lv: L.id, mod: id, trk }, q, rrMod(id, L.id) ? { rr: true } : {})));
       if (m.items && !NO_GEN.has(id)) groups.push([L.id, trk, id, m.items]); });
   });
   (D.decks || []).forEach(d => groups.push([d.level, d.track || '', d.id, d.items]));
@@ -638,6 +651,7 @@ V.mod = id => {
   const m = D.mods[id]; if (!m) return V.notfound();
   if (m.deck) return V.fc(id);
   if (m.locked) return paywall(m);
+  tidy(m);
   Store.touchLesson(id);
   const L = level(D.modLevel[id]); const ids = L ? ((L.bonus || []).includes(id) ? L.bonus : L.tracks ? L.tracks[m.track || trackOf() || 'konstruksi'].modules : L.modules) : [id];
   const i = ids.indexOf(id), prev = ids[i - 1], next = ids[i + 1], s = Store.lesson(id);
@@ -649,7 +663,7 @@ V.mod = id => {
   return `${head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title, prem: m.premium, art: MK.headArt(m) })}
   <div class="row" style="margin:12px 0 8px"><span class="chip">${esc(m.estimate)}</span><span class="chip ${s && s.status === 'done' ? 'done' : 'prog'}">${s && s.status === 'done' ? 'Selesai' : 'Sedang dipelajari'}</span></div>
   ${m.goal ? `<p class="lead2"><b>Tujuan:</b>${FMT_MODS.has(id) ? '<br>' : ' '}${goalBody(id, m.goal)}</p>` : ''}${m.credit ? `<p class="tiny">${esc(m.credit)}</p>` : ''}
-  <div class="secs" style="margin-top:14px">${(m.sections || []).map((x, k) => { if (x.tag === 'maskot') return MK.tip(id, x, { h: rb(TJ(id, x.h)), p: secBody(id, x.p) }, k);
+  <div class="secs" style="margin-top:14px">${(m.sections || []).map((x, k) => { const id = x.np && isRR(m.id) ? 'np' : m.id; if (x.tag === 'maskot') return MK.tip(id, x, { h: rb(TJ(id, x.h)), p: secBody(id, x.p) }, k);
     const t = TAG[x.tag || 'tip'], pn = m.premium ? ' pneon' : '';
     /* kotak contoh kalimat tertutup dulu: hanya judul dan tombol, isinya muncul setelah tombol ditekan */
     if (/contoh (kalimat|soal)|perubahan kata/i.test(x.h || '')) { const n = (String(x.p || '').match(/^\d{1,2}\)/gm) || []).length; const kw = /perubahan kata/i.test(x.h || '') ? 'kata' : 'contoh'; return `<details class="card exm${pn}"><summary class="row between"><h3>${rb(TJ(id, x.h))}</h3><span class="exm-b"><span class="exm-o">Lihat ${n ? n + ' ' : ''}${kw}</span><span class="exm-c">Sembunyikan</span></span></summary><div class="exm-in"><span class="chip ${t[1]}">${t[0]}</span>${secBody(id, x.p)}${srcLinks(x.src)}</div></details>`; }
