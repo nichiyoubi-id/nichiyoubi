@@ -1,0 +1,438 @@
+{
+  "modules": [
+    {
+      "id": "bd-intro",
+      "track": "penerbangan",
+      "title": "Penerbangan Bab 1: Bandara dari Sisi Pekerja",
+      "jp": "空港の仕事",
+      "kana": "くうこうの しごと",
+      "romaji": "kūkō no shigoto",
+      "estimate": "1 hari",
+      "kind": "vocab",
+      "goal": "Mengenal pekerjaan di darat, taruhannya bila salah, dan bentuk ujiannya.",
+      "credit": "Ditulis sendiri oleh NichiYoubi. Angka dan aturan diperiksa dengan buku resmi JAEA (Rev. 2) dan pedoman ujian 7 April 2026. Bukan salinan buku dan bukan materi JAEA.",
+      "pdf": {
+        "bidang": "Penerbangan (ground handling)",
+        "buku": "安全・品質 (Keselamatan & Mutu)",
+        "bab": "1. Bandara dari Sisi Pekerja"
+      },
+      "sections": [
+        {
+          "h": "1. Satu pesawat, puluhan tangan",
+          "p": "Bayangkan pesawat baru mendarat dan harus terbang lagi satu jam kemudian.\nPenumpang (乗客[じょうきゃく], jōkyaku) turun, bagasi keluar, kabin dibersihkan, air diisi, bahan bakar ditambah, lalu muatan baru masuk.\nSeluruh kerja darat itu bernama グランドハンドリング.\n- 駐機場[ちゅうきじょう] (chūkijō)\n  Tempat parkir pesawat, sehari-hari disebut スポット.\n- ランプ (ranpu)\n  Area di sekitar pesawat yang parkir.\nDi luar negeri, satu maskapai sering menitipkan kerja ini kepada maskapai lain.\nStandar kontraknya memakai Airport Handling Manual dari IATA.",
+          "tag": "materi"
+        },
+        {
+          "h": "2. Tiga pertanyaan sebelum pesawat berangkat",
+          "p": "1) Apakah aman? 安全性[あんぜんせい]\n  Kapten harus menerima data berat, titik berat, dan barang berbahaya yang benar. Goresan atau penyok pada badan pesawat langsung disampaikan ke mekanik.\n2) Apakah tepat waktu? 定時性[ていじせい]\n  Setiap tim punya batas menit masing-masing.\n3) Apakah nyaman? 快適性[かいてきせい]\n  Contohnya kabin yang bersih.\nKalau ketiganya berbenturan, nomor satu selalu menang.",
+          "tag": "materi"
+        },
+        {
+          "h": "3. Apa yang hilang kalau terjadi kecelakaan?",
+          "p": "- Penumpang\n  Nyawa, atau luka badan dan batin yang lama sembuh.\n- Masyarakat\n  Rasa percaya untuk naik pesawat.\n- Perusahaan\n  Uang ganti rugi (賠償[ばいしょう], baishō), biaya di lokasi, sampai kelangsungan usahanya.\n- Jadwal\n  Satu pesawat hilang berarti banyak penerbangan lain batal.\nKarena itu petugas bagasi pun ikut memegang keselamatan, bukan hanya pilot.",
+          "tag": "materi"
+        },
+        {
+          "h": "4. Bentuk ujian SSW 1",
+          "p": "Penyelenggaranya 日本航空技術協会[にほんこうくうぎじゅつきょうかい] (JAEA).\nMenurut pedoman 7 April 2026:\n- Teori\n  30 soal pilihan, 45 menit.\n- Praktik di atas kertas\n  15 soal, 30 menit.\n- Lulus\n  65% di setiap bagian, yaitu 20 soal teori dan 10 soal praktik.\n- Umur minimal 17 tahun\n- Soal berbahasa Jepang dengan furigana\nJadwal dan biaya bisa berubah, jadi cek situs JAEA sebelum mendaftar.",
+          "tag": "guide",
+          "src": [
+            "jaea-ujian"
+          ]
+        },
+        {
+          "h": "5. Kata pendukung di bab ini",
+          "p": "- 航空機[こうくうき] (kōkūki)\n  Pesawat udara.\n- 空港[くうこう] (kūkō)\n  Bandara.\n- 地上支援機材[ちじょうしえんきざい] (chijō shien kizai)\n  Peralatan darat (GSE).\n- 貨物[かもつ] (kamotsu)\n  Kargo.\n- 機長[きちょう] (kichō)\n  Kapten pesawat.\n- 目的地[もくてきち] (mokutekichi)\n  Tujuan.\n- 事故[じこ] (jiko)\n  Kecelakaan.\n- 損傷[そんしょう] (sonshō)\n  Kerusakan.",
+          "tag": "materi"
+        },
+        {
+          "h": "6. Contoh kalimat",
+          "p": "1) 飛行機[ひこうき]が到着[とうちゃく]しました。\n  hikōki ga tōchaku shimashita.\n  Pesawatnya sudah tiba.\n2) 機体[きたい]に傷[きず]があります。\n  kitai ni kizu ga arimasu.\n  Ada goresan di badan pesawat.\n3) 出発[しゅっぱつ]まであと三十分[さんじゅっぷん]です。\n  shuppatsu made ato sanjuppun desu.\n  Tiga puluh menit lagi berangkat.",
+          "tag": "materi"
+        },
+        {
+          "h": "7. Percakapan: melihat penyok",
+          "p": "A: 整備士[せいびし]さん、ドアの横[よこ]がへこんでいます。\n  seibishi-san, doa no yoko ga hekonde imasu.\n  Pak mekanik, samping pintunya penyok.\nB: 触[さわ]らないでください。すぐ確認[かくにん]します。\n  sawaranaide kudasai. sugu kakunin shimasu.\n  Jangan disentuh. Segera saya periksa.",
+          "tag": "materi"
+        },
+        {
+          "h": "Cara memakai trek ini",
+          "p": "Bab 2 sampai 5 banyak keluar di teori.\nBab 6 sampai 16 dekat dengan soal praktik bergambar.\nBab terakhir berisi simulasi.",
+          "tag": "tip"
+        }
+      ],
+      "items": [
+        {
+          "jp": "航空機",
+          "furi": "航空機[こうくうき]",
+          "kana": "こうくうき",
+          "romaji": "kōkūki",
+          "baca": "koo-kuu-ki",
+          "arti": "pesawat udara"
+        },
+        {
+          "jp": "空港",
+          "furi": "空港[くうこう]",
+          "kana": "くうこう",
+          "romaji": "kūkō",
+          "baca": "kuu-koo",
+          "arti": "bandara"
+        },
+        {
+          "jp": "地上支援機材",
+          "furi": "地上支援機材[ちじょうしえんきざい]",
+          "kana": "ちじょうしえんきざい",
+          "romaji": "chijō shien kizai",
+          "baca": "chi-joo shi-en ki-za-i",
+          "arti": "peralatan darat (GSE)"
+        },
+        {
+          "jp": "乗客",
+          "furi": "乗客[じょうきゃく]",
+          "kana": "じょうきゃく",
+          "romaji": "jōkyaku",
+          "baca": "joo-kya-ku",
+          "arti": "penumpang"
+        },
+        {
+          "jp": "貨物",
+          "furi": "貨物[かもつ]",
+          "kana": "かもつ",
+          "romaji": "kamotsu",
+          "baca": "ka-mo-tsu",
+          "arti": "kargo"
+        },
+        {
+          "jp": "安全性",
+          "furi": "安全性[あんぜんせい]",
+          "kana": "あんぜんせい",
+          "romaji": "anzensei",
+          "baca": "an-zen-sei",
+          "arti": "keselamatan"
+        },
+        {
+          "jp": "定時性",
+          "furi": "定時性[ていじせい]",
+          "kana": "ていじせい",
+          "romaji": "teijisei",
+          "baca": "tei-ji-sei",
+          "arti": "ketepatan waktu"
+        },
+        {
+          "jp": "快適性",
+          "furi": "快適性[かいてきせい]",
+          "kana": "かいてきせい",
+          "romaji": "kaitekisei",
+          "baca": "ka-i-te-ki-sei",
+          "arti": "kenyamanan"
+        },
+        {
+          "jp": "機長",
+          "furi": "機長[きちょう]",
+          "kana": "きちょう",
+          "romaji": "kichō",
+          "baca": "ki-choo",
+          "arti": "kapten pesawat"
+        },
+        {
+          "jp": "整備士",
+          "furi": "整備士[せいびし]",
+          "kana": "せいびし",
+          "romaji": "seibishi",
+          "baca": "sei-bi-shi",
+          "arti": "mekanik pesawat"
+        },
+        {
+          "jp": "目的地",
+          "furi": "目的地[もくてきち]",
+          "kana": "もくてきち",
+          "romaji": "mokutekichi",
+          "baca": "mo-ku-te-ki-chi",
+          "arti": "tujuan"
+        },
+        {
+          "jp": "事故",
+          "furi": "事故[じこ]",
+          "kana": "じこ",
+          "romaji": "jiko",
+          "baca": "ji-ko",
+          "arti": "kecelakaan"
+        },
+        {
+          "jp": "賠償",
+          "furi": "賠償[ばいしょう]",
+          "kana": "ばいしょう",
+          "romaji": "baishō",
+          "baca": "ba-i-shoo",
+          "arti": "ganti rugi"
+        },
+        {
+          "jp": "損傷",
+          "furi": "損傷[そんしょう]",
+          "kana": "そんしょう",
+          "romaji": "sonshō",
+          "baca": "son-shoo",
+          "arti": "kerusakan"
+        },
+        {
+          "jp": "駐機場",
+          "furi": "駐機場[ちゅうきじょう]",
+          "kana": "ちゅうきじょう",
+          "romaji": "chūkijō",
+          "baca": "chuu-ki-joo",
+          "arti": "tempat parkir pesawat, sehari-hari disebut スポット"
+        },
+        {
+          "jp": "ランプ",
+          "furi": "ランプ",
+          "kana": "ランプ",
+          "romaji": "ranpu",
+          "baca": "ran-pu",
+          "arti": "area di sekitar pesawat yang parkir"
+        }
+      ],
+      "ex": [
+        {
+          "t": "mc",
+          "q": "Kamu melihat badan pesawat penyok. Kepada siapa kamu melapor?",
+          "opts": [
+            "Mekanik (整備士[せいびし])",
+            "Penumpang",
+            "Petugas kebersihan",
+            "Tidak perlu melapor"
+          ],
+          "a": 0,
+          "why": "Kerusakan atau penyok harus disampaikan dengan tepat kepada mekanik."
+        },
+        {
+          "t": "mc",
+          "q": "Menyelesaikan persiapan dalam waktu yang ditentukan termasuk syarat…",
+          "opts": [
+            "定時性[ていじせい]",
+            "安全性[あんぜんせい]",
+            "快適性[かいてきせい]",
+            "経済性[けいざいせい]"
+          ],
+          "a": 0,
+          "why": "定時性 = ketepatan waktu."
+        },
+        {
+          "t": "mc",
+          "q": "Apa yang membedakan maskapai dari industri lain?",
+          "opts": [
+            "Memegang nyawa penumpang",
+            "Menerima bayaran",
+            "Punya banyak karyawan",
+            "Bekerja di luar ruangan"
+          ],
+          "a": 0,
+          "why": "乗客[じょうきゃく]の命[いのち]を預[あず]かる."
+        },
+        {
+          "t": "mc",
+          "q": "Mana yang BUKAN akibat kecelakaan pesawat di materi ini?",
+          "opts": [
+            "Harga bahan bakar turun",
+            "Masyarakat cemas",
+            "Biaya ganti rugi besar",
+            "Jadwal terbang kacau"
+          ],
+          "a": 0,
+          "why": "Tiga lainnya termasuk empat akibat kecelakaan."
+        },
+        {
+          "t": "kanji",
+          "q": "Cara baca 「整備士」",
+          "opts": [
+            "せいびし",
+            "せいびしゃ",
+            "ていびし",
+            "せいひし"
+          ],
+          "a": 0,
+          "why": "整備士[せいびし] = mekanik pesawat."
+        },
+        {
+          "t": "fill",
+          "q": "空港[くうこう]の地上[ちじょう]での作業[さぎょう]を「＿＿＿＿」といいます。",
+          "opts": [
+            "グランドハンドリング",
+            "マーシャラ",
+            "フライトプラン",
+            "ギャレー"
+          ],
+          "a": 0,
+          "why": "Sebutan untuk seluruh pekerjaan darat di spot dan ramp."
+        },
+        {
+          "t": "mc",
+          "q": "航空機[こうくうき] artinya…",
+          "opts": [
+            "Pesawat udara",
+            "Penumpang",
+            "Kargo",
+            "Keselamatan"
+          ],
+          "a": 0,
+          "why": "航空機[こうくうき] (kōkūki) = pesawat udara."
+        },
+        {
+          "t": "mc",
+          "q": "地上支援機材[ちじょうしえんきざい] artinya…",
+          "opts": [
+            "Peralatan darat (GSE)",
+            "Keselamatan",
+            "Ketepatan waktu",
+            "Kenyamanan"
+          ],
+          "a": 0,
+          "why": "地上支援機材[ちじょうしえんきざい] (chijō shien kizai) = peralatan darat (GSE)."
+        },
+        {
+          "t": "mc",
+          "q": "乗客[じょうきゃく] artinya…",
+          "opts": [
+            "Penumpang",
+            "Ketepatan waktu",
+            "Kenyamanan",
+            "Kapten pesawat"
+          ],
+          "a": 0,
+          "why": "乗客[じょうきゃく] (jōkyaku) = penumpang."
+        },
+        {
+          "t": "mc",
+          "q": "貨物[かもつ] artinya…",
+          "opts": [
+            "Kargo",
+            "Kenyamanan",
+            "Kapten pesawat",
+            "Mekanik pesawat"
+          ],
+          "a": 0,
+          "why": "貨物[かもつ] (kamotsu) = kargo."
+        },
+        {
+          "t": "mc",
+          "q": "安全性[あんぜんせい] artinya…",
+          "opts": [
+            "Keselamatan",
+            "Kapten pesawat",
+            "Mekanik pesawat",
+            "Tujuan"
+          ],
+          "a": 0,
+          "why": "安全性[あんぜんせい] (anzensei) = keselamatan."
+        },
+        {
+          "t": "mc",
+          "q": "定時性[ていじせい] artinya…",
+          "opts": [
+            "Ketepatan waktu",
+            "Mekanik pesawat",
+            "Tujuan",
+            "Kecelakaan"
+          ],
+          "a": 0,
+          "why": "定時性[ていじせい] (teijisei) = ketepatan waktu."
+        },
+        {
+          "t": "mc",
+          "q": "快適性[かいてきせい] artinya…",
+          "opts": [
+            "Kenyamanan",
+            "Tujuan",
+            "Kecelakaan",
+            "Ganti rugi"
+          ],
+          "a": 0,
+          "why": "快適性[かいてきせい] (kaitekisei) = kenyamanan."
+        },
+        {
+          "t": "mc",
+          "q": "機長[きちょう] artinya…",
+          "opts": [
+            "Kapten pesawat",
+            "Kecelakaan",
+            "Ganti rugi",
+            "Kerusakan"
+          ],
+          "a": 0,
+          "why": "機長[きちょう] (kichō) = kapten pesawat."
+        },
+        {
+          "t": "mc",
+          "q": "整備士[せいびし] artinya…",
+          "opts": [
+            "Mekanik pesawat",
+            "Ganti rugi",
+            "Kerusakan",
+            "Bandara"
+          ],
+          "a": 0,
+          "why": "整備士[せいびし] (seibishi) = mekanik pesawat."
+        },
+        {
+          "t": "mc",
+          "q": "目的地[もくてきち] artinya…",
+          "opts": [
+            "Tujuan",
+            "Kerusakan",
+            "Tempat parkir pesawat, sehari-hari disebut スポット",
+            "Area di sekitar pesawat yang parkir"
+          ],
+          "a": 0,
+          "why": "目的地[もくてきち] (mokutekichi) = tujuan."
+        },
+        {
+          "t": "mc",
+          "q": "事故[じこ] artinya…",
+          "opts": [
+            "Kecelakaan",
+            "Tempat parkir pesawat, sehari-hari disebut スポット",
+            "Area di sekitar pesawat yang parkir",
+            "Pesawat udara"
+          ],
+          "a": 0,
+          "why": "事故[じこ] (jiko) = kecelakaan."
+        },
+        {
+          "t": "mc",
+          "q": "賠償[ばいしょう] artinya…",
+          "opts": [
+            "Ganti rugi",
+            "Area di sekitar pesawat yang parkir",
+            "Pesawat udara",
+            "Bandara"
+          ],
+          "a": 0,
+          "why": "賠償[ばいしょう] (baishō) = ganti rugi."
+        },
+        {
+          "t": "mc",
+          "q": "損傷[そんしょう] artinya…",
+          "opts": [
+            "Kerusakan",
+            "Pesawat udara",
+            "Bandara",
+            "Peralatan darat (GSE)"
+          ],
+          "a": 0,
+          "why": "損傷[そんしょう] (sonshō) = kerusakan."
+        },
+        {
+          "t": "mc",
+          "q": "駐機場[ちゅうきじょう] artinya…",
+          "opts": [
+            "Tempat parkir pesawat, sehari-hari disebut スポット",
+            "Bandara",
+            "Peralatan darat (GSE)",
+            "Penumpang"
+          ],
+          "a": 0,
+          "why": "駐機場[ちゅうきじょう] (chūkijō) = tempat parkir pesawat, sehari-hari disebut スポット."
+        }
+      ]
+    }
+  ]
+}

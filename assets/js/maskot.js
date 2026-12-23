@@ -95,7 +95,7 @@ window.MK = (function () {
   function next(modId, items) {
     if (!items.length) return '';
     const who = forMod(modId), name = NAME[who].split(' ')[0];
-    const rows = items.map(x => `<a class="mkn-row" href="#mod-${esc(x.id)}">${x.locked ? '<span class="mkn-ic lock" aria-hidden="true"></span>' : '<span class="mkn-ic" aria-hidden="true"></span>'}<span class="mkn-t">${esc(x.title)}</span><span class="mkn-chip ${x.locked ? 'prem' : 'free'}">${x.locked ? 'Premium' : 'Gratis'}</span></a>`).join('');
+    const rows = items.map(x => `<a class="mkn-row" href="#mod-${esc(x.id)}">${x.locked ? '<span class="mkn-ic lock" aria-hidden="true"></span>' : '<span class="mkn-ic" aria-hidden="true"></span>'}<span class="mkn-t">${esc(x.title)}</span><span class="mkn-chip ${x.locked || x.prem ? 'prem' : 'free'}">${x.locked || x.prem ? 'Premium' : 'Gratis'}</span></a>`).join('');
     const firstFree = items.find(x => !x.locked);
     const msg = firstFree ? `Selesaikan materi ini dulu, lalu lanjut ke ${esc(firstFree.title)}, ya.` : `Materi berikutnya ada di Premium. Materi gratis lain tetap bisa kamu pelajari.`;
     return `<section class="sec mkn"><div class="tiny">Berikutnya di roadmap</div>${rows}<div class="mkn-say mkn-${who}"><b>${name}:</b><span>${msg}</span></div></section>`;
@@ -170,6 +170,7 @@ window.MK = (function () {
     'm-mesin': 'default', 'm-5s': 'matcha', 'm-qc': 'kacamata-buku', 'm-komunikasi': 'samurai',
     'pm-intro': 'miso-katsu', 'pm-bahaya': 'ninja', 'pm-mikroba': 'kacamata-buku', 'pm-5s': 'matcha', 'pm-pekerja': 'onsen',
     'pm-bahan': 'manisan-jepang', 'pm-proses': 'ogura-toast', 'pm-haccp': 'gulungan-sejarah', 'pm-k3': 'samurai', 'pm-simulasi': 'guru-papan',
+    'bd-intro': 'traveler', 'bd-pesawat': 'ninja', 'bd-kerja': 'samurai', 'bd-keamanan': 'detektif', 'bd-mutu': 'kacamata-buku', 'bd-kabin': 'maid', 'bd-penumpang': 'kantoran', 'bd-simulasi': 'guru-papan',
     'fc-kerja': 'kasual-kemeja', 'fc-sifat': 'harajuku', 'fc-orang': 'santai-rumah', 'fc-tempat': 'kasual-pink', 'fc-waktu': 'olahraga',
     'fc-makan': 'koki', 'fc-ungkapan': 'kantoran', 'fc-konstruksi': 'samurai', 'fc-manufaktur': 'default', 'fc-makanan': 'miso-katsu'
   };

@@ -647,6 +647,1478 @@
         "items": 20,
         "ex": 13
       }
+    },
+    {
+      "id": "bd-pesawat",
+      "title": "Penerbangan Bab 2: Bahaya di Sekitar Pesawat",
+      "jp": "航空機のまわりの危険",
+      "kana": "こうくうきの まわりの きけん",
+      "romaji": "kōkūki no mawari no kiken",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Mengenali titik buta kokpit, tanda pesawat akan bergerak, dan bahaya di depan serta belakang mesin.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 16,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-kerja",
+      "title": "Penerbangan Bab 3: Bekerja & Mengemudi di Ramp",
+      "jp": "ランプでの安全",
+      "kana": "ランプでの あんぜん",
+      "romaji": "ranpu de no anzen",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Menguasai pelindung diri, aturan mengemudi, posisi pemandu, dan marka apron.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 26,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-keamanan",
+      "title": "Penerbangan Bab 4: Barang Berbahaya & Penjagaan Keamanan",
+      "jp": "危険物と保安",
+      "kana": "きけんぶつと ほあん",
+      "romaji": "kikenbutsu to hoan",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Mengenali sembilan golongan barang berbahaya, tugas pengirim dan pengangkut, serta aturan kartu ID.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 17,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-mutu",
+      "title": "Penerbangan Bab 5: Berat Pesawat, Mutu & Belajar dari Kesalahan",
+      "jp": "重量・品質・未然防止",
+      "kana": "じゅうりょう・ひんしつ・みぜんぼうし",
+      "romaji": "jūryō, hinshitsu, mizen bōshi",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Memahami hitungan berat, arti mutu, sikap kerja, laporan nyaris celaka, dan tunjuk-sebut.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 17,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-proses",
+      "title": "Penerbangan Bab 6: Satu Kali Singgah: Tiba sampai Berangkat",
+      "jp": "到着から出発まで",
+      "kana": "とうちゃくから しゅっぱつまで",
+      "romaji": "tōchaku kara shuppatsu made",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Memahami urutan kerja satu pesawat, membaca monitor, dan lembar muat.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 16,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-gse",
+      "title": "Penerbangan Bab 7: Mengenal Kendaraan & Alat Ramp",
+      "jp": "GSE車両",
+      "kana": "ジーエスイー しゃりょう",
+      "romaji": "jī-esu-ī sharyō",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Memilih alat yang tepat untuk kontainer dan barang lepas serta mengenali bahayanya.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 21,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-muat",
+      "title": "Penerbangan Bab 8: Memuat & Membongkar",
+      "jp": "搭載と取り降ろし",
+      "kana": "とうさいと とりおろし",
+      "romaji": "tōsai to torioroshi",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Menguasai kerja di samping pesawat: persiapan, kontainer, barang lepas, penghitungan, dan penyusunan.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 15,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-bodi",
+      "title": "Penerbangan Bab 9: Air Minum, Air Kotor & Udara Kabin",
+      "jp": "給水・ラバトリー・空調",
+      "kana": "きゅうすい・ラバトリー・くうちょう",
+      "romaji": "kyūsui, rabatorī, kūchō",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Memahami tiga layanan badan pesawat beserta kebersihan dan pengecekannya.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 17,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-listrik",
+      "title": "Penerbangan Bab 10: Listrik Darat & Bagasi Sambungan",
+      "jp": "地上電源と乗り継ぎ手荷物",
+      "kana": "ちじょうでんげんと のりつぎてにもつ",
+      "romaji": "chijō dengen to noritsugi tenimotsu",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Memahami tiga jenis pasokan listrik, urutan menyambung, dan batas waktu bagasi pindah pesawat.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 17,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-bbm",
+      "title": "Penerbangan Bab 11: Mengisi Bahan Bakar",
+      "jp": "給油",
+      "kana": "きゅうゆ",
+      "romaji": "kyūyu",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Memahami siapa yang boleh mengisi, cara menghitung jumlahnya, dua sistem pengisian, dan alasan setiap langkah.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 14,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-bagasi",
+      "title": "Penerbangan Bab 12: Menyortir Bagasi & Kargo",
+      "jp": "手荷物・貨物の仕分け",
+      "kana": "てにもつ・かもつの しわけ",
+      "romaji": "tenimotsu kamotsu no shiwake",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Mengikuti perjalanan koper dan kargo, membaca tag dan tanda penanganan, serta bekerja aman di dekat forklift.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 21,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-kabin",
+      "title": "Penerbangan Bab 13: Membersihkan Kabin",
+      "jp": "機内清掃",
+      "kana": "きない せいそう",
+      "romaji": "kinai seisō",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Menguasai pembersihan kursi, dapur, dan toilet pesawat, barang tertinggal, serta aturan kabin internasional.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 19,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-suplai",
+      "title": "Penerbangan Bab 14: Memuat Makanan & Perlengkapan Kabin",
+      "jp": "機内用品の搭載",
+      "kana": "きないようひんの とうさい",
+      "romaji": "kinai yōhin no tōsai",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Memahami jalur barang dari gudang ke dapur pesawat serta cara menempelkan kendaraan dengan aman.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 14,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-penumpang",
+      "title": "Penerbangan Bab 15: Melayani Penumpang",
+      "jp": "旅客サービス",
+      "kana": "りょかく サービス",
+      "romaji": "ryokaku sābisu",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Menguasai pelayanan dari konter sampai pesawat, bantuan khusus, dan penanganan gangguan jadwal.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 15,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-kode",
+      "title": "Penerbangan Bab 16: Membaca Kode Bandara & Maskapai",
+      "jp": "空港・航空会社コード",
+      "kana": "くうこう・こうくうがいしゃ コード",
+      "romaji": "kūkō, kōkū-gaisha kōdo",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Mengenali kode bandara tiga huruf, kode maskapai, dan angka surat muatan udara.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 17,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bd-simulasi",
+      "title": "Penerbangan Bab 17: Simulasi Ujian Teori ○✕",
+      "jp": "模擬試験",
+      "kana": "もぎ しけん",
+      "romaji": "mogi shiken",
+      "estimate": "1 hari",
+      "kind": "vocab",
+      "goal": "Berlatih format benar-salah berbahasa Jepang seperti contoh soal resmi, sebanyak 30 soal sesuai jumlah soal teori.",
+      "track": "penerbangan",
+      "level": "lv6",
+      "counts": {
+        "items": 8,
+        "ex": 30
+      }
+    },
+    {
+      "id": "rs-racun",
+      "title": "Restoran Bab 2: Keracunan Makanan & Tiga Prinsip",
+      "jp": "食中毒の予防",
+      "kana": "しょくちゅうどくの よぼう",
+      "romaji": "shokuchūdoku no yobō",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Memahami penyebab dan jenis keracunan makanan serta tiga prinsip pencegahannya.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 18,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-kuman",
+      "title": "Restoran Bab 3: Bakteri, Virus & Parasit Utama",
+      "jp": "主な細菌とウイルス",
+      "kana": "おもな さいきんと ウイルス",
+      "romaji": "omo na saikin to uirusu",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Mengenal ciri, asal, dan cara mencegah kuman yang sering menyebabkan keracunan.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 17,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-terima",
+      "title": "Restoran Bab 4: Menerima, Menyimpan & Memisahkan Bahan",
+      "jp": "検品と保存",
+      "kana": "けんぴんと ほぞん",
+      "romaji": "kenpin to hozon",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Menguasai pemeriksaan bahan datang, suhu kulkas, dan pencegahan kontaminasi silang.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 16,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-cuci",
+      "title": "Restoran Bab 5: Mencuci Tangan, Alat & Toilet",
+      "jp": "洗浄と消毒",
+      "kana": "せんじょうと しょうどく",
+      "romaji": "senjō to shōdoku",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Menguasai urutan cuci tangan, mencuci alat, membersihkan toilet, dan aturan kebersihan diri.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 17,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-5s",
+      "title": "Restoran Bab 6: 5S, Jadwal Bersih & Sampah",
+      "jp": "5S・清掃・廃棄物",
+      "kana": "ごエス・せいそう・はいきぶつ",
+      "romaji": "go-esu, seisō, haikibutsu",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Memahami 5S, membuat jadwal pembersihan, dan mengelola sampah dapur.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 20,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-haccp",
+      "title": "Restoran Bab 7: Pengendalian Bahaya dengan HACCP",
+      "jp": "HACCPの考え方",
+      "kana": "ハサップの かんがえかた",
+      "romaji": "hasappu no kangaekata",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Memahami zona bahaya, tiga kelompok menu, benda asing, dan catatan kebersihan.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 16,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-bahan",
+      "title": "Restoran Bab 8: Daging, Ikan, Sayur & Musimnya",
+      "jp": "食材の知識",
+      "kana": "しょくざいの ちしき",
+      "romaji": "shokuzai no chishiki",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Mengenal potongan daging, hasil laut, sayur dan buah, serta musim terbaiknya.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 42,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-siapkan",
+      "title": "Restoran Bab 9: Persiapan Bahan & Cara Memotong",
+      "jp": "下処理",
+      "kana": "したしょり",
+      "romaji": "shitashori",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Menguasai langkah persiapan bahan, nama potongan sayur, dan pengolahan ikan.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 33,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-teknik",
+      "title": "Restoran Bab 10: Teknik Memasak",
+      "jp": "調理方法",
+      "kana": "ちょうり ほうほう",
+      "romaji": "chōri hōhō",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Memahami tujuh teknik memakai panas dan dua teknik tanpa panas.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 21,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-alat",
+      "title": "Restoran Bab 11: Mesin, Peralatan & Alat Ukur",
+      "jp": "調理機器と器具",
+      "kana": "ちょうりききと きぐ",
+      "romaji": "chōri kiki to kigu",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Mengenal nama dan kegunaan mesin dapur, panci, pisau, wadah, dan alat ukur.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 69,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-k3",
+      "title": "Restoran Bab 12: Keselamatan Kerja & Pencegahan Kebakaran",
+      "jp": "労働安全衛生",
+      "kana": "ろうどう あんぜん えいせい",
+      "romaji": "rōdō anzen eisei",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Bekerja aman dengan pisau, mesin, benda berat, bahan kimia, dan api.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 16,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-sikap",
+      "title": "Restoran Bab 13: Semangat Melayani & Sikap Dasar",
+      "jp": "おもてなしと基本動作",
+      "kana": "おもてなしと きほんどうさ",
+      "romaji": "omotenashi to kihon dōsa",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Memahami omotenashi, kepuasan tamu, QSCA, dan sikap dasar melayani.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 16,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-etiket",
+      "title": "Restoran Bab 14: Etiket Makan & Tamu yang Perlu Bantuan",
+      "jp": "食事のマナーと配慮",
+      "kana": "しょくじの マナーと はいりょ",
+      "romaji": "shokuji no manā to hairyo",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Memahami etiket makan Jepang, Barat, dan Tiongkok serta membantu tamu berkebutuhan khusus.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 25,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-bahasa",
+      "title": "Restoran Bab 15: Bahasa Sopan, Telepon & Bawa Pulang",
+      "jp": "接客用語",
+      "kana": "せっきゃく ようご",
+      "romaji": "sekkyaku yōgo",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Menguasai ungkapan layanan, cara menerima telepon, menawarkan menu, dan pesanan bawa pulang.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 23,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-pangan",
+      "title": "Restoran Bab 16: Alergi, Alkohol, Gizi & Pilihan Makanan",
+      "jp": "食の知識",
+      "kana": "しょくの ちしき",
+      "romaji": "shoku no chishiki",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Memahami alergi makanan, aturan menyajikan alkohol, gizi, rasa, halal, dan vegetarian.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 29,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-toko",
+      "title": "Restoran Bab 17: Buka, Tutup, Bersih-bersih & Kasir",
+      "jp": "店舗運営",
+      "kana": "てんぽ うんえい",
+      "romaji": "tenpo un'ei",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Menguasai persiapan buka, tugas tutup, dasar membersihkan ruang tamu, dan pembayaran.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 19,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-darurat",
+      "title": "Restoran Bab 18: Keluhan, Benda Asing & Keadaan Darurat",
+      "jp": "苦情と緊急時の対応",
+      "kana": "くじょうと きんきゅうじの たいおう",
+      "romaji": "kujō to kinkyūji no taiō",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Menangani keluhan, benda asing, tamu sakit, gempa, dan kebakaran dengan tenang.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 19,
+        "ex": 20
+      }
+    },
+    {
+      "id": "rs-simulasi",
+      "title": "Restoran Bab 19: Latihan Perencanaan & Simulasi Ujian",
+      "jp": "模擬試験",
+      "kana": "もぎ しけん",
+      "romaji": "mogi shiken",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Berlatih soal penilaian dan perencanaan, lalu mengerjakan simulasi 45 soal dengan komposisi ujian.",
+      "track": "restoran",
+      "level": "lv6",
+      "counts": {
+        "items": 6,
+        "ex": 45
+      }
+    },
+    {
+      "id": "kg-lindung",
+      "title": "Kaigo Bab 2: Etika, Keselamatan & Kebersihan Petugas",
+      "jp": "職業倫理と安全",
+      "kana": "しょくぎょうりんりと あんぜん",
+      "romaji": "shokugyō rinri to anzen",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Memahami tim, manajemen risiko, pencegahan infeksi, dan menjaga kesehatan petugas.",
+      "track": "kaigo",
+      "level": "lv6",
+      "counts": {
+        "items": 18,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kg-mekanisme",
+      "title": "Kaigo Bab 3: Mekanisme Pikiran & Tubuh",
+      "jp": "からだのしくみ",
+      "kana": "からだの しくみ",
+      "romaji": "karada no shikumi",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Memahami perasaan, ingatan, tanda vital, saraf, tulang, pencernaan, dan tidur.",
+      "track": "kaigo",
+      "level": "lv6",
+      "counts": {
+        "items": 39,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kg-kata",
+      "title": "Kaigo Bab 4: Kosakata Tubuh, Gejala & Posisi",
+      "jp": "体のことば",
+      "kana": "からだの ことば",
+      "romaji": "karada no kotoba",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Menguasai nama bagian tubuh, keluhan, dan posisi untuk ujian bahasa Jepang kaigo.",
+      "track": "kaigo",
+      "level": "lv6",
+      "counts": {
+        "items": 29,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kg-tubuh",
+      "title": "Kaigo Bab 5: Tubuh, Penyakit & Demensia",
+      "jp": "こころとからだのしくみ",
+      "kana": "こころと からだの しくみ",
+      "romaji": "kokoro to karada no shikumi",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Memahami penuaan, tanda vital, penyakit umum, demensia, serta pencegahan infeksi dan kecelakaan.",
+      "track": "kaigo",
+      "level": "lv6",
+      "counts": {
+        "items": 29,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kg-disabilitas",
+      "title": "Kaigo Bab 6: Memahami Disabilitas",
+      "jp": "障害の理解",
+      "kana": "しょうがいの りかい",
+      "romaji": "shōgai no rikai",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Memahami jenis disabilitas dan cara membantu dengan tetap menghormati kemampuan.",
+      "track": "kaigo",
+      "level": "lv6",
+      "counts": {
+        "items": 14,
+        "ex": 16
+      }
+    },
+    {
+      "id": "kg-komunikasi",
+      "title": "Kaigo Bab 7: Komunikasi & Kerja Tim",
+      "jp": "コミュニケーション技術",
+      "kana": "コミュニケーション ぎじゅつ",
+      "romaji": "komyunikēshon gijutsu",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Menguasai cara mendengar, berbicara sesuai kondisi pengguna, melapor, dan mencatat.",
+      "track": "kaigo",
+      "level": "lv6",
+      "counts": {
+        "items": 14,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kg-bantuan",
+      "title": "Kaigo Bab 8: Bantuan Hidup Sehari-hari",
+      "jp": "生活支援技術",
+      "kana": "せいかつしえん ぎじゅつ",
+      "romaji": "seikatsu shien gijutsu",
+      "estimate": "7 hari",
+      "kind": "vocab",
+      "goal": "Menguasai bantuan berpindah, makan, toilet, berpakaian, mandi, dan kebersihan lingkungan.",
+      "track": "kaigo",
+      "level": "lv6",
+      "counts": {
+        "items": 14,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kg-gerak",
+      "title": "Kaigo Bab 9: Bangun, Berdiri, Berjalan & Kursi Roda",
+      "jp": "移動・移乗の介護",
+      "kana": "いどう・いじょうの かいご",
+      "romaji": "idō ijō no kaigo",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Menguasai langkah membalik badan, bangun, berdiri, pindah, memakai tongkat, dan mendorong kursi roda.",
+      "track": "kaigo",
+      "level": "lv6",
+      "counts": {
+        "items": 10,
+        "ex": 17
+      }
+    },
+    {
+      "id": "kg-makan",
+      "title": "Kaigo Bab 10: Makan, Minum & Merawat Mulut",
+      "jp": "食事と口腔ケア",
+      "kana": "しょくじと こうくうケア",
+      "romaji": "shokuji to kōkū kea",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Membantu makan tanpa tersedak, mengenal bentuk makanan dan alat makan khusus, serta merawat gigi palsu.",
+      "track": "kaigo",
+      "level": "lv6",
+      "counts": {
+        "items": 11,
+        "ex": 16
+      }
+    },
+    {
+      "id": "kg-toilet",
+      "title": "Kaigo Bab 11: Bantuan Toilet Langkah demi Langkah",
+      "jp": "排泄の介護",
+      "kana": "はいせつの かいご",
+      "romaji": "haisetsu no kaigo",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Memilih cara yang tepat, dari toilet biasa sampai popok, dan mengenali lima jenis mengompol.",
+      "track": "kaigo",
+      "level": "lv6",
+      "counts": {
+        "items": 10,
+        "ex": 15
+      }
+    },
+    {
+      "id": "kg-rawat",
+      "title": "Kaigo Bab 12: Mandi, Berpakaian & Merapikan Diri",
+      "jp": "入浴・着脱・身じたく",
+      "kana": "にゅうよく・ちゃくだつ・みじたく",
+      "romaji": "nyūyoku, chakudatsu, mijitaku",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Menguasai langkah mandi, menyeka tubuh, berpakaian, dan merapikan diri.",
+      "track": "kaigo",
+      "level": "lv6",
+      "counts": {
+        "items": 16,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kg-rumah",
+      "title": "Kaigo Bab 13: Pekerjaan Rumah, Cucian & Tidur",
+      "jp": "家事と睡眠の支援",
+      "kana": "かじと すいみんの しえん",
+      "romaji": "kaji to suimin no shien",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Membantu memasak, mencuci, membersihkan kamar, dan tidur sesuai kebiasaan pengguna.",
+      "track": "kaigo",
+      "level": "lv6",
+      "counts": {
+        "items": 8,
+        "ex": 13
+      }
+    },
+    {
+      "id": "kg-simulasi",
+      "title": "Kaigo Bab 14: Simulasi Ujian Kaigo",
+      "jp": "模擬試験",
+      "kana": "もぎしけん",
+      "romaji": "mogi shiken",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Berlatih 45 soal situasi dengan komposisi seperti ujian: 40 teori dan 5 praktik tertulis.",
+      "track": "kaigo",
+      "level": "lv6",
+      "counts": {
+        "items": 3,
+        "ex": 45
+      }
+    },
+    {
+      "id": "bc-dasar",
+      "title": "Building Cleaning Bab 2: Kotoran, Deterjen & Alat",
+      "jp": "汚れ・洗剤・用具",
+      "kana": "よごれ・せんざい・ようぐ",
+      "romaji": "yogore senzai yōgu",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Memilih cara, deterjen, dan alat yang tepat menurut jenis kotoran dan bahan bangunan.",
+      "track": "building",
+      "level": "lv6",
+      "counts": {
+        "items": 23,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bc-harian",
+      "title": "Building Cleaning Bab 3: Pembersihan Harian (Lantai, Lap & Toilet)",
+      "jp": "日常清掃",
+      "kana": "にちじょう せいそう",
+      "romaji": "nichijō seisō",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Menguasai urutan menyapu, menyedot, mengelap, membersihkan toilet, dan mengelola sampah.",
+      "track": "building",
+      "level": "lv6",
+      "counts": {
+        "items": 15,
+        "ex": 20
+      }
+    },
+    {
+      "id": "bc-toilet",
+      "title": "Building Cleaning Bab 4: Toilet (Kloset, Urinoar & Wastafel)",
+      "jp": "トイレ清掃",
+      "kana": "トイレ せいそう",
+      "romaji": "toire seisō",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Menguasai urutan membersihkan toilet tanpa memindahkan kuman dari kloset ke wastafel.",
+      "track": "building",
+      "level": "lv6",
+      "counts": {
+        "items": 8,
+        "ex": 13
+      }
+    },
+    {
+      "id": "bc-berkala",
+      "title": "Building Cleaning Bab 5: Pembersihan Berkala & Keselamatan",
+      "jp": "定期清掃と安全",
+      "kana": "ていきせいそうと あんぜん",
+      "romaji": "teiki seisō to anzen",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Memahami cuci lantai, polisher, lapisan lilin, karpet, kaca, dan keselamatan kerja.",
+      "track": "building",
+      "level": "lv6",
+      "counts": {
+        "items": 23,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ht-front",
+      "title": "Perhotelan Bab 2: Resepsionis & Pelayanan Tamu",
+      "jp": "フロント・接客",
+      "kana": "フロント・せっきゃく",
+      "romaji": "furonto sekkyaku",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Menguasai reservasi, check-in, check-out, mengantar tamu, dan permintaan tamu.",
+      "track": "hotel",
+      "level": "lv6",
+      "counts": {
+        "items": 18,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ht-sikap",
+      "title": "Perhotelan Bab 3: Pelayanan Tamu (Situasi Sehari-hari)",
+      "jp": "接客業務",
+      "kana": "せっきゃく ぎょうむ",
+      "romaji": "sekkyaku gyōmu",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Menguasai sikap melayani, mengantar barang ke kamar, toko oleh-oleh, dan memeriksa perlengkapan.",
+      "track": "hotel",
+      "level": "lv6",
+      "counts": {
+        "items": 9,
+        "ex": 12
+      }
+    },
+    {
+      "id": "ht-resto",
+      "title": "Perhotelan Bab 4: Restoran, Kamar & Promosi",
+      "jp": "レストラン・客室・広報",
+      "kana": "レストラン・きゃくしつ・こうほう",
+      "romaji": "resutoran kyakushitsu kōhō",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Memahami layanan makan, menyiapkan kamar, serta perencanaan dan promosi penginapan.",
+      "track": "hotel",
+      "level": "lv6",
+      "counts": {
+        "items": 18,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ht-aman",
+      "title": "Perhotelan Bab 5: Keluhan, Keselamatan & Darurat",
+      "jp": "苦情対応と安全",
+      "kana": "くじょうたいおうと あんぜん",
+      "romaji": "kujō taiō to anzen",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Menangani keluhan, mencegah kecelakaan dan infeksi, serta bertindak saat kebakaran dan gempa.",
+      "track": "hotel",
+      "level": "lv6",
+      "counts": {
+        "items": 14,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ot-mesin",
+      "title": "Perawatan Kendaraan Bab 2: Mesin Bensin & Diesel",
+      "jp": "エンジン",
+      "kana": "エンジン",
+      "romaji": "enjin",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Memahami cara kerja mesin empat langkah, sistem pendingin, pelumas, bahan bakar, dan gas buang.",
+      "track": "otomotif",
+      "level": "lv6",
+      "counts": {
+        "items": 23,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ot-sasis",
+      "title": "Perawatan Kendaraan Bab 3: Sasis, Rem, Ban & Kelistrikan",
+      "jp": "シャシと電装",
+      "kana": "シャシと でんそう",
+      "romaji": "shashi to densō",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Memahami penggerak, suspensi, kemudi, rem, ban, dan kelistrikan kendaraan.",
+      "track": "otomotif",
+      "level": "lv6",
+      "counts": {
+        "items": 27,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ot-ukur",
+      "title": "Perawatan Kendaraan Bab 4: Alat Ukur, Pemeriksaan & Praktik",
+      "jp": "測定と点検作業",
+      "kana": "そくていと てんけん さぎょう",
+      "romaji": "sokutei to tenken sagyō",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Membaca alat ukur, memakai perkakas, dan mengerjakan soal praktik pemeriksaan.",
+      "track": "otomotif",
+      "level": "lv6",
+      "counts": {
+        "items": 16,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ot-bahan",
+      "title": "Perawatan Kendaraan Bab 5: Oli, Gemuk, Bahan & Kerja Sasis",
+      "jp": "油脂類と整備作業",
+      "kana": "ゆしるいと せいび さぎょう",
+      "romaji": "yushirui to seibi sagyō",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Memahami cairan kendaraan, bahan logam, sambungan baut, serta urutan kerja rem dan roda.",
+      "track": "otomotif",
+      "level": "lv6",
+      "counts": {
+        "items": 13,
+        "ex": 18
+      }
+    },
+    {
+      "id": "kn-sipil",
+      "title": "Konstruksi Bab 2: Pekerjaan Sipil & Rangka Bangunan",
+      "jp": "土木・躯体工事",
+      "kana": "どぼく・くたい こうじ",
+      "romaji": "doboku kutai kōji",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Memahami pekerjaan tanah, fondasi, jalan, serta bekisting, tulangan, beton, dan baja.",
+      "track": "konstruksi",
+      "level": "lv6",
+      "counts": {
+        "items": 23,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kn-jalan",
+      "title": "Konstruksi Bab 3: Jalan, Terowongan, Pelabuhan & Sumur",
+      "jp": "道路・トンネル・港湾・さく井",
+      "kana": "どうろ・トンネル・こうわん・さくせい",
+      "romaji": "dōro, tonneru, kōwan, sakusei",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Memahami tiang pancang, lapisan jalan, terowongan, pengerukan, dan pengeboran sumur.",
+      "track": "konstruksi",
+      "level": "lv6",
+      "counts": {
+        "items": 14,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kn-beton",
+      "title": "Konstruksi Bab 4: Tulangan, Bekisting & Beton Lebih Dalam",
+      "jp": "鉄筋コンクリート工事",
+      "kana": "てっきん コンクリート こうじ",
+      "romaji": "tekkin konkurīto kōji",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Memahami detail pekerjaan tulangan, bekisting, pengecoran, dan perawatan beton.",
+      "track": "konstruksi",
+      "level": "lv6",
+      "counts": {
+        "items": 18,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kn-baja",
+      "title": "Konstruksi Bab 5: Rangka Baja, Perancah, Las & Pembongkaran",
+      "jp": "鉄骨・足場・溶接・解体",
+      "kana": "てっこつ・あしば・ようせつ・かいたい",
+      "romaji": "tekkotsu, ashiba, yōsetsu, kaitai",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Memahami pemasangan baja, perancah, tiga jenis las, sambungan tulangan, dan urutan membongkar bangunan.",
+      "track": "konstruksi",
+      "level": "lv6",
+      "counts": {
+        "items": 19,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kn-finishing",
+      "title": "Konstruksi Bab 6: Finishing, Listrik & Perpipaan",
+      "jp": "仕上げ・設備工事",
+      "kana": "しあげ・せつび こうじ",
+      "romaji": "shiage setsubi kōji",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Memahami pekerjaan kayu, atap, plester, cat, interior, serta listrik, pipa, dan AC.",
+      "track": "konstruksi",
+      "level": "lv6",
+      "counts": {
+        "items": 23,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kn-kayu",
+      "title": "Konstruksi Bab 7: Rangka Kayu, Atap & Kedap Air",
+      "jp": "木工事・屋根・防水",
+      "kana": "もくこうじ・やね・ぼうすい",
+      "romaji": "moku kōji, yane, bōsui",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Memahami urutan mendirikan rumah kayu, menutup atap, dan menahan air.",
+      "track": "konstruksi",
+      "level": "lv6",
+      "counts": {
+        "items": 17,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kn-interior",
+      "title": "Konstruksi Bab 8: Plester, Ubin, Interior, Pintu & Cat",
+      "jp": "左官・タイル・内装・塗装",
+      "kana": "さかん・タイル・ないそう・とそう",
+      "romaji": "sakan, tairu, naisō, tosō",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Memahami urutan menyelesaikan dinding, lantai, plafon, pintu, jendela, dan cat.",
+      "track": "konstruksi",
+      "level": "lv6",
+      "counts": {
+        "items": 17,
+        "ex": 19
+      }
+    },
+    {
+      "id": "kn-listrik",
+      "title": "Konstruksi Bab 9: Listrik & Telekomunikasi",
+      "jp": "電気・電気通信工事",
+      "kana": "でんき・でんきつうしん こうじ",
+      "romaji": "denki, denki tsūshin kōji",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Memahami jalur listrik gedung, tiga jenis gangguan, alat, kabel optik, dan kerja di lubang.",
+      "track": "konstruksi",
+      "level": "lv6",
+      "counts": {
+        "items": 18,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kn-pipa",
+      "title": "Konstruksi Bab 10: Pipa, AC, Isolasi & Pemadam",
+      "jp": "配管・空調・保温・消防設備",
+      "kana": "はいかん・くうちょう・ほおん・しょうぼうせつび",
+      "romaji": "haikan, kūchō, hoon, shōbō setsubi",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Memahami penyambungan empat jenis pipa, pipa pendingin, isolasi, dan alat pemadam gedung.",
+      "track": "konstruksi",
+      "level": "lv6",
+      "counts": {
+        "items": 22,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kn-aman",
+      "title": "Konstruksi Bab 11: Keselamatan Proyek & Alat Praktik",
+      "jp": "安全衛生と工具",
+      "kana": "あんぜんえいせいと こうぐ",
+      "romaji": "anzen eisei to kōgu",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Mencegah kecelakaan utama di proyek, mengenal pendidikan khusus, serta alat ukur dan potong.",
+      "track": "konstruksi",
+      "level": "lv6",
+      "counts": {
+        "items": 23,
+        "ex": 20
+      }
+    },
+    {
+      "id": "kn-simulasi",
+      "title": "Konstruksi Bab 12: Simulasi Ujian Konstruksi",
+      "jp": "模擬試験",
+      "kana": "もぎしけん",
+      "romaji": "mogi shiken",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Berlatih 50 soal: 30 teori dan 20 praktik dari tiga kategori.",
+      "track": "konstruksi",
+      "level": "lv6",
+      "counts": {
+        "items": 3,
+        "ex": 50
+      }
+    },
+    {
+      "id": "mn-umum",
+      "title": "Manufaktur Bab 2: Soal Bersama (K3, Mutu & Gambar Teknik)",
+      "jp": "共通科目",
+      "kana": "きょうつう かもく",
+      "romaji": "kyōtsū kamoku",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Menguasai keselamatan, mutu, bahan, dan gambar teknik yang dipakai semua bidang manufaktur.",
+      "track": "manufaktur",
+      "level": "lv6",
+      "counts": {
+        "items": 21,
+        "ex": 20
+      }
+    },
+    {
+      "id": "mn-logam",
+      "title": "Manufaktur Bab 3: Mesin & Logam (Proses Utama)",
+      "jp": "機械金属加工",
+      "kana": "きかい きんぞく かこう",
+      "romaji": "kikai kinzoku kakō",
+      "estimate": "7 hari",
+      "kind": "vocab",
+      "goal": "Memahami pemesinan, pres, pelat, las, pengecoran, tempa, finishing, cat, plastik, dan kemasan.",
+      "track": "manufaktur",
+      "level": "lv6",
+      "counts": {
+        "items": 12,
+        "ex": 19
+      }
+    },
+    {
+      "id": "mn-potong",
+      "title": "Manufaktur Bab 4: Pemesinan, Finishing & Perawatan Mesin",
+      "jp": "機械加工・仕上げ・保全",
+      "kana": "きかいかこう・しあげ・ほぜん",
+      "romaji": "kikai kakō, shiage, hozen",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Memperdalam bubut, frais, gerinda, kerja bangku, dan perawatan mesin.",
+      "track": "manufaktur",
+      "level": "lv6",
+      "counts": {
+        "items": 25,
+        "ex": 20
+      }
+    },
+    {
+      "id": "mn-las",
+      "title": "Manufaktur Bab 5: Las, Pelat, Cor, Cat & Kemasan",
+      "jp": "溶接・板金・鋳造・塗装",
+      "kana": "ようせつ・ばんきん・ちゅうぞう・とそう",
+      "romaji": "yōsetsu, bankin, chūzō, tosō",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Memperdalam pengelasan, pelat, pengecoran, die casting, tempa, cat, plastik, dan kemasan.",
+      "track": "manufaktur",
+      "level": "lv6",
+      "counts": {
+        "items": 14,
+        "ex": 18
+      }
+    },
+    {
+      "id": "mn-elektronik",
+      "title": "Manufaktur Bab 6: Listrik, Elektronik & Pelapisan Logam",
+      "jp": "電気電子・表面処理",
+      "kana": "でんきでんし・ひょうめんしょり",
+      "romaji": "denki denshi hyōmen shori",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Memahami perakitan listrik, solder, papan sirkuit, pelapisan, dan anodisasi.",
+      "track": "manufaktur",
+      "level": "lv6",
+      "counts": {
+        "items": 13,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ik-alat",
+      "title": "Perikanan Bab 2: Alat Tangkap, Tali & Metode Menangkap",
+      "jp": "漁具と漁法",
+      "kana": "ぎょぐと ぎょほう",
+      "romaji": "gyogu to gyohō",
+      "estimate": "7 hari",
+      "kind": "vocab",
+      "goal": "Mengenal jaring, pancing, bubu, simpul, dan cara menjaga kesegaran ikan.",
+      "track": "perikanan",
+      "level": "lv6",
+      "counts": {
+        "items": 13,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ik-jaring",
+      "title": "Perikanan Bab 3: Operasi Jaring (Langkah & Bahaya)",
+      "jp": "網漁業",
+      "kana": "あみ ぎょぎょう",
+      "romaji": "ami gyogyō",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Memahami langkah operasi pukat cincin, jaring insang, pukat dasar, jaring tetap, dan bubu.",
+      "track": "perikanan",
+      "level": "lv6",
+      "counts": {
+        "items": 20,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ik-pancing",
+      "title": "Perikanan Bab 4: Operasi Pancing (Cakalang, Cumi & Tuna)",
+      "jp": "釣り漁業",
+      "kana": "つり ぎょぎょう",
+      "romaji": "tsuri gyogyō",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Memahami huhate cakalang, pancing cumi, rawai tuna, dan pengolahan ikan di kapal.",
+      "track": "perikanan",
+      "level": "lv6",
+      "counts": {
+        "items": 19,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ik-budidaya",
+      "title": "Perikanan Bab 5: Budidaya Ikan, Kerang & Rumput Laut",
+      "jp": "養殖業",
+      "kana": "ようしょくぎょう",
+      "romaji": "yōshokugyō",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Memahami budidaya berpakan dan tanpa pakan, benih, lingkungan, penyakit, dan panen.",
+      "track": "perikanan",
+      "level": "lv6",
+      "counts": {
+        "items": 12,
+        "ex": 16
+      }
+    },
+    {
+      "id": "ik-ikan",
+      "title": "Perikanan Bab 6: Budidaya Buri, Madai, Tiram & Hotate",
+      "jp": "養殖の実際",
+      "kana": "ようしょくの じっさい",
+      "romaji": "yōshoku no jissai",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Memperdalam budidaya ekor kuning, kakap merah, tiram, dan kerang kipas.",
+      "track": "perikanan",
+      "level": "lv6",
+      "counts": {
+        "items": 12,
+        "ex": 17
+      }
+    },
+    {
+      "id": "ik-aman",
+      "title": "Perikanan Bab 7: Keselamatan di Kapal & Laut",
+      "jp": "海上の安全",
+      "kana": "かいじょうの あんぜん",
+      "romaji": "kaijō no anzen",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Menguasai pakaian kerja, sikap di kapal, tanda keselamatan, dan bertahan saat jatuh ke laut.",
+      "track": "perikanan",
+      "level": "lv6",
+      "counts": {
+        "items": 16,
+        "ex": 20
+      }
+    },
+    {
+      "id": "tn-tanah",
+      "title": "Pertanian Bab 2: Tanah, Pupuk, Air & Perawatan",
+      "jp": "土・肥料・管理",
+      "kana": "つち・ひりょう・かんり",
+      "romaji": "tsuchi hiryō kanri",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Memahami tanah, pH, pupuk, bedengan, mulsa, pemangkasan, penyerbukan, dan panen.",
+      "track": "pertanian",
+      "level": "lv6",
+      "counts": {
+        "items": 22,
+        "ex": 20
+      }
+    },
+    {
+      "id": "tn-hama",
+      "title": "Pertanian Bab 3: Hama, Pestisida & Keselamatan Tani",
+      "jp": "病害虫と農作業安全",
+      "kana": "びょうがいちゅうと のうさぎょう あんぜん",
+      "romaji": "byōgaichū to nōsagyō anzen",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Memahami hama, penyakit, gulma, pestisida, mesin, dan keselamatan kerja pertanian.",
+      "track": "pertanian",
+      "level": "lv6",
+      "counts": {
+        "items": 15,
+        "ex": 20
+      }
+    },
+    {
+      "id": "tn-cabang",
+      "title": "Pertanian Bab 4: Padi, Rumah Kaca & Pohon Buah",
+      "jp": "水稲・施設・果樹",
+      "kana": "すいとう・しせつ・かじゅ",
+      "romaji": "suitō shisetsu kaju",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Memahami siklus padi, pengelolaan rumah kaca, dan perawatan pohon buah.",
+      "track": "pertanian",
+      "level": "lv6",
+      "counts": {
+        "items": 12,
+        "ex": 17
+      }
+    },
+    {
+      "id": "tn-padi",
+      "title": "Pertanian Bab 5: Padi dari Benih sampai Beras",
+      "jp": "水稲栽培",
+      "kana": "すいとう さいばい",
+      "romaji": "suitō saibai",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Memahami setiap tahap budidaya padi dengan suhu, waktu, dan jaraknya.",
+      "track": "pertanian",
+      "level": "lv6",
+      "counts": {
+        "items": 13,
+        "ex": 17
+      }
+    },
+    {
+      "id": "tn-sayur",
+      "title": "Pertanian Bab 6: Sayur Ladang & Rumah Kaca",
+      "jp": "野菜と施設園芸",
+      "kana": "やさいと しせつ えんげい",
+      "romaji": "yasai to shisetsu engei",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Mengenal keluarga sayur, benih, bibit sambung, bahan penutup, dan pengaturan lingkungan.",
+      "track": "pertanian",
+      "level": "lv6",
+      "counts": {
+        "items": 23,
+        "ex": 20
+      }
+    },
+    {
+      "id": "tn-buah",
+      "title": "Pertanian Bab 7: Pohon Buah Sepanjang Tahun",
+      "jp": "果樹栽培",
+      "kana": "かじゅ さいばい",
+      "romaji": "kaju saibai",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Memahami hidup pohon buah, tunas, pemangkasan, penjarangan, dan panen.",
+      "track": "pertanian",
+      "level": "lv6",
+      "counts": {
+        "items": 15,
+        "ex": 20
+      }
+    },
+    {
+      "id": "tk-sapi",
+      "title": "Peternakan Bab 2: Sapi Perah & Sapi Potong",
+      "jp": "牛の飼養",
+      "kana": "うしの しよう",
+      "romaji": "ushi no shiyō",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Memahami pencernaan, siklus hidup, pemerahan, kelahiran, dan penggemukan sapi.",
+      "track": "peternakan",
+      "level": "lv6",
+      "counts": {
+        "items": 13,
+        "ex": 20
+      }
+    },
+    {
+      "id": "tk-sapi2",
+      "title": "Peternakan Bab 3: Pembiakan, Pakan & Sapi Potong",
+      "jp": "繁殖・飼料・肉用牛",
+      "kana": "はんしょく・しりょう・にくようぎゅう",
+      "romaji": "hanshoku, shiryō, nikuyōgyū",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Memperdalam tanda birahi, kelahiran, silase, skor tubuh, dan umur potong sapi.",
+      "track": "peternakan",
+      "level": "lv6",
+      "counts": {
+        "items": 15,
+        "ex": 20
+      }
+    },
+    {
+      "id": "tk-babi",
+      "title": "Peternakan Bab 4: Babi, Ayam, Kuda & Lebah",
+      "jp": "豚・鶏・その他",
+      "kana": "ぶた・とり・そのた",
+      "romaji": "buta tori sono ta",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Memahami siklus babi dan ayam, suhu kandang, telur, broiler, serta dasar kuda dan lebah.",
+      "track": "peternakan",
+      "level": "lv6",
+      "counts": {
+        "items": 12,
+        "ex": 19
+      }
+    },
+    {
+      "id": "tk-babi2",
+      "title": "Peternakan Bab 5: Babi & Ayam (Pengelolaan Harian)",
+      "jp": "養豚・養鶏の管理",
+      "kana": "ようとん・ようけいの かんり",
+      "romaji": "yōton, yōkei no kanri",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Memperdalam suhu, pertumbuhan, skor tubuh babi, tahap ayam, dan kebersihan telur.",
+      "track": "peternakan",
+      "level": "lv6",
+      "counts": {
+        "items": 15,
+        "ex": 20
+      }
+    },
+    {
+      "id": "tk-lain",
+      "title": "Peternakan Bab 6: Kuda, Lebah & Kesiapan Ujian",
+      "jp": "馬・蜜蜂・試験対策",
+      "kana": "うま・みつばち・しけん たいさく",
+      "romaji": "uma, mitsubachi, shiken taisaku",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Memahami setahun merawat kuda dan lebah serta istilah aba-aba untuk bagian mendengar.",
+      "track": "peternakan",
+      "level": "lv6",
+      "counts": {
+        "items": 20,
+        "ex": 20
+      }
     }
   ]
 }

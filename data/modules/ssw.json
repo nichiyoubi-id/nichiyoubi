@@ -1,0 +1,4482 @@
+{
+  "modules": [
+    {
+      "id": "rs-intro",
+      "track": "restoran",
+      "title": "Restoran Bab 1: Mengenal Bidang & Ujiannya",
+      "jp": "外食業",
+      "kana": "がいしょくぎょう",
+      "romaji": "gaishokugyō",
+      "estimate": "1 hari",
+      "kind": "vocab",
+      "goal": "Mengenal pekerjaan restoran di Jepang, tiga bidang ujian, sistem nilai, dan status penerimaan.",
+      "credit": "Sumber: Japan Foodservice Association, materi belajar resmi ujian SSW restoran (kebersihan v1.2, memasak v1.1, melayani v1.1). Isinya diterjemahkan, disusun ulang, diperbarui, dan dilengkapi oleh NichiYoubi, bukan oleh penerbit buku.",
+      "pdf": {
+        "bidang": "Restoran",
+        "buku": "Materi belajar resmi ujian SSW restoran",
+        "bab": "1. Mengenal Bidang & Ujiannya",
+        "link": true
+      },
+      "sections": [
+        {
+          "h": "1. Apa yang dikerjakan di restoran?",
+          "p": "Pekerja SSW 1 restoran mengerjakan tiga kelompok tugas:\n- 飲食物調理[いんしょくぶつちょうり] (inshokubutsu chōri)\n  Menyiapkan makanan dan minuman: mencuci, memotong, memasak, menata.\n- 接客[せっきゃく] (sekkyaku)\n  Melayani tamu: menyambut, mengantar ke kursi, mencatat pesanan, menyajikan, kasir.\n- 店舗管理[てんぽかんり] (tenpo kanri)\n  Mengelola toko: jadwal, stok, kebersihan, persiapan buka dan tutup.",
+          "tag": "guide",
+          "src": [
+            "jf-text"
+          ]
+        },
+        {
+          "h": "2. Tiga bidang yang diujikan",
+          "p": "Buku belajar resminya terdiri dari tiga jilid. Trek ini mengikuti ketiganya:\n1) 衛生管理[えいせいかんり] (eisei kanri)\n  Kebersihan. Dibahas di Bab 2 sampai 7.\n2) 飲食物調理[いんしょくぶつちょうり] (inshokubutsu chōri)\n  Menyiapkan makanan dan minuman (飲[の]み物[もの], nomimono). Dibahas di Bab 8 sampai 12.\n3) 接客全般[せっきゃくぜんぱん] (sekkyaku zenpan)\n  Melayani tamu. Dibahas di Bab 13 sampai 18.",
+          "tag": "guide",
+          "src": [
+            "jf-text"
+          ]
+        },
+        {
+          "h": "3. Sistem nilai ujian",
+          "p": "Menurut pedoman revisi April 2026:\n- Ujian teori\n  30 soal, 10 soal per bidang, total 100 poin.\n- Ujian praktik tertulis\n  15 soal, 5 soal per bidang, total 100 poin.\n- Pembagian poin tiap ujian\n  Kebersihan 40, memasak 30, melayani 30.\n- Batas lulus\n  Minimal 65% dari jumlah 200 poin, yaitu 130 poin.\nKebersihan bernilai paling besar, jadi pelajari lebih dulu.",
+          "tag": "guide",
+          "src": [
+            "ujian-restoran"
+          ]
+        },
+        {
+          "h": "4. Status penerimaan",
+          "p": "Kuota SSW 1 restoran 50.000 orang.\nImigrasi Jepang mengumumkan penghentian sementara izin baru mulai 13 April 2026 karena kuota hampir penuh.\nCek pengumuman terbaru sebelum mendaftar ujian atau membayar apa pun.",
+          "tag": "guide",
+          "src": [
+            "isa-restoran"
+          ]
+        },
+        {
+          "h": "5. Bentuk soal praktik",
+          "p": "Ujian praktik tertulis punya dua bentuk di setiap bidang:\n- 判断試験[はんだんしけん] (handan shiken)\n  Soal penilaian, 3 soal per bidang: melihat gambar atau keadaan, lalu memilih tindakan yang benar.\n- 計画立案試験[けいかくりつあんしけん] (keikaku ritsuan shiken)\n  Soal perencanaan, 2 soal per bidang: menghitung atau menyusun rencana dari data.\nKeduanya dilatih di Bab 19.",
+          "tag": "materi"
+        },
+        {
+          "h": "6. Kata pendukung di bab ini",
+          "p": "- 外食業[がいしょくぎょう] (gaishokugyō)\n  Industri restoran.\n- 飲食店[いんしょくてん] (inshokuten)\n  Rumah makan.\n- 料理長[りょうりちょう] (ryōrichō)\n  Kepala koki.\n- 客席[きゃくせき] (kyakuseki)\n  Area kursi tamu.\n- 食材[しょくざい] (shokuzai)\n  Bahan makanan.\n- 制服[せいふく] (seifuku)\n  Seragam.",
+          "tag": "materi"
+        },
+        {
+          "h": "7. Contoh kalimat",
+          "p": "1) 私[わたし]はレストランで働[はたら]きたいです。\n  watashi wa resutoran de hatarakitai desu.\n  Saya ingin bekerja di restoran.\n2) 厨房[ちゅうぼう]で野菜[やさい]を切[き]ります。\n  chūbō de yasai o kirimasu.\n  Saya memotong sayur di dapur.\n3) お客様[きゃくさま]に料理[りょうり]を運[はこ]びます。\n  okyakusama ni ryōri o hakobimasu.\n  Saya mengantarkan makanan kepada tamu.\n4) 店長[てんちょう]に報告[ほうこく]します。\n  tenchō ni hōkoku shimasu.\n  Saya melapor kepada manajer toko.",
+          "tag": "materi"
+        },
+        {
+          "h": "8. Percakapan: hari pertama",
+          "p": "A: 今日[きょう]から働[はたら]くブディです。よろしくお願[ねが]いします。\n  kyō kara hataraku Budi desu. yoroshiku onegai shimasu.\n  Saya Budi, mulai bekerja hari ini. Mohon bimbingannya.\nB: よろしく。まず、手[て]を洗[あら]ってください。\n  yoroshiku. mazu, te o aratte kudasai.\n  Salam kenal. Pertama, tolong cuci tangan dulu.\nA: はい、わかりました。\n  hai, wakarimashita.\n  Baik, saya mengerti.",
+          "tag": "materi"
+        },
+        {
+          "h": "9. Ringkasan",
+          "p": "- Tiga bidang: kebersihan, memasak, melayani tamu\n- Teori 30 soal, praktik 15 soal\n- Lulus 130 dari 200 poin\n- Kebersihan bernilai paling besar",
+          "tag": "materi"
+        },
+        {
+          "h": "Urutan belajar yang disarankan",
+          "p": "1) Hafalkan angka suhu dan waktu\n2) Hafalkan urutan kerja: cuci tangan, cuci alat, membersihkan toilet\n3) Hafalkan ungkapan sopan untuk tamu, karena langsung dipakai pada hari pertama",
+          "tag": "tip"
+        }
+      ],
+      "items": [
+        {
+          "jp": "外食業",
+          "furi": "外食業[がいしょくぎょう]",
+          "kana": "がいしょくぎょう",
+          "romaji": "gaishokugyō",
+          "baca": "ga-i-sho-ku-gyoo",
+          "arti": "industri restoran"
+        },
+        {
+          "jp": "飲食店",
+          "furi": "飲食店[いんしょくてん]",
+          "kana": "いんしょくてん",
+          "romaji": "inshokuten",
+          "baca": "in-sho-ku-ten",
+          "arti": "rumah makan"
+        },
+        {
+          "jp": "衛生管理",
+          "furi": "衛生管理[えいせいかんり]",
+          "kana": "えいせいかんり",
+          "romaji": "eisei kanri",
+          "baca": "ei-sei kan-ri",
+          "arti": "pengelolaan kebersihan"
+        },
+        {
+          "jp": "調理",
+          "furi": "調理[ちょうり]",
+          "kana": "ちょうり",
+          "romaji": "chōri",
+          "baca": "choo-ri",
+          "arti": "memasak"
+        },
+        {
+          "jp": "接客",
+          "furi": "接客[せっきゃく]",
+          "kana": "せっきゃく",
+          "romaji": "sekkyaku",
+          "baca": "sek-kya-ku",
+          "arti": "melayani tamu"
+        },
+        {
+          "jp": "店舗",
+          "furi": "店舗[てんぽ]",
+          "kana": "てんぽ",
+          "romaji": "tenpo",
+          "baca": "ten-po",
+          "arti": "toko / gerai"
+        },
+        {
+          "jp": "店長",
+          "furi": "店長[てんちょう]",
+          "kana": "てんちょう",
+          "romaji": "tenchō",
+          "baca": "ten-choo",
+          "arti": "manajer toko"
+        },
+        {
+          "jp": "料理長",
+          "furi": "料理長[りょうりちょう]",
+          "kana": "りょうりちょう",
+          "romaji": "ryōrichō",
+          "baca": "ryoo-ri-choo",
+          "arti": "kepala koki"
+        },
+        {
+          "jp": "厨房",
+          "furi": "厨房[ちゅうぼう]",
+          "kana": "ちゅうぼう",
+          "romaji": "chūbō",
+          "baca": "chuu-boo",
+          "arti": "dapur restoran"
+        },
+        {
+          "jp": "客席",
+          "furi": "客席[きゃくせき]",
+          "kana": "きゃくせき",
+          "romaji": "kyakuseki",
+          "baca": "kya-ku-se-ki",
+          "arti": "area kursi tamu"
+        },
+        {
+          "jp": "食材",
+          "furi": "食材[しょくざい]",
+          "kana": "しょくざい",
+          "romaji": "shokuzai",
+          "baca": "sho-ku-za-i",
+          "arti": "bahan makanan"
+        },
+        {
+          "jp": "料理",
+          "furi": "料理[りょうり]",
+          "kana": "りょうり",
+          "romaji": "ryōri",
+          "baca": "ryoo-ri",
+          "arti": "masakan"
+        },
+        {
+          "jp": "飲み物",
+          "furi": "飲[の]み物[もの]",
+          "kana": "のみもの",
+          "romaji": "nomimono",
+          "baca": "no-mi-mo-no",
+          "arti": "minuman"
+        },
+        {
+          "jp": "お客様",
+          "furi": "お客様[きゃくさま]",
+          "kana": "おきゃくさま",
+          "romaji": "okyakusama",
+          "baca": "o-kya-ku-sa-ma",
+          "arti": "tamu / pelanggan"
+        },
+        {
+          "jp": "制服",
+          "furi": "制服[せいふく]",
+          "kana": "せいふく",
+          "romaji": "seifuku",
+          "baca": "sei-fu-ku",
+          "arti": "seragam"
+        },
+        {
+          "jp": "報告",
+          "furi": "報告[ほうこく]",
+          "kana": "ほうこく",
+          "romaji": "hōkoku",
+          "baca": "hoo-ko-ku",
+          "arti": "laporan"
+        },
+        {
+          "jp": "飲食物調理",
+          "furi": "飲食物調理[いんしょくぶつちょうり]",
+          "kana": "いんしょくぶつちょうり",
+          "romaji": "inshokubutsu chōri",
+          "baca": "in-sho-ku-bu-tsu choo-ri",
+          "arti": "menyiapkan makanan dan minuman"
+        },
+        {
+          "jp": "店舗管理",
+          "furi": "店舗管理[てんぽかんり]",
+          "kana": "てんぽかんり",
+          "romaji": "tenpo kanri",
+          "baca": "ten-po kan-ri",
+          "arti": "mengelola toko"
+        },
+        {
+          "jp": "判断試験",
+          "furi": "判断試験[はんだんしけん]",
+          "kana": "はんだんしけん",
+          "romaji": "handan shiken",
+          "baca": "han-dan shi-ken",
+          "arti": "soal penilaian, 3 soal per bidang"
+        },
+        {
+          "jp": "計画立案試験",
+          "furi": "計画立案試験[けいかくりつあんしけん]",
+          "kana": "けいかくりつあんしけん",
+          "romaji": "keikaku ritsuan shiken",
+          "baca": "kei-ka-ku ri-tsu-an shi-ken",
+          "arti": "soal perencanaan, 2 soal per bidang"
+        }
+      ],
+      "ex": [
+        {
+          "t": "mc",
+          "q": "Bidang dengan nilai terbesar di ujian restoran:",
+          "opts": [
+            "Kebersihan",
+            "Memasak",
+            "Melayani tamu",
+            "Akuntansi"
+          ],
+          "a": 0,
+          "why": "Kebersihan bernilai 40 dari 100 poin."
+        },
+        {
+          "t": "mc",
+          "q": "Batas lulus ujian SSW 1 restoran:",
+          "opts": [
+            "65% dari total 200 poin",
+            "50% dari total",
+            "80% per bidang",
+            "Semua soal benar"
+          ],
+          "a": 0,
+          "why": "Teori dan praktik dijumlahkan."
+        },
+        {
+          "t": "mc",
+          "q": "Mana yang termasuk tiga bidang ujian?",
+          "opts": [
+            "接客全般[せっきゃくぜんぱん]",
+            "会計管理[かいけいかんり]",
+            "自動車整備[じどうしゃせいび]",
+            "建物清掃[たてものせいそう]"
+          ],
+          "a": 0,
+          "why": "Tiga bidangnya kebersihan, memasak, dan melayani tamu."
+        },
+        {
+          "t": "mc",
+          "q": "Jumlah soal ujian teori:",
+          "opts": [
+            "30 soal",
+            "15 soal",
+            "45 soal",
+            "100 soal"
+          ],
+          "a": 0,
+          "why": "10 soal untuk setiap bidang."
+        },
+        {
+          "t": "kanji",
+          "q": "Cara baca 「厨房」",
+          "opts": [
+            "ちゅうぼう",
+            "ちょうぼう",
+            "ちゅうほう",
+            "くりや"
+          ],
+          "a": 0,
+          "why": "厨房[ちゅうぼう] = dapur restoran."
+        },
+        {
+          "t": "kanji",
+          "q": "Cara baca 「食材」",
+          "opts": [
+            "しょくざい",
+            "しょくさい",
+            "たべざい",
+            "しょっざい"
+          ],
+          "a": 0,
+          "why": "食材[しょくざい] = bahan makanan."
+        },
+        {
+          "t": "mc",
+          "q": "外食業[がいしょくぎょう] artinya…",
+          "opts": [
+            "Industri restoran",
+            "Memasak",
+            "Melayani tamu",
+            "Toko / gerai"
+          ],
+          "a": 0,
+          "why": "外食業[がいしょくぎょう] (gaishokugyō) = industri restoran."
+        },
+        {
+          "t": "mc",
+          "q": "飲食店[いんしょくてん] artinya…",
+          "opts": [
+            "Rumah makan",
+            "Melayani tamu",
+            "Toko / gerai",
+            "Manajer toko"
+          ],
+          "a": 0,
+          "why": "飲食店[いんしょくてん] (inshokuten) = rumah makan."
+        },
+        {
+          "t": "mc",
+          "q": "衛生管理[えいせいかんり] artinya…",
+          "opts": [
+            "Pengelolaan kebersihan",
+            "Toko / gerai",
+            "Manajer toko",
+            "Kepala koki"
+          ],
+          "a": 0,
+          "why": "衛生管理[えいせいかんり] (eisei kanri) = pengelolaan kebersihan."
+        },
+        {
+          "t": "mc",
+          "q": "調理[ちょうり] artinya…",
+          "opts": [
+            "Memasak",
+            "Manajer toko",
+            "Kepala koki",
+            "Dapur restoran"
+          ],
+          "a": 0,
+          "why": "調理[ちょうり] (chōri) = memasak."
+        },
+        {
+          "t": "mc",
+          "q": "接客[せっきゃく] artinya…",
+          "opts": [
+            "Melayani tamu",
+            "Kepala koki",
+            "Dapur restoran",
+            "Bahan makanan"
+          ],
+          "a": 0,
+          "why": "接客[せっきゃく] (sekkyaku) = melayani tamu."
+        },
+        {
+          "t": "mc",
+          "q": "店舗[てんぽ] artinya…",
+          "opts": [
+            "Toko / gerai",
+            "Dapur restoran",
+            "Area kursi tamu",
+            "Bahan makanan"
+          ],
+          "a": 0,
+          "why": "店舗[てんぽ] (tenpo) = toko / gerai."
+        },
+        {
+          "t": "mc",
+          "q": "店長[てんちょう] artinya…",
+          "opts": [
+            "Manajer toko",
+            "Area kursi tamu",
+            "Bahan makanan",
+            "Masakan"
+          ],
+          "a": 0,
+          "why": "店長[てんちょう] (tenchō) = manajer toko."
+        },
+        {
+          "t": "mc",
+          "q": "料理長[りょうりちょう] artinya…",
+          "opts": [
+            "Kepala koki",
+            "Bahan makanan",
+            "Masakan",
+            "Minuman"
+          ],
+          "a": 0,
+          "why": "料理長[りょうりちょう] (ryōrichō) = kepala koki."
+        },
+        {
+          "t": "mc",
+          "q": "厨房[ちゅうぼう] artinya…",
+          "opts": [
+            "Dapur restoran",
+            "Masakan",
+            "Minuman",
+            "Tamu / pelanggan"
+          ],
+          "a": 0,
+          "why": "厨房[ちゅうぼう] (chūbō) = dapur restoran."
+        },
+        {
+          "t": "mc",
+          "q": "客席[きゃくせき] artinya…",
+          "opts": [
+            "Area kursi tamu",
+            "Minuman",
+            "Seragam",
+            "Laporan"
+          ],
+          "a": 0,
+          "why": "客席[きゃくせき] (kyakuseki) = area kursi tamu."
+        },
+        {
+          "t": "mc",
+          "q": "食材[しょくざい] artinya…",
+          "opts": [
+            "Bahan makanan",
+            "Tamu / pelanggan",
+            "Seragam",
+            "Laporan"
+          ],
+          "a": 0,
+          "why": "食材[しょくざい] (shokuzai) = bahan makanan."
+        },
+        {
+          "t": "mc",
+          "q": "料理[りょうり] artinya…",
+          "opts": [
+            "Masakan",
+            "Seragam",
+            "Laporan",
+            "Menyiapkan makanan dan minuman"
+          ],
+          "a": 0,
+          "why": "料理[りょうり] (ryōri) = masakan."
+        },
+        {
+          "t": "mc",
+          "q": "飲[の]み物[もの] artinya…",
+          "opts": [
+            "Minuman",
+            "Laporan",
+            "Mengelola toko",
+            "Soal penilaian, 3 soal per bidang"
+          ],
+          "a": 0,
+          "why": "飲[の]み物[もの] (nomimono) = minuman."
+        },
+        {
+          "t": "mc",
+          "q": "お客様[きゃくさま] artinya…",
+          "opts": [
+            "Tamu / pelanggan",
+            "Menyiapkan makanan dan minuman",
+            "Mengelola toko",
+            "Soal penilaian, 3 soal per bidang"
+          ],
+          "a": 0,
+          "why": "お客様[きゃくさま] (okyakusama) = tamu / pelanggan."
+        }
+      ]
+    },
+    {
+      "id": "kg-intro",
+      "track": "kaigo",
+      "title": "Kaigo Bab 1: Mengenal Bidang & Ujiannya",
+      "jp": "介護",
+      "kana": "かいご",
+      "romaji": "kaigo",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Mengenal pekerjaan perawat lansia, ujiannya, dan nilai dasar: martabat serta kemandirian.",
+      "credit": "Ditulis sendiri oleh NichiYoubi mengikuti cakupan ujian resmi. Bukan salinan buku resmi dan bukan materi lembaga ujian.",
+      "pdf": {
+        "bidang": "Kaigo",
+        "bab": "1. Mengenal Bidang & Ujiannya",
+        "tanya": true
+      },
+      "sections": [
+        {
+          "h": "1. Apa itu kaigo?",
+          "p": "介護[かいご] adalah membantu orang yang kesulitan menjalani hidup sehari-hari karena usia atau disabilitas: makan, mandi, ke toilet, berpindah, dan menikmati hidup.\nOrang yang dilayani disebut 利用者[りようしゃ].",
+          "tag": "materi"
+        },
+        {
+          "h": "2. Ujian",
+          "p": "介護技能評価試験[かいごぎのうひょうかしけん]: 45 soal (40 teori, 5 praktik tertulis) dalam 60 menit, usia minimal 17 tahun (pedoman Juni 2026).\nBatas lulus ditetapkan tiap ujian menurut tingkat kesulitan.\nSelain ujian bahasa Jepang umum, ada 介護日本語評価試験[かいごにほんごひょうかしけん] (bahasa Jepang kaigo).\nCek format terbarunya di situs Kementerian Kesehatan Jepang.\nEmpat bagian materi: dasar kaigo, mekanisme pikiran dan tubuh, komunikasi, bantuan hidup sehari-hari.",
+          "tag": "guide",
+          "src": [
+            "ujian-kaigo"
+          ]
+        },
+        {
+          "h": "3. Martabat dan pilihan",
+          "p": "尊厳[そんげん] (martabat): lansia (高齢者[こうれいしゃ], kōreisha) tetap tokoh utama hidupnya.\nPetugas tidak memutuskan untuknya, tetapi menawarkan pilihan: \"Mau baju yang mana hari ini?\"\n- QOL\n  Kualitas hidup, bukan hanya panjang umur.\n- ノーマライゼーション\n  Semua orang bisa hidup biasa di masyarakat.\n- 自立支援[じりつしえん]\n  Hal yang masih bisa dilakukan sendiri jangan diambil alih.",
+          "tag": "materi"
+        },
+        {
+          "h": "4. Etika profesi",
+          "p": "- Jaga privasi\n  Tutup tirai dan pintu saat membantu toilet atau mandi.\n- Rahasia pengguna tidak boleh diceritakan, juga di media sosial dan setelah berhenti bekerja\n- 身体拘束[しんたいこうそく] (membatasi gerak) pada dasarnya dilarang: mengikat, mengurung, memagari ranjang supaya tidak bisa turun, memberi obat penenang berlebihan",
+          "tag": "materi"
+        },
+        {
+          "h": "5. Lima jenis kekerasan",
+          "p": "Fisik, psikis, pengabaian (ネグレクト), ekonomi, dan seksual.\nKalau menemukan tanda kekerasan (虐待[ぎゃくたい], gyakutai), lapor kepada atasan atau pihak yang ditentukan.\nDiam bukan pilihan.",
+          "tag": "materi"
+        },
+        {
+          "h": "6. Pandangan dasar perawatan",
+          "p": "Hidup setiap orang berbeda: ada yang bangun pagi, ada yang suka teh, ada yang suka diam.\nPetugas menyesuaikan diri dengan kebiasaan pengguna, bukan sebaliknya.\n- 個別[こべつ]ケア (kobetsu kea)\n  Perawatan menurut kebutuhan tiap orang.\n- 生活歴[せいかつれき] (seikatsureki)\n  Riwayat hidup: pekerjaan, hobi, dan kebiasaan pengguna.\n- 自己決定[じこけってい] (jiko kettei)\n  Keputusan sendiri: pengguna memilih sendiri.\n- 残存能力[ざんぞんのうりょく] (zanzon nōryoku)\n  Kemampuan yang masih ada.",
+          "tag": "materi"
+        },
+        {
+          "h": "7. Jenis layanan kaigo",
+          "p": "- 訪問介護[ほうもんかいご] (hōmon kaigo)\n  Layanan kunjungan: petugas datang ke rumah.\n- 通所介護[つうしょかいご] (tsūsho kaigo)\n  Layanan siang (デイサービス): pengguna datang pagi dan pulang sore.\n- 入所[にゅうしょ] (nyūsho)\n  Tinggal di panti (施設[しせつ], shisetsu).\n- 短期入所[たんきにゅうしょ] (tanki nyūsho)\n  Menginap sementara (ショートステイ).",
+          "tag": "materi"
+        },
+        {
+          "h": "8. Kata pendukung di bab ini",
+          "p": "- 秘密保持[ひみつほじ] (himitsu hoji)\n  Menjaga rahasia.\n- 家族[かぞく] (kazoku)\n  Keluarga.",
+          "tag": "materi"
+        },
+        {
+          "h": "9. Contoh kalimat",
+          "p": "1) 今日[きょう]はどの服[ふく]を着[き]ますか。\n  kyō wa dono fuku o kimasu ka.\n  Hari ini mau memakai baju yang mana?\n2) ゆっくりで大丈夫[だいじょうぶ]ですよ。\n  yukkuri de daijōbu desu yo.\n  Pelan-pelan saja tidak apa-apa.\n3) カーテンを閉[し]めますね。\n  kāten o shimemasu ne.\n  Saya tutup tirainya, ya.\n4) 何[なに]かお手伝[てつだ]いしましょうか。\n  nani ka otetsudai shimashō ka.\n  Ada yang bisa saya bantu?",
+          "tag": "materi"
+        },
+        {
+          "h": "10. Percakapan: menghormati pilihan",
+          "p": "A: 田中[たなか]さん、お茶[ちゃ]とコーヒー、どちらがいいですか。\n  Tanaka-san, ocha to kōhī, dochira ga ii desu ka.\n  Pak Tanaka, mau teh atau kopi?\nB: お茶[ちゃ]をください。\n  ocha o kudasai.\n  Minta teh.\nA: はい、熱[あつ]いので気[き]をつけてくださいね。\n  hai, atsui node ki o tsukete kudasai ne.\n  Baik. Panas, hati-hati, ya.",
+          "tag": "materi"
+        },
+        {
+          "h": "Kunci jawaban ujian",
+          "p": "Kalau ada pilihan \"petugas mengerjakan semuanya supaya cepat\", hampir pasti salah.\nCari jawaban yang menghormati pilihan dan sisa kemampuan pengguna.",
+          "tag": "tip"
+        }
+      ],
+      "items": [
+        {
+          "jp": "介護",
+          "furi": "介護[かいご]",
+          "kana": "かいご",
+          "romaji": "kaigo",
+          "baca": "ka-i-go",
+          "arti": "perawatan lansia"
+        },
+        {
+          "jp": "利用者",
+          "furi": "利用者[りようしゃ]",
+          "kana": "りようしゃ",
+          "romaji": "riyōsha",
+          "baca": "ri-yoo-sha",
+          "arti": "pengguna layanan"
+        },
+        {
+          "jp": "高齢者",
+          "furi": "高齢者[こうれいしゃ]",
+          "kana": "こうれいしゃ",
+          "romaji": "kōreisha",
+          "baca": "koo-rei-sha",
+          "arti": "lansia"
+        },
+        {
+          "jp": "尊厳",
+          "furi": "尊厳[そんげん]",
+          "kana": "そんげん",
+          "romaji": "songen",
+          "baca": "son-gen",
+          "arti": "martabat"
+        },
+        {
+          "jp": "自立支援",
+          "furi": "自立支援[じりつしえん]",
+          "kana": "じりつしえん",
+          "romaji": "jiritsu shien",
+          "baca": "ji-ri-tsu shi-en",
+          "arti": "dukungan kemandirian"
+        },
+        {
+          "jp": "身体拘束",
+          "furi": "身体拘束[しんたいこうそく]",
+          "kana": "しんたいこうそく",
+          "romaji": "shintai kōsoku",
+          "baca": "shin-ta-i koo-so-ku",
+          "arti": "pembatasan gerak"
+        },
+        {
+          "jp": "虐待",
+          "furi": "虐待[ぎゃくたい]",
+          "kana": "ぎゃくたい",
+          "romaji": "gyakutai",
+          "baca": "gya-ku-ta-i",
+          "arti": "kekerasan / penganiayaan"
+        },
+        {
+          "jp": "秘密保持",
+          "furi": "秘密保持[ひみつほじ]",
+          "kana": "ひみつほじ",
+          "romaji": "himitsu hoji",
+          "baca": "hi-mi-tsu ho-ji",
+          "arti": "menjaga rahasia"
+        },
+        {
+          "jp": "施設",
+          "furi": "施設[しせつ]",
+          "kana": "しせつ",
+          "romaji": "shisetsu",
+          "baca": "shi-se-tsu",
+          "arti": "fasilitas / panti"
+        },
+        {
+          "jp": "家族",
+          "furi": "家族[かぞく]",
+          "kana": "かぞく",
+          "romaji": "kazoku",
+          "baca": "ka-zo-ku",
+          "arti": "keluarga"
+        },
+        {
+          "jp": "個別ケア",
+          "furi": "個別[こべつ]ケア",
+          "kana": "こべつケア",
+          "romaji": "kobetsu kea",
+          "baca": "ko-be-tsu ke-a",
+          "arti": "perawatan menurut kebutuhan tiap orang"
+        },
+        {
+          "jp": "生活歴",
+          "furi": "生活歴[せいかつれき]",
+          "kana": "せいかつれき",
+          "romaji": "seikatsureki",
+          "baca": "sei-ka-tsu-re-ki",
+          "arti": "riwayat hidup"
+        },
+        {
+          "jp": "自己決定",
+          "furi": "自己決定[じこけってい]",
+          "kana": "じこけってい",
+          "romaji": "jiko kettei",
+          "baca": "ji-ko ket-tei",
+          "arti": "keputusan sendiri"
+        },
+        {
+          "jp": "残存能力",
+          "furi": "残存能力[ざんぞんのうりょく]",
+          "kana": "ざんぞんのうりょく",
+          "romaji": "zanzon nōryoku",
+          "baca": "zan-zon noo-ryo-ku",
+          "arti": "kemampuan yang masih ada"
+        },
+        {
+          "jp": "訪問介護",
+          "furi": "訪問介護[ほうもんかいご]",
+          "kana": "ほうもんかいご",
+          "romaji": "hōmon kaigo",
+          "baca": "hoo-mon ka-i-go",
+          "arti": "layanan kunjungan"
+        },
+        {
+          "jp": "通所介護",
+          "furi": "通所介護[つうしょかいご]",
+          "kana": "つうしょかいご",
+          "romaji": "tsūsho kaigo",
+          "baca": "tsuu-sho ka-i-go",
+          "arti": "layanan siang (デイサービス)"
+        },
+        {
+          "jp": "入所",
+          "furi": "入所[にゅうしょ]",
+          "kana": "にゅうしょ",
+          "romaji": "nyūsho",
+          "baca": "nyuu-sho",
+          "arti": "tinggal di panti"
+        },
+        {
+          "jp": "短期入所",
+          "furi": "短期入所[たんきにゅうしょ]",
+          "kana": "たんきにゅうしょ",
+          "romaji": "tanki nyūsho",
+          "baca": "tan-ki nyuu-sho",
+          "arti": "menginap sementara (ショートステイ)"
+        }
+      ],
+      "ex": [
+        {
+          "t": "mc",
+          "q": "Pengguna masih bisa memakai baju atasnya sendiri, tetapi lambat. Yang terbaik:",
+          "opts": [
+            "Menunggu dan membantu bagian yang sulit saja",
+            "Memakaikan semuanya",
+            "Memarahi supaya cepat",
+            "Membiarkan tanpa baju"
+          ],
+          "a": 0,
+          "why": "自立支援[じりつしえん]: pakai kemampuan yang masih ada."
+        },
+        {
+          "t": "mc",
+          "q": "Mana yang termasuk 身体拘束[しんたいこうそく]?",
+          "opts": [
+            "Mengikat tangan pengguna ke ranjang",
+            "Mengajak jalan-jalan",
+            "Menawarkan pilihan baju",
+            "Menutup tirai saat ganti baju"
+          ],
+          "a": 0,
+          "why": "Pada dasarnya dilarang."
+        },
+        {
+          "t": "mc",
+          "q": "Jumlah soal ujian keterampilan kaigo:",
+          "opts": [
+            "45",
+            "20",
+            "100",
+            "10"
+          ],
+          "a": 0,
+          "why": "40 teori dan 5 praktik."
+        },
+        {
+          "t": "mc",
+          "q": "利用者[りようしゃ]の写真[しゃしん]を許可[きょか]なくSNSに載[の]せてもよい。",
+          "opts": [
+            "○ Benar",
+            "✕ Salah"
+          ],
+          "a": 1,
+          "why": "Melanggar privasi dan kerahasiaan."
+        },
+        {
+          "t": "kanji",
+          "q": "Cara baca 「高齢者」",
+          "opts": [
+            "こうれいしゃ",
+            "こうりょうしゃ",
+            "たかれいしゃ",
+            "こうれしゃ"
+          ],
+          "a": 0,
+          "why": "高齢者[こうれいしゃ] = lansia."
+        },
+        {
+          "t": "mc",
+          "q": "Petugas ingin cepat selesai lalu memakaikan semua baju pengguna. Masalahnya:",
+          "opts": [
+            "Kemampuan yang masih ada tidak dipakai",
+            "Bajunya mahal",
+            "Terlalu pelan",
+            "Tidak ada masalah"
+          ],
+          "a": 0,
+          "why": "Kemandirian harus didukung."
+        },
+        {
+          "t": "mc",
+          "q": "Layanan yang petugasnya datang ke rumah:",
+          "opts": [
+            "訪問介護[ほうもんかいご]",
+            "通所介護[つうしょかいご]",
+            "入所[にゅうしょ]",
+            "短期入所[たんきにゅうしょ]"
+          ],
+          "a": 0,
+          "why": "訪問[ほうもん] = berkunjung."
+        },
+        {
+          "t": "mc",
+          "q": "介護[かいご] artinya…",
+          "opts": [
+            "Perawatan lansia",
+            "Martabat",
+            "Dukungan kemandirian",
+            "Pembatasan gerak"
+          ],
+          "a": 0,
+          "why": "介護[かいご] (kaigo) = perawatan lansia."
+        },
+        {
+          "t": "mc",
+          "q": "高齢者[こうれいしゃ] artinya…",
+          "opts": [
+            "Lansia",
+            "Pembatasan gerak",
+            "Kekerasan / penganiayaan",
+            "Menjaga rahasia"
+          ],
+          "a": 0,
+          "why": "高齢者[こうれいしゃ] (kōreisha) = lansia."
+        },
+        {
+          "t": "mc",
+          "q": "尊厳[そんげん] artinya…",
+          "opts": [
+            "Martabat",
+            "Kekerasan / penganiayaan",
+            "Menjaga rahasia",
+            "Fasilitas / panti"
+          ],
+          "a": 0,
+          "why": "尊厳[そんげん] (songen) = martabat."
+        },
+        {
+          "t": "mc",
+          "q": "自立支援[じりつしえん] artinya…",
+          "opts": [
+            "Dukungan kemandirian",
+            "Menjaga rahasia",
+            "Fasilitas / panti",
+            "Keluarga"
+          ],
+          "a": 0,
+          "why": "自立支援[じりつしえん] (jiritsu shien) = dukungan kemandirian."
+        },
+        {
+          "t": "mc",
+          "q": "虐待[ぎゃくたい] artinya…",
+          "opts": [
+            "Kekerasan / penganiayaan",
+            "Keluarga",
+            "Perawatan menurut kebutuhan tiap orang",
+            "Riwayat hidup"
+          ],
+          "a": 0,
+          "why": "虐待[ぎゃくたい] (gyakutai) = kekerasan / penganiayaan."
+        },
+        {
+          "t": "mc",
+          "q": "秘密保持[ひみつほじ] artinya…",
+          "opts": [
+            "Menjaga rahasia",
+            "Perawatan menurut kebutuhan tiap orang",
+            "Riwayat hidup",
+            "Keputusan sendiri"
+          ],
+          "a": 0,
+          "why": "秘密保持[ひみつほじ] (himitsu hoji) = menjaga rahasia."
+        },
+        {
+          "t": "mc",
+          "q": "施設[しせつ] artinya…",
+          "opts": [
+            "Fasilitas / panti",
+            "Riwayat hidup",
+            "Keputusan sendiri",
+            "Kemampuan yang masih ada"
+          ],
+          "a": 0,
+          "why": "施設[しせつ] (shisetsu) = fasilitas / panti."
+        },
+        {
+          "t": "mc",
+          "q": "家族[かぞく] artinya…",
+          "opts": [
+            "Keluarga",
+            "Keputusan sendiri",
+            "Kemampuan yang masih ada",
+            "Layanan kunjungan"
+          ],
+          "a": 0,
+          "why": "家族[かぞく] (kazoku) = keluarga."
+        },
+        {
+          "t": "mc",
+          "q": "個別[こべつ]ケア artinya…",
+          "opts": [
+            "Perawatan menurut kebutuhan tiap orang",
+            "Kemampuan yang masih ada",
+            "Layanan kunjungan",
+            "Layanan siang (デイサービス)"
+          ],
+          "a": 0,
+          "why": "個別[こべつ]ケア (kobetsu kea) = perawatan menurut kebutuhan tiap orang."
+        },
+        {
+          "t": "mc",
+          "q": "生活歴[せいかつれき] artinya…",
+          "opts": [
+            "Riwayat hidup",
+            "Layanan kunjungan",
+            "Layanan siang (デイサービス)",
+            "Tinggal di panti"
+          ],
+          "a": 0,
+          "why": "生活歴[せいかつれき] (seikatsureki) = riwayat hidup."
+        },
+        {
+          "t": "mc",
+          "q": "自己決定[じこけってい] artinya…",
+          "opts": [
+            "Keputusan sendiri",
+            "Layanan siang (デイサービス)",
+            "Tinggal di panti",
+            "Menginap sementara (ショートステイ)"
+          ],
+          "a": 0,
+          "why": "自己決定[じこけってい] (jiko kettei) = keputusan sendiri."
+        },
+        {
+          "t": "mc",
+          "q": "残存能力[ざんぞんのうりょく] artinya…",
+          "opts": [
+            "Kemampuan yang masih ada",
+            "Tinggal di panti",
+            "Menginap sementara (ショートステイ)",
+            "Perawatan lansia"
+          ],
+          "a": 0,
+          "why": "残存能力[ざんぞんのうりょく] (zanzon nōryoku) = kemampuan yang masih ada."
+        },
+        {
+          "t": "mc",
+          "q": "訪問介護[ほうもんかいご] artinya…",
+          "opts": [
+            "Layanan kunjungan",
+            "Menginap sementara (ショートステイ)",
+            "Perawatan lansia",
+            "Lansia"
+          ],
+          "a": 0,
+          "why": "訪問介護[ほうもんかいご] (hōmon kaigo) = layanan kunjungan."
+        }
+      ]
+    },
+    {
+      "id": "bc-intro",
+      "track": "building",
+      "title": "Building Cleaning Bab 1: Mengenal Bidang & Ujiannya",
+      "jp": "ビルクリーニング",
+      "kana": "ビルクリーニング",
+      "romaji": "biru kurīningu",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Mengenal pekerjaan pembersihan gedung, ujiannya, aturan kerja, dan lima dasar membersihkan.",
+      "credit": "Ditulis sendiri oleh NichiYoubi mengikuti cakupan ujian resmi. Bukan salinan buku resmi dan bukan materi lembaga ujian.",
+      "pdf": {
+        "bidang": "Building Cleaning",
+        "bab": "1. Mengenal Bidang & Ujiannya",
+        "tanya": true
+      },
+      "sections": [
+        {
+          "h": "1. Pekerjaannya",
+          "p": "Pekerja SSW 1 membersihkan bagian DALAM gedung yang dipakai banyak orang: kantor, toko, hotel, dan rumah sakit.\nTujuannya menjaga kesehatan dan kenyamanan pemakai, keindahan, keamanan, serta umur gedung (建物[たてもの], tatemono).",
+          "tag": "materi"
+        },
+        {
+          "h": "2. Ujian",
+          "p": "- Teori\n  20 soal, 20 menit.\n- Praktik (dari foto dan gambar)\n  30 soal, 30 menit.\n- Lulus\n  Minimal 60% di kedua bagian (24 dari 40 poin dan 36 dari 60 poin).\nMenurut pedoman yang direvisi Januari 2025.\nPenyelenggara: 全国[ぜんこく]ビルメンテナンス協会[きょうかい].",
+          "tag": "guide",
+          "src": [
+            "ujian-building"
+          ]
+        },
+        {
+          "h": "3. Dua jenis pembersihan",
+          "p": "- 日常清掃[にちじょうせいそう]\n  Setiap hari, misalnya menyapu, toilet, sampah.\n- 定期清掃[ていきせいそう]\n  Pada jadwal tertentu, untuk kotoran yang tidak hilang setiap hari, misalnya cuci lantai dan lapisan lilin.",
+          "tag": "materi"
+        },
+        {
+          "h": "4. Lima hal dasar",
+          "p": "Sebelum membersihkan, pahami: bahan bangunan, jenis kotoran, deterjen, cara kerja, dan perlindungan permukaan.",
+          "tag": "materi"
+        },
+        {
+          "h": "5. Aturan kerja",
+          "p": "- Datang tepat waktu, salam dengan semangat, cek kesehatan dan rencana kerja\n- Terlambat (遅刻[ちこく], chikoku) atau sakit\n  Segera hubungi.\n- Istirahat di tempat dan waktu yang ditentukan\n- Selesai kerja\n  Cek hasil dan alat, lapor, baru pulang.\n- Seragam (制服[せいふく], seifuku) rapi, lepas perhiasan, sepatu jangan diinjak belakangnya\n- Jangan menggandakan, membawa pulang, atau meminjamkan kunci gedung\n- 報[ほう]・連[れん]・相[そう]\n  Lapor, beri kabar, konsultasi.",
+          "tag": "materi"
+        },
+        {
+          "h": "6. Barang temuan dan rahasia",
+          "p": "Barang tertinggal dan benda mencurigakan langsung dilaporkan.\nJangan membaca dokumen di meja, jangan memindahkannya, dan jangan menceritakan isi gedung kepada orang lain.",
+          "tag": "materi"
+        },
+        {
+          "h": "7. Jadwal satu hari",
+          "p": "1) 出勤[しゅっきん] (datang): salam dan ganti seragam\n2) ミーティング: pembagian tugas dan cek alat\n3) 作業[さぎょう] (kerja)\n4) 休憩[きゅうけい] (istirahat) di tempat yang ditentukan\n5) 報告[ほうこく]・片付[かたづ]け (lapor dan beres-beres)\n6) 退勤[たいきん] (pulang)",
+          "tag": "materi"
+        },
+        {
+          "h": "8. Hubungan di tempat kerja",
+          "p": "- 上司[じょうし] (jōshi)\n  Atasan.\n- 先輩[せんぱい] (senpai)\n  Senior.\n- 同僚[どうりょう] (dōryō)\n  Rekan kerja.\n- お客様[きゃくさま] (okyakusama)\n  Pelanggan.\nKalau ditegur, jangan mencari alasan.\nMinta maaf, lalu laporkan kepada atasan.",
+          "tag": "materi"
+        },
+        {
+          "h": "9. Tujuh ungkapan penting",
+          "p": "- おはようございます (ohayō gozaimasu)\n  Selamat pagi.\n- ありがとうございました (arigatō gozaimashita)\n  Terima kasih.\n- 承知[しょうち]しました (shōchi shimashita)\n  Baik, saya mengerti.\n- 申[もう]し訳[わけ]ございません (mōshiwake gozaimasen)\n  Mohon maaf.\n- よろしくお願[ねが]いします (yoroshiku onegai shimasu)\n  Mohon bantuannya.\n- お待[ま]たせしました (omatase shimashita)\n  Maaf menunggu.\n- 失礼[しつれい]します (shitsurei shimasu)\n  Permisi.",
+          "tag": "materi"
+        },
+        {
+          "h": "10. Kata pendukung di bab ini",
+          "p": "- 玄関[げんかん] (genkan)\n  Pintu masuk.",
+          "tag": "materi"
+        },
+        {
+          "h": "11. Contoh kalimat",
+          "p": "1) 電車[でんしゃ]が遅[おく]れています。十分[じゅっぷん]遅[おく]れます。\n  densha ga okurete imasu. juppun okuremasu.\n  Keretanya terlambat. Saya terlambat sepuluh menit.\n2) 作業[さぎょう]が終[お]わりました。\n  sagyō ga owarimashita.\n  Pekerjaannya sudah selesai.\n3) 忘[わす]れ物[もの]がありました。\n  wasuremono ga arimashita.\n  Ada barang tertinggal.\n4) 鍵[かぎ]を返[かえ]します。\n  kagi o kaeshimasu.\n  Saya kembalikan kuncinya.",
+          "tag": "materi"
+        },
+        {
+          "h": "12. Percakapan: melapor selesai",
+          "p": "A: 三階[さんがい]の廊下[ろうか]の清掃[せいそう]が終[お]わりました。\n  san-gai no rōka no seisō ga owarimashita.\n  Pembersihan lorong lantai tiga sudah selesai.\nB: お疲[つか]れ様[さま]。問題[もんだい]はありましたか。\n  otsukaresama. mondai wa arimashita ka.\n  Terima kasih kerjanya. Ada masalah?\nA: 電気[でんき]が一[ひと]つ切[き]れています。\n  denki ga hitotsu kirete imasu.\n  Ada satu lampu yang mati.",
+          "tag": "materi"
+        },
+        {
+          "h": "Salam saat bekerja",
+          "p": "Berhenti sebentar dan sapa: おはようございます, 失礼[しつれい]します, お待[ま]たせしました.\nDahulukan pemakai gedung di lorong dan lift.",
+          "tag": "tip"
+        }
+      ],
+      "items": [
+        {
+          "jp": "清掃",
+          "furi": "清掃[せいそう]",
+          "kana": "せいそう",
+          "romaji": "seisō",
+          "baca": "sei-soo",
+          "arti": "pembersihan"
+        },
+        {
+          "jp": "日常清掃",
+          "furi": "日常清掃[にちじょうせいそう]",
+          "kana": "にちじょうせいそう",
+          "romaji": "nichijō seisō",
+          "baca": "ni-chi-joo sei-soo",
+          "arti": "pembersihan harian"
+        },
+        {
+          "jp": "定期清掃",
+          "furi": "定期清掃[ていきせいそう]",
+          "kana": "ていきせいそう",
+          "romaji": "teiki seisō",
+          "baca": "tei-ki sei-soo",
+          "arti": "pembersihan berkala"
+        },
+        {
+          "jp": "建物",
+          "furi": "建物[たてもの]",
+          "kana": "たてもの",
+          "romaji": "tatemono",
+          "baca": "ta-te-mo-no",
+          "arti": "gedung"
+        },
+        {
+          "jp": "廊下",
+          "furi": "廊下[ろうか]",
+          "kana": "ろうか",
+          "romaji": "rōka",
+          "baca": "roo-ka",
+          "arti": "lorong"
+        },
+        {
+          "jp": "玄関",
+          "furi": "玄関[げんかん]",
+          "kana": "げんかん",
+          "romaji": "genkan",
+          "baca": "gen-kan",
+          "arti": "pintu masuk"
+        },
+        {
+          "jp": "制服",
+          "furi": "制服[せいふく]",
+          "kana": "せいふく",
+          "romaji": "seifuku",
+          "baca": "sei-fu-ku",
+          "arti": "seragam"
+        },
+        {
+          "jp": "鍵",
+          "furi": "鍵[かぎ]",
+          "kana": "かぎ",
+          "romaji": "kagi",
+          "baca": "ka-gi",
+          "arti": "kunci"
+        },
+        {
+          "jp": "遅刻",
+          "furi": "遅刻[ちこく]",
+          "kana": "ちこく",
+          "romaji": "chikoku",
+          "baca": "chi-ko-ku",
+          "arti": "terlambat"
+        },
+        {
+          "jp": "出勤",
+          "furi": "出勤[しゅっきん]",
+          "kana": "しゅっきん",
+          "romaji": "shukkin",
+          "baca": "shuk-kin",
+          "arti": "masuk kerja"
+        },
+        {
+          "jp": "上司",
+          "furi": "上司[じょうし]",
+          "kana": "じょうし",
+          "romaji": "jōshi",
+          "baca": "joo-shi",
+          "arti": "atasan"
+        },
+        {
+          "jp": "先輩",
+          "furi": "先輩[せんぱい]",
+          "kana": "せんぱい",
+          "romaji": "senpai",
+          "baca": "sen-pa-i",
+          "arti": "senior"
+        },
+        {
+          "jp": "同僚",
+          "furi": "同僚[どうりょう]",
+          "kana": "どうりょう",
+          "romaji": "dōryō",
+          "baca": "doo-ryoo",
+          "arti": "rekan kerja"
+        },
+        {
+          "jp": "お客様",
+          "furi": "お客様[きゃくさま]",
+          "kana": "おきゃくさま",
+          "romaji": "okyakusama",
+          "baca": "o-kya-ku-sa-ma",
+          "arti": "pelanggan"
+        },
+        {
+          "jp": "おはようございます",
+          "furi": "おはようございます",
+          "kana": "おはようございます",
+          "romaji": "ohayō gozaimasu",
+          "baca": "o-ha-yoo go-za-i-ma-su",
+          "arti": "selamat pagi"
+        },
+        {
+          "jp": "ありがとうございました",
+          "furi": "ありがとうございました",
+          "kana": "ありがとうございました",
+          "romaji": "arigatō gozaimashita",
+          "baca": "a-ri-ga-too go-za-i-ma-shi-ta",
+          "arti": "terima kasih"
+        },
+        {
+          "jp": "承知しました",
+          "furi": "承知[しょうち]しました",
+          "kana": "しょうちしました",
+          "romaji": "shōchi shimashita",
+          "baca": "shoo-chi shi-ma-shi-ta",
+          "arti": "baik, saya mengerti"
+        },
+        {
+          "jp": "申し訳ございません",
+          "furi": "申[もう]し訳[わけ]ございません",
+          "kana": "もうしわけございません",
+          "romaji": "mōshiwake gozaimasen",
+          "baca": "moo-shi-wa-ke go-za-i-ma-sen",
+          "arti": "mohon maaf"
+        },
+        {
+          "jp": "よろしくお願いします",
+          "furi": "よろしくお願[ねが]いします",
+          "kana": "よろしくおねがいします",
+          "romaji": "yoroshiku onegai shimasu",
+          "baca": "yo-ro-shi-ku o-ne-ga-i shi-ma-su",
+          "arti": "mohon bantuannya"
+        },
+        {
+          "jp": "お待たせしました",
+          "furi": "お待[ま]たせしました",
+          "kana": "おまたせしました",
+          "romaji": "omatase shimashita",
+          "baca": "o-ma-ta-se shi-ma-shi-ta",
+          "arti": "maaf menunggu"
+        },
+        {
+          "jp": "失礼します",
+          "furi": "失礼[しつれい]します",
+          "kana": "しつれいします",
+          "romaji": "shitsurei shimasu",
+          "baca": "shi-tsu-rei shi-ma-su",
+          "arti": "permisi"
+        }
+      ],
+      "ex": [
+        {
+          "t": "mc",
+          "q": "Pembersihan lantai dengan lilin termasuk…",
+          "opts": [
+            "定期清掃[ていきせいそう]",
+            "日常清掃[にちじょうせいそう]",
+            "外壁工事[がいへきこうじ]",
+            "廃棄[はいき]"
+          ],
+          "a": 0,
+          "why": "Dilakukan pada jadwal tertentu."
+        },
+        {
+          "t": "mc",
+          "q": "Pekerja SSW 1 bidang ini membersihkan…",
+          "opts": [
+            "Bagian dalam gedung",
+            "Jalan raya",
+            "Sungai",
+            "Mobil"
+          ],
+          "a": 0,
+          "why": "建築物内部[けんちくぶつないぶ]の清掃[せいそう]."
+        },
+        {
+          "t": "mc",
+          "q": "Kamu menemukan dompet di lorong.",
+          "opts": [
+            "Segera lapor",
+            "Simpan sampai besok",
+            "Buang",
+            "Taruh di jendela"
+          ],
+          "a": 0,
+          "why": "Barang temuan selalu dilaporkan."
+        },
+        {
+          "t": "mc",
+          "q": "机[つくえ]の上[うえ]の書類[しょるい]は、じゃまなら捨[す]ててよい。",
+          "opts": [
+            "○ Benar",
+            "✕ Salah"
+          ],
+          "a": 1,
+          "why": "Jangan membaca, memindahkan, atau membuangnya."
+        },
+        {
+          "t": "kanji",
+          "q": "Cara baca 「清掃」",
+          "opts": [
+            "せいそう",
+            "せいしょう",
+            "きよそう",
+            "せいぞう"
+          ],
+          "a": 0,
+          "why": "清掃[せいそう] = pembersihan."
+        },
+        {
+          "t": "mc",
+          "q": "Pelanggan menegurmu. Sikap yang benar:",
+          "opts": [
+            "Minta maaf tanpa alasan, lalu lapor",
+            "Membantah",
+            "Pergi begitu saja",
+            "Menyalahkan rekan"
+          ],
+          "a": 0,
+          "why": "Atasan perlu tahu."
+        },
+        {
+          "t": "mc",
+          "q": "清掃[せいそう] artinya…",
+          "opts": [
+            "Pembersihan",
+            "Gedung",
+            "Lorong",
+            "Pintu masuk"
+          ],
+          "a": 0,
+          "why": "清掃[せいそう] (seisō) = pembersihan."
+        },
+        {
+          "t": "mc",
+          "q": "日常清掃[にちじょうせいそう] artinya…",
+          "opts": [
+            "Pembersihan harian",
+            "Lorong",
+            "Pintu masuk",
+            "Seragam"
+          ],
+          "a": 0,
+          "why": "日常清掃[にちじょうせいそう] (nichijō seisō) = pembersihan harian."
+        },
+        {
+          "t": "mc",
+          "q": "定期清掃[ていきせいそう] artinya…",
+          "opts": [
+            "Pembersihan berkala",
+            "Pintu masuk",
+            "Seragam",
+            "Kunci"
+          ],
+          "a": 0,
+          "why": "定期清掃[ていきせいそう] (teiki seisō) = pembersihan berkala."
+        },
+        {
+          "t": "mc",
+          "q": "建物[たてもの] artinya…",
+          "opts": [
+            "Gedung",
+            "Seragam",
+            "Kunci",
+            "Terlambat"
+          ],
+          "a": 0,
+          "why": "建物[たてもの] (tatemono) = gedung."
+        },
+        {
+          "t": "mc",
+          "q": "廊下[ろうか] artinya…",
+          "opts": [
+            "Lorong",
+            "Kunci",
+            "Terlambat",
+            "Masuk kerja"
+          ],
+          "a": 0,
+          "why": "廊下[ろうか] (rōka) = lorong."
+        },
+        {
+          "t": "mc",
+          "q": "玄関[げんかん] artinya…",
+          "opts": [
+            "Pintu masuk",
+            "Terlambat",
+            "Atasan",
+            "Senior"
+          ],
+          "a": 0,
+          "why": "玄関[げんかん] (genkan) = pintu masuk."
+        },
+        {
+          "t": "mc",
+          "q": "制服[せいふく] artinya…",
+          "opts": [
+            "Seragam",
+            "Masuk kerja",
+            "Atasan",
+            "Senior"
+          ],
+          "a": 0,
+          "why": "制服[せいふく] (seifuku) = seragam."
+        },
+        {
+          "t": "mc",
+          "q": "鍵[かぎ] artinya…",
+          "opts": [
+            "Kunci",
+            "Atasan",
+            "Senior",
+            "Rekan kerja"
+          ],
+          "a": 0,
+          "why": "鍵[かぎ] (kagi) = kunci."
+        },
+        {
+          "t": "mc",
+          "q": "遅刻[ちこく] artinya…",
+          "opts": [
+            "Terlambat",
+            "Senior",
+            "Rekan kerja",
+            "Pelanggan"
+          ],
+          "a": 0,
+          "why": "遅刻[ちこく] (chikoku) = terlambat."
+        },
+        {
+          "t": "mc",
+          "q": "出勤[しゅっきん] artinya…",
+          "opts": [
+            "Masuk kerja",
+            "Pelanggan",
+            "Selamat pagi",
+            "Terima kasih"
+          ],
+          "a": 0,
+          "why": "出勤[しゅっきん] (shukkin) = masuk kerja."
+        },
+        {
+          "t": "mc",
+          "q": "上司[じょうし] artinya…",
+          "opts": [
+            "Atasan",
+            "Pelanggan",
+            "Selamat pagi",
+            "Terima kasih"
+          ],
+          "a": 0,
+          "why": "上司[じょうし] (jōshi) = atasan."
+        },
+        {
+          "t": "mc",
+          "q": "先輩[せんぱい] artinya…",
+          "opts": [
+            "Senior",
+            "Selamat pagi",
+            "Terima kasih",
+            "Baik, saya mengerti"
+          ],
+          "a": 0,
+          "why": "先輩[せんぱい] (senpai) = senior."
+        },
+        {
+          "t": "mc",
+          "q": "同僚[どうりょう] artinya…",
+          "opts": [
+            "Rekan kerja",
+            "Terima kasih",
+            "Baik, saya mengerti",
+            "Mohon maaf"
+          ],
+          "a": 0,
+          "why": "同僚[どうりょう] (dōryō) = rekan kerja."
+        },
+        {
+          "t": "mc",
+          "q": "お客様[きゃくさま] artinya…",
+          "opts": [
+            "Pelanggan",
+            "Baik, saya mengerti",
+            "Mohon maaf",
+            "Mohon bantuannya"
+          ],
+          "a": 0,
+          "why": "お客様[きゃくさま] (okyakusama) = pelanggan."
+        }
+      ]
+    },
+    {
+      "id": "ht-intro",
+      "track": "hotel",
+      "title": "Perhotelan Bab 1: Mengenal Bidang & Ujiannya",
+      "jp": "宿泊業",
+      "kana": "しゅくはくぎょう",
+      "romaji": "shukuhakugyō",
+      "estimate": "1 hari",
+      "kind": "vocab",
+      "goal": "Mengenal jenis penginapan, lima bidang kerja, dan ujian SSW 1 penginapan.",
+      "credit": "Ditulis sendiri oleh NichiYoubi mengikuti cakupan ujian resmi. Bukan salinan buku resmi dan bukan materi lembaga ujian.",
+      "pdf": {
+        "bidang": "Perhotelan",
+        "bab": "1. Mengenal Bidang & Ujiannya",
+        "tanya": true
+      },
+      "sections": [
+        {
+          "h": "1. Hotel dan ryokan",
+          "p": "ホテル: kamar (部屋[へや], heya) gaya Barat dengan ranjang.\n旅館[りょかん]: penginapan gaya Jepang dengan tatami, futon, makanan, dan sering ada 温泉[おんせん] (pemandian air panas).\n仲居[なかい]さん melayani kamar di ryokan.",
+          "tag": "materi"
+        },
+        {
+          "h": "2. Bidang kerja dan ujian",
+          "p": "Ujian teori dan praktik memakai bahasa Jepang dan mencakup:\n- フロント (resepsionis)\n- 企画[きかく]・広報[こうほう] (perencanaan dan promosi)\n- 接客[せっきゃく] (pelayanan tamu)\n- レストランサービス\n- keselamatan dan kebersihan serta pengetahuan umum penginapan\nPenyelenggara: 宿泊業技能試験[しゅくはくぎょうぎのうしけん]センター.\nJumlah soal, waktu, dan batas lulus belum bisa kami pastikan dari pedoman 1号, jadi cek situs penyelenggara.",
+          "tag": "guide",
+          "src": [
+            "ujian-hotel"
+          ]
+        },
+        {
+          "h": "3. Satu hari kerja",
+          "p": "Pagi: sarapan, check-out.\nSiang: membersihkan kamar, menyiapkan kedatangan.\nSore: check-in, mengantar tamu.\nMalam: makan malam, ronda, serah terima.\nKarena bekerja bergiliran, serah terima (引[ひ]き継[つ]ぎ) sangat penting.",
+          "tag": "materi"
+        },
+        {
+          "h": "4. Penampilan dan sikap",
+          "p": "Rambut rapi, kuku pendek, seragam dan papan nama rapi, tanpa parfum kuat.\nSenyum, tatap, sapa lebih dulu.\nMembungkuk 15, 30, atau 45 derajat sesuai keadaan.",
+          "tag": "materi"
+        },
+        {
+          "h": "5. Aturan penting",
+          "p": "- Data tamu rahasia. Jangan memberi tahu nomor kamar atau keberadaan tamu, juga lewat telepon\n- Jangan memotret tamu atau menulis tentang tamu di media sosial\n- Datang lebih awal, dan segera hubungi kalau terlambat atau sakit",
+          "tag": "materi"
+        },
+        {
+          "h": "6. Aturan izin tinggal yang perlu diketahui",
+          "p": "- SSW 1\n  Total paling lama 5 tahun, diperpanjang berkala.\n- Keluarga pada dasarnya belum boleh dibawa\n- Bawa 在留[ざいりゅう]カード setiap saat\n- Setelah punya alamat, daftar ke kantor kota dalam 14 hari\n- Jangan menjual atau meminjamkan rekening bank dan ponsel, karena itu kejahatan",
+          "tag": "materi"
+        },
+        {
+          "h": "7. Serah terima yang baik",
+          "p": "Tulis di buku serah terima: nama tamu dan kamar, permintaan, masalah, dan apa yang belum selesai.\nUlangi angka dan jam supaya tidak salah.",
+          "tag": "materi"
+        },
+        {
+          "h": "8. Kata pendukung di bab ini",
+          "p": "- 客室[きゃくしつ] (kyakushitsu)\n  Kamar tamu.\n- 空室[くうしつ] (kūshitsu)\n  Kamar kosong.",
+          "tag": "materi"
+        },
+        {
+          "h": "9. Contoh kalimat",
+          "p": "1) 本日[ほんじつ]は満室[まんしつ]でございます。\n  honjitsu wa manshitsu de gozaimasu.\n  Hari ini kamar penuh.\n2) 二泊[にはく]のご予約[よやく]ですね。\n  ni-haku no go-yoyaku desu ne.\n  Reservasinya dua malam, ya.\n3) 夜勤[やきん]の人[ひと]に引[ひ]き継[つ]ぎます。\n  yakin no hito ni hikitsugimasu.\n  Saya serahkan kepada petugas malam.\n4) 温泉[おんせん]は一階[いっかい]にございます。\n  onsen wa ikkai ni gozaimasu.\n  Pemandian air panas ada di lantai satu.",
+          "tag": "materi"
+        },
+        {
+          "h": "10. Percakapan: serah terima",
+          "p": "A: 305号室[ごうしつ]のお客様[きゃくさま]に、枕[まくら]を一[ひと]つお願[ねが]いします。\n  san-maru-go gōshitsu no okyakusama ni, makura o hitotsu onegai shimasu.\n  Tolong satu bantal untuk tamu kamar 305.\nB: 305号室[ごうしつ]、枕[まくら]一[ひと]つですね。\n  san-maru-go gōshitsu, makura hitotsu desu ne.\n  Kamar 305, satu bantal, ya.",
+          "tag": "materi"
+        },
+        {
+          "h": "Kata yang membedakan",
+          "p": "- チェックイン\n  Masuk.\n- チェックアウト\n  Keluar.\n- 連泊[れんぱく]\n  Menginap beberapa malam berturut-turut.\n- 素泊[すど]まり\n  Tanpa makan.\n- 一泊二食[いっぱくにしょく]\n  Satu malam dengan dua kali makan.",
+          "tag": "tip"
+        }
+      ],
+      "items": [
+        {
+          "jp": "宿泊",
+          "furi": "宿泊[しゅくはく]",
+          "kana": "しゅくはく",
+          "romaji": "shukuhaku",
+          "baca": "shu-ku-ha-ku",
+          "arti": "menginap"
+        },
+        {
+          "jp": "旅館",
+          "furi": "旅館[りょかん]",
+          "kana": "りょかん",
+          "romaji": "ryokan",
+          "baca": "ryo-kan",
+          "arti": "penginapan Jepang"
+        },
+        {
+          "jp": "温泉",
+          "furi": "温泉[おんせん]",
+          "kana": "おんせん",
+          "romaji": "onsen",
+          "baca": "on-sen",
+          "arti": "pemandian air panas"
+        },
+        {
+          "jp": "客室",
+          "furi": "客室[きゃくしつ]",
+          "kana": "きゃくしつ",
+          "romaji": "kyakushitsu",
+          "baca": "kya-ku-shi-tsu",
+          "arti": "kamar tamu"
+        },
+        {
+          "jp": "予約",
+          "furi": "予約[よやく]",
+          "kana": "よやく",
+          "romaji": "yoyaku",
+          "baca": "yo-ya-ku",
+          "arti": "reservasi"
+        },
+        {
+          "jp": "部屋",
+          "furi": "部屋[へや]",
+          "kana": "へや",
+          "romaji": "heya",
+          "baca": "he-ya",
+          "arti": "kamar"
+        },
+        {
+          "jp": "満室",
+          "furi": "満室[まんしつ]",
+          "kana": "まんしつ",
+          "romaji": "manshitsu",
+          "baca": "man-shi-tsu",
+          "arti": "kamar penuh"
+        },
+        {
+          "jp": "空室",
+          "furi": "空室[くうしつ]",
+          "kana": "くうしつ",
+          "romaji": "kūshitsu",
+          "baca": "kuu-shi-tsu",
+          "arti": "kamar kosong"
+        },
+        {
+          "jp": "連泊",
+          "furi": "連泊[れんぱく]",
+          "kana": "れんぱく",
+          "romaji": "renpaku",
+          "baca": "ren-pa-ku",
+          "arti": "menginap beberapa malam"
+        },
+        {
+          "jp": "素泊まり",
+          "furi": "素泊[すど]まり",
+          "kana": "すどまり",
+          "romaji": "sudomari",
+          "baca": "su-do-ma-ri",
+          "arti": "menginap tanpa makan"
+        },
+        {
+          "jp": "引き継ぎ",
+          "furi": "引[ひ]き継[つ]ぎ",
+          "kana": "ひきつぎ",
+          "romaji": "hikitsugi",
+          "baca": "hi-ki-tsu-gi",
+          "arti": "serah terima"
+        }
+      ],
+      "ex": [
+        {
+          "t": "mc",
+          "q": "Seseorang menelepon menanyakan nomor kamar tamu bernama Tanaka.",
+          "opts": [
+            "Tidak memberi tahu, tangani sesuai aturan",
+            "Memberi tahu nomornya",
+            "Menyebut jam kepulangannya",
+            "Menyambungkan tanpa bertanya"
+          ],
+          "a": 0,
+          "why": "Keberadaan tamu bersifat rahasia."
+        },
+        {
+          "t": "mc",
+          "q": "一泊二食[いっぱくにしょく] berarti…",
+          "opts": [
+            "Satu malam dengan dua kali makan",
+            "Dua malam satu kali makan",
+            "Satu malam tanpa makan",
+            "Dua malam dua kali makan"
+          ],
+          "a": 0,
+          "why": "Biasanya makan malam dan sarapan."
+        },
+        {
+          "t": "mc",
+          "q": "Penginapan dengan tatami dan futon:",
+          "opts": [
+            "旅館[りょかん]",
+            "カプセルホテル",
+            "ユースホステル",
+            "モーテル"
+          ],
+          "a": 0,
+          "why": "Penginapan gaya Jepang."
+        },
+        {
+          "t": "kanji",
+          "q": "Cara baca 「満室」",
+          "opts": [
+            "まんしつ",
+            "まんむろ",
+            "みつしつ",
+            "まんしち"
+          ],
+          "a": 0,
+          "why": "満室[まんしつ] = kamar penuh."
+        },
+        {
+          "t": "mc",
+          "q": "Setelah pindah ke alamat baru di Jepang, daftar dalam…",
+          "opts": [
+            "14 hari",
+            "3 bulan",
+            "1 tahun",
+            "Tidak perlu"
+          ],
+          "a": 0,
+          "why": "Di kantor kota setempat."
+        },
+        {
+          "t": "mc",
+          "q": "宿泊[しゅくはく] artinya…",
+          "opts": [
+            "Menginap",
+            "Kamar tamu",
+            "Reservasi",
+            "Kamar"
+          ],
+          "a": 0,
+          "why": "宿泊[しゅくはく] (shukuhaku) = menginap."
+        },
+        {
+          "t": "mc",
+          "q": "旅館[りょかん] artinya…",
+          "opts": [
+            "Penginapan Jepang",
+            "Reservasi",
+            "Kamar",
+            "Kamar penuh"
+          ],
+          "a": 0,
+          "why": "旅館[りょかん] (ryokan) = penginapan Jepang."
+        },
+        {
+          "t": "mc",
+          "q": "温泉[おんせん] artinya…",
+          "opts": [
+            "Pemandian air panas",
+            "Kamar",
+            "Kamar penuh",
+            "Kamar kosong"
+          ],
+          "a": 0,
+          "why": "温泉[おんせん] (onsen) = pemandian air panas."
+        },
+        {
+          "t": "mc",
+          "q": "客室[きゃくしつ] artinya…",
+          "opts": [
+            "Kamar tamu",
+            "Menginap beberapa malam",
+            "Menginap tanpa makan",
+            "Serah terima"
+          ],
+          "a": 0,
+          "why": "客室[きゃくしつ] (kyakushitsu) = kamar tamu."
+        },
+        {
+          "t": "mc",
+          "q": "予約[よやく] artinya…",
+          "opts": [
+            "Reservasi",
+            "Kamar kosong",
+            "Menginap beberapa malam",
+            "Menginap tanpa makan"
+          ],
+          "a": 0,
+          "why": "予約[よやく] (yoyaku) = reservasi."
+        },
+        {
+          "t": "mc",
+          "q": "部屋[へや] artinya…",
+          "opts": [
+            "Kamar",
+            "Menginap beberapa malam",
+            "Menginap tanpa makan",
+            "Serah terima"
+          ],
+          "a": 0,
+          "why": "部屋[へや] (heya) = kamar."
+        },
+        {
+          "t": "mc",
+          "q": "満室[まんしつ] artinya…",
+          "opts": [
+            "Kamar penuh",
+            "Menginap tanpa makan",
+            "Serah terima",
+            "Menginap"
+          ],
+          "a": 0,
+          "why": "満室[まんしつ] (manshitsu) = kamar penuh."
+        },
+        {
+          "t": "mc",
+          "q": "空室[くうしつ] artinya…",
+          "opts": [
+            "Kamar kosong",
+            "Serah terima",
+            "Menginap",
+            "Penginapan Jepang"
+          ],
+          "a": 0,
+          "why": "空室[くうしつ] (kūshitsu) = kamar kosong."
+        },
+        {
+          "t": "mc",
+          "q": "連泊[れんぱく] artinya…",
+          "opts": [
+            "Menginap beberapa malam",
+            "Penginapan Jepang",
+            "Pemandian air panas",
+            "Kamar tamu"
+          ],
+          "a": 0,
+          "why": "連泊[れんぱく] (renpaku) = menginap beberapa malam."
+        },
+        {
+          "t": "mc",
+          "q": "素泊[すど]まり artinya…",
+          "opts": [
+            "Menginap tanpa makan",
+            "Penginapan Jepang",
+            "Pemandian air panas",
+            "Kamar tamu"
+          ],
+          "a": 0,
+          "why": "素泊[すど]まり (sudomari) = menginap tanpa makan."
+        },
+        {
+          "t": "mc",
+          "q": "引[ひ]き継[つ]ぎ artinya…",
+          "opts": [
+            "Serah terima",
+            "Pemandian air panas",
+            "Kamar tamu",
+            "Reservasi"
+          ],
+          "a": 0,
+          "why": "引[ひ]き継[つ]ぎ (hikitsugi) = serah terima."
+        }
+      ]
+    },
+    {
+      "id": "ot-intro",
+      "track": "otomotif",
+      "title": "Perawatan Kendaraan Bab 1: Mengenal Bidang & Ujiannya",
+      "jp": "自動車整備",
+      "kana": "じどうしゃ せいび",
+      "romaji": "jidōsha seibi",
+      "estimate": "1 hari",
+      "kind": "vocab",
+      "goal": "Mengenal pekerjaan perawatan kendaraan, format ujian, dan keselamatan bengkel.",
+      "credit": "Ditulis sendiri oleh NichiYoubi mengikuti cakupan ujian resmi. Bukan salinan buku resmi dan bukan materi lembaga ujian.",
+      "pdf": {
+        "bidang": "Perawatan Kendaraan",
+        "bab": "1. Mengenal Bidang & Ujiannya",
+        "tanya": true
+      },
+      "sections": [
+        {
+          "h": "1. Pekerjaannya",
+          "p": "Pekerja SSW 1 melakukan 日常点検整備[にちじょうてんけんせいび] (pemeriksaan harian), 定期点検整備[ていきてんけんせいび] (pemeriksaan berkala), 特定整備[とくていせいび] (pembongkaran bagian penting seperti rem dan mesin), dan pekerjaan terkait.",
+          "tag": "materi"
+        },
+        {
+          "h": "2. Ujian",
+          "p": "- Teori\n  30 soal ○✕, 60 menit, lulus minimal 65%.\n- Praktik (di komputer)\n  3 topik dengan beberapa soal, 20 menit, lulus minimal 60%.\nPedoman revisi Juli 2024 yang masih dimuat di situs Kementerian Perhubungan Jepang.\nCakupannya sasis dan mesin: susunan, pemeriksaan dan perbaikan, alat uji, bahan dan bahan bakar.",
+          "tag": "guide",
+          "src": [
+            "ujian-otomotif"
+          ]
+        },
+        {
+          "h": "3. Keselamatan bengkel",
+          "p": "- 整理[せいり]・整頓[せいとん]・清掃[せいそう]\n  Lantai bebas oli dan alat.\n- Seragam pas, tanpa sarung tangan kain saat memakai mesin berputar\n- Kunci roda dengan ganjal sebelum mendongkrak\n- Dongkrak hanya untuk mengangkat. Sebelum masuk ke bawah, tumpu dengan リジッドラック (jack stand)\n- リフト\n  Posisikan di titik angkat, goyang sedikit saat roda terangkat, kunci pengaman.\n- Mesin hidup di dalam ruangan\n  Pakai saluran buang karena karbon monoksida beracun.\n- Bensin jauh dari api. Lap berminyak dibuang ke wadah logam bertutup",
+          "tag": "materi"
+        },
+        {
+          "h": "4. Melepas dan memasang aki",
+          "p": "Lepas kabel MINUS dulu, pasang PLUS dulu.\nKunci yang menyentuh bodi tidak akan membuat korsleting.\nAki mengeluarkan gas hidrogen, jauhkan dari api.\nCairan aki asam sulfat encer, pakai kacamata dan sarung tangan.",
+          "tag": "materi"
+        },
+        {
+          "h": "5. Istilah utama pekerjaan bengkel",
+          "p": "- 日常点検[にちじょうてんけん] (nichijō tenken)\n  Pemeriksaan harian oleh pemakai.\n- 定期点検[ていきてんけん] (teiki tenken)\n  Pemeriksaan berkala, misalnya tiap 12 bulan.\n- 特定整備[とくていせいび] (tokutei seibi)\n  Perbaikan bagian penting seperti mesin, rem, dan kemudi.\n- 部品交換[ぶひんこうかん] (buhin kōkan)\n  Penggantian suku cadang.\nKendaraan yang lulus uji berkala mendapat stiker 車検[しゃけん] di kaca depan.",
+          "tag": "materi"
+        },
+        {
+          "h": "6. Lima kebiasaan mekanik yang baik",
+          "p": "1) Baca 整備[せいび]マニュアル (buku panduan) sebelum mulai\n2) Pasang pelindung bodi dan jok\n3) Susun baut dan suku cadang sesuai urutan dilepas\n4) Pakai kunci momen untuk pengencangan akhir\n5) Catat pekerjaan dan suku cadang yang diganti",
+          "tag": "materi"
+        },
+        {
+          "h": "7. Kata pendukung di bab ini",
+          "p": "- 自動車[じどうしゃ] (jidōsha)\n  Mobil.\n- 分解[ぶんかい] (bunkai)\n  Pembongkaran.\n- 組[く]み立[た]て (kumitate)\n  Perakitan.\n- 工具[こうぐ] (kōgu)\n  Perkakas.\n- 故障[こしょう] (koshō)\n  Kerusakan.\n- 高電圧[こうでんあつ] (kōden'atsu)\n  Tegangan tinggi.",
+          "tag": "materi"
+        },
+        {
+          "h": "8. Contoh kalimat",
+          "p": "1) エンジンの音[おと]がおかしいです。\n  enjin no oto ga okashii desu.\n  Suara mesinnya aneh.\n2) 車[くるま]をリフトに乗[の]せてください。\n  kuruma o rifuto ni nosete kudasai.\n  Tolong naikkan mobilnya ke lift.\n3) 部品[ぶひん]を交換[こうかん]しました。\n  buhin o kōkan shimashita.\n  Suku cadangnya sudah saya ganti.\n4) 下[した]に入[はい]る前[まえ]に確認[かくにん]します。\n  shita ni hairu mae ni kakunin shimasu.\n  Saya periksa sebelum masuk ke bawah.",
+          "tag": "materi"
+        },
+        {
+          "h": "9. Percakapan: menerima kendaraan",
+          "p": "A: どんな症状[しょうじょう]ですか。\n  donna shōjō desu ka.\n  Gejalanya bagaimana?\nB: ブレーキを踏[ふ]むと、キーキー鳴[な]ります。\n  burēki o fumu to, kīkī narimasu.\n  Kalau rem diinjak, berbunyi mencicit.\nA: わかりました。ブレーキパッドを点検[てんけん]します。\n  wakarimashita. burēki paddo o tenken shimasu.\n  Baik. Saya periksa kampas remnya.",
+          "tag": "materi"
+        },
+        {
+          "h": "Kendaraan hibrida dan listrik",
+          "p": "Kabel tegangan tinggi berwarna oranye.\nJangan disentuh sebelum sistem dimatikan oleh orang yang sudah terlatih dan memakai sarung tangan isolasi.",
+          "tag": "tip"
+        }
+      ],
+      "items": [
+        {
+          "jp": "自動車",
+          "furi": "自動車[じどうしゃ]",
+          "kana": "じどうしゃ",
+          "romaji": "jidōsha",
+          "baca": "ji-doo-sha",
+          "arti": "mobil"
+        },
+        {
+          "jp": "整備",
+          "furi": "整備[せいび]",
+          "kana": "せいび",
+          "romaji": "seibi",
+          "baca": "sei-bi",
+          "arti": "perawatan"
+        },
+        {
+          "jp": "点検",
+          "furi": "点検[てんけん]",
+          "kana": "てんけん",
+          "romaji": "tenken",
+          "baca": "ten-ken",
+          "arti": "pemeriksaan"
+        },
+        {
+          "jp": "分解",
+          "furi": "分解[ぶんかい]",
+          "kana": "ぶんかい",
+          "romaji": "bunkai",
+          "baca": "bun-ka-i",
+          "arti": "pembongkaran"
+        },
+        {
+          "jp": "組み立て",
+          "furi": "組[く]み立[た]て",
+          "kana": "くみたて",
+          "romaji": "kumitate",
+          "baca": "ku-mi-ta-te",
+          "arti": "perakitan"
+        },
+        {
+          "jp": "部品",
+          "furi": "部品[ぶひん]",
+          "kana": "ぶひん",
+          "romaji": "buhin",
+          "baca": "bu-hin",
+          "arti": "suku cadang"
+        },
+        {
+          "jp": "工具",
+          "furi": "工具[こうぐ]",
+          "kana": "こうぐ",
+          "romaji": "kōgu",
+          "baca": "koo-gu",
+          "arti": "perkakas"
+        },
+        {
+          "jp": "車検",
+          "furi": "車検[しゃけん]",
+          "kana": "しゃけん",
+          "romaji": "shaken",
+          "baca": "sha-ken",
+          "arti": "uji layak jalan"
+        },
+        {
+          "jp": "交換",
+          "furi": "交換[こうかん]",
+          "kana": "こうかん",
+          "romaji": "kōkan",
+          "baca": "koo-kan",
+          "arti": "penggantian"
+        },
+        {
+          "jp": "故障",
+          "furi": "故障[こしょう]",
+          "kana": "こしょう",
+          "romaji": "koshō",
+          "baca": "ko-shoo",
+          "arti": "kerusakan"
+        },
+        {
+          "jp": "高電圧",
+          "furi": "高電圧[こうでんあつ]",
+          "kana": "こうでんあつ",
+          "romaji": "kōden'atsu",
+          "baca": "koo-den-a-tsu",
+          "arti": "tegangan tinggi"
+        },
+        {
+          "jp": "日常点検",
+          "furi": "日常点検[にちじょうてんけん]",
+          "kana": "にちじょうてんけん",
+          "romaji": "nichijō tenken",
+          "baca": "ni-chi-joo ten-ken",
+          "arti": "pemeriksaan harian oleh pemakai"
+        },
+        {
+          "jp": "定期点検",
+          "furi": "定期点検[ていきてんけん]",
+          "kana": "ていきてんけん",
+          "romaji": "teiki tenken",
+          "baca": "tei-ki ten-ken",
+          "arti": "pemeriksaan berkala, misalnya tiap 12 bulan"
+        },
+        {
+          "jp": "特定整備",
+          "furi": "特定整備[とくていせいび]",
+          "kana": "とくていせいび",
+          "romaji": "tokutei seibi",
+          "baca": "to-ku-tei sei-bi",
+          "arti": "perbaikan bagian penting seperti mesin, rem, dan kemudi"
+        },
+        {
+          "jp": "部品交換",
+          "furi": "部品交換[ぶひんこうかん]",
+          "kana": "ぶひんこうかん",
+          "romaji": "buhin kōkan",
+          "baca": "bu-hin koo-kan",
+          "arti": "penggantian suku cadang"
+        }
+      ],
+      "ex": [
+        {
+          "t": "mc",
+          "q": "Saat melepas aki, yang dilepas dulu:",
+          "opts": [
+            "Kabel minus",
+            "Kabel plus",
+            "Keduanya bersamaan",
+            "Tutup sel"
+          ],
+          "a": 0,
+          "why": "Mencegah korsleting lewat bodi."
+        },
+        {
+          "t": "mc",
+          "q": "Sebelum masuk ke bawah mobil:",
+          "opts": [
+            "Pasang jack stand",
+            "Cukup dongkrak",
+            "Hidupkan mesin",
+            "Lepas ganjal roda"
+          ],
+          "a": 0,
+          "why": "Dongkrak bisa turun."
+        },
+        {
+          "t": "mc",
+          "q": "Warna kabel tegangan tinggi di mobil hibrida:",
+          "opts": [
+            "Oranye",
+            "Hitam",
+            "Hijau",
+            "Putih"
+          ],
+          "a": 0,
+          "why": "Tanda bahaya tegangan tinggi."
+        },
+        {
+          "t": "mc",
+          "q": "Batas lulus teori:",
+          "opts": [
+            "65%",
+            "50%",
+            "80%",
+            "60%"
+          ],
+          "a": 0,
+          "why": "Praktiknya 60%."
+        },
+        {
+          "t": "kanji",
+          "q": "Cara baca 「整備」",
+          "opts": [
+            "せいび",
+            "せいひ",
+            "ていび",
+            "せいぶ"
+          ],
+          "a": 0,
+          "why": "整備[せいび] = perawatan."
+        },
+        {
+          "t": "mc",
+          "q": "Sebelum masuk ke bawah mobil yang didongkrak:",
+          "opts": [
+            "Tumpu dengan jack stand",
+            "Cukup dongkrak",
+            "Hidupkan mesin",
+            "Lepas ganjal roda"
+          ],
+          "a": 0,
+          "why": "Dongkrak bisa turun tiba-tiba."
+        },
+        {
+          "t": "mc",
+          "q": "自動車[じどうしゃ] artinya…",
+          "opts": [
+            "Mobil",
+            "Pembongkaran",
+            "Perakitan",
+            "Suku cadang"
+          ],
+          "a": 0,
+          "why": "自動車[じどうしゃ] (jidōsha) = mobil."
+        },
+        {
+          "t": "mc",
+          "q": "整備[せいび] artinya…",
+          "opts": [
+            "Perawatan",
+            "Perakitan",
+            "Suku cadang",
+            "Perkakas"
+          ],
+          "a": 0,
+          "why": "整備[せいび] (seibi) = perawatan."
+        },
+        {
+          "t": "mc",
+          "q": "点検[てんけん] artinya…",
+          "opts": [
+            "Pemeriksaan",
+            "Suku cadang",
+            "Perkakas",
+            "Uji layak jalan"
+          ],
+          "a": 0,
+          "why": "点検[てんけん] (tenken) = pemeriksaan."
+        },
+        {
+          "t": "mc",
+          "q": "分解[ぶんかい] artinya…",
+          "opts": [
+            "Pembongkaran",
+            "Perkakas",
+            "Uji layak jalan",
+            "Penggantian"
+          ],
+          "a": 0,
+          "why": "分解[ぶんかい] (bunkai) = pembongkaran."
+        },
+        {
+          "t": "mc",
+          "q": "組[く]み立[た]て artinya…",
+          "opts": [
+            "Perakitan",
+            "Uji layak jalan",
+            "Penggantian",
+            "Kerusakan"
+          ],
+          "a": 0,
+          "why": "組[く]み立[た]て (kumitate) = perakitan."
+        },
+        {
+          "t": "mc",
+          "q": "部品[ぶひん] artinya…",
+          "opts": [
+            "Suku cadang",
+            "Penggantian",
+            "Kerusakan",
+            "Tegangan tinggi"
+          ],
+          "a": 0,
+          "why": "部品[ぶひん] (buhin) = suku cadang."
+        },
+        {
+          "t": "mc",
+          "q": "工具[こうぐ] artinya…",
+          "opts": [
+            "Perkakas",
+            "Kerusakan",
+            "Tegangan tinggi",
+            "Pemeriksaan harian oleh pemakai"
+          ],
+          "a": 0,
+          "why": "工具[こうぐ] (kōgu) = perkakas."
+        },
+        {
+          "t": "mc",
+          "q": "車検[しゃけん] artinya…",
+          "opts": [
+            "Uji layak jalan",
+            "Tegangan tinggi",
+            "Pemeriksaan harian oleh pemakai",
+            "Pemeriksaan berkala, misalnya tiap 12 bulan"
+          ],
+          "a": 0,
+          "why": "車検[しゃけん] (shaken) = uji layak jalan."
+        },
+        {
+          "t": "mc",
+          "q": "交換[こうかん] artinya…",
+          "opts": [
+            "Penggantian",
+            "Pemeriksaan harian oleh pemakai",
+            "Pemeriksaan berkala, misalnya tiap 12 bulan",
+            "Perbaikan bagian penting seperti mesin, rem, dan kemudi"
+          ],
+          "a": 0,
+          "why": "交換[こうかん] (kōkan) = penggantian."
+        },
+        {
+          "t": "mc",
+          "q": "故障[こしょう] artinya…",
+          "opts": [
+            "Kerusakan",
+            "Pemeriksaan berkala, misalnya tiap 12 bulan",
+            "Perbaikan bagian penting seperti mesin, rem, dan kemudi",
+            "Penggantian suku cadang"
+          ],
+          "a": 0,
+          "why": "故障[こしょう] (koshō) = kerusakan."
+        },
+        {
+          "t": "mc",
+          "q": "高電圧[こうでんあつ] artinya…",
+          "opts": [
+            "Tegangan tinggi",
+            "Perbaikan bagian penting seperti mesin, rem, dan kemudi",
+            "Penggantian suku cadang",
+            "Mobil"
+          ],
+          "a": 0,
+          "why": "高電圧[こうでんあつ] (kōden'atsu) = tegangan tinggi."
+        },
+        {
+          "t": "mc",
+          "q": "日常点検[にちじょうてんけん] artinya…",
+          "opts": [
+            "Pemeriksaan harian oleh pemakai",
+            "Penggantian suku cadang",
+            "Mobil",
+            "Perawatan"
+          ],
+          "a": 0,
+          "why": "日常点検[にちじょうてんけん] (nichijō tenken) = pemeriksaan harian oleh pemakai."
+        },
+        {
+          "t": "mc",
+          "q": "定期点検[ていきてんけん] artinya…",
+          "opts": [
+            "Pemeriksaan berkala, misalnya tiap 12 bulan",
+            "Mobil",
+            "Perawatan",
+            "Pembongkaran"
+          ],
+          "a": 0,
+          "why": "定期点検[ていきてんけん] (teiki tenken) = pemeriksaan berkala, misalnya tiap 12 bulan."
+        },
+        {
+          "t": "mc",
+          "q": "特定整備[とくていせいび] artinya…",
+          "opts": [
+            "Perbaikan bagian penting seperti mesin, rem, dan kemudi",
+            "Perawatan",
+            "Pemeriksaan",
+            "Pembongkaran"
+          ],
+          "a": 0,
+          "why": "特定整備[とくていせいび] (tokutei seibi) = perbaikan bagian penting seperti mesin, rem, dan kemudi."
+        }
+      ]
+    },
+    {
+      "id": "kn-intro",
+      "track": "konstruksi",
+      "title": "Konstruksi Bab 1: Ujian SSW Konstruksi & Aturan Kerja",
+      "jp": "建設業",
+      "kana": "けんせつぎょう",
+      "romaji": "kensetsugyō",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Mengenal tiga kategori kerja, format ujian, hukum dasar, dan kehidupan di lokasi proyek.",
+      "credit": "Ditulis sendiri oleh NichiYoubi mengikuti cakupan ujian resmi. Bukan salinan buku resmi dan bukan materi lembaga ujian.",
+      "pdf": {
+        "bidang": "Konstruksi",
+        "bab": "1. Ujian SSW Konstruksi & Aturan Kerja",
+        "tanya": true
+      },
+      "sections": [
+        {
+          "h": "1. Tiga kategori",
+          "p": "- 土木[どぼく] (teknik sipil)\n  Tanah, jalan, jembatan, bendungan, terowongan.\n- 建築[けんちく] (bangunan)\n  Rangka, tukang kayu, atap, plester, interior, cat.\n- ライフライン・設備[せつび]\n  Listrik, telekomunikasi, pipa, isolasi, AC.\nUjian dipilih menurut kategori.",
+          "tag": "materi"
+        },
+        {
+          "h": "2. Ujian",
+          "p": "- Teori\n  30 soal, 60 menit.\n- Praktik (di komputer)\n  20 soal, 40 menit.\n- Lulus\n  Minimal 65% di tiap bagian.\nPenyelenggara: 建設技能人材機構[けんせつぎのうじんざいきこう] (JAC).\nPedoman yang kami baca revisi Oktober 2022, jadi cek JAC untuk perubahan.",
+          "tag": "guide",
+          "src": [
+            "ujian-konstruksi"
+          ]
+        },
+        {
+          "h": "3. Hukum yang melindungi pekerja",
+          "p": "- 労働基準法[ろうどうきじゅんほう]\n  Jam kerja pada dasarnya 8 jam sehari dan 40 jam seminggu, istirahat, upah (賃金[ちんぎん], chingin), cuti berbayar.\n- 労働安全衛生法[ろうどうあんぜんえいせいほう]\n  Perusahaan wajib menjaga keselamatan, pekerja wajib mengikuti aturan.\n- 建設業法[けんせつぎょうほう]\n  Izin usaha dan penanggung jawab teknis.\n- 労災保険[ろうさいほけん]\n  Asuransi kecelakaan kerja, preminya ditanggung perusahaan.",
+          "tag": "materi"
+        },
+        {
+          "h": "4. Orang di lokasi",
+          "p": "- 元請[もとうけ]\n  Kontraktor utama.\n- 下請[したうけ]\n  Subkontraktor.\n- 現場監督[げんばかんとく]\n  Pengawas.\n- 職長[しょくちょう]\n  Mandor.\n- 職人[しょくにん]\n  Tukang.\nPengalaman kerja dicatat di CCUS (kartu karier konstruksi).",
+          "tag": "materi"
+        },
+        {
+          "h": "5. Satu hari di proyek",
+          "p": "朝礼[ちょうれい] (apel pagi) → senam radio → KY活動[かつどう] (prediksi bahaya) → kerja → istirahat → kerja → 片付[かたづ]け (beres-beres) → laporan. Salam khas: ご安全[あんぜん]に.",
+          "tag": "materi"
+        },
+        {
+          "h": "6. Keahlian di proyek",
+          "p": "- 鳶[とび] (tobi)\n  Pemasang perancah dan rangka baja.\n- 鉄筋工[てっきんこう] (tekkinkō)\n  Tukang besi tulangan.\n- 型枠大工[かたわくだいく] (katawaku daiku)\n  Tukang bekisting.\n- 左官[さかん] (sakan)\n  Tukang plester.\n- 配管工[はいかんこう] (haikankō)\n  Tukang pipa.\n- 電気工事士[でんきこうじし] (denki kōjishi)\n  Teknisi listrik berlisensi.\n- 解体工[かいたいこう] (kaitaikō)\n  Tukang bongkar bangunan.",
+          "tag": "materi"
+        },
+        {
+          "h": "7. Empat hal yang dikelola di proyek",
+          "p": "- 品質管理[ひんしつかんり] (hinshitsu kanri)\n  Pengendalian mutu.\n- 原価管理[げんかかんり] (genka kanri)\n  Pengendalian biaya.\n- 工程管理[こうていかんり] (kōtei kanri)\n  Pengendalian jadwal.\n- 安全管理[あんぜんかんり] (anzen kanri)\n  Pengendalian keselamatan.",
+          "tag": "materi"
+        },
+        {
+          "h": "8. Kata pendukung di bab ini",
+          "p": "- 図面[ずめん] (zumen)\n  Gambar kerja.\n- 資格[しかく] (shikaku)\n  Sertifikat / kualifikasi.",
+          "tag": "materi"
+        },
+        {
+          "h": "9. Contoh kalimat",
+          "p": "1) 今日[きょう]の作業[さぎょう]は何[なん]ですか。\n  kyō no sagyō wa nan desu ka.\n  Pekerjaan hari ini apa?\n2) 足場[あしば]を組[く]み立[た]てます。\n  ashiba o kumitatemasu.\n  Kita merakit perancah.\n3) 道具[どうぐ]を片付[かたづ]けてください。\n  dōgu o katazukete kudasai.\n  Tolong bereskan alatnya.\n4) ご安全[あんぜん]に。\n  go-anzen ni.\n  Selamat bekerja dengan aman.",
+          "tag": "materi"
+        },
+        {
+          "h": "10. Percakapan: KY sebelum kerja",
+          "p": "A: 今日[きょう]の危険[きけん]は何[なん]ですか。\n  kyō no kiken wa nan desu ka.\n  Apa bahaya hari ini?\nB: 雨[あめ]で足場[あしば]が滑[すべ]ります。\n  ame de ashiba ga suberimasu.\n  Perancahnya licin karena hujan.\nA: では、足元確認[あしもとかくにん]、ヨシ!\n  dewa, ashimoto kakunin, yoshi!\n  Kalau begitu, periksa pijakan, siap!",
+          "tag": "materi"
+        },
+        {
+          "h": "Peta belajar",
+          "p": "Modul alat, K3, instruksi, dan komunikasi di trek ini melatih bahasa Jepangnya.\nModul baru ini melatih isi ujiannya.",
+          "tag": "tip"
+        }
+      ],
+      "items": [
+        {
+          "jp": "建設",
+          "furi": "建設[けんせつ]",
+          "kana": "けんせつ",
+          "romaji": "kensetsu",
+          "baca": "ken-se-tsu",
+          "arti": "konstruksi"
+        },
+        {
+          "jp": "土木",
+          "furi": "土木[どぼく]",
+          "kana": "どぼく",
+          "romaji": "doboku",
+          "baca": "do-bo-ku",
+          "arti": "teknik sipil"
+        },
+        {
+          "jp": "建築",
+          "furi": "建築[けんちく]",
+          "kana": "けんちく",
+          "romaji": "kenchiku",
+          "baca": "ken-chi-ku",
+          "arti": "bangunan"
+        },
+        {
+          "jp": "設備",
+          "furi": "設備[せつび]",
+          "kana": "せつび",
+          "romaji": "setsubi",
+          "baca": "se-tsu-bi",
+          "arti": "instalasi"
+        },
+        {
+          "jp": "現場",
+          "furi": "現場[げんば]",
+          "kana": "げんば",
+          "romaji": "genba",
+          "baca": "gen-ba",
+          "arti": "lokasi kerja"
+        },
+        {
+          "jp": "職長",
+          "furi": "職長[しょくちょう]",
+          "kana": "しょくちょう",
+          "romaji": "shokuchō",
+          "baca": "sho-ku-choo",
+          "arti": "mandor"
+        },
+        {
+          "jp": "朝礼",
+          "furi": "朝礼[ちょうれい]",
+          "kana": "ちょうれい",
+          "romaji": "chōrei",
+          "baca": "choo-rei",
+          "arti": "apel pagi"
+        },
+        {
+          "jp": "図面",
+          "furi": "図面[ずめん]",
+          "kana": "ずめん",
+          "romaji": "zumen",
+          "baca": "zu-men",
+          "arti": "gambar kerja"
+        },
+        {
+          "jp": "資格",
+          "furi": "資格[しかく]",
+          "kana": "しかく",
+          "romaji": "shikaku",
+          "baca": "shi-ka-ku",
+          "arti": "sertifikat / kualifikasi"
+        },
+        {
+          "jp": "労災",
+          "furi": "労災[ろうさい]",
+          "kana": "ろうさい",
+          "romaji": "rōsai",
+          "baca": "roo-sa-i",
+          "arti": "kecelakaan kerja"
+        },
+        {
+          "jp": "賃金",
+          "furi": "賃金[ちんぎん]",
+          "kana": "ちんぎん",
+          "romaji": "chingin",
+          "baca": "chin-gin",
+          "arti": "upah"
+        },
+        {
+          "jp": "鳶",
+          "furi": "鳶[とび]",
+          "kana": "とび",
+          "romaji": "tobi",
+          "baca": "to-bi",
+          "arti": "pemasang perancah dan rangka baja"
+        },
+        {
+          "jp": "鉄筋工",
+          "furi": "鉄筋工[てっきんこう]",
+          "kana": "てっきんこう",
+          "romaji": "tekkinkō",
+          "baca": "tek-kin-koo",
+          "arti": "tukang besi tulangan"
+        },
+        {
+          "jp": "型枠大工",
+          "furi": "型枠大工[かたわくだいく]",
+          "kana": "かたわくだいく",
+          "romaji": "katawaku daiku",
+          "baca": "ka-ta-wa-ku da-i-ku",
+          "arti": "tukang bekisting"
+        },
+        {
+          "jp": "左官",
+          "furi": "左官[さかん]",
+          "kana": "さかん",
+          "romaji": "sakan",
+          "baca": "sa-kan",
+          "arti": "tukang plester"
+        },
+        {
+          "jp": "配管工",
+          "furi": "配管工[はいかんこう]",
+          "kana": "はいかんこう",
+          "romaji": "haikankō",
+          "baca": "ha-i-kan-koo",
+          "arti": "tukang pipa"
+        },
+        {
+          "jp": "電気工事士",
+          "furi": "電気工事士[でんきこうじし]",
+          "kana": "でんきこうじし",
+          "romaji": "denki kōjishi",
+          "baca": "den-ki koo-ji-shi",
+          "arti": "teknisi listrik berlisensi"
+        },
+        {
+          "jp": "解体工",
+          "furi": "解体工[かいたいこう]",
+          "kana": "かいたいこう",
+          "romaji": "kaitaikō",
+          "baca": "ka-i-ta-i-koo",
+          "arti": "tukang bongkar bangunan"
+        },
+        {
+          "jp": "品質管理",
+          "furi": "品質管理[ひんしつかんり]",
+          "kana": "ひんしつかんり",
+          "romaji": "hinshitsu kanri",
+          "baca": "hin-shi-tsu kan-ri",
+          "arti": "pengendalian mutu"
+        },
+        {
+          "jp": "原価管理",
+          "furi": "原価管理[げんかかんり]",
+          "kana": "げんかかんり",
+          "romaji": "genka kanri",
+          "baca": "gen-ka kan-ri",
+          "arti": "pengendalian biaya"
+        },
+        {
+          "jp": "工程管理",
+          "furi": "工程管理[こうていかんり]",
+          "kana": "こうていかんり",
+          "romaji": "kōtei kanri",
+          "baca": "koo-tei kan-ri",
+          "arti": "pengendalian jadwal"
+        },
+        {
+          "jp": "安全管理",
+          "furi": "安全管理[あんぜんかんり]",
+          "kana": "あんぜんかんり",
+          "romaji": "anzen kanri",
+          "baca": "an-zen kan-ri",
+          "arti": "pengendalian keselamatan"
+        }
+      ],
+      "ex": [
+        {
+          "t": "mc",
+          "q": "Pemasangan pipa air termasuk kategori…",
+          "opts": [
+            "ライフライン・設備[せつび]",
+            "土木[どぼく]",
+            "建築[けんちく]",
+            "造船[ぞうせん]"
+          ],
+          "a": 0,
+          "why": "Air, gas, listrik, dan AC."
+        },
+        {
+          "t": "mc",
+          "q": "Premi asuransi kecelakaan kerja dibayar oleh…",
+          "opts": [
+            "Perusahaan",
+            "Pekerja",
+            "Pemerintah desa",
+            "Keluarga"
+          ],
+          "a": 0,
+          "why": "労災保険[ろうさいほけん] ditanggung perusahaan."
+        },
+        {
+          "t": "mc",
+          "q": "Waktu ujian teori konstruksi:",
+          "opts": [
+            "60 menit",
+            "20 menit",
+            "120 menit",
+            "30 menit"
+          ],
+          "a": 0,
+          "why": "30 soal dalam 60 menit."
+        },
+        {
+          "t": "mc",
+          "q": "Kegiatan memprediksi bahaya sebelum bekerja:",
+          "opts": [
+            "KY活動[かつどう]",
+            "5S",
+            "CCUS",
+            "残業[ざんぎょう]"
+          ],
+          "a": 0,
+          "why": "危険予知[きけんよち]."
+        },
+        {
+          "t": "kanji",
+          "q": "Cara baca 「建築」",
+          "opts": [
+            "けんちく",
+            "けんちき",
+            "たてちく",
+            "けんじく"
+          ],
+          "a": 0,
+          "why": "建築[けんちく] = bangunan."
+        },
+        {
+          "t": "mc",
+          "q": "Tukang yang memasang perancah:",
+          "opts": [
+            "鳶[とび]",
+            "左官[さかん]",
+            "配管工[はいかんこう]",
+            "大工[だいく]"
+          ],
+          "a": 0,
+          "why": "Bekerja di ketinggian."
+        },
+        {
+          "t": "mc",
+          "q": "工程管理[こうていかんり] mengatur…",
+          "opts": [
+            "Jadwal",
+            "Warna cat",
+            "Gaji",
+            "Makanan"
+          ],
+          "a": 0,
+          "why": "工程 = tahapan pekerjaan."
+        },
+        {
+          "t": "mc",
+          "q": "建設[けんせつ] artinya…",
+          "opts": [
+            "Konstruksi",
+            "Instalasi",
+            "Lokasi kerja",
+            "Mandor"
+          ],
+          "a": 0,
+          "why": "建設[けんせつ] (kensetsu) = konstruksi."
+        },
+        {
+          "t": "mc",
+          "q": "土木[どぼく] artinya…",
+          "opts": [
+            "Teknik sipil",
+            "Lokasi kerja",
+            "Mandor",
+            "Apel pagi"
+          ],
+          "a": 0,
+          "why": "土木[どぼく] (doboku) = teknik sipil."
+        },
+        {
+          "t": "mc",
+          "q": "建築[けんちく] artinya…",
+          "opts": [
+            "Bangunan",
+            "Mandor",
+            "Apel pagi",
+            "Gambar kerja"
+          ],
+          "a": 0,
+          "why": "建築[けんちく] (kenchiku) = bangunan."
+        },
+        {
+          "t": "mc",
+          "q": "設備[せつび] artinya…",
+          "opts": [
+            "Instalasi",
+            "Apel pagi",
+            "Gambar kerja",
+            "Sertifikat / kualifikasi"
+          ],
+          "a": 0,
+          "why": "設備[せつび] (setsubi) = instalasi."
+        },
+        {
+          "t": "mc",
+          "q": "現場[げんば] artinya…",
+          "opts": [
+            "Lokasi kerja",
+            "Sertifikat / kualifikasi",
+            "Upah",
+            "Pemasang perancah dan rangka baja"
+          ],
+          "a": 0,
+          "why": "現場[げんば] (genba) = lokasi kerja."
+        },
+        {
+          "t": "mc",
+          "q": "職長[しょくちょう] artinya…",
+          "opts": [
+            "Mandor",
+            "Sertifikat / kualifikasi",
+            "Kecelakaan kerja",
+            "Upah"
+          ],
+          "a": 0,
+          "why": "職長[しょくちょう] (shokuchō) = mandor."
+        },
+        {
+          "t": "mc",
+          "q": "朝礼[ちょうれい] artinya…",
+          "opts": [
+            "Apel pagi",
+            "Kecelakaan kerja",
+            "Upah",
+            "Pemasang perancah dan rangka baja"
+          ],
+          "a": 0,
+          "why": "朝礼[ちょうれい] (chōrei) = apel pagi."
+        },
+        {
+          "t": "mc",
+          "q": "図面[ずめん] artinya…",
+          "opts": [
+            "Gambar kerja",
+            "Upah",
+            "Pemasang perancah dan rangka baja",
+            "Tukang besi tulangan"
+          ],
+          "a": 0,
+          "why": "図面[ずめん] (zumen) = gambar kerja."
+        },
+        {
+          "t": "mc",
+          "q": "資格[しかく] artinya…",
+          "opts": [
+            "Sertifikat / kualifikasi",
+            "Pemasang perancah dan rangka baja",
+            "Tukang besi tulangan",
+            "Tukang bekisting"
+          ],
+          "a": 0,
+          "why": "資格[しかく] (shikaku) = sertifikat / kualifikasi."
+        },
+        {
+          "t": "mc",
+          "q": "労災[ろうさい] artinya…",
+          "opts": [
+            "Kecelakaan kerja",
+            "Tukang besi tulangan",
+            "Tukang bekisting",
+            "Tukang plester"
+          ],
+          "a": 0,
+          "why": "労災[ろうさい] (rōsai) = kecelakaan kerja."
+        },
+        {
+          "t": "mc",
+          "q": "賃金[ちんぎん] artinya…",
+          "opts": [
+            "Upah",
+            "Tukang bekisting",
+            "Tukang plester",
+            "Tukang pipa"
+          ],
+          "a": 0,
+          "why": "賃金[ちんぎん] (chingin) = upah."
+        },
+        {
+          "t": "mc",
+          "q": "鳶[とび] artinya…",
+          "opts": [
+            "Pemasang perancah dan rangka baja",
+            "Tukang plester",
+            "Tukang pipa",
+            "Teknisi listrik berlisensi"
+          ],
+          "a": 0,
+          "why": "鳶[とび] (tobi) = pemasang perancah dan rangka baja."
+        },
+        {
+          "t": "mc",
+          "q": "鉄筋工[てっきんこう] artinya…",
+          "opts": [
+            "Tukang besi tulangan",
+            "Teknisi listrik berlisensi",
+            "Pengendalian mutu",
+            "Pengendalian biaya"
+          ],
+          "a": 0,
+          "why": "鉄筋工[てっきんこう] (tekkinkō) = tukang besi tulangan."
+        }
+      ]
+    },
+    {
+      "id": "mn-intro",
+      "track": "manufaktur",
+      "title": "Manufaktur Bab 1: Ujian SSW Manufaktur & Pilihan Bidang",
+      "jp": "工業製品製造業",
+      "kana": "こうぎょうせいひん せいぞうぎょう",
+      "romaji": "kōgyō seihin seizōgyō",
+      "estimate": "2 hari",
+      "kind": "vocab",
+      "goal": "Mengenal kategori kerja, sistem ujian terbaru, dan cara memilih bidang.",
+      "credit": "Ditulis sendiri oleh NichiYoubi mengikuti cakupan ujian resmi. Bukan salinan buku resmi dan bukan materi lembaga ujian.",
+      "pdf": {
+        "bidang": "Manufaktur",
+        "bab": "1. Ujian SSW Manufaktur & Pilihan Bidang",
+        "tanya": true
+      },
+      "sections": [
+        {
+          "h": "1. Kategori utama",
+          "p": "- 機械金属加工[きかいきんぞくかこう] (pengolahan mesin dan logam)\n  Pengecoran, tempa, die casting, pemesinan, pres, las, pelat, perakitan, cat, inspeksi (検査[けんさ], kensa), perawatan mesin, plastik, kemasan.\n- 電気電子機器組立[でんきでんしききくみた]て (perakitan listrik dan elektronik)\n- 金属表面処理[きんぞくひょうめんしょり] (pelapisan logam)\n  めっき dan anodisasi aluminium.",
+          "tag": "materi"
+        },
+        {
+          "h": "2. Ujian",
+          "p": "Pedoman revisi Juli 2026:\n- Teori\n  30 soal ○✕, 40 menit, lulus 65 dari 100.\n- Praktik (di komputer)\n  10 soal pilihan, 40 menit, lulus 60 dari 100.\nKategori lain juga punya ujian SSW 1, misalnya karton, produk beton, percetakan, tekstil, jahit, kabel, furnitur, karet, dan tas.\nUjian memilih topik sesuai pekerjaan.",
+          "tag": "guide",
+          "src": [
+            "ujian-manufaktur"
+          ]
+        },
+        {
+          "h": "3. Isi trek tambahan ini",
+          "p": "Modul ini ditulis dari pengetahuan umum teknik dan daftar pekerjaan resmi.\nKerjakan juga contoh soal di situs resmi Kementerian Ekonomi Jepang (METI).",
+          "tag": "materi"
+        },
+        {
+          "h": "4. Istilah pabrik",
+          "p": "- 生産計画[せいさんけいかく]\n  Rencana produksi.\n- 工程[こうてい]\n  Tahapan.\n- 段取[だんど]り\n  Persiapan ganti produk.\n- タクトタイム\n  Waktu per barang.\n- 不良品[ふりょうひん]\n  Barang cacat.\n- 良品[りょうひん]\n  Barang baik.\n- 手直[てなお]し\n  Perbaikan.\n- ロット\n  Kelompok produksi.",
+          "tag": "materi"
+        },
+        {
+          "h": "5. Kata pendukung di bab ini",
+          "p": "- 製造[せいぞう] (seizō)\n  Pembuatan.\n- 工場[こうじょう] (kōjō)\n  Pabrik.\n- 溶接[ようせつ] (yōsetsu)\n  Pengelasan.\n- 鋳造[ちゅうぞう] (chūzō)\n  Pengecoran logam.\n- 鍛造[たんぞう] (tanzō)\n  Penempaan.\n- 板金[ばんきん] (bankin)\n  Pelat logam.\n- 保全[ほぜん] (hozen)\n  Perawatan mesin.",
+          "tag": "materi"
+        },
+        {
+          "h": "6. Contoh kalimat",
+          "p": "1) この機械[きかい]の使[つか]い方[かた]を教[おし]えてください。\n  kono kikai no tsukaikata o oshiete kudasai.\n  Tolong ajari cara memakai mesin ini.\n2) 不良品[ふりょうひん]が出[で]ました。\n  furyōhin ga demashita.\n  Ada barang cacat.\n3) 段取[だんど]りをします。\n  dandori o shimasu.\n  Saya menyiapkan pergantian produk.\n4) 今日[きょう]の生産[せいさん]は五百個[ごひゃっこ]です。\n  kyō no seisan wa gohyakko desu.\n  Produksi hari ini 500 buah.",
+          "tag": "materi"
+        },
+        {
+          "h": "7. Percakapan: menemukan barang cacat",
+          "p": "A: 班長[はんちょう]、傷[きず]のある部品[ぶひん]がありました。\n  hanchō, kizu no aru buhin ga arimashita.\n  Ketua regu, ada komponen yang tergores.\nB: 何個[なんこ]ですか。機械[きかい]を止[と]めて、分[わ]けておいてください。\n  nan-ko desu ka. kikai o tomete, wakete oite kudasai.\n  Berapa buah? Hentikan mesin dan pisahkan.",
+          "tag": "materi"
+        },
+        {
+          "h": "Memilih topik",
+          "p": "Pilih sesuai lowongan yang dituju, bukan yang terlihat mudah.\nTanyakan kepada perusahaan nama pekerjaan (作業名[さぎょうめい]) secara tepat.",
+          "tag": "tip"
+        }
+      ],
+      "items": [
+        {
+          "jp": "製造",
+          "furi": "製造[せいぞう]",
+          "kana": "せいぞう",
+          "romaji": "seizō",
+          "baca": "sei-zoo",
+          "arti": "pembuatan"
+        },
+        {
+          "jp": "工場",
+          "furi": "工場[こうじょう]",
+          "kana": "こうじょう",
+          "romaji": "kōjō",
+          "baca": "koo-joo",
+          "arti": "pabrik"
+        },
+        {
+          "jp": "溶接",
+          "furi": "溶接[ようせつ]",
+          "kana": "ようせつ",
+          "romaji": "yōsetsu",
+          "baca": "yoo-se-tsu",
+          "arti": "pengelasan"
+        },
+        {
+          "jp": "鋳造",
+          "furi": "鋳造[ちゅうぞう]",
+          "kana": "ちゅうぞう",
+          "romaji": "chūzō",
+          "baca": "chuu-zoo",
+          "arti": "pengecoran logam"
+        },
+        {
+          "jp": "鍛造",
+          "furi": "鍛造[たんぞう]",
+          "kana": "たんぞう",
+          "romaji": "tanzō",
+          "baca": "tan-zoo",
+          "arti": "penempaan"
+        },
+        {
+          "jp": "板金",
+          "furi": "板金[ばんきん]",
+          "kana": "ばんきん",
+          "romaji": "bankin",
+          "baca": "ban-kin",
+          "arti": "pelat logam"
+        },
+        {
+          "jp": "組立て",
+          "furi": "組立[くみた]て",
+          "kana": "くみたて",
+          "romaji": "kumitate",
+          "baca": "ku-mi-ta-te",
+          "arti": "perakitan"
+        },
+        {
+          "jp": "検査",
+          "furi": "検査[けんさ]",
+          "kana": "けんさ",
+          "romaji": "kensa",
+          "baca": "ken-sa",
+          "arti": "inspeksi"
+        },
+        {
+          "jp": "保全",
+          "furi": "保全[ほぜん]",
+          "kana": "ほぜん",
+          "romaji": "hozen",
+          "baca": "ho-zen",
+          "arti": "perawatan mesin"
+        },
+        {
+          "jp": "不良品",
+          "furi": "不良品[ふりょうひん]",
+          "kana": "ふりょうひん",
+          "romaji": "furyōhin",
+          "baca": "fu-ryoo-hin",
+          "arti": "barang cacat"
+        },
+        {
+          "jp": "工程",
+          "furi": "工程[こうてい]",
+          "kana": "こうてい",
+          "romaji": "kōtei",
+          "baca": "koo-tei",
+          "arti": "tahapan proses"
+        },
+        {
+          "jp": "段取り",
+          "furi": "段取[だんど]り",
+          "kana": "だんどり",
+          "romaji": "dandori",
+          "baca": "dan-do-ri",
+          "arti": "persiapan kerja"
+        }
+      ],
+      "ex": [
+        {
+          "t": "mc",
+          "q": "めっき termasuk kategori…",
+          "opts": [
+            "金属表面処理[きんぞくひょうめんしょり]",
+            "電気電子機器組立[でんきでんしききくみた]て",
+            "紙器製造[しきせいぞう]",
+            "縫製[ほうせい]"
+          ],
+          "a": 0,
+          "why": "Pelapisan logam."
+        },
+        {
+          "t": "mc",
+          "q": "Batas lulus praktik ujian manufaktur:",
+          "opts": [
+            "60 dari 100",
+            "80 dari 100",
+            "50 dari 100",
+            "90 dari 100"
+          ],
+          "a": 0,
+          "why": "Teorinya 65."
+        },
+        {
+          "t": "mc",
+          "q": "Arti 段取[だんど]り:",
+          "opts": [
+            "Persiapan sebelum atau saat ganti produk",
+            "Barang cacat",
+            "Jam lembur",
+            "Upah"
+          ],
+          "a": 0,
+          "why": "Persiapan cepat mengurangi waktu berhenti."
+        },
+        {
+          "t": "kanji",
+          "q": "Cara baca 「溶接」",
+          "opts": [
+            "ようせつ",
+            "ようせき",
+            "とけせつ",
+            "ようぜつ"
+          ],
+          "a": 0,
+          "why": "溶接[ようせつ] = pengelasan."
+        },
+        {
+          "t": "mc",
+          "q": "製造[せいぞう] artinya…",
+          "opts": [
+            "Pembuatan",
+            "Pengecoran logam",
+            "Penempaan",
+            "Pelat logam"
+          ],
+          "a": 0,
+          "why": "製造[せいぞう] (seizō) = pembuatan."
+        },
+        {
+          "t": "mc",
+          "q": "工場[こうじょう] artinya…",
+          "opts": [
+            "Pabrik",
+            "Penempaan",
+            "Pelat logam",
+            "Perakitan"
+          ],
+          "a": 0,
+          "why": "工場[こうじょう] (kōjō) = pabrik."
+        },
+        {
+          "t": "mc",
+          "q": "溶接[ようせつ] artinya…",
+          "opts": [
+            "Pengelasan",
+            "Pelat logam",
+            "Perakitan",
+            "Inspeksi"
+          ],
+          "a": 0,
+          "why": "溶接[ようせつ] (yōsetsu) = pengelasan."
+        },
+        {
+          "t": "mc",
+          "q": "鋳造[ちゅうぞう] artinya…",
+          "opts": [
+            "Pengecoran logam",
+            "Perakitan",
+            "Inspeksi",
+            "Perawatan mesin"
+          ],
+          "a": 0,
+          "why": "鋳造[ちゅうぞう] (chūzō) = pengecoran logam."
+        },
+        {
+          "t": "mc",
+          "q": "鍛造[たんぞう] artinya…",
+          "opts": [
+            "Penempaan",
+            "Inspeksi",
+            "Perawatan mesin",
+            "Barang cacat"
+          ],
+          "a": 0,
+          "why": "鍛造[たんぞう] (tanzō) = penempaan."
+        },
+        {
+          "t": "mc",
+          "q": "板金[ばんきん] artinya…",
+          "opts": [
+            "Pelat logam",
+            "Perawatan mesin",
+            "Barang cacat",
+            "Tahapan proses"
+          ],
+          "a": 0,
+          "why": "板金[ばんきん] (bankin) = pelat logam."
+        },
+        {
+          "t": "mc",
+          "q": "組立[くみた]て artinya…",
+          "opts": [
+            "Perakitan",
+            "Barang cacat",
+            "Tahapan proses",
+            "Persiapan kerja"
+          ],
+          "a": 0,
+          "why": "組立[くみた]て (kumitate) = perakitan."
+        },
+        {
+          "t": "mc",
+          "q": "検査[けんさ] artinya…",
+          "opts": [
+            "Inspeksi",
+            "Tahapan proses",
+            "Persiapan kerja",
+            "Pembuatan"
+          ],
+          "a": 0,
+          "why": "検査[けんさ] (kensa) = inspeksi."
+        },
+        {
+          "t": "mc",
+          "q": "保全[ほぜん] artinya…",
+          "opts": [
+            "Perawatan mesin",
+            "Persiapan kerja",
+            "Pembuatan",
+            "Pabrik"
+          ],
+          "a": 0,
+          "why": "保全[ほぜん] (hozen) = perawatan mesin."
+        },
+        {
+          "t": "mc",
+          "q": "不良品[ふりょうひん] artinya…",
+          "opts": [
+            "Barang cacat",
+            "Pembuatan",
+            "Pabrik",
+            "Pengelasan"
+          ],
+          "a": 0,
+          "why": "不良品[ふりょうひん] (furyōhin) = barang cacat."
+        },
+        {
+          "t": "mc",
+          "q": "工程[こうてい] artinya…",
+          "opts": [
+            "Tahapan proses",
+            "Pabrik",
+            "Pengelasan",
+            "Pengecoran logam"
+          ],
+          "a": 0,
+          "why": "工程[こうてい] (kōtei) = tahapan proses."
+        }
+      ]
+    },
+    {
+      "id": "ik-intro",
+      "track": "perikanan",
+      "title": "Perikanan Bab 1: Perikanan (Ikan, Kapal & Navigasi)",
+      "jp": "漁業全般",
+      "kana": "ぎょぎょう ぜんぱん",
+      "romaji": "gyogyō zenpan",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Mengenal ujian, jenis perikanan Jepang, bagian kapal, awak, kompas, dan arus laut.",
+      "credit": "Ditulis sendiri oleh NichiYoubi mengikuti cakupan ujian resmi. Bukan salinan buku resmi dan bukan materi lembaga ujian.",
+      "pdf": {
+        "bidang": "Perikanan",
+        "bab": "1. Perikanan (Ikan, Kapal & Navigasi)",
+        "tanya": true
+      },
+      "sections": [
+        {
+          "h": "1. Ujian",
+          "p": "Ada dua ujian SSW 1: 漁業[ぎょぎょう] (penangkapan) dan 養殖業[ようしょくぎょう] (budidaya).\nUjian terdiri dari teori (terutama ○✕) dan praktik dengan gambar (terutama pilihan).\nLulus penangkapan: 65% dari jumlah kedua bagian.\nPenyelenggara: 大日本水産会 (Japan Fisheries Association).",
+          "tag": "guide",
+          "src": [
+            "ujian-perikanan"
+          ]
+        },
+        {
+          "h": "2. Jenis perikanan",
+          "p": "- 沿岸[えんがん]漁業\n  Dekat pantai dengan kapal kecil.\n- 沖合[おきあい]漁業\n  Di dalam 200 mil laut.\n- 遠洋[えんよう]漁業\n  Di luar 200 mil laut.\n- 内水面[ないすいめん]漁業\n  Sungai dan danau.\n- 養殖[ようしょく]\n  Membesarkan ikan, kerang, atau rumput laut.",
+          "tag": "materi"
+        },
+        {
+          "h": "3. Ikan penting",
+          "p": "Di dekat permukaan: かつお (cakalang), いわし (sarden), さんま, まぐろ (tuna), さば (makerel), ぶり.\nDi dekat dasar: かに (kepiting), えび (udang), たら, ひらめ, いか.\nRacun: ふぐ (buntal), jangan diolah tanpa kualifikasi.",
+          "tag": "materi"
+        },
+        {
+          "h": "4. Bagian kapal",
+          "p": "船首[せんしゅ] atau おもて (haluan), 船尾[せんび] atau とも (buritan), 右舷[うげん] (kanan), 左舷[さげん] (kiri), 甲板[かんぱん] (geladak), 操舵室[そうだしつ] atau ブリッジ (anjungan), 機関室[きかんしつ] (kamar mesin), 舵[かじ] (kemudi), スクリュー, 魚倉[ぎょそう] (palka ikan).\nPerintah kemudi: 面舵[おもかじ] ke kanan, 取舵[とりかじ] ke kiri.\nLampu: kanan hijau, kiri merah, tiang dan buritan putih.",
+          "tag": "materi"
+        },
+        {
+          "h": "5. Awak kapal",
+          "p": "- 漁労長[ぎょろうちょう]\n  Pemimpin operasi tangkap.\n- 船長[せんちょう]\n  Kapten.\n- 機関長[きかんちょう]\n  Kepala mesin.\n- 航海士[こうかいし]\n  Perwira navigasi.\n- 甲板長[こうはんちょう]\n  Kepala kelasi.\n- 通信長[つうしんちょう]\n  Komunikasi.\n- 甲板員[こうはんいん]\n  Kelasi.",
+          "tag": "materi"
+        },
+        {
+          "h": "6. Menghindari tabrakan",
+          "p": "- Berhadapan\n  Keduanya belok kanan.\n- Memotong\n  Kapal yang melihat kapal lain di sisi KANANNYA yang menghindar.\n- Lalu lintas di sisi kanan\nTetap awasi, karena kapal lain belum tentu menghindar.",
+          "tag": "materi"
+        },
+        {
+          "h": "7. Kompas, peta, dan arus",
+          "p": "N utara, E timur, S selatan, W barat.\nDi peta laut (海図[かいず], kaizu) angka = kedalaman, S = pasir, R = batu.\nBuku belajar perikanan menulis G untuk lumpur, sedangkan peta laut umum memakai M (mud).\nIkuti keterangan di petamu.\nArus hangat: 黒潮[くろしお], 対馬海流[つしまかいりゅう].\nArus dingin: 親潮[おやしお], リマン海流[かいりゅう].\nPertemuan arus (潮目[しおめ]) kaya ikan.\n大陸棚[たいりくだな] = paparan benua, daerah tangkap yang baik.",
+          "tag": "materi"
+        },
+        {
+          "h": "8. Nama kapal dan pelabuhan",
+          "p": "- 母港[ぼこう] (bokō)\n  Pelabuhan asal.\n- 出港[しゅっこう] (shukkō)\n  Berangkat dari pelabuhan.\n- 入港[にゅうこう] (nyūkō)\n  Masuk pelabuhan.\n- 操業[そうぎょう] (sōgyō)\n  Kegiatan menangkap ikan.\n- 当直[とうちょく] (tōchoku)\n  Tugas jaga bergiliran.\n- 航海[こうかい] (kōkai)\n  Pelayaran.",
+          "tag": "materi"
+        },
+        {
+          "h": "9. Alat navigasi",
+          "p": "- 羅針盤[らしんばん] (rashinban)\n  Kompas.\n- レーダー (rēdā)\n  Menampilkan kapal dan daratan, juga saat berkabut.\n- GPS (jīpīesu)\n  Menunjukkan posisi kapal.\n- 無線[むせん] (musen)\n  Radio komunikasi.\n- 汽笛[きてき] (kiteki)\n  Peluit kapal untuk memberi tanda.",
+          "tag": "materi"
+        },
+        {
+          "h": "10. Contoh kalimat",
+          "p": "1) 明日[あした]の朝[あさ]四時[よじ]に出港[しゅっこう]します。\n  ashita no asa yo-ji ni shukkō shimasu.\n  Kita berangkat besok jam empat pagi.\n2) 右[みぎ]に船[ふね]が見[み]えます。\n  migi ni fune ga miemasu.\n  Terlihat kapal di sebelah kanan.\n3) ロープを取[と]ってください。\n  rōpu o totte kudasai.\n  Tolong ambilkan talinya.\n4) 波[なみ]が高[たか]いです。\n  nami ga takai desu.\n  Ombaknya tinggi.",
+          "tag": "materi"
+        },
+        {
+          "h": "11. Percakapan: tugas jaga",
+          "p": "A: 前方[ぜんぽう]に漁船[ぎょせん]がいます。\n  zenpō ni gyosen ga imasu.\n  Ada kapal ikan di depan.\nB: 了解[りょうかい]。面舵[おもかじ]。\n  ryōkai. omokaji.\n  Dimengerti. Kemudi ke kanan.",
+          "tag": "materi"
+        },
+        {
+          "h": "Hafalan warna",
+          "p": "Kanan hijau, kiri merah.\nSama seperti lampu ujung sayap pesawat.",
+          "tag": "tip"
+        }
+      ],
+      "items": [
+        {
+          "jp": "漁業",
+          "furi": "漁業[ぎょぎょう]",
+          "kana": "ぎょぎょう",
+          "romaji": "gyogyō",
+          "baca": "gyo-gyoo",
+          "arti": "perikanan"
+        },
+        {
+          "jp": "漁船",
+          "furi": "漁船[ぎょせん]",
+          "kana": "ぎょせん",
+          "romaji": "gyosen",
+          "baca": "gyo-sen",
+          "arti": "kapal ikan"
+        },
+        {
+          "jp": "船首",
+          "furi": "船首[せんしゅ]",
+          "kana": "せんしゅ",
+          "romaji": "senshu",
+          "baca": "sen-shu",
+          "arti": "haluan"
+        },
+        {
+          "jp": "船尾",
+          "furi": "船尾[せんび]",
+          "kana": "せんび",
+          "romaji": "senbi",
+          "baca": "sen-bi",
+          "arti": "buritan"
+        },
+        {
+          "jp": "右舷",
+          "furi": "右舷[うげん]",
+          "kana": "うげん",
+          "romaji": "ugen",
+          "baca": "u-gen",
+          "arti": "sisi kanan kapal"
+        },
+        {
+          "jp": "左舷",
+          "furi": "左舷[さげん]",
+          "kana": "さげん",
+          "romaji": "sagen",
+          "baca": "sa-gen",
+          "arti": "sisi kiri kapal"
+        },
+        {
+          "jp": "甲板",
+          "furi": "甲板[かんぱん]",
+          "kana": "かんぱん",
+          "romaji": "kanpan",
+          "baca": "kan-pan",
+          "arti": "geladak"
+        },
+        {
+          "jp": "船長",
+          "furi": "船長[せんちょう]",
+          "kana": "せんちょう",
+          "romaji": "senchō",
+          "baca": "sen-choo",
+          "arti": "kapten kapal"
+        },
+        {
+          "jp": "面舵",
+          "furi": "面舵[おもかじ]",
+          "kana": "おもかじ",
+          "romaji": "omokaji",
+          "baca": "o-mo-ka-ji",
+          "arti": "kemudi kanan"
+        },
+        {
+          "jp": "取舵",
+          "furi": "取舵[とりかじ]",
+          "kana": "とりかじ",
+          "romaji": "torikaji",
+          "baca": "to-ri-ka-ji",
+          "arti": "kemudi kiri"
+        },
+        {
+          "jp": "黒潮",
+          "furi": "黒潮[くろしお]",
+          "kana": "くろしお",
+          "romaji": "kuroshio",
+          "baca": "ku-ro-shi-o",
+          "arti": "arus hangat Kuroshio"
+        },
+        {
+          "jp": "親潮",
+          "furi": "親潮[おやしお]",
+          "kana": "おやしお",
+          "romaji": "oyashio",
+          "baca": "o-ya-shi-o",
+          "arti": "arus dingin Oyashio"
+        },
+        {
+          "jp": "海図",
+          "furi": "海図[かいず]",
+          "kana": "かいず",
+          "romaji": "kaizu",
+          "baca": "ka-i-zu",
+          "arti": "peta laut"
+        },
+        {
+          "jp": "母港",
+          "furi": "母港[ぼこう]",
+          "kana": "ぼこう",
+          "romaji": "bokō",
+          "baca": "bo-koo",
+          "arti": "pelabuhan asal"
+        },
+        {
+          "jp": "出港",
+          "furi": "出港[しゅっこう]",
+          "kana": "しゅっこう",
+          "romaji": "shukkō",
+          "baca": "shuk-koo",
+          "arti": "berangkat dari pelabuhan"
+        },
+        {
+          "jp": "入港",
+          "furi": "入港[にゅうこう]",
+          "kana": "にゅうこう",
+          "romaji": "nyūkō",
+          "baca": "nyuu-koo",
+          "arti": "masuk pelabuhan"
+        },
+        {
+          "jp": "操業",
+          "furi": "操業[そうぎょう]",
+          "kana": "そうぎょう",
+          "romaji": "sōgyō",
+          "baca": "soo-gyoo",
+          "arti": "kegiatan menangkap ikan"
+        },
+        {
+          "jp": "当直",
+          "furi": "当直[とうちょく]",
+          "kana": "とうちょく",
+          "romaji": "tōchoku",
+          "baca": "too-cho-ku",
+          "arti": "tugas jaga bergiliran"
+        },
+        {
+          "jp": "航海",
+          "furi": "航海[こうかい]",
+          "kana": "こうかい",
+          "romaji": "kōkai",
+          "baca": "koo-ka-i",
+          "arti": "pelayaran"
+        },
+        {
+          "jp": "羅針盤",
+          "furi": "羅針盤[らしんばん]",
+          "kana": "らしんばん",
+          "romaji": "rashinban",
+          "baca": "ra-shin-ban",
+          "arti": "kompas"
+        },
+        {
+          "jp": "レーダー",
+          "furi": "レーダー",
+          "kana": "レーダー",
+          "romaji": "rēdā",
+          "baca": "ree-daa",
+          "arti": "menampilkan kapal dan daratan, juga saat berkabut"
+        },
+        {
+          "jp": "GPS",
+          "furi": "GPS",
+          "kana": "GPS",
+          "romaji": "jīpīesu",
+          "baca": "jii-pii-e-su",
+          "arti": "menunjukkan posisi kapal"
+        },
+        {
+          "jp": "無線",
+          "furi": "無線[むせん]",
+          "kana": "むせん",
+          "romaji": "musen",
+          "baca": "mu-sen",
+          "arti": "radio komunikasi"
+        },
+        {
+          "jp": "汽笛",
+          "furi": "汽笛[きてき]",
+          "kana": "きてき",
+          "romaji": "kiteki",
+          "baca": "ki-te-ki",
+          "arti": "peluit kapal untuk memberi tanda"
+        }
+      ],
+      "ex": [
+        {
+          "t": "mc",
+          "q": "面舵[おもかじ] berarti…",
+          "opts": [
+            "Kemudi ke kanan",
+            "Kemudi ke kiri",
+            "Berhenti",
+            "Mundur"
+          ],
+          "a": 0,
+          "why": "取舵[とりかじ] = ke kiri."
+        },
+        {
+          "t": "mc",
+          "q": "Warna lampu sisi kiri kapal:",
+          "opts": [
+            "Merah",
+            "Hijau",
+            "Putih",
+            "Kuning"
+          ],
+          "a": 0,
+          "why": "Sisi kanan hijau."
+        },
+        {
+          "t": "mc",
+          "q": "Dua kapal berhadapan. Yang dilakukan:",
+          "opts": [
+            "Keduanya belok kanan",
+            "Keduanya belok kiri",
+            "Yang kecil berhenti",
+            "Lurus terus"
+          ],
+          "a": 0,
+          "why": "Aturan lalu lintas laut."
+        },
+        {
+          "t": "mc",
+          "q": "Arus dingin dari utara:",
+          "opts": [
+            "親潮[おやしお]",
+            "黒潮[くろしお]",
+            "対馬海流[つしまかいりゅう]",
+            "潮目[しおめ]"
+          ],
+          "a": 0,
+          "why": "黒潮 = arus hangat."
+        },
+        {
+          "t": "kanji",
+          "q": "Cara baca 「甲板」",
+          "opts": [
+            "かんぱん",
+            "こうばん",
+            "かぶといた",
+            "かんいた"
+          ],
+          "a": 0,
+          "why": "甲板[かんぱん] = geladak."
+        },
+        {
+          "t": "mc",
+          "q": "当直[とうちょく] adalah…",
+          "opts": [
+            "Tugas jaga",
+            "Libur",
+            "Umpan",
+            "Pelabuhan"
+          ],
+          "a": 0,
+          "why": "Dilakukan bergiliran."
+        },
+        {
+          "t": "mc",
+          "q": "漁業[ぎょぎょう] artinya…",
+          "opts": [
+            "Perikanan",
+            "Buritan",
+            "Sisi kanan kapal",
+            "Sisi kiri kapal"
+          ],
+          "a": 0,
+          "why": "漁業[ぎょぎょう] (gyogyō) = perikanan."
+        },
+        {
+          "t": "mc",
+          "q": "漁船[ぎょせん] artinya…",
+          "opts": [
+            "Kapal ikan",
+            "Geladak",
+            "Kemudi kanan",
+            "Kemudi kiri"
+          ],
+          "a": 0,
+          "why": "漁船[ぎょせん] (gyosen) = kapal ikan."
+        },
+        {
+          "t": "mc",
+          "q": "船首[せんしゅ] artinya…",
+          "opts": [
+            "Haluan",
+            "Sisi kiri kapal",
+            "Geladak",
+            "Kapten kapal"
+          ],
+          "a": 0,
+          "why": "船首[せんしゅ] (senshu) = haluan."
+        },
+        {
+          "t": "mc",
+          "q": "船尾[せんび] artinya…",
+          "opts": [
+            "Buritan",
+            "Geladak",
+            "Kapten kapal",
+            "Kemudi kanan"
+          ],
+          "a": 0,
+          "why": "船尾[せんび] (senbi) = buritan."
+        },
+        {
+          "t": "mc",
+          "q": "右舷[うげん] artinya…",
+          "opts": [
+            "Sisi kanan kapal",
+            "Kemudi kiri",
+            "Arus hangat Kuroshio",
+            "Arus dingin Oyashio"
+          ],
+          "a": 0,
+          "why": "右舷[うげん] (ugen) = sisi kanan kapal."
+        },
+        {
+          "t": "mc",
+          "q": "左舷[さげん] artinya…",
+          "opts": [
+            "Sisi kiri kapal",
+            "Kemudi kanan",
+            "Arus hangat Kuroshio",
+            "Arus dingin Oyashio"
+          ],
+          "a": 0,
+          "why": "左舷[さげん] (sagen) = sisi kiri kapal."
+        },
+        {
+          "t": "mc",
+          "q": "甲板[かんぱん] artinya…",
+          "opts": [
+            "Geladak",
+            "Kemudi kiri",
+            "Arus hangat Kuroshio",
+            "Arus dingin Oyashio"
+          ],
+          "a": 0,
+          "why": "甲板[かんぱん] (kanpan) = geladak."
+        },
+        {
+          "t": "mc",
+          "q": "船長[せんちょう] artinya…",
+          "opts": [
+            "Kapten kapal",
+            "Arus hangat Kuroshio",
+            "Arus dingin Oyashio",
+            "Peta laut"
+          ],
+          "a": 0,
+          "why": "船長[せんちょう] (senchō) = kapten kapal."
+        },
+        {
+          "t": "mc",
+          "q": "取舵[とりかじ] artinya…",
+          "opts": [
+            "Kemudi kiri",
+            "Peta laut",
+            "Pelabuhan asal",
+            "Berangkat dari pelabuhan"
+          ],
+          "a": 0,
+          "why": "取舵[とりかじ] (torikaji) = kemudi kiri."
+        },
+        {
+          "t": "mc",
+          "q": "黒潮[くろしお] artinya…",
+          "opts": [
+            "Arus hangat Kuroshio",
+            "Pelabuhan asal",
+            "Berangkat dari pelabuhan",
+            "Masuk pelabuhan"
+          ],
+          "a": 0,
+          "why": "黒潮[くろしお] (kuroshio) = arus hangat Kuroshio."
+        },
+        {
+          "t": "mc",
+          "q": "親潮[おやしお] artinya…",
+          "opts": [
+            "Arus dingin Oyashio",
+            "Berangkat dari pelabuhan",
+            "Masuk pelabuhan",
+            "Kegiatan menangkap ikan"
+          ],
+          "a": 0,
+          "why": "親潮[おやしお] (oyashio) = arus dingin Oyashio."
+        },
+        {
+          "t": "mc",
+          "q": "海図[かいず] artinya…",
+          "opts": [
+            "Peta laut",
+            "Masuk pelabuhan",
+            "Kegiatan menangkap ikan",
+            "Tugas jaga bergiliran"
+          ],
+          "a": 0,
+          "why": "海図[かいず] (kaizu) = peta laut."
+        },
+        {
+          "t": "mc",
+          "q": "母港[ぼこう] artinya…",
+          "opts": [
+            "Pelabuhan asal",
+            "Kegiatan menangkap ikan",
+            "Tugas jaga bergiliran",
+            "Pelayaran"
+          ],
+          "a": 0,
+          "why": "母港[ぼこう] (bokō) = pelabuhan asal."
+        },
+        {
+          "t": "mc",
+          "q": "出港[しゅっこう] artinya…",
+          "opts": [
+            "Berangkat dari pelabuhan",
+            "Tugas jaga bergiliran",
+            "Pelayaran",
+            "Kompas"
+          ],
+          "a": 0,
+          "why": "出港[しゅっこう] (shukkō) = berangkat dari pelabuhan."
+        }
+      ]
+    },
+    {
+      "id": "tn-intro",
+      "track": "pertanian",
+      "title": "Pertanian Bab 1: Ujian & Dasar Bercocok Tanam",
+      "jp": "耕種農業",
+      "kana": "こうしゅ のうぎょう",
+      "romaji": "kōshu nōgyō",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Mengenal ujian, cabang pertanian, dan cara tanaman tumbuh.",
+      "credit": "Ditulis sendiri oleh NichiYoubi mengikuti cakupan ujian resmi. Bukan salinan buku resmi dan bukan materi lembaga ujian.",
+      "pdf": {
+        "bidang": "Pertanian",
+        "bab": "1. Ujian & Dasar Bercocok Tanam",
+        "tanya": true
+      },
+      "sections": [
+        {
+          "h": "1. Ujian",
+          "p": "農業技能測定試験[のうぎょうぎのうそくていしけん] tingkat 1 memilih 耕種[こうしゅ] (tanaman) atau 畜産[ちくさん] (ternak).\nSekitar 70 soal dalam 60 menit: teori, praktik dari gambar, dan mendengar bahasa Jepang.\nSoal memakai bahasa negara tempat ujian dan bahasa Jepang.\nBatas lulus ditetapkan penyelenggara, 全国農業会議所[ぜんこくのうぎょうかいぎしょ].",
+          "tag": "guide",
+          "src": [
+            "ujian-pertanian"
+          ]
+        },
+        {
+          "h": "2. Cabang pertanaman",
+          "p": "- 水稲[すいとう] (padi sawah)\n- 露地野菜[ろじやさい] (sayur di ladang terbuka)\n- 施設園芸[しせつえんげい] (rumah kaca)\n- 果樹[かじゅ] (pohon buah)\nJepang punya empat musim, jadi waktu tanam sangat menentukan.",
+          "tag": "materi"
+        },
+        {
+          "h": "3. Cara tanaman hidup",
+          "p": "- 光合成[こうごうせい] (fotosintesis)\n  Daun (葉[は], ha) memakai cahaya, air, dan CO₂ untuk membuat gula dan oksigen.\n- 呼吸[こきゅう] (respirasi)\n  Siang dan malam, memakai oksigen.\n- 蒸散[じょうさん] (transpirasi)\n  Air keluar dari pori daun dan mendinginkan tanaman.\n- 根[ね] (akar) menyerap air dan hara, 茎[くき] (batang) menyalurkannya",
+          "tag": "materi"
+        },
+        {
+          "h": "4. Tumbuh dan berbunga",
+          "p": "栄養成長[えいようせいちょう] (daun dan batang) lalu 生殖成長[せいしょくせいちょう] (bunga dan buah).\nTerlalu banyak nitrogen membuat daun lebat tetapi buah (果実[かじつ], kajitsu) sedikit.\nBunga (花[はな], hana) dipengaruhi panjang siang (日長[にっちょう]) dan suhu dingin (春化[しゅんか]).",
+          "tag": "materi"
+        },
+        {
+          "h": "5. Benih dan bibit",
+          "p": "- Perlu air, suhu, dan oksigen. Ada benih yang suka cahaya (selada, wortel) dan yang suka gelap (daikon, tomat)\n- Cara tabur\n  ばらまき (sebar), すじまき (baris), 点[てん]まき (titik). Tutup tanah kira-kira 2 sampai 3 kali tebal benih, benih suka cahaya lebih tipis.\n- 間引[まび]き\n  Mencabut yang lemah supaya jarak cukup.\n- 育苗[いくびょう]\n  Membesarkan bibit di baki sel atau pot.\n- 接[つ]ぎ木[き]\n  Menyambung ke batang bawah yang tahan penyakit tanah.\n- Tanam pindah (定植[ていしょく], teishoku) pada hari berawan atau sore, siram setelahnya, jangan terlalu dalam",
+          "tag": "materi"
+        },
+        {
+          "h": "6. Cara menanam sepanjang tahun",
+          "p": "- 普通栽培[ふつうさいばい] (futsū saibai)\n  Ditanam pada musim alaminya.\n- 促成栽培[そくせいさいばい] (sokusei saibai)\n  Dipanen lebih CEPAT dengan rumah kaca dan pemanas.\n- 抑制栽培[よくせいさいばい] (yokusei saibai)\n  Dipanen lebih LAMBAT dari biasanya.\nTujuannya bisa menjual saat hasil sedang sedikit.",
+          "tag": "materi"
+        },
+        {
+          "h": "7. Ciri bibit yang baik",
+          "p": "Ruas pendek, batang tebal, daun hijau, akar putih.\nTerlalu banyak air, suhu tinggi, dan kurang cahaya membuat bibit kurus memanjang (徒長[とちょう]).",
+          "tag": "materi"
+        },
+        {
+          "h": "8. Kata pendukung di bab ini",
+          "p": "- 畑[はたけ] (hatake)\n  Ladang.\n- 発芽[はつが] (hatsuga)\n  Perkecambahan.",
+          "tag": "materi"
+        },
+        {
+          "h": "9. Contoh kalimat",
+          "p": "1) 種[たね]をまきます。\n  tane o makimasu.\n  Saya menabur benih.\n2) 苗[なえ]を植[う]えてください。\n  nae o uete kudasai.\n  Tolong tanam bibitnya.\n3) 水[みず]をやりましたか。\n  mizu o yarimashita ka.\n  Sudah disiram?\n4) 芽[め]が出[で]ました。\n  me ga demashita.\n  Tunasnya sudah keluar.",
+          "tag": "materi"
+        },
+        {
+          "h": "10. Percakapan: menanam bibit",
+          "p": "A: 苗[なえ]の間[あいだ]は何[なん]センチですか。\n  nae no aida wa nan-senchi desu ka.\n  Jarak antar bibit berapa sentimeter?\nB: 四十[よんじゅっ]センチです。深[ふか]く植[う]えすぎないでください。\n  yonjus-senchi desu. fukaku uesuginaide kudasai.\n  Empat puluh sentimeter. Jangan menanam terlalu dalam.",
+          "tag": "materi"
+        },
+        {
+          "h": "Tiga kata sulit",
+          "p": "光合成 butuh cahaya, 呼吸 tidak.\nMalam hari tanaman hanya bernapas, jadi malam yang panas menghabiskan gula dan hasilnya kurang manis.",
+          "tag": "tip"
+        }
+      ],
+      "items": [
+        {
+          "jp": "農業",
+          "furi": "農業[のうぎょう]",
+          "kana": "のうぎょう",
+          "romaji": "nōgyō",
+          "baca": "noo-gyoo",
+          "arti": "pertanian"
+        },
+        {
+          "jp": "畑",
+          "furi": "畑[はたけ]",
+          "kana": "はたけ",
+          "romaji": "hatake",
+          "baca": "ha-ta-ke",
+          "arti": "ladang"
+        },
+        {
+          "jp": "種",
+          "furi": "種[たね]",
+          "kana": "たね",
+          "romaji": "tane",
+          "baca": "ta-ne",
+          "arti": "benih"
+        },
+        {
+          "jp": "苗",
+          "furi": "苗[なえ]",
+          "kana": "なえ",
+          "romaji": "nae",
+          "baca": "na-e",
+          "arti": "bibit"
+        },
+        {
+          "jp": "根",
+          "furi": "根[ね]",
+          "kana": "ね",
+          "romaji": "ne",
+          "baca": "ne",
+          "arti": "akar"
+        },
+        {
+          "jp": "茎",
+          "furi": "茎[くき]",
+          "kana": "くき",
+          "romaji": "kuki",
+          "baca": "ku-ki",
+          "arti": "batang"
+        },
+        {
+          "jp": "葉",
+          "furi": "葉[は]",
+          "kana": "は",
+          "romaji": "ha",
+          "baca": "ha",
+          "arti": "daun"
+        },
+        {
+          "jp": "花",
+          "furi": "花[はな]",
+          "kana": "はな",
+          "romaji": "hana",
+          "baca": "ha-na",
+          "arti": "bunga"
+        },
+        {
+          "jp": "果実",
+          "furi": "果実[かじつ]",
+          "kana": "かじつ",
+          "romaji": "kajitsu",
+          "baca": "ka-ji-tsu",
+          "arti": "buah"
+        },
+        {
+          "jp": "光合成",
+          "furi": "光合成[こうごうせい]",
+          "kana": "こうごうせい",
+          "romaji": "kōgōsei",
+          "baca": "koo-goo-sei",
+          "arti": "fotosintesis"
+        },
+        {
+          "jp": "発芽",
+          "furi": "発芽[はつが]",
+          "kana": "はつが",
+          "romaji": "hatsuga",
+          "baca": "ha-tsu-ga",
+          "arti": "perkecambahan"
+        },
+        {
+          "jp": "間引き",
+          "furi": "間引[まび]き",
+          "kana": "まびき",
+          "romaji": "mabiki",
+          "baca": "ma-bi-ki",
+          "arti": "penjarangan"
+        },
+        {
+          "jp": "定植",
+          "furi": "定植[ていしょく]",
+          "kana": "ていしょく",
+          "romaji": "teishoku",
+          "baca": "tei-sho-ku",
+          "arti": "tanam pindah"
+        },
+        {
+          "jp": "普通栽培",
+          "furi": "普通栽培[ふつうさいばい]",
+          "kana": "ふつうさいばい",
+          "romaji": "futsū saibai",
+          "baca": "fu-tsuu sa-i-ba-i",
+          "arti": "ditanam pada musim alaminya"
+        },
+        {
+          "jp": "促成栽培",
+          "furi": "促成栽培[そくせいさいばい]",
+          "kana": "そくせいさいばい",
+          "romaji": "sokusei saibai",
+          "baca": "so-ku-sei sa-i-ba-i",
+          "arti": "dipanen lebih CEPAT dengan rumah kaca dan pemanas"
+        },
+        {
+          "jp": "抑制栽培",
+          "furi": "抑制栽培[よくせいさいばい]",
+          "kana": "よくせいさいばい",
+          "romaji": "yokusei saibai",
+          "baca": "yo-ku-sei sa-i-ba-i",
+          "arti": "dipanen lebih LAMBAT dari biasanya"
+        }
+      ],
+      "ex": [
+        {
+          "t": "mc",
+          "q": "Fotosintesis membutuhkan…",
+          "opts": [
+            "Cahaya, air, dan CO₂",
+            "Hanya air",
+            "Pupuk saja",
+            "Gelap"
+          ],
+          "a": 0,
+          "why": "Menghasilkan gula dan oksigen."
+        },
+        {
+          "t": "mc",
+          "q": "Tujuan 間引[まび]き:",
+          "opts": [
+            "Memberi jarak supaya tanaman tumbuh baik",
+            "Menambah benih",
+            "Mengeringkan tanah",
+            "Membunuh hama"
+          ],
+          "a": 0,
+          "why": "Yang lemah dicabut."
+        },
+        {
+          "t": "mc",
+          "q": "Syarat utama berkecambah:",
+          "opts": [
+            "Air, suhu, oksigen",
+            "Pupuk banyak",
+            "Angin kencang",
+            "Garam"
+          ],
+          "a": 0,
+          "why": "Sebagian juga dipengaruhi cahaya."
+        },
+        {
+          "t": "mc",
+          "q": "Tujuan 接[つ]ぎ木[き]:",
+          "opts": [
+            "Tahan penyakit tanah",
+            "Mengubah warna daun",
+            "Mengurangi air",
+            "Mempercepat panen sehari"
+          ],
+          "a": 0,
+          "why": "Batang bawah dipilih yang kuat."
+        },
+        {
+          "t": "kanji",
+          "q": "Cara baca 「苗」",
+          "opts": [
+            "なえ",
+            "たね",
+            "ね",
+            "みょう"
+          ],
+          "a": 0,
+          "why": "苗[なえ] = bibit."
+        },
+        {
+          "t": "mc",
+          "q": "Budidaya supaya panen lebih cepat dari musimnya:",
+          "opts": [
+            "促成栽培[そくせいさいばい]",
+            "抑制栽培[よくせいさいばい]",
+            "普通栽培[ふつうさいばい]",
+            "輪作[りんさく]"
+          ],
+          "a": 0,
+          "why": "Memakai rumah kaca dan pemanas."
+        },
+        {
+          "t": "mc",
+          "q": "農業[のうぎょう] artinya…",
+          "opts": [
+            "Pertanian",
+            "Bibit",
+            "Akar",
+            "Batang"
+          ],
+          "a": 0,
+          "why": "農業[のうぎょう] (nōgyō) = pertanian."
+        },
+        {
+          "t": "mc",
+          "q": "畑[はたけ] artinya…",
+          "opts": [
+            "Ladang",
+            "Akar",
+            "Batang",
+            "Daun"
+          ],
+          "a": 0,
+          "why": "畑[はたけ] (hatake) = ladang."
+        },
+        {
+          "t": "mc",
+          "q": "種[たね] artinya…",
+          "opts": [
+            "Benih",
+            "Batang",
+            "Daun",
+            "Bunga"
+          ],
+          "a": 0,
+          "why": "種[たね] (tane) = benih."
+        },
+        {
+          "t": "mc",
+          "q": "苗[なえ] artinya…",
+          "opts": [
+            "Bibit",
+            "Daun",
+            "Bunga",
+            "Buah"
+          ],
+          "a": 0,
+          "why": "苗[なえ] (nae) = bibit."
+        },
+        {
+          "t": "mc",
+          "q": "根[ね] artinya…",
+          "opts": [
+            "Akar",
+            "Bunga",
+            "Buah",
+            "Fotosintesis"
+          ],
+          "a": 0,
+          "why": "根[ね] (ne) = akar."
+        },
+        {
+          "t": "mc",
+          "q": "茎[くき] artinya…",
+          "opts": [
+            "Batang",
+            "Buah",
+            "Fotosintesis",
+            "Perkecambahan"
+          ],
+          "a": 0,
+          "why": "茎[くき] (kuki) = batang."
+        },
+        {
+          "t": "mc",
+          "q": "葉[は] artinya…",
+          "opts": [
+            "Daun",
+            "Fotosintesis",
+            "Perkecambahan",
+            "Penjarangan"
+          ],
+          "a": 0,
+          "why": "葉[は] (ha) = daun."
+        },
+        {
+          "t": "mc",
+          "q": "花[はな] artinya…",
+          "opts": [
+            "Bunga",
+            "Perkecambahan",
+            "Penjarangan",
+            "Tanam pindah"
+          ],
+          "a": 0,
+          "why": "花[はな] (hana) = bunga."
+        },
+        {
+          "t": "mc",
+          "q": "果実[かじつ] artinya…",
+          "opts": [
+            "Buah",
+            "Penjarangan",
+            "Tanam pindah",
+            "Ditanam pada musim alaminya"
+          ],
+          "a": 0,
+          "why": "果実[かじつ] (kajitsu) = buah."
+        },
+        {
+          "t": "mc",
+          "q": "光合成[こうごうせい] artinya…",
+          "opts": [
+            "Fotosintesis",
+            "Tanam pindah",
+            "Ditanam pada musim alaminya",
+            "Dipanen lebih CEPAT dengan rumah kaca dan pemanas"
+          ],
+          "a": 0,
+          "why": "光合成[こうごうせい] (kōgōsei) = fotosintesis."
+        },
+        {
+          "t": "mc",
+          "q": "発芽[はつが] artinya…",
+          "opts": [
+            "Perkecambahan",
+            "Ditanam pada musim alaminya",
+            "Dipanen lebih CEPAT dengan rumah kaca dan pemanas",
+            "Dipanen lebih LAMBAT dari biasanya"
+          ],
+          "a": 0,
+          "why": "発芽[はつが] (hatsuga) = perkecambahan."
+        },
+        {
+          "t": "mc",
+          "q": "定植[ていしょく] artinya…",
+          "opts": [
+            "Tanam pindah",
+            "Dipanen lebih LAMBAT dari biasanya",
+            "Pertanian",
+            "Ladang"
+          ],
+          "a": 0,
+          "why": "定植[ていしょく] (teishoku) = tanam pindah."
+        },
+        {
+          "t": "mc",
+          "q": "普通栽培[ふつうさいばい] artinya…",
+          "opts": [
+            "Ditanam pada musim alaminya",
+            "Pertanian",
+            "Ladang",
+            "Benih"
+          ],
+          "a": 0,
+          "why": "普通栽培[ふつうさいばい] (futsū saibai) = ditanam pada musim alaminya."
+        },
+        {
+          "t": "mc",
+          "q": "促成栽培[そくせいさいばい] artinya…",
+          "opts": [
+            "Dipanen lebih CEPAT dengan rumah kaca dan pemanas",
+            "Ladang",
+            "Benih",
+            "Bibit"
+          ],
+          "a": 0,
+          "why": "促成栽培[そくせいさいばい] (sokusei saibai) = dipanen lebih CEPAT dengan rumah kaca dan pemanas."
+        }
+      ]
+    },
+    {
+      "id": "tk-intro",
+      "track": "peternakan",
+      "title": "Peternakan Bab 1: Ujian & Dasar Peternakan",
+      "jp": "畜産農業",
+      "kana": "ちくさん のうぎょう",
+      "romaji": "chikusan nōgyō",
+      "estimate": "3 hari",
+      "kind": "vocab",
+      "goal": "Mengenal ujian, jenis ternak, kebersihan kandang, dan pencegahan penyakit menular.",
+      "credit": "Ditulis sendiri oleh NichiYoubi mengikuti cakupan ujian resmi. Bukan salinan buku resmi dan bukan materi lembaga ujian.",
+      "pdf": {
+        "bidang": "Peternakan",
+        "bab": "1. Ujian & Dasar Peternakan",
+        "tanya": true
+      },
+      "sections": [
+        {
+          "h": "1. Ujian",
+          "p": "農業技能測定試験[のうぎょうぎのうそくていしけん] tingkat 1 bagian 畜産[ちくさん]: sekitar 70 soal dalam 60 menit, terdiri dari teori, praktik dari gambar, dan mendengar bahasa Jepang.\nCakupannya sifat ternak, pembiakan, pemberian pakan (飼料[しりょう], shiryō), pengamatan, keselamatan, dan hasil ternak.",
+          "tag": "guide",
+          "src": [
+            "ujian-pertanian"
+          ]
+        },
+        {
+          "h": "2. Jenis ternak",
+          "p": "- 酪農[らくのう]\n  Sapi perah.\n- 肉用牛[にくようぎゅう]\n  Sapi potong.\n- 養豚[ようとん]\n  Babi.\n- 養鶏[ようけい]\n  Ayam petelur (採卵鶏[さいらんけい]) dan pedaging (ブロイラー).\n- Lainnya\n  Kuda ringan, lebah madu.",
+          "tag": "materi"
+        },
+        {
+          "h": "3. Pekerjaan harian",
+          "p": "Amati → beri pakan dan air → bersihkan → perah atau kumpulkan telur → catat. Amati nafsu makan, kotoran (糞[ふん], fun), napas, cara berjalan, dan mata. \"Berbeda dari biasanya\" langsung dilaporkan.",
+          "tag": "materi"
+        },
+        {
+          "h": "4. Pencegahan penyakit (防疫[ぼうえき])",
+          "p": "- Jangan membawa kuman masuk\n  Disinfeksi sepatu, tangan, dan kendaraan di pintu. Ganti baju dan sepatu khusus.\n- Batasi tamu, pasang jaring untuk burung dan hewan liar\n- All-in all-out\n  Kosongkan kandang, cuci, keringkan, disinfeksi, baru isi lagi.\n- Penyakit yang wajib dilaporkan\n  口蹄疫[こうていえき] (mulut dan kuku), 豚熱[ぶたねつ] (demam babi), アフリカ豚熱[ぶたねつ], 鳥[とり]インフルエンザ (flu burung).\n- Jangan membawa daging dan olahannya dari luar negeri ke Jepang",
+          "tag": "materi"
+        },
+        {
+          "h": "5. Limbah",
+          "p": "Kotoran dijadikan 堆肥[たいひ] (kompos), air kencing diolah dulu.\nMembuang sembarangan melanggar hukum.\nBau dan lalat dikelola supaya tidak mengganggu tetangga.",
+          "tag": "materi"
+        },
+        {
+          "h": "6. Keselamatan",
+          "p": "- Dekati ternak pelan dari arah yang terlihat, sambil bersuara. Jangan tiba-tiba dari belakang\n- Siapkan jalan keluar, jangan terjepit di dinding\n- Gas dari penampungan kotoran (hidrogen sulfida, amonia) mematikan. Ventilasi dan jangan masuk sendirian\n- Mesin pakan\n  Matikan sebelum membersihkan.",
+          "tag": "materi"
+        },
+        {
+          "h": "7. Kesejahteraan hewan",
+          "p": "Ternak bebas dari lapar, haus, sakit, takut, dan sesak.\nTernak yang tenang tumbuh lebih baik dan lebih aman bagi pekerja.",
+          "tag": "materi"
+        },
+        {
+          "h": "8. Pakaian dan pola kerja",
+          "p": "Pakai baju kerja, sepatu bot, dan topi khusus kandang.\nMandi atau cuci tangan sebelum dan sesudah.\nTernak perlu dirawat setiap hari, jadi libur diatur bergiliran.",
+          "tag": "materi"
+        },
+        {
+          "h": "9. Membuat kompos",
+          "p": "1) Campur kotoran dengan serbuk kayu atau jerami supaya kadar airnya pas\n2) Tumpuk dan balik berkala supaya masuk udara\n3) Suhu naik sampai 70 sampai 80℃, sehingga kuman dan biji gulma mati\n4) Setelah matang tidak berbau dan bisa dipakai di ladang\n- 堆肥化[たいひか] (taihika)\n  Pengomposan.\n- 尿[にょう] (nyō)\n  Air kencing.\n- スラリー (surarī)\n  Campuran cair kotoran dan air kencing.",
+          "tag": "materi"
+        },
+        {
+          "h": "10. Kata pendukung di bab ini",
+          "p": "- 家畜[かちく] (kachiku)\n  Hewan ternak.\n- 牛舎[ぎゅうしゃ] (gyūsha)\n  Kandang sapi.\n- 伝染病[でんせんびょう] (densenbyō)\n  Penyakit menular.\n- 観察[かんさつ] (kansatsu)\n  Pengamatan.\n- 繁殖[はんしょく] (hanshoku)\n  Pembiakan.",
+          "tag": "materi"
+        },
+        {
+          "h": "11. Contoh kalimat",
+          "p": "1) 牛[うし]に餌[えさ]をやります。\n  ushi ni esa o yarimasu.\n  Saya memberi pakan sapi.\n2) 長靴[ながぐつ]を消毒[しょうどく]してください。\n  nagagutsu o shōdoku shite kudasai.\n  Tolong disinfeksi sepatu botnya.\n3) 豚[ぶた]の元気[げんき]がありません。\n  buta no genki ga arimasen.\n  Babinya lesu.\n4) 水[みず]が出[で]ていません。\n  mizu ga dete imasen.\n  Airnya tidak keluar.",
+          "tag": "materi"
+        },
+        {
+          "h": "12. Percakapan: ternak sakit",
+          "p": "A: この牛[うし]、朝[あさ]から何[なに]も食[た]べていません。\n  kono ushi, asa kara nani mo tabete imasen.\n  Sapi ini sejak pagi tidak makan apa pun.\nB: 体温[たいおん]を測[はか]って、獣医[じゅうい]さんを呼[よ]びましょう。\n  taion o hakatte, jūi-san o yobimashō.\n  Ukur suhunya dan panggil dokter hewan.",
+          "tag": "materi"
+        },
+        {
+          "h": "Untuk pembaca Muslim",
+          "p": "Pekerjaan peternakan bisa mencakup babi.\nTanyakan jenis ternaknya sebelum menandatangani kontrak kalau hal ini penting bagimu.",
+          "tag": "tip"
+        }
+      ],
+      "items": [
+        {
+          "jp": "家畜",
+          "furi": "家畜[かちく]",
+          "kana": "かちく",
+          "romaji": "kachiku",
+          "baca": "ka-chi-ku",
+          "arti": "hewan ternak"
+        },
+        {
+          "jp": "牛",
+          "furi": "牛[うし]",
+          "kana": "うし",
+          "romaji": "ushi",
+          "baca": "u-shi",
+          "arti": "sapi"
+        },
+        {
+          "jp": "豚",
+          "furi": "豚[ぶた]",
+          "kana": "ぶた",
+          "romaji": "buta",
+          "baca": "bu-ta",
+          "arti": "babi"
+        },
+        {
+          "jp": "鶏",
+          "furi": "鶏[にわとり]",
+          "kana": "にわとり",
+          "romaji": "niwatori",
+          "baca": "ni-wa-to-ri",
+          "arti": "ayam"
+        },
+        {
+          "jp": "飼料",
+          "furi": "飼料[しりょう]",
+          "kana": "しりょう",
+          "romaji": "shiryō",
+          "baca": "shi-ryoo",
+          "arti": "pakan"
+        },
+        {
+          "jp": "牛舎",
+          "furi": "牛舎[ぎゅうしゃ]",
+          "kana": "ぎゅうしゃ",
+          "romaji": "gyūsha",
+          "baca": "gyuu-sha",
+          "arti": "kandang sapi"
+        },
+        {
+          "jp": "消毒",
+          "furi": "消毒[しょうどく]",
+          "kana": "しょうどく",
+          "romaji": "shōdoku",
+          "baca": "shoo-do-ku",
+          "arti": "disinfeksi"
+        },
+        {
+          "jp": "伝染病",
+          "furi": "伝染病[でんせんびょう]",
+          "kana": "でんせんびょう",
+          "romaji": "densenbyō",
+          "baca": "den-sen-byoo",
+          "arti": "penyakit menular"
+        },
+        {
+          "jp": "糞",
+          "furi": "糞[ふん]",
+          "kana": "ふん",
+          "romaji": "fun",
+          "baca": "fun",
+          "arti": "kotoran"
+        },
+        {
+          "jp": "観察",
+          "furi": "観察[かんさつ]",
+          "kana": "かんさつ",
+          "romaji": "kansatsu",
+          "baca": "kan-sa-tsu",
+          "arti": "pengamatan"
+        },
+        {
+          "jp": "繁殖",
+          "furi": "繁殖[はんしょく]",
+          "kana": "はんしょく",
+          "romaji": "hanshoku",
+          "baca": "han-sho-ku",
+          "arti": "pembiakan"
+        },
+        {
+          "jp": "堆肥化",
+          "furi": "堆肥化[たいひか]",
+          "kana": "たいひか",
+          "romaji": "taihika",
+          "baca": "ta-i-hi-ka",
+          "arti": "pengomposan"
+        },
+        {
+          "jp": "尿",
+          "furi": "尿[にょう]",
+          "kana": "にょう",
+          "romaji": "nyō",
+          "baca": "nyoo",
+          "arti": "air kencing"
+        },
+        {
+          "jp": "スラリー",
+          "furi": "スラリー",
+          "kana": "スラリー",
+          "romaji": "surarī",
+          "baca": "su-ra-rii",
+          "arti": "campuran cair kotoran dan air kencing"
+        }
+      ],
+      "ex": [
+        {
+          "t": "mc",
+          "q": "Sebelum masuk kandang, yang wajib:",
+          "opts": [
+            "Disinfeksi sepatu dan tangan",
+            "Membawa makanan",
+            "Memakai parfum",
+            "Berlari"
+          ],
+          "a": 0,
+          "why": "Mencegah kuman masuk."
+        },
+        {
+          "t": "mc",
+          "q": "Cara mendekati sapi:",
+          "opts": [
+            "Pelan, terlihat, dan bersuara",
+            "Tiba-tiba dari belakang",
+            "Berteriak",
+            "Melompat"
+          ],
+          "a": 0,
+          "why": "Sapi yang kaget bisa menendang."
+        },
+        {
+          "t": "mc",
+          "q": "All-in all-out berarti…",
+          "opts": [
+            "Kandang diisi dan dikosongkan sekaligus",
+            "Ternak dicampur segala umur",
+            "Pintu selalu terbuka",
+            "Pakan dihentikan"
+          ],
+          "a": 0,
+          "why": "Memutus rantai penyakit."
+        },
+        {
+          "t": "mc",
+          "q": "Teman pingsan di penampungan kotoran:",
+          "opts": [
+            "Jangan masuk, panggil bantuan",
+            "Langsung masuk",
+            "Menyiram air",
+            "Menunggu"
+          ],
+          "a": 0,
+          "why": "Ada gas beracun."
+        },
+        {
+          "t": "mc",
+          "q": "家畜[かちく]の糞[ふん]は、畑[はたけ]にそのまま捨[す]ててもよい。",
+          "opts": [
+            "○ Benar",
+            "✕ Salah"
+          ],
+          "a": 1,
+          "why": "Harus diolah sesuai hukum."
+        },
+        {
+          "t": "kanji",
+          "q": "Cara baca 「飼料」",
+          "opts": [
+            "しりょう",
+            "かいりょう",
+            "ひりょう",
+            "しろう"
+          ],
+          "a": 0,
+          "why": "飼料[しりょう] = pakan."
+        },
+        {
+          "t": "mc",
+          "q": "Suhu tumpukan kompos yang baik mencapai…",
+          "opts": [
+            "70 sampai 80℃",
+            "10℃",
+            "0℃",
+            "200℃"
+          ],
+          "a": 0,
+          "why": "Mematikan kuman dan biji gulma."
+        },
+        {
+          "t": "mc",
+          "q": "牛[うし] artinya…",
+          "opts": [
+            "Sapi",
+            "Pakan",
+            "Disinfeksi",
+            "Penyakit menular"
+          ],
+          "a": 0,
+          "why": "牛[うし] (ushi) = sapi."
+        },
+        {
+          "t": "mc",
+          "q": "豚[ぶた] artinya…",
+          "opts": [
+            "Babi",
+            "Kandang sapi",
+            "Disinfeksi",
+            "Penyakit menular"
+          ],
+          "a": 0,
+          "why": "豚[ぶた] (buta) = babi."
+        },
+        {
+          "t": "mc",
+          "q": "鶏[にわとり] artinya…",
+          "opts": [
+            "Ayam",
+            "Disinfeksi",
+            "Penyakit menular",
+            "Kotoran"
+          ],
+          "a": 0,
+          "why": "鶏[にわとり] (niwatori) = ayam."
+        },
+        {
+          "t": "mc",
+          "q": "飼料[しりょう] artinya…",
+          "opts": [
+            "Pakan",
+            "Penyakit menular",
+            "Kotoran",
+            "Pengamatan"
+          ],
+          "a": 0,
+          "why": "飼料[しりょう] (shiryō) = pakan."
+        },
+        {
+          "t": "mc",
+          "q": "牛舎[ぎゅうしゃ] artinya…",
+          "opts": [
+            "Kandang sapi",
+            "Kotoran",
+            "Pengamatan",
+            "Pembiakan"
+          ],
+          "a": 0,
+          "why": "牛舎[ぎゅうしゃ] (gyūsha) = kandang sapi."
+        },
+        {
+          "t": "mc",
+          "q": "消毒[しょうどく] artinya…",
+          "opts": [
+            "Disinfeksi",
+            "Pengamatan",
+            "Pembiakan",
+            "Pengomposan"
+          ],
+          "a": 0,
+          "why": "消毒[しょうどく] (shōdoku) = disinfeksi."
+        },
+        {
+          "t": "mc",
+          "q": "伝染病[でんせんびょう] artinya…",
+          "opts": [
+            "Penyakit menular",
+            "Pembiakan",
+            "Pengomposan",
+            "Air kencing"
+          ],
+          "a": 0,
+          "why": "伝染病[でんせんびょう] (densenbyō) = penyakit menular."
+        },
+        {
+          "t": "mc",
+          "q": "観察[かんさつ] artinya…",
+          "opts": [
+            "Pengamatan",
+            "Air kencing",
+            "Campuran cair kotoran dan air kencing",
+            "Hewan ternak"
+          ],
+          "a": 0,
+          "why": "観察[かんさつ] (kansatsu) = pengamatan."
+        },
+        {
+          "t": "mc",
+          "q": "繁殖[はんしょく] artinya…",
+          "opts": [
+            "Pembiakan",
+            "Campuran cair kotoran dan air kencing",
+            "Hewan ternak",
+            "Sapi"
+          ],
+          "a": 0,
+          "why": "繁殖[はんしょく] (hanshoku) = pembiakan."
+        },
+        {
+          "t": "mc",
+          "q": "堆肥化[たいひか] artinya…",
+          "opts": [
+            "Pengomposan",
+            "Hewan ternak",
+            "Sapi",
+            "Babi"
+          ],
+          "a": 0,
+          "why": "堆肥化[たいひか] (taihika) = pengomposan."
+        },
+        {
+          "t": "mc",
+          "q": "尿[にょう] artinya…",
+          "opts": [
+            "Air kencing",
+            "Sapi",
+            "Babi",
+            "Ayam"
+          ],
+          "a": 0,
+          "why": "尿[にょう] (nyō) = air kencing."
+        },
+        {
+          "t": "mc",
+          "q": "スラリー artinya…",
+          "opts": [
+            "Campuran cair kotoran dan air kencing",
+            "Babi",
+            "Ayam",
+            "Pakan"
+          ],
+          "a": 0,
+          "why": "スラリー (surarī) = campuran cair kotoran dan air kencing."
+        }
+      ]
+    }
+  ]
+}

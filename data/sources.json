@@ -351,6 +351,141 @@
       "use": "Prosedur & dokumen pengajuan dattai ichijikin",
       "checked": "2026-12-12",
       "kind": "page"
+    },
+    {
+      "id": "jf-text",
+      "org": "Japan Foodservice Association",
+      "title": "Materi belajar resmi ujian SSW restoran (v1.2 kebersihan, v1.1 memasak dan melayani)",
+      "url": "https://www.jfnet.or.jp/project/%E5%A4%96%E5%9B%BD%E4%BA%BA%E6%9D%90%E3%81%AE%E6%88%A6%E5%8A%9B%E5%8C%96%E3%81%B8%E5%90%91%E3%81%91%E3%81%9F%E5%8F%96%E3%82%8A%E7%B5%84%E3%81%BF/",
+      "use": "Materi inti trek Restoran: kebersihan, memasak, melayani tamu",
+      "checked": "2026-12-23",
+      "kind": "book"
+    },
+    {
+      "id": "cao-tanda",
+      "org": "Kantor Kabinet Jepang",
+      "title": "Daftar tanda terkait disabilitas (gambar resmi)",
+      "url": "https://www8.cao.go.jp/shougai/mark/mark.html",
+      "use": "Arti tanda bagi tamu yang membutuhkan bantuan",
+      "checked": "2026-12-23",
+      "kind": "page"
+    },
+    {
+      "id": "ujian-restoran",
+      "org": "Kementerian Pertanian Jepang (MAFF)",
+      "title": "Pedoman ujian SSW restoran, revisi April 2026",
+      "url": "https://www.moj.go.jp/isa/content/001464644.pdf",
+      "use": "Jumlah soal, waktu, dan batas lulus ujian SSW 1",
+      "checked": "2026-12-23",
+      "kind": "page"
+    },
+    {
+      "id": "isa-restoran",
+      "org": "Imigrasi Jepang (ISA)",
+      "title": "Halaman bidang restoran dan pengumuman batas penerimaan",
+      "url": "https://www.moj.go.jp/isa/applications/ssw/03_00001.html",
+      "use": "Kuota dan penghentian sementara penerimaan SSW 1 restoran",
+      "checked": "2026-12-23",
+      "kind": "page"
+    },
+    {
+      "id": "caa-alergi",
+      "org": "Badan Perlindungan Konsumen Jepang (CAA)",
+      "title": "Pelabelan alergi makanan",
+      "url": "",
+      "use": "Daftar bahan alergi yang wajib dicantumkan",
+      "checked": "2026-12-23",
+      "kind": "page"
+    },
+    {
+      "id": "ujian-kaigo",
+      "org": "Kementerian Kesehatan Jepang (MHLW)",
+      "title": "Pedoman ujian SSW kaigo, revisi Juni 2026",
+      "url": "https://www.mhlw.go.jp/content/001706488.pdf",
+      "use": "Jumlah soal, waktu, dan batas lulus ujian SSW 1",
+      "checked": "2026-12-23",
+      "kind": "page"
+    },
+    {
+      "id": "ujian-building",
+      "org": "Kementerian Kesehatan Jepang (MHLW)",
+      "title": "Pedoman ujian SSW building cleaning, revisi Januari 2025",
+      "url": "https://www.mhlw.go.jp/content/11130500/001384246.pdf",
+      "use": "Jumlah soal, waktu, dan batas lulus ujian SSW 1",
+      "checked": "2026-12-23",
+      "kind": "page"
+    },
+    {
+      "id": "ujian-hotel",
+      "org": "Badan Pariwisata Jepang",
+      "title": "Pelaksanaan ujian SSW perhotelan tahun 2025",
+      "url": "https://www.mlit.go.jp/kankocho/content/002027832.pdf",
+      "use": "Bidang ujian SSW perhotelan",
+      "checked": "2026-12-23",
+      "kind": "page"
+    },
+    {
+      "id": "ujian-otomotif",
+      "org": "Kementerian Perhubungan Jepang (MLIT)",
+      "title": "Pedoman ujian SSW 1 perawatan kendaraan, revisi Juli 2024",
+      "url": "https://www.mlit.go.jp/jidosha/content/002015376.pdf",
+      "use": "Jumlah soal, waktu, dan batas lulus ujian SSW 1",
+      "checked": "2026-12-23",
+      "kind": "page"
+    },
+    {
+      "id": "ujian-konstruksi",
+      "org": "Kementerian Perhubungan Jepang (MLIT)",
+      "title": "Pedoman ujian SSW 1 konstruksi, revisi Oktober 2022",
+      "url": "https://www.moj.go.jp/isa/content/930005134.pdf",
+      "use": "Jumlah soal, waktu, dan batas lulus ujian SSW 1",
+      "checked": "2026-12-23",
+      "kind": "page"
+    },
+    {
+      "id": "ujian-manufaktur",
+      "org": "Kementerian Ekonomi Jepang (METI)",
+      "title": "Pedoman ujian SSW manufaktur, revisi Juli 2026",
+      "url": "https://www.meti.go.jp/policy/mono_info_service/gaikokujinzai/2607_implementation_guidelines.pdf",
+      "use": "Jumlah soal, waktu, dan batas lulus ujian SSW 1",
+      "checked": "2026-12-23",
+      "kind": "page"
+    },
+    {
+      "id": "ujian-perikanan",
+      "org": "Badan Perikanan Jepang",
+      "title": "Pedoman ujian SSW 1 perikanan, revisi Februari 2024",
+      "url": "https://www.moj.go.jp/isa/content/930005139.pdf",
+      "use": "Jumlah soal, waktu, dan batas lulus ujian SSW 1",
+      "checked": "2026-12-23",
+      "kind": "page"
+    },
+    {
+      "id": "ujian-pertanian",
+      "org": "Kementerian Pertanian Jepang (MAFF)",
+      "title": "Pedoman ujian SSW 1 pertanian, revisi Desember 2023",
+      "url": "https://www.moj.go.jp/isa/content/930005135.pdf",
+      "use": "Jumlah soal, waktu, dan batas lulus ujian SSW 1",
+      "checked": "2026-12-23",
+      "kind": "page"
+    },
+    {
+      "id": "jaea-text",
+      "org": "JAEA (日本航空技術協会)",
+      "title": "Buku belajar resmi ujian SSW 1 空港グランドハンドリング: 安全・品質 dan グランドハンドリング, 2nd Revision",
+      "url": "https://exam.jaea.or.jp/?page_id=356",
+      "use": "Materi inti trek Penerbangan. Acuan angka dan aturan. Tulisannya dibuat sendiri oleh NichiYoubi.",
+      "checked": "2026-12-23",
+      "kind": "book"
+    },
+    {
+      "id": "jaea-ujian",
+      "org": "MLIT & JAEA",
+      "title": "Pedoman ujian SSW bidang penerbangan (空港グランドハンドリング), 7 April 2026",
+      "url": "https://www.mlit.go.jp/koku/content/002015084.pdf",
+      "use": "Jumlah soal, waktu, batas lulus, dan syarat usia ujian SSW 1",
+      "checked": "2026-12-23",
+      "kind": "page"
     }
   ]
 }

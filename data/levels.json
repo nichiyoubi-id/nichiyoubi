@@ -332,7 +332,19 @@
             "k-alat",
             "k-k3",
             "k-instruksi",
-            "k-komunikasi"
+            "k-komunikasi",
+            "kn-intro",
+            "kn-sipil",
+            "kn-jalan",
+            "kn-beton",
+            "kn-baja",
+            "kn-finishing",
+            "kn-kayu",
+            "kn-interior",
+            "kn-listrik",
+            "kn-pipa",
+            "kn-aman",
+            "kn-simulasi"
           ]
         },
         "manufaktur": {
@@ -342,7 +354,13 @@
             "m-mesin",
             "m-5s",
             "m-qc",
-            "m-komunikasi"
+            "m-komunikasi",
+            "mn-intro",
+            "mn-umum",
+            "mn-logam",
+            "mn-potong",
+            "mn-las",
+            "mn-elektronik"
           ]
         },
         "makanan": {
@@ -360,12 +378,151 @@
             "pm-k3",
             "pm-simulasi"
           ]
+        },
+        "penerbangan": {
+          "title": "Penerbangan (Bandara)",
+          "jp": "航空",
+          "modules": [
+            "bd-intro",
+            "bd-pesawat",
+            "bd-kerja",
+            "bd-keamanan",
+            "bd-mutu",
+            "bd-proses",
+            "bd-gse",
+            "bd-muat",
+            "bd-bodi",
+            "bd-listrik",
+            "bd-bbm",
+            "bd-bagasi",
+            "bd-kabin",
+            "bd-suplai",
+            "bd-penumpang",
+            "bd-kode",
+            "bd-simulasi"
+          ]
+        },
+        "restoran": {
+          "title": "Restoran",
+          "jp": "外食業",
+          "modules": [
+            "rs-intro",
+            "rs-racun",
+            "rs-kuman",
+            "rs-terima",
+            "rs-cuci",
+            "rs-5s",
+            "rs-haccp",
+            "rs-bahan",
+            "rs-siapkan",
+            "rs-teknik",
+            "rs-alat",
+            "rs-k3",
+            "rs-sikap",
+            "rs-etiket",
+            "rs-bahasa",
+            "rs-pangan",
+            "rs-toko",
+            "rs-darurat",
+            "rs-simulasi"
+          ]
+        },
+        "kaigo": {
+          "title": "Kaigo",
+          "jp": "介護",
+          "modules": [
+            "kg-intro",
+            "kg-lindung",
+            "kg-mekanisme",
+            "kg-kata",
+            "kg-tubuh",
+            "kg-disabilitas",
+            "kg-komunikasi",
+            "kg-bantuan",
+            "kg-gerak",
+            "kg-makan",
+            "kg-toilet",
+            "kg-rawat",
+            "kg-rumah",
+            "kg-simulasi"
+          ]
+        },
+        "building": {
+          "title": "Building Cleaning",
+          "jp": "ビルクリーニング",
+          "modules": [
+            "bc-intro",
+            "bc-dasar",
+            "bc-harian",
+            "bc-toilet",
+            "bc-berkala"
+          ]
+        },
+        "hotel": {
+          "title": "Perhotelan",
+          "jp": "宿泊",
+          "modules": [
+            "ht-intro",
+            "ht-front",
+            "ht-sikap",
+            "ht-resto",
+            "ht-aman"
+          ]
+        },
+        "otomotif": {
+          "title": "Perawatan Kendaraan",
+          "jp": "自動車整備",
+          "modules": [
+            "ot-intro",
+            "ot-mesin",
+            "ot-sasis",
+            "ot-ukur",
+            "ot-bahan"
+          ]
+        },
+        "perikanan": {
+          "title": "Perikanan",
+          "jp": "漁業",
+          "modules": [
+            "ik-intro",
+            "ik-alat",
+            "ik-jaring",
+            "ik-pancing",
+            "ik-budidaya",
+            "ik-ikan",
+            "ik-aman"
+          ]
+        },
+        "pertanian": {
+          "title": "Pertanian",
+          "jp": "耕種農業",
+          "modules": [
+            "tn-intro",
+            "tn-tanah",
+            "tn-hama",
+            "tn-cabang",
+            "tn-padi",
+            "tn-sayur",
+            "tn-buah"
+          ]
+        },
+        "peternakan": {
+          "title": "Peternakan",
+          "jp": "畜産農業",
+          "modules": [
+            "tk-intro",
+            "tk-sapi",
+            "tk-sapi2",
+            "tk-babi",
+            "tk-babi2",
+            "tk-lain"
+          ]
         }
       },
       "checklist": [
         "Saya sudah mengecek kategori kerja (業務区分) dan nama ujian keterampilan bidang saya di sumber resmi"
       ],
-      "unlock": "Semua modul bidangmu selesai dan evaluasi ≥70%. Tersedia: konstruksi, manufaktur produk industri, pengolahan makanan.",
+      "unlock": "Semua modul bidangmu selesai dan evaluasi ≥70%. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi. Tersedia untuk 12 bidang yang tampil di pilihan spesialisasi.",
       "premium": true
     },
     {
