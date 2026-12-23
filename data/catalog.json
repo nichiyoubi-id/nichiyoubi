@@ -1465,6 +1465,22 @@
       }
     },
     {
+      "id": "bc-simulasi",
+      "title": "Building Cleaning Bab 6: Rencana Belajar, Soal Urutan & Simulasi",
+      "jp": "模擬試験",
+      "kana": "もぎしけん",
+      "romaji": "mogi shiken",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Menyusun jadwal belajar, menguasai soal urutan, dan berlatih 50 soal dengan komposisi seperti ujian.",
+      "track": "building",
+      "level": "lv6",
+      "counts": {
+        "items": 5,
+        "ex": 50
+      }
+    },
+    {
       "id": "ht-front",
       "title": "Perhotelan Bab 2: Resepsionis & Pelayanan Tamu",
       "jp": "フロント・接客",
