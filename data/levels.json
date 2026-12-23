@@ -360,7 +360,10 @@
             "mn-logam",
             "mn-potong",
             "mn-las",
-            "mn-elektronik"
+            "mn-elektronik",
+            "mn-kontrol",
+            "mn-pelapisan",
+            "mn-simulasi"
           ]
         },
         "makanan": {
@@ -467,7 +470,10 @@
             "ht-front",
             "ht-sikap",
             "ht-resto",
-            "ht-aman"
+            "ht-aman",
+            "ht-promosi",
+            "ht-makan",
+            "ht-simulasi"
           ]
         },
         "otomotif": {
@@ -478,7 +484,9 @@
             "ot-mesin",
             "ot-sasis",
             "ot-ukur",
-            "ot-bahan"
+            "ot-bahan",
+            "ot-listrik",
+            "ot-simulasi"
           ]
         },
         "perikanan": {

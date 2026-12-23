@@ -1545,6 +1545,54 @@
       }
     },
     {
+      "id": "ht-promosi",
+      "title": "Perhotelan Bab 6: Perencanaan, Harga Kamar & Media Sosial",
+      "jp": "企画・広報",
+      "kana": "きかく・こうほう",
+      "romaji": "kikaku, kōhō",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Memahami cara hotel membuat paket, menghitung kamar terisi, dan mempromosikan diri dengan jujur.",
+      "track": "hotel",
+      "level": "lv6",
+      "counts": {
+        "items": 28,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ht-makan",
+      "title": "Perhotelan Bab 7: Tata Cara Makan Jepang & Barat",
+      "jp": "和食と洋食の作法",
+      "kana": "わしょくと ようしょくの さほう",
+      "romaji": "washoku to yōshoku no sahō",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Menata hidangan Jepang, menyajikan menu berurutan, dan membaca letak alat makan Barat.",
+      "track": "hotel",
+      "level": "lv6",
+      "counts": {
+        "items": 25,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ht-simulasi",
+      "title": "Perhotelan Bab 8: Rencana Belajar & Simulasi",
+      "jp": "模擬試験",
+      "kana": "もぎしけん",
+      "romaji": "mogi shiken",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Berlatih 36 soal dengan komposisi seperti ujian: 30 soal teori dan 6 soal praktik.",
+      "track": "hotel",
+      "level": "lv6",
+      "counts": {
+        "items": 4,
+        "ex": 36
+      }
+    },
+    {
       "id": "ot-mesin",
       "title": "Perawatan Kendaraan Bab 2: Mesin Bensin & Diesel",
       "jp": "エンジン",
@@ -1606,6 +1654,38 @@
       "counts": {
         "items": 13,
         "ex": 18
+      }
+    },
+    {
+      "id": "ot-listrik",
+      "title": "Perawatan Kendaraan Bab 6: Kelistrikan Kendaraan & Mobil Listrik",
+      "jp": "自動車の電気装置",
+      "kana": "じどうしゃの でんき そうち",
+      "romaji": "jidōsha no denki sōchi",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Memahami aliran listrik dari aki sampai lampu, mencari kerusakan, dan bahaya tegangan tinggi.",
+      "track": "otomotif",
+      "level": "lv6",
+      "counts": {
+        "items": 20,
+        "ex": 20
+      }
+    },
+    {
+      "id": "ot-simulasi",
+      "title": "Perawatan Kendaraan Bab 7: Rencana Belajar & Simulasi",
+      "jp": "模擬試験",
+      "kana": "もぎしけん",
+      "romaji": "mogi shiken",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Berlatih 30 soal benar atau salah dan 3 tugas praktik dengan komposisi seperti ujian.",
+      "track": "otomotif",
+      "level": "lv6",
+      "counts": {
+        "items": 4,
+        "ex": 39
       }
     },
     {
@@ -1862,6 +1942,54 @@
       "counts": {
         "items": 13,
         "ex": 20
+      }
+    },
+    {
+      "id": "mn-kontrol",
+      "title": "Manufaktur Bab 7: Rangkaian, Relai, Motor & Pemeriksaan",
+      "jp": "電気電子機器組立て（応用）",
+      "kana": "でんきでんしきき くみたて（おうよう）",
+      "romaji": "denki denshi kiki kumitate (ōyō)",
+      "estimate": "5 hari",
+      "kind": "vocab",
+      "goal": "Memperdalam rangkaian listrik, kendali relai, motor, komponen elektronik, dan pemeriksaan hasil rakitan.",
+      "track": "manufaktur",
+      "level": "lv6",
+      "counts": {
+        "items": 25,
+        "ex": 20
+      }
+    },
+    {
+      "id": "mn-pelapisan",
+      "title": "Manufaktur Bab 8: Pelapisan Logam (Listrik, Celup Panas, Anodisasi & Buffing)",
+      "jp": "金属表面処理",
+      "kana": "きんぞく ひょうめん しょり",
+      "romaji": "kinzoku hyōmen shori",
+      "estimate": "6 hari",
+      "kind": "vocab",
+      "goal": "Menguasai empat pekerjaan pelapisan, urutan proses, cacat yang sering muncul, dan bahaya bahan kimia.",
+      "track": "manufaktur",
+      "level": "lv6",
+      "counts": {
+        "items": 35,
+        "ex": 20
+      }
+    },
+    {
+      "id": "mn-simulasi",
+      "title": "Manufaktur Bab 9: Rencana Belajar & Simulasi",
+      "jp": "模擬試験",
+      "kana": "もぎしけん",
+      "romaji": "mogi shiken",
+      "estimate": "4 hari",
+      "kind": "vocab",
+      "goal": "Berlatih 30 soal benar atau salah dan 10 soal praktik dengan komposisi seperti ujian.",
+      "track": "manufaktur",
+      "level": "lv6",
+      "counts": {
+        "items": 2,
+        "ex": 40
       }
     },
     {
