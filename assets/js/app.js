@@ -9,7 +9,7 @@ const NAV = [
   { g: 'Jalur & bidang' }, { h: 'ikusei', t: 'Ikusei Shuro', i: 'leaf' }, { h: 'ssw', t: 'Tokutei Ginou', i: 'badge' }, { h: 'bidang', t: 'Bidang & Spesialisasi', i: 'helmet' }, { h: 'karier', t: 'Japan Career · Lowongan', i: 'brief' },
   { g: 'Latihan' }, { h: 'flashcard', t: 'Flashcard Kotoba', i: 'cards' }, { h: 'kartu-huruf', t: 'Kartu Huruf', i: 'cards' }, { h: 'ujian', t: 'Exam Center', i: 'pen' }, { h: 'simulasi', t: 'Simulasi Kerja', i: 'chat' }, { h: 'kesiapan', t: 'Career Readiness', i: 'gauge' },
   { g: 'Milik saya' }, { h: 'akun', t: 'Akun & Premium', i: 'user' }, { h: 'catatan', t: 'Target & Catatan', i: 'note' }, { h: 'progres', t: 'Progres & Data', i: 'chart' },
-  { g: 'Info' }, { h: 'sumber', t: 'Sumber Resmi', i: 'link' }, { h: 'dukung', t: 'Dukung Kami', i: 'heart' }
+  { g: 'Info' }, { h: 'sumber', t: 'Sumber Resmi', i: 'link' }, { h: 'saran', t: 'Berikan Saran', i: 'chat' }, { h: 'dukung', t: 'Dukung Kami', i: 'heart' }
 ];
 function drawNav(cur) {
   const top = cur.split('-')[0];
@@ -18,7 +18,7 @@ function drawNav(cur) {
   if (top === 'im') { const im = { 'im-step': 'im-roadmap', 'im-tracker': 'im-roadmap', 'im-mod': 'im-latihan' }; const k = Object.keys(im).find(p => cur === p || cur.startsWith(p + '-')); active = k ? im[k] : (NAV.some(n => n.h === cur) ? cur : (/^im-(mtk|bank|sim|gabungan|jepang|fisik|wawancara|kurikulum|evaluasi)/.test(cur) ? 'im-latihan' : 'im')); }
   if (top === 'mod' && /^mod-im-/.test(cur)) active = 'im-latihan';
   if (top === 'mod') { const lv = D.modLevel[cur.slice(4)]; active = ['lv2', 'lv3', 'lv4'].includes(lv) ? 'belajar' : lv === 'lv6' ? 'bidang' : 'roadmap'; }
-  const navList = (window.IM && IM.isAdmin() ? NAV.concat([{ h: 'im-admin', t: 'Admin IM Japan', i: 'gear' }]) : NAV).concat(Auth.state.admin ? [{ h: 'kelola-premium', t: 'Kelola Premium', i: 'gear' }, { h: 'kelola-lowongan', t: 'Kelola Lowongan', i: 'brief' }, { h: 'statistik', t: 'Statistik Situs', i: 'gauge' }] : []);
+  const navList = (window.IM && IM.isAdmin() ? NAV.concat([{ h: 'im-admin', t: 'Admin IM Japan', i: 'gear' }]) : NAV).concat(Auth.state.admin ? [{ h: 'kelola-premium', t: 'Kelola Premium', i: 'gear' }, { h: 'kelola-lowongan', t: 'Kelola Lowongan', i: 'brief' }, { h: 'kelola-saran', t: 'Kotak Saran', i: 'chat' }, { h: 'statistik', t: 'Statistik Situs', i: 'gauge' }] : []);
   $('#nav').innerHTML = navList.map(n => n.g ? `<div class="navgrp">${n.g}</div>` : `<a href="#${n.h}" class="${n.h === active ? 'on' : ''}">${ic(n.i)}<span>${n.t}</span></a>`).join('');
   const tabs = [['home', 'Beranda', 'home'], ['roadmap', 'Roadmap', 'map'], ['belajar', 'Belajar', 'book'], ['kesiapan', 'Kesiapan', 'gauge']];
   $('#tabbar').innerHTML = tabs.map(([h, t, i]) => `<a href="#${h}" class="${h === active ? 'on' : ''}">${ic(i, 22)}${t}</a>`).join('') + `<button type="button" data-act="menu">${ic('menu', 22)}Menu</button>`;
@@ -39,7 +39,7 @@ const pdfBox = m => { if (!m.pdf || !ADMIN_WA()) return '';
     return `<section class="sec"><a class="pdfwa" href="${escUrl(waAdmin(q))}" target="_blank" rel="noopener"><span class="pdfwa-t">${ic('chat', 22)}<b>Tanya admin via WhatsApp</b></span><span class="pdfwa-d">Ada yang belum jelas? Ketuk kotak ini untuk chat admin NichiYoubi di ${esc(waAdminLabel())}. Nama bidang dan bab sudah terisi. Kamu tinggal menulis pertanyaanmu.</span></a></section>`; }
   const t = `Halo admin NichiYoubi, saya ingin mendapatkan PDF asli.\nBidang: ${m.pdf.bidang}\nBuku: ${m.pdf.buku}\nBab: ${m.pdf.bab}`;
   return `<section class="sec"><a class="pdfwa" href="${escUrl(waAdmin(t))}" target="_blank" rel="noopener"><span class="pdfwa-t">${ic('chat', 22)}<b>Minta PDF asli via WhatsApp</b></span><span class="pdfwa-d">Ketuk kotak ini untuk chat admin NichiYoubi di ${esc(waAdminLabel())}. Pesan sudah terisi nama bidang, buku, dan bab. Kamu tinggal menekan kirim.</span><span class="pdfwa-d">${m.pdf.link ? 'Admin mengirim tautan unduhan resmi dari penerbitnya. Gratis.' : 'PDF berbahasa Jepang dan gratis.'}</span></a></section>`; };
-const foot = () => `${donateStrip()}<footer class="foot">${esc(D.config.disclaimer)}<br>Informasi regulasi terakhir diperiksa ${fmtDate(D.config.lastChecked)} · Versi ${esc(D.config.version)}${ADMIN_WA() ? `<br>Pertanyaan atau keluhan: <a href="${escUrl(waAdmin())}" target="_blank" rel="noopener">WhatsApp Admin ${esc(waAdminLabel())}</a>` : ''}</footer>`;
+const foot = () => `${window.SARAN ? SARAN.strip() : ''}${donateStrip()}<footer class="foot">${esc(D.config.disclaimer)}<br>Informasi regulasi terakhir diperiksa ${fmtDate(D.config.lastChecked)} · Versi ${esc(D.config.version)}${ADMIN_WA() ? `<br>Pertanyaan atau keluhan: <a href="${escUrl(waAdmin())}" target="_blank" rel="noopener">WhatsApp Admin ${esc(waAdminLabel())}</a>` : ''}</footer>`;
 function head(o) {
   return `<header class="phead${o.prem ? ' prem' : ''}${o.art ? ' has-art' : ''}">${o.art || ''}${o.crumb ? `<div class="crumb">${o.crumb}</div>` : ''}<div class="term"><span class="k jp">${esc(o.jp)}</span>${o.kana ? `<span class="jp mute">${esc(o.kana)}</span>` : ''}<span class="mute rmj">${esc(o.romaji || '')}</span></div><h1 style="margin-top:6px">${esc(o.title)}</h1>${o.prem ? '<span class="pbadge big">★ Materi Premium · terbuka untukmu</span>' : ''}${o.sub ? `<p class="mute lead2">${o.sub}</p>` : ''}</header>`;
 }
@@ -1257,6 +1257,7 @@ function render() {
   if (h.startsWith('node-')) { location.replace('#roadmap'); return; }
   if (h === 'persiapan') { location.replace('#level-lv7'); return; }
   if (h === 'donasi') { location.replace('#dukung'); return; } // tautan lama
+  if (window.SARAN) SARAN.seen(h);
   Engine.stop(); svClear(); $('#sv')?.remove();
   let html;
   const gate = Auth.state.configured && needLogin(h) && !Auth.state.user;
@@ -1267,6 +1268,7 @@ function render() {
   else if (h.startsWith('level-')) html = V.level(h.slice(6));
   else if (h.startsWith('eval-')) html = V.eval(h.slice(5));
   else if ((h === 'karier' || h === 'kelola-lowongan' || h.startsWith('job-')) && window.JOBS) html = JOBS.route(h);
+  else if ((h === 'saran' || h === 'kelola-saran') && window.SARAN) html = SARAN.route(h);
   else if (h === 'kartu-huruf' || h.startsWith('kartu-huruf-')) html = V.ks(h.slice(12));
   else if (h.startsWith('fc-')) html = V.fc(h.slice(3));
   else html = (Object.prototype.hasOwnProperty.call(V, h) ? V[h] : V.notfound)();
@@ -1281,7 +1283,7 @@ function render() {
 }
 function rerender() { const y = pageY(); render(); pageTo(0, y); }
 /* dipakai imjapan.js */
-window.UI = { head, foot, bar, chipSt, ring, rerender };
+window.UI = { head, foot, bar, chipSt, ring, rerender, waAdmin, visitorId, visitDevice, pageName };
 addEventListener('hashchange', () => { render(); pageTo(0, 0); });
 
 /* ---------- aksi ---------- */

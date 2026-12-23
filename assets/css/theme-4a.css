@@ -538,3 +538,4 @@ body.pcopen{overflow:hidden}
   .main .pc-page .pccta{position:static;background:none}
 }
 @media (prefers-reduced-motion:reduce){.pcbtn:active{transform:none}}
+body[data-page=home] .main .srstrip{background:#14263F;border-color:#26405F;color:#F3F6FA}body[data-page=home] .main .srstrip b{color:#F3F6FA}body[data-page=home] .main .srstrip .tiny{color:#B4C1D1}
