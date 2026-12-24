@@ -66,9 +66,11 @@ function pathPicker() {
     <button type="button" data-act="path" data-v="ssw" class="${p === 'ssw' ? 'on' : ''}"><span class="pk jp">特定技能</span><b>Jalur B · Tokutei Ginou</b><span class="tiny">Bahasa A2 (N4/JFT-Basic) + ujian keterampilan, langsung bekerja sebagai SSW 1.</span></button>
   </div>`;
 }
-function trackPicker() {
+/* fold (halaman Bidang): daftar modul tertutup, baru terlihat tepat di bawah kotak bidang yang ditekan */
+let trackOpen = null;
+function trackPicker(fold) {
   const t = trackOf(), L = level('lv6');
-  return `<div class="pathpick">${Object.entries(L.tracks).map(([k, v]) => `<button type="button" data-act="track" data-v="${k}" class="${t === k ? 'on' : ''}"><span class="pk jp">${esc(v.jp)}</span><b>${esc(v.title)}</b><span class="tiny">${v.modules.length} modul · ${Math.round(v.modules.filter(id => modState(id) === 'done').length / v.modules.length * 100)}% selesai</span></button>`).join('')}</div>`;
+  return `<div class="pathpick trackpick">${Object.entries(L.tracks).map(([k, v]) => { const op = fold && trackOpen === k; return `<button type="button" data-act="track" data-v="${k}"${fold ? ` data-fold="1" aria-expanded="${op}"` : ''} class="${t === k ? 'on' : ''}${op ? ' open' : ''}"><span class="pk jp">${esc(v.jp)}</span><b>${esc(v.title)}</b><span class="tiny">${v.modules.length} modul · ${Math.round(v.modules.filter(id => modState(id) === 'done').length / v.modules.length * 100)}% selesai</span></button>${op ? `<div class="card trackmods"><h3 class="jp">${esc(v.jp)} · ${esc(v.title)}</h3>${modList(v.modules)}</div>` : ''}`; }).join('')}</div>`;
 }
 const fieldSelect = () => `<label class="tiny" for="fieldSel" style="display:block;margin:14px 0 6px">Bidang pekerjaan yang diminati</label><select class="inp" id="fieldSel" data-act="fieldsel"><option value="">— Pilih bidang —</option>${D.fields.fields.map(f => `<option value="${f.id}" ${S().field === f.id ? 'selected' : ''}>${esc(f.id_name)} · ${esc(f.jp)}${f.ikusei ? '' : ' (hanya SSW)'}</option>`).join('')}</select>`;
 
@@ -709,7 +711,7 @@ V.ssw = () => regPage('ssw');
 V.bidang = () => {
   const F = D.fields, cur = S().field, L = level('lv6');
   return `${head({ jp: '分野', kana: 'ぶんや', romaji: "bun'ya", title: 'Bidang & Spesialisasi', sub: esc(F.note) })}
-  <section class="sec"><h2>Spesialisasi (Level 6)</h2>${trackPicker()}<div class="grid g2" style="margin-top:14px;align-items:start">${Object.entries(L.tracks).map(([k, t]) => `<div class="card"><h3 class="jp">${esc(t.jp)} · ${esc(t.title)}</h3>${modList(t.modules)}</div>`).join('')}</div></section>
+  <section class="sec"><h2>Spesialisasi (Level 6)</h2><p class="tiny" style="margin-bottom:12px">Ketuk bidang untuk melihat daftar modulnya.</p>${trackPicker(true)}</section>
   <section class="sec grid g2" style="align-items:start">${['konstruksi', 'manufaktur', 'makanan'].filter(k => F.priority[k]).map(k => { const x = F.priority[k]; return `<div class="card"><div class="row between"><h3 class="jp">${esc(x.title)}</h3><span class="chip ${x.status}">${D.regs.statusLabels[x.status]}</span></div><p class="small mute" style="margin-top:8px">${esc(x.summary)}</p>${srcLinks(x.sources)}</div>`; }).join('')}</section>
   <section class="sec"><h2>19 bidang resmi</h2><p class="tiny" style="margin-bottom:12px">Ketuk untuk memilih bidangmu. Diperiksa ${fmtDate(F.checked)}.</p>
   <div class="fields">${F.fields.map(f => `<button type="button" class="fld ${cur === f.id ? 'on' : ''}" data-act="field" data-v="${f.id}"><span class="jp">${esc(f.jp)}</span><span class="tiny rmj">${esc(f.romaji)}</span><b style="font-weight:500">${esc(f.id_name)}</b><span class="row" style="gap:6px;margin-top:6px">${f.ikusei ? '<span class="chip set">Ikusei + SSW</span>' : '<span class="chip pending">Hanya SSW</span>'}${f.isNew ? '<span class="chip impl">Bidang baru</span>' : ''}${f.priority ? '<span class="chip prog">Ada modul</span>' : ''}</span></button>`).join('')}</div>${srcLinks(F.source)}</section>${foot()}`;
@@ -1295,6 +1297,16 @@ function render() {
   drawNav(h); applySettings(); installUI(); pcMaybe(h); trackView(h);
   $('#side').classList.remove('open');
 }
+/* halaman Bidang: buka/tutup daftar modul; kotak yang ditekan tetap di posisi layar yang sama */
+function foldTrack(b) {
+  const k = b.dataset.v, y = b.getBoundingClientRect().top;
+  trackOpen = trackOpen === k ? null : k;
+  if (trackOpen && S().track !== k) { Store.set('track', k); toast('Spesialisasi disimpan'); }
+  render();
+  const n = document.querySelector(`#view [data-fold][data-v="${k}"]`); if (!n) return;
+  n.focus({ preventScroll: true });
+  pageTo(0, pageY() + n.getBoundingClientRect().top - y);
+}
 function rerender() { const y = pageY(); render(); pageTo(0, y); }
 /* dipakai imjapan.js */
 window.UI = { head, foot, bar, chipSt, ring, rerender, waAdmin, visitorId, visitDevice, pageName };
@@ -1311,6 +1323,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.act;
   if (a === 'menu') { $('#side').classList.toggle('open'); }
   else if (a === 'path') { Store.set('path', b.dataset.v); toast(b.dataset.v === 'ssw' ? 'Jalur Tokutei Ginou dipilih' : 'Jalur Ikusei Shuro dipilih'); rerender(); }
+  else if (a === 'track' && b.dataset.fold) foldTrack(b);
   else if (a === 'track') { Store.set('track', b.dataset.v); if (b.dataset.nav) return; toast('Spesialisasi disimpan'); rerender(); }
   else if (a === 'field') { Store.set('field', b.dataset.v); if (['konstruksi', 'manufaktur'].includes(b.dataset.v) && !S().track) Store.set('track', b.dataset.v); toast('Bidang disimpan'); rerender(); }
   else if (a === 'needchoice') { e.preventDefault(); toast('Pilih dulu jalur/spesialisasi di halaman ini'); }

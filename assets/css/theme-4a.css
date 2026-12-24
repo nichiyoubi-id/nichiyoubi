@@ -364,6 +364,28 @@ body[data-page=home] .main :is(.card,.ringbox){color-scheme:light}
   .main .lessons a > .chip.open{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0;border:0}
 }
 
+/* ---------- Daftar bidang: kotak kiri-kanan, modul terbuka di bawah kotak yang ditekan (revisi K2) ---------- */
+.main .trackpick{grid-auto-flow:row dense} /* panel selebar baris; kotak berikutnya mengisi celah di sampingnya */
+.main .trackpick button{position:relative;color:var(--ink)}
+.main .trackpick button[data-fold]{padding-right:36px}
+.main .trackpick button[data-fold]::before{content:"";position:absolute;right:16px;top:22px;width:8px;height:8px;border:solid var(--tx2);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s ease}
+.main .trackpick button.open::before{border-color:var(--cyt);transform:translateY(4px) rotate(225deg)}
+.main .trackpick button.open{background:#EAF6FB;box-shadow:0 0 0 3px rgba(25,169,214,.16)}
+.main .trackpick button.open::after{content:"";position:absolute;left:50%;bottom:-17px;margin-left:-7px;width:12px;height:12px;background:var(--wh);border:solid var(--cy);border-width:1.5px 0 0 1.5px;transform:rotate(45deg);z-index:1}
+.main .trackmods{grid-column:1/-1;border:1.5px solid var(--cy)}
+.main .trackmods .lessons li:last-child a{border-bottom:0}
+@media(max-width:600px){
+  .main .trackpick{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .main .trackpick button{padding:13px 12px;border-radius:12px;gap:3px}
+  .main .trackpick button[data-fold]{padding-right:12px}
+  .main .trackpick button[data-fold]::before{right:13px;top:auto;bottom:17px}
+  .main .trackpick .pk{font-size:min(17px,4.3vw);line-height:1.35}
+  .main .trackpick b{font-size:15px;line-height:1.3}
+  .main .trackpick .tiny{margin-top:auto;font-size:12px;line-height:1.4}
+  .main .trackpick button[data-fold] .tiny{padding-right:16px}
+  .main .trackpick button.open::after{bottom:-15px}
+}
+
 /* ---------- Japan Career · Lowongan (revisi L1, prioritas HP) ---------- */
 .main .empty{background:rgba(255,255,255,.55);border-color:#D8CAB2;color:var(--tx2)}
 .main .empty h2,.main .empty h3,.main .empty b{color:var(--nv1)}
