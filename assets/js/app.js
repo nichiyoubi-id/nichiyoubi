@@ -1306,6 +1306,9 @@ function foldTrack(b) {
   const n = document.querySelector(`#view [data-fold][data-v="${k}"]`); if (!n) return;
   n.focus({ preventScroll: true });
   pageTo(0, pageY() + n.getBoundingClientRect().top - y);
+  /* kotak ditekan dekat bawah layar: naikkan supaya daftar modulnya langsung terlihat */
+  const l = trackOpen && $('#view .trackmods');
+  if (l && l.getBoundingClientRect().top > innerHeight * .6) scrollTo({ top: pageY() + n.getBoundingClientRect().top - 120, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 function rerender() { const y = pageY(); render(); pageTo(0, y); }
 /* dipakai imjapan.js */
