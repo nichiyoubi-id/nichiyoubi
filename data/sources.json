@@ -486,6 +486,123 @@
       "use": "Jumlah soal, waktu, batas lulus, dan syarat usia ujian SSW 1",
       "checked": "2026-12-23",
       "kind": "page"
+    },
+    {
+      "id": "isa-ikusei-kanri",
+      "org": "ISA & MHLW",
+      "title": "Pedoman Ikusei Shuro bab 5: 監理支援機関 (PDF)",
+      "url": "https://www.moj.go.jp/isa/content/001467912.pdf",
+      "use": "Izin, pemeriksaan, kunjungan, konsultasi, dan biaya 監理支援機関",
+      "checked": "2026-12-24",
+      "kind": "page"
+    },
+    {
+      "id": "otit-ikusei-kikou",
+      "org": "OTIT",
+      "title": "Pedoman Ikusei Shuro, April 2026 (PDF)",
+      "url": "https://www.otit.go.jp/upload/docs/%E2%98%85%E5%85%A8%E4%BD%93%E7%89%88.pdf",
+      "use": "Bab 2: tugas 外国人育成就労機構",
+      "checked": "2026-12-24",
+      "kind": "page"
+    },
+    {
+      "id": "isa-ikusei-aturan",
+      "org": "ISA & MHLW",
+      "title": "Ringkasan peraturan menteri Ikusei Shuro (PDF)",
+      "url": "https://www.moj.go.jp/isa/content/001451331",
+      "use": "Batas biaya ke lembaga pengirim, pemeriksaan, pindah kerja",
+      "checked": "2026-12-24",
+      "kind": "page"
+    },
+    {
+      "id": "isa-ikusei-hukum",
+      "org": "ISA",
+      "title": "Ringkasan perubahan UU Ikusei Shuro (PDF)",
+      "url": "https://www.moj.go.jp/isa/content/001415280.pdf",
+      "use": "Pendirian 外国人育成就労機構 pengganti lembaga lama, konsultasi SSW 1",
+      "checked": "2026-12-24",
+      "kind": "page"
+    },
+    {
+      "id": "isa-ikusei-lindung",
+      "org": "ISA & MHLW",
+      "title": "Pedoman Ikusei Shuro bab 6: pelindungan (PDF)",
+      "url": "https://www.moj.go.jp/isa/content/001457258.pdf",
+      "use": "Larangan menahan paspor, denda, uang jaminan; hak melapor",
+      "checked": "2026-12-24",
+      "kind": "page"
+    },
+    {
+      "id": "otit-ikusei-rencana",
+      "org": "OTIT",
+      "title": "Pedoman Ikusei Shuro bab 4, Agustus 2026 (PDF)",
+      "url": "https://www.otit.go.jp/upload/docs/04%20%E7%AC%AC%EF%BC%94%E7%AB%A0%EF%BC%88%EF%BC%98%E6%9C%88%E6%94%B9%E6%AD%A3%EF%BC%89.pdf",
+      "use": "Upah, tempat tinggal, potongan, cuti pulang, tiket pulang",
+      "checked": "2026-12-24",
+      "kind": "page"
+    },
+    {
+      "id": "mhlw-handbook",
+      "org": "MHLW",
+      "title": "Buku saku syarat kerja untuk pekerja asing (PDF)",
+      "url": "https://www.mhlw.go.jp/content/11200000/001403928.pdf",
+      "use": "Upah minimum, jam kerja, lembur, libur, cuti (Februari 2025)",
+      "checked": "2026-12-24",
+      "kind": "page"
+    },
+    {
+      "id": "mhlw-hotline",
+      "org": "MHLW",
+      "title": "Konsultasi kerja dalam bahasa asing",
+      "url": "https://www.check-roudou.mhlw.go.jp/soudan/foreigner_eng.html",
+      "use": "Labour Standards Advice Hotline, termasuk bahasa Indonesia",
+      "checked": "2026-12-24",
+      "kind": "page"
+    },
+    {
+      "id": "isa-ssw-youryou",
+      "org": "ISA",
+      "title": "Pedoman penerimaan SSW, Agustus 2026 (PDF)",
+      "url": "https://www.moj.go.jp/isa/content/001468647.pdf",
+      "use": "Standar kontrak, dokumen, COE, larangan uang jaminan",
+      "checked": "2026-12-24",
+      "kind": "page"
+    },
+    {
+      "id": "isa-ssw-indonesia",
+      "org": "ISA",
+      "title": "Alur penerimaan SSW dari Indonesia (PDF)",
+      "url": "https://www.moj.go.jp/isa/content/930005013.pdf",
+      "use": "IPKOL, P3MI, KBRI Tokyo, COE, SISKOP2MI, visa, E-PMI",
+      "checked": "2026-12-24",
+      "kind": "page"
+    },
+    {
+      "id": "isa-ssw-dukungan",
+      "org": "ISA",
+      "title": "Pedoman dukungan SSW 1 (PDF)",
+      "url": "https://www.moj.go.jp/isa/content/930004553.pdf",
+      "use": "Cara dan bahasa penjelasan awal (事前ガイダンス)",
+      "checked": "2026-12-24",
+      "kind": "page"
+    },
+    {
+      "id": "emb-ssw",
+      "org": "Kedutaan Besar Jepang di Indonesia",
+      "title": "Visa Tokutei Ginou",
+      "url": "https://www.id.emb-japan.go.jp/visa_tokuteiginou.html",
+      "use": "Dokumen permohonan visa SSW dari Indonesia",
+      "checked": "2026-12-24",
+      "kind": "page"
+    },
+    {
+      "id": "mlit-ssw-qa",
+      "org": "MLIT",
+      "title": "Tanya jawab SSW konstruksi, April 2025 (PDF)",
+      "url": "https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/001603111.pdf",
+      "use": "Gaji bulanan, kenaikan gaji, rencana penerimaan",
+      "checked": "2026-12-24",
+      "kind": "page"
     }
   ]
 }

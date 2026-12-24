@@ -701,6 +701,7 @@ function regPage(key) {
     <section class="reg">${R.items.map((it, n) => `<details class="card acc" ${n < 2 ? 'open' : ''}><summary><span>${esc(it.title)}</span><span class="chip ${it.status}">${L[it.status]}</span></summary>
       ${it.body ? `<p class="small mute" style="margin-top:8px">${esc(it.body)}</p>` : ''}
       ${it.table ? `<div style="margin-top:10px"><table class="stack"><thead><tr>${it.table[0].map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${it.table.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+      ${it.rows ? `<div style="margin-top:10px"><table class="stack"><tbody>${it.rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>` : ''}
       ${srcLinks(it.sources)}</details>`).join('')}</section>
   </div>
   <div class="row" style="margin-top:22px"><a class="btn pri" href="#level-lv5">Checklist & evaluasi Level 5</a><a class="btn" href="#${key === 'ikusei' ? 'ssw' : 'ikusei'}">Bandingkan: ${key === 'ikusei' ? 'Tokutei Ginou' : 'Ikusei Shuro'}</a><a class="btn" href="#sumber">Sumber resmi</a></div>${foot()}`;
