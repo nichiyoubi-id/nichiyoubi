@@ -155,9 +155,46 @@
       {
         "title": "Lembaga pengawas & pendukung di Jepang",
         "status": "impl",
-        "body": "Peran pendampingan dijalankan oleh 監理支援機関 (kanri shien kikan · lembaga pengawas-pendukung) yang memerlukan izin. Rincian tugas dan lembaga pengawas nasional akan dimuat setelah diverifikasi.",
+        "body": "Ada dua lembaga yang berbeda. 監理支援機関 (kanri shien kikan) mendampingi kamu dan memeriksa perusahaanmu. 外国人育成就労機構 (gaikokujin ikusei shūrō kikō) adalah lembaga nasional yang mengawasi semuanya, pengganti OTIT mulai 1 April 2027.",
+        "rows": [
+          [
+            "Izin",
+            "監理支援機関 wajib punya izin pemerintah Jepang dan diperiksa auditor dari luar."
+          ],
+          [
+            "Memeriksa perusahaan",
+            "Datang memeriksa minimal 3 bulan sekali dan berbicara langsung dengan sebagian peserta. Selama tahun pertama, ada juga kunjungan minimal sebulan sekali."
+          ],
+          [
+            "Mendampingi kamu",
+            "Mengurus pelatihan awal setelah masuk Jepang dan menerima konsultasi dalam bahasa yang kamu pahami."
+          ],
+          [
+            "Kalau ingin pindah kerja",
+            "Membantu menghubungi perusahaan dan lembaga lain."
+          ],
+          [
+            "Biaya lembaga",
+            "Dibayar perusahaan. Tidak boleh dibebankan kepadamu, langsung maupun tidak langsung."
+          ],
+          [
+            "Tiket pulang",
+            "Setelah program selesai, tiketmu ditanggung 監理支援機関."
+          ],
+          [
+            "Lembaga nasional",
+            "Mengesahkan rencana kerja tiap peserta, memeriksa perusahaan dan 監理支援機関, menerima pengaduan, dan membantu pindah kerja. Peserta SSW 1 juga bisa berkonsultasi."
+          ],
+          [
+            "Pengecualian",
+            "Kalau perusahaan merekrutmu langsung dari cabang atau perusahaan terkaitnya di luar negeri (単独型), 監理支援機関 tidak dipakai."
+          ]
+        ],
         "sources": [
-          "isa-ikusei-qa"
+          "isa-ikusei-kanri",
+          "otit-ikusei-kikou",
+          "isa-ikusei-aturan",
+          "isa-ikusei-hukum"
         ]
       },
       {
@@ -171,10 +208,59 @@
       },
       {
         "title": "Hak & kewajiban pekerja",
-        "status": "pending",
-        "body": "Materi hak pekerja (upah, jam kerja, asuransi) dijadwalkan Phase 2 dari sumber MHLW.",
+        "status": "set",
+        "body": "Hukum kerja Jepang melindungimu sama seperti pekerja Jepang. Aturan khusus Ikusei Shuro berlaku mulai 1 April 2027.",
+        "rows": [
+          [
+            "Upah",
+            "Minimal sama dengan orang Jepang yang mengerjakan pekerjaan yang sama, dan tidak boleh di bawah upah minimum."
+          ],
+          [
+            "Jam kerja",
+            "Pada dasarnya maksimal 8 jam sehari dan 40 jam seminggu, dengan libur minimal 1 hari seminggu. Pertanian, peternakan, dan perikanan punya pengecualian."
+          ],
+          [
+            "Lembur",
+            "Upah lembur ditambah minimal 25%. Kerja di hari libur wajib ditambah minimal 35%."
+          ],
+          [
+            "Cuti",
+            "Cuti berbayar didapat setelah 6 bulan bekerja dengan kehadiran minimal 80%. Kalau kamu ingin pulang sementara, perusahaan harus memberi cuti berbayar yang diperlukan."
+          ],
+          [
+            "Asuransi",
+            "Kecelakaan kerja (労災保険), asuransi kerja (雇用保険), kesehatan (健康保険), dan pensiun (厚生年金), sesuai ketentuan masing-masing."
+          ],
+          [
+            "Potongan makan & tempat tinggal",
+            "Harus kamu setujui dan jumlahnya wajar."
+          ],
+          [
+            "Biaya ke lembaga pengirim",
+            "Totalnya paling banyak 2 bulan gaji, dihitung tanpa lembur."
+          ],
+          [
+            "Yang dilarang",
+            "Menahan paspor atau kartu izin tinggalmu (walaupun kamu setuju), meminta uang jaminan, membuat denda kontrak, mengelola tabunganmu, dan melarangmu keluar tanpa alasan yang sah."
+          ],
+          [
+            "Kalau ada masalah",
+            "Kamu boleh melapor ke pemerintah Jepang, dan perusahaan tidak boleh merugikanmu karena laporan itu. Untuk soal upah dan jam kerja ada Labour Standards Advice Hotline: gratis dari seluruh Jepang, tersedia bahasa Indonesia."
+          ],
+          [
+            "Kewajibanmu",
+            "Bekerja sesuai status tinggal, melapor alamat tepat waktu, dan selalu membawa kartu izin tinggal."
+          ]
+        ],
         "sources": [
-          "mhlw"
+          "mhlw-handbook",
+          "isa-ikusei-lindung",
+          "otit-ikusei-rencana",
+          "isa-ikusei-aturan",
+          "mhlw-guide",
+          "mhlw-hotline",
+          "isa-address",
+          "isa-card"
         ]
       }
     ]
@@ -296,11 +382,60 @@
       },
       {
         "title": "Proses perekrutan, kontrak, COE, visa",
-        "status": "pending",
-        "body": "Alur umum: lulus ujian → diterima perusahaan → kontrak → perusahaan mengajukan COE → visa → berangkat. Detail dokumen dan standar kontrak per bidang akan dimuat setelah diverifikasi dari ISA & ssw.go.jp.",
+        "status": "set",
+        "body": "Perusahaan mengurus COE di Jepang, kamu mengurus visa di Indonesia. Ini alur untuk yang berangkat dari Indonesia. Daftar dokumen bisa berubah, jadi cek lagi sebelum mengajukan.",
+        "rows": [
+          [
+            "1. Kontrak kerja",
+            "Biasanya ditandatangani setelah lulus ujian. Melamar bisa langsung lewat IPKOL atau lewat P3MI. Kalau lewat P3MI, kontraknya diperiksa dulu oleh KBRI Tokyo."
+          ],
+          [
+            "2. Penjelasan awal (事前ガイダンス)",
+            "Sebelum COE diajukan, isi kontrak dan aturan tinggal dijelaskan kepadamu dalam bahasa yang kamu pahami, tatap muka atau lewat video."
+          ],
+          [
+            "3. COE",
+            "Perusahaan mengajukan ke kantor imigrasi. Dokumennya antara lain bukti lulus ujian keterampilan dan bahasa, hasil cek kesehatan (maksimal 3 bulan sebelum pengajuan), kontrak dan lembar syarat kerja, serta rencana dukungan. COE berlaku 3 bulan."
+          ],
+          [
+            "4. Daftar SISKOP2MI",
+            "Dilakukan online sebelum mengajukan visa, supaya kamu mendapat nomor ID."
+          ],
+          [
+            "5. Visa",
+            "Siapkan paspor, formulir dan foto, fotokopi KTP, COE, serta bukti terdaftar di SISKOP2MI. Punya COE belum menjamin visa keluar."
+          ],
+          [
+            "6. Sebelum berangkat",
+            "Catat visamu di SISKOP2MI dan ikuti orientasi, lalu kartu pekerja migran (E-PMI) terbit."
+          ],
+          [
+            "Standar kontrak: gaji & jam kerja",
+            "Gaji minimal sama dengan orang Jepang di pekerjaan yang sama. Jam kerja sama dengan pekerja penuh waktu di perusahaan itu."
+          ],
+          [
+            "Standar kontrak: pulang",
+            "Kalau kamu ingin pulang sementara, perusahaan harus memberi cuti (berbayar atau tidak), kecuali ada keperluan kerja yang mendesak. Kalau kontrak selesai dan kamu tidak mampu membeli tiket pulang, perusahaan yang menanggung."
+          ],
+          [
+            "Yang dilarang",
+            "Uang jaminan, denda kontrak, dan membebankan biaya dukungan wajib kepadamu."
+          ],
+          [
+            "Khusus konstruksi",
+            "Perusahaan harus punya rencana penerimaan yang disetujui MLIT, membayar gaji bulanan, dan menaikkan gaji minimal setahun sekali."
+          ],
+          [
+            "Khusus pertanian & perikanan",
+            "Hanya dua bidang ini yang boleh memakai sistem pekerja kiriman (派遣)."
+          ]
+        ],
         "sources": [
-          "isa-ssw-policy",
-          "ssw"
+          "isa-ssw-youryou",
+          "isa-ssw-indonesia",
+          "isa-ssw-dukungan",
+          "emb-ssw",
+          "mlit-ssw-qa"
         ]
       },
       {
