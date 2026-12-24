@@ -149,9 +149,10 @@
   "priority": {
     "konstruksi": {
       "title": "建設 · Konstruksi",
-      "summary": "Bidang konstruksi berada di bawah MLIT. Ujian keterampilan, kategori pekerjaan (業務区分), dan standar tambahan bidang ini akan dimuat di Phase 3 setelah dicek ke ssw.go.jp dan MLIT.",
-      "status": "pending",
+      "summary": "Bidang konstruksi berada di bawah MLIT. Ujian SSW 1 punya tiga kategori, dipilih sesuai pekerjaan: teknik sipil (土木), bangunan (建築), dan lifeline/instalasi (ライフライン・設備). Teori 30 soal dalam 60 menit dan praktik 20 soal dalam 40 menit, keduanya di komputer. Lulus kalau tiap bagian minimal 65%. Penyelenggaranya JAC (建設技能人材機構). Angka ini dari pedoman MLIT revisi Oktober 2022, jadi cek situs JAC sebelum mendaftar.",
+      "status": "set",
       "sources": [
+        "ujian-konstruksi",
         "isa-policy",
         "mlit",
         "ssw"
