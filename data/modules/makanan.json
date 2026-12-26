@@ -13,7 +13,7 @@
       "sections": [
         {
           "h": "Bidang apa ini?",
-          "p": "飲食料品製造業[いんしょくりょうひんせいぞうぎょう] = industri pembuatan makanan dan minuman:\n- ham & sosis\n- ikan kaleng\n- bumbu\n- roti & kue\n- bento & lauk (そう菜[ざい])\n- makanan beku\n- minuman ringan\n- dan lainnya\nBidang ini terpisah dari manufaktur produk industri (工業製品製造業[こうぎょうせいひんせいぞうぎょう]) dan punya ujian keterampilan sendiri.",
+          "p": "飲食料品製造業[いんしょくりょうひんせいぞうぎょう] = industri pembuatan makanan dan minuman:\n- ham (ハム) & sosis (ソーセージ)\n- ikan kaleng (缶詰[かんづめ])\n- bumbu (調味料[ちょうみりょう])\n- roti (パン) & kue (菓子[かし])\n- bento & lauk (そう菜[ざい])\n- makanan beku (冷凍食品[れいとうしょくひん])\n- minuman ringan (清涼飲料[せいりょういんりょう])\n- dan lainnya\nBidang ini terpisah dari manufaktur produk industri (工業製品製造業[こうぎょうせいひんせいぞうぎょう]) dan punya ujian keterampilan sendiri.",
           "tag": "rule",
           "src": [
             "isa-policy",

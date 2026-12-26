@@ -518,12 +518,12 @@
         },
         {
           "h": "3. Martabat dan pilihan",
-          "p": "尊厳[そんげん] (martabat): lansia (高齢者[こうれいしゃ], kōreisha) tetap tokoh utama hidupnya.\nPetugas tidak memutuskan untuknya, tetapi menawarkan pilihan: \"Mau baju yang mana hari ini?\"\n- QOL\n  Kualitas hidup, bukan hanya panjang umur.\n- ノーマライゼーション\n  Semua orang bisa hidup biasa di masyarakat.\n- 自立支援[じりつしえん]\n  Hal yang masih bisa dilakukan sendiri jangan diambil alih.",
+          "p": "尊厳[そんげん] (martabat): lansia (高齢者[こうれいしゃ]) tetap tokoh utama hidupnya.\nPetugas tidak memutuskan untuknya, tetapi menawarkan pilihan: \"Mau baju yang mana hari ini?\"\n- 生活[せいかつ]の質[しつ]\n  QOL, kualitas hidup, bukan hanya panjang umur.\n- ノーマライゼーション\n  Semua orang bisa hidup biasa di masyarakat.\n- 自立支援[じりつしえん]\n  Hal yang masih bisa dilakukan sendiri jangan diambil alih.",
           "tag": "materi"
         },
         {
           "h": "4. Etika profesi",
-          "p": "- Jaga privasi\n  Tutup tirai dan pintu saat membantu toilet atau mandi.\n- Rahasia pengguna tidak boleh diceritakan, juga di media sosial dan setelah berhenti bekerja\n- 身体拘束[しんたいこうそく] (membatasi gerak) pada dasarnya dilarang: mengikat, mengurung, memagari ranjang supaya tidak bisa turun, memberi obat penenang berlebihan",
+          "p": "- プライバシー保護[ほご]\n  Menjaga privasi. Tutup tirai dan pintu saat membantu toilet atau mandi.\n- 秘密保持[ひみつほじ]\n  Menjaga rahasia. Rahasia pengguna tidak boleh diceritakan, juga di media sosial dan setelah berhenti bekerja.\n- 身体拘束[しんたいこうそく] (membatasi gerak) pada dasarnya dilarang: mengikat, mengurung, memagari ranjang supaya tidak bisa turun, memberi obat penenang berlebihan",
           "tag": "materi"
         },
         {
@@ -986,17 +986,17 @@
         },
         {
           "h": "4. Lima hal dasar",
-          "p": "Sebelum membersihkan, pahami: bahan bangunan, jenis kotoran, deterjen, cara kerja, dan perlindungan permukaan.",
+          "p": "Sebelum membersihkan, pahami lima hal ini:\n1) 建材[けんざい]\n  Bahan bangunan. Kaca, kayu, dan batu dibersihkan dengan cara berbeda.\n2) 汚[よご]れ\n  Jenis kotoran, misalnya debu atau minyak.\n3) 洗剤[せんざい]\n  Deterjen yang cocok dengan kotoran itu.\n4) 作業方法[さぎょうほうほう]\n  Cara kerja dan alatnya.\n5) 保護[ほご]\n  Melindungi permukaan supaya tahan lama, misalnya dengan lilin lantai (ワックス).",
           "tag": "materi"
         },
         {
           "h": "5. Aturan kerja",
-          "p": "- Datang tepat waktu, salam dengan semangat, cek kesehatan dan rencana kerja\n- Terlambat (遅刻[ちこく], chikoku) atau sakit\n  Segera hubungi.\n- Istirahat di tempat dan waktu yang ditentukan\n- Selesai kerja\n  Cek hasil dan alat, lapor, baru pulang.\n- Seragam (制服[せいふく], seifuku) rapi, lepas perhiasan, sepatu jangan diinjak belakangnya\n- Jangan menggandakan, membawa pulang, atau meminjamkan kunci gedung\n- 報[ほう]・連[れん]・相[そう]\n  Lapor, beri kabar, konsultasi.",
+          "p": "- 時間[じかん]を守[まも]る\n  Datang tepat waktu, salam dengan semangat, cek kesehatan dan rencana kerja.\n- Terlambat (遅刻[ちこく]) atau sakit\n  Segera hubungi.\n- 休憩[きゅうけい]\n  Istirahat di tempat dan waktu yang ditentukan.\n- 作業終了[さぎょうしゅうりょう]\n  Selesai kerja. Cek hasil dan alat, lapor, baru pulang.\n- Seragam (制服[せいふく]) rapi, lepas perhiasan, sepatu jangan diinjak belakangnya\n- 鍵[かぎ]の管理[かんり]\n  Menjaga kunci. Jangan menggandakan, membawa pulang, atau meminjamkan kunci gedung.\n- 報[ほう]・連[れん]・相[そう]\n  Lapor, beri kabar, konsultasi.",
           "tag": "materi"
         },
         {
           "h": "6. Barang temuan dan rahasia",
-          "p": "Barang tertinggal dan benda mencurigakan langsung dilaporkan.\nJangan membaca dokumen di meja, jangan memindahkannya, dan jangan menceritakan isi gedung kepada orang lain.",
+          "p": "- 忘[わす]れ物[もの]\n  Barang tertinggal. Jangan disimpan sendiri, langsung laporkan.\n- 不審物[ふしんぶつ]\n  Benda mencurigakan. Jangan disentuh, langsung laporkan.\n- 書類[しょるい]\n  Dokumen di meja. Jangan dibaca dan jangan dipindahkan.\n- 秘密[ひみつ]を守[まも]る\n  Menjaga rahasia. Jangan menceritakan isi gedung kepada orang lain.",
           "tag": "materi"
         },
         {
@@ -1470,7 +1470,7 @@
         },
         {
           "h": "2. Bidang kerja dan ujian",
-          "p": "Ujian teori dan praktik memakai bahasa Jepang dan mencakup:\n- フロント (resepsionis)\n- 企画[きかく]・広報[こうほう] (perencanaan dan promosi)\n- 接客[せっきゃく] (pelayanan tamu)\n- レストランサービス\n- keselamatan dan kebersihan serta pengetahuan umum penginapan\nPenyelenggara: 宿泊業技能試験[しゅくはくぎょうぎのうしけん]センター.\nMenurut pedoman 1号 revisi Januari 2024, soalnya pilihan tiga jawaban, sekitar 30 soal.\nTeori dan praktik masing-masing lulus dengan minimal 65%.\nPraktiknya sekitar 6 soal keputusan.\nWaktu dan jumlah soal bisa berubah, jadi cek pengumuman penyelenggara.",
+          "p": "Ujian teori dan praktik memakai bahasa Jepang dan mencakup:\n- フロント (resepsionis)\n- 企画[きかく]・広報[こうほう] (perencanaan dan promosi)\n- 接客[せっきゃく] (pelayanan tamu)\n- レストランサービス (pelayanan restoran)\n- 安全衛生[あんぜんえいせい]\n  Keselamatan dan kebersihan, serta pengetahuan umum penginapan.\nPenyelenggara: 宿泊業技能試験[しゅくはくぎょうぎのうしけん]センター.\nMenurut pedoman 1号 revisi Januari 2024, soalnya pilihan tiga jawaban, sekitar 30 soal.\nTeori dan praktik masing-masing lulus dengan minimal 65%.\nPraktiknya sekitar 6 soal keputusan.\nWaktu dan jumlah soal bisa berubah, jadi cek pengumuman penyelenggara.",
           "tag": "guide",
           "src": [
             "ujian-hotel"
@@ -1483,22 +1483,22 @@
         },
         {
           "h": "4. Penampilan dan sikap",
-          "p": "Rambut rapi, kuku pendek, seragam dan papan nama rapi, tanpa parfum kuat.\nSenyum, tatap, sapa lebih dulu.\nMembungkuk 15, 30, atau 45 derajat sesuai keadaan.",
+          "p": "身[み]だしなみ artinya penampilan yang rapi.\nRambut rapi, kuku pendek, seragam (制服[せいふく]) dan papan nama (名札[なふだ]) rapi, tanpa parfum kuat.\nSenyum (笑顔[えがお]), tatap, sapa lebih dulu.\nMembungkuk (お辞儀[じぎ]) sesuai keadaan:\n- 会釈[えしゃく]\n  15 derajat, saat berpapasan.\n- 敬礼[けいれい]\n  30 derajat, saat menyambut tamu.\n- 最敬礼[さいけいれい]\n  45 derajat, saat berterima kasih atau minta maaf.",
           "tag": "materi"
         },
         {
           "h": "5. Aturan penting",
-          "p": "- Data tamu rahasia. Jangan memberi tahu nomor kamar atau keberadaan tamu, juga lewat telepon\n- Jangan memotret tamu atau menulis tentang tamu di media sosial\n- Datang lebih awal, dan segera hubungi kalau terlambat atau sakit",
+          "p": "- 個人情報[こじんじょうほう]\n  Data tamu itu rahasia. Jangan memberi tahu nomor kamar (部屋番号[へやばんごう]) atau keberadaan tamu, juga lewat telepon.\n- 撮影[さつえい]・投稿禁止[とうこうきんし]\n  Jangan memotret tamu atau menulis tentang tamu di media sosial.\n- 遅刻[ちこく]の連絡[れんらく]\n  Memberi kabar bila terlambat. Datang lebih awal, dan segera hubungi kalau terlambat atau sakit.",
           "tag": "materi"
         },
         {
           "h": "6. Aturan izin tinggal yang perlu diketahui",
-          "p": "- SSW 1\n  Total paling lama 5 tahun, diperpanjang berkala.\n- Keluarga pada dasarnya belum boleh dibawa\n- Bawa 在留[ざいりゅう]カード setiap saat\n- Setelah punya alamat, daftar ke kantor kota dalam 14 hari\n- Jangan menjual atau meminjamkan rekening bank dan ponsel, karena itu kejahatan",
+          "p": "- 特定技能[とくていぎのう]1号[いちごう]\n  SSW 1. Total paling lama 5 tahun, diperpanjang berkala.\n- 家族帯同[かぞくたいどう]\n  Membawa keluarga. Keluarga pada dasarnya belum boleh dibawa.\n- Bawa 在留[ざいりゅう]カード setiap saat\n- 転入届[てんにゅうとどけ]\n  Lapor alamat. Setelah punya alamat, daftar ke kantor kota (市役所[しやくしょ]) dalam 14 hari.\n- 口座[こうざ]の売買[ばいばい]は犯罪[はんざい]\n  Jual beli rekening itu kejahatan. Jangan menjual atau meminjamkan rekening bank dan ponsel.",
           "tag": "materi"
         },
         {
           "h": "7. Serah terima yang baik",
-          "p": "Tulis di buku serah terima: nama tamu dan kamar, permintaan, masalah, dan apa yang belum selesai.\nUlangi angka dan jam supaya tidak salah.",
+          "p": "引[ひ]き継[つ]ぎ artinya serah terima tugas ke giliran berikutnya.\nTulis di buku serah terima: nama tamu dan kamar, permintaan (ご要望[ようぼう]), masalah, dan apa yang belum selesai.\nUlangi (復唱[ふくしょう]) angka dan jam supaya tidak salah.",
           "tag": "materi"
         },
         {
@@ -1839,12 +1839,12 @@
         },
         {
           "h": "3. Keselamatan bengkel",
-          "p": "- 整理[せいり]・整頓[せいとん]・清掃[せいそう]\n  Lantai bebas oli dan alat.\n- Seragam pas, tanpa sarung tangan kain saat memakai mesin berputar\n- Kunci roda dengan ganjal sebelum mendongkrak\n- Dongkrak hanya untuk mengangkat. Sebelum masuk ke bawah, tumpu dengan リジッドラック (jack stand)\n- リフト\n  Posisikan di titik angkat, goyang sedikit saat roda terangkat, kunci pengaman.\n- Mesin hidup di dalam ruangan\n  Pakai saluran buang karena karbon monoksida beracun.\n- Bensin jauh dari api. Lap berminyak dibuang ke wadah logam bertutup",
+          "p": "- 整理[せいり]・整頓[せいとん]・清掃[せいそう]\n  Lantai bebas oli dan alat.\n- 作業服[さぎょうふく]\n  Seragam kerja yang pas. Tanpa sarung tangan kain (軍手[ぐんて]) saat memakai mesin berputar.\n- 輪止[わど]め\n  Ganjal roda. Pasang sebelum mendongkrak (ジャッキアップ).\n- Dongkrak hanya untuk mengangkat. Sebelum masuk ke bawah, tumpu dengan リジッドラック (jack stand)\n- リフト\n  Posisikan di titik angkat, goyang sedikit saat roda terangkat, kunci pengaman.\n- 一酸化炭素[いっさんかたんそ]\n  Karbon monoksida, gas buang yang beracun. Pakai saluran buang kalau mesin hidup di dalam ruangan.\n- 火気厳禁[かきげんきん]\n  Dilarang ada api. Jauhkan bensin dari api. Lap berminyak (ウエス) dibuang ke wadah logam bertutup.",
           "tag": "materi"
         },
         {
           "h": "4. Melepas dan memasang aki",
-          "p": "Lepas kabel MINUS dulu, pasang PLUS dulu.\nKunci yang menyentuh bodi tidak akan membuat korsleting.\nAki mengeluarkan gas hidrogen, jauhkan dari api.\nCairan aki asam sulfat encer, pakai kacamata dan sarung tangan.",
+          "p": "バッテリ artinya aki.\n- 取[と]り外[はず]し\n  Melepas: kabel MINUS (マイナス端子[たんし]) dulu.\n- 取[と]り付[つ]け\n  Memasang: kabel PLUS (プラス端子[たんし]) dulu.\nDengan urutan ini, kunci yang menyentuh bodi tidak membuat korsleting (短絡[たんらく]).\nAki mengeluarkan gas hidrogen (水素[すいそ]ガス), jauhkan dari api.\nCairan aki asam sulfat encer (希硫酸[きりゅうさん]), pakai kacamata dan sarung tangan.",
           "tag": "materi"
         },
         {
@@ -1874,7 +1874,7 @@
         },
         {
           "h": "Kendaraan hibrida dan listrik",
-          "p": "Kabel tegangan tinggi berwarna oranye.\nJangan disentuh sebelum sistem dimatikan oleh orang yang sudah terlatih dan memakai sarung tangan isolasi.",
+          "p": "高電圧[こうでんあつ]ケーブル, kabel tegangan tinggi, berwarna oranye (オレンジ色[いろ]).\nJangan disentuh sebelum sistem dimatikan oleh orang yang sudah terlatih dan memakai sarung tangan isolasi (絶縁手袋[ぜつえんてぶくろ]).",
           "tag": "tip"
         }
       ],
@@ -2764,7 +2764,7 @@
         },
         {
           "h": "2. Ujian",
-          "p": "Pedoman revisi Juli 2026:\n- Teori\n  30 soal ○✕, 40 menit, lulus 65 dari 100.\n- Praktik (di komputer)\n  10 soal pilihan, 40 menit, lulus 60 dari 100.\nKategori lain juga punya ujian SSW 1, misalnya karton, produk beton, percetakan, tekstil, jahit, kabel, furnitur, karet, dan tas.\nUjian memilih topik sesuai pekerjaan.",
+          "p": "Pedoman revisi Juli 2026:\n- Teori\n  30 soal ○✕, 40 menit, lulus 65 dari 100.\n- Praktik (di komputer)\n  10 soal pilihan, 40 menit, lulus 60 dari 100.\n学科試験[がっかしけん] artinya ujian teori, 実技試験[じつぎしけん] artinya ujian praktik.\nKategori lain juga punya ujian SSW 1, misalnya karton, produk beton, percetakan, tekstil, jahit, kabel, furnitur, karet, dan tas.\nUjian memilih topik sesuai pekerjaan.",
           "tag": "guide",
           "src": [
             "ujian-manufaktur"
@@ -3119,7 +3119,7 @@
         },
         {
           "h": "4. Bagian kapal",
-          "p": "船首[せんしゅ] atau おもて (haluan), 船尾[せんび] atau とも (buritan), 右舷[うげん] (kanan), 左舷[さげん] (kiri), 甲板[かんぱん] (geladak), 操舵室[そうだしつ] atau ブリッジ (anjungan), 機関室[きかんしつ] (kamar mesin), 舵[かじ] (kemudi), スクリュー, 魚倉[ぎょそう] (palka ikan).\nPerintah kemudi: 面舵[おもかじ] ke kanan, 取舵[とりかじ] ke kiri.\nLampu: kanan hijau, kiri merah, tiang dan buritan putih.",
+          "p": "船首[せんしゅ] atau おもて (haluan), 船尾[せんび] atau とも (buritan), 右舷[うげん] (kanan), 左舷[さげん] (kiri), 甲板[かんぱん] (geladak), 操舵室[そうだしつ] atau ブリッジ (anjungan), 機関室[きかんしつ] (kamar mesin), 舵[かじ] (kemudi), スクリュー, 魚倉[ぎょそう] (palka ikan).\nPerintah kemudi: 面舵[おもかじ] ke kanan, 取舵[とりかじ] ke kiri.\nLampu: 航海灯[こうかいとう]. Kanan hijau (右舷灯[うげんとう]), kiri merah (左舷灯[さげんとう]), tiang (マスト灯[とう]) dan buritan (船尾灯[せんびとう]) putih.",
           "tag": "materi"
         },
         {
@@ -3129,7 +3129,7 @@
         },
         {
           "h": "6. Menghindari tabrakan",
-          "p": "- Berhadapan\n  Keduanya belok kanan.\n- Memotong\n  Kapal yang melihat kapal lain di sisi KANANNYA yang menghindar.\n- Lalu lintas di sisi kanan\nTetap awasi, karena kapal lain belum tentu menghindar.",
+          "p": "Aturan jalannya kapal (航法[こうほう]) menentukan siapa yang harus menghindar.\n- 右側通行[みぎがわつうこう]\n  Berjalan di sisi kanan. Dasarnya kapal lewat di sisi kanan jalur, kebalikan dari mobil di Jepang dan Indonesia yang lewat di kiri.\n- 正面[しょうめん]から来[く]る船[ふね]\n  Berhadapan: dua kapal saling mendekat dari depan. Keduanya membelokkan kemudi ke kanan (面舵[おもかじ]), jadi berpapasan dengan aman.\n- 前[まえ]を横切[よこぎ]る船[ふね]\n  Memotong: kapal lain lewat melintang di depan kapalmu.\n  Datang dari KANANMU: kamu yang menghindar. Belok kanan atau kurangi kecepatan (減速[げんそく]).\n  Datang dari KIRIMU: kapal itu yang menghindar. Kamu jalan lurus (直進[ちょくしん]).\n- 見張[みは]り\n  Mengawasi sekitar kapal. Tetap awasi, karena kapal lain belum tentu menghindar.",
           "tag": "materi"
         },
         {
@@ -3642,7 +3642,7 @@
         },
         {
           "h": "5. Benih dan bibit",
-          "p": "- Perlu air, suhu, dan oksigen. Ada benih yang suka cahaya (selada, wortel) dan yang suka gelap (daikon, tomat)\n- Cara tabur\n  ばらまき (sebar), すじまき (baris), 点[てん]まき (titik). Tutup tanah kira-kira 2 sampai 3 kali tebal benih, benih suka cahaya lebih tipis.\n- 間引[まび]き\n  Mencabut yang lemah supaya jarak cukup.\n- 育苗[いくびょう]\n  Membesarkan bibit di baki sel atau pot.\n- 接[つ]ぎ木[き]\n  Menyambung ke batang bawah yang tahan penyakit tanah.\n- Tanam pindah (定植[ていしょく], teishoku) pada hari berawan atau sore, siram setelahnya, jangan terlalu dalam",
+          "p": "- 発芽[はつが]\n  Berkecambah. Perlu air, suhu, dan oksigen.\n- 好光性種子[こうこうせいしゅし]\n  Benih yang suka cahaya, seperti selada dan wortel.\n- 嫌光性種子[けんこうせいしゅし]\n  Benih yang suka gelap, seperti daikon dan tomat.\n- 種[たね]まき\n  Cara menabur benih: ばらまき (sebar), すじまき (baris), 点[てん]まき (titik). Tutup tanah kira-kira 2 sampai 3 kali tebal benih, benih suka cahaya lebih tipis.\n- 間引[まび]き\n  Mencabut yang lemah supaya jarak cukup.\n- 育苗[いくびょう]\n  Membesarkan bibit di baki sel atau pot.\n- 接[つ]ぎ木[き]\n  Menyambung ke batang bawah yang tahan penyakit tanah.\n- Tanam pindah (定植[ていしょく]) pada hari berawan atau sore, siram setelahnya, jangan terlalu dalam",
           "tag": "materi"
         },
         {
@@ -4076,7 +4076,7 @@
         },
         {
           "h": "2. Jenis ternak",
-          "p": "- 酪農[らくのう]\n  Sapi perah.\n- 肉用牛[にくようぎゅう]\n  Sapi potong.\n- 養豚[ようとん]\n  Babi.\n- 養鶏[ようけい]\n  Ayam petelur (採卵鶏[さいらんけい]) dan pedaging (ブロイラー).\n- Lainnya\n  Kuda ringan, lebah madu.",
+          "p": "- 酪農[らくのう]\n  Sapi perah.\n- 肉用牛[にくようぎゅう]\n  Sapi potong.\n- 養豚[ようとん]\n  Babi.\n- 養鶏[ようけい]\n  Ayam petelur (採卵鶏[さいらんけい]) dan pedaging (ブロイラー).\n- その他[た]\n  Lainnya: kuda ringan (軽種馬[けいしゅば]) dan lebah madu (蜜蜂[みつばち]).",
           "tag": "materi"
         },
         {
@@ -4086,7 +4086,7 @@
         },
         {
           "h": "4. Pencegahan penyakit (防疫[ぼうえき])",
-          "p": "- Jangan membawa kuman masuk\n  Disinfeksi sepatu, tangan, dan kendaraan di pintu. Ganti baju dan sepatu khusus.\n- Batasi tamu, pasang jaring untuk burung dan hewan liar\n- All-in all-out\n  Kosongkan kandang, cuci, keringkan, disinfeksi, baru isi lagi.\n- Penyakit yang wajib dilaporkan\n  口蹄疫[こうていえき] (mulut dan kuku), 豚熱[ぶたねつ] (demam babi), アフリカ豚熱[ぶたねつ], 鳥[とり]インフルエンザ (flu burung).\n- Jangan membawa daging dan olahannya dari luar negeri ke Jepang",
+          "p": "- 消毒[しょうどく]\n  Disinfeksi, supaya kuman tidak terbawa masuk: sepatu, tangan, dan kendaraan di pintu. Ganti baju dan sepatu khusus.\n- 防鳥[ぼうちょう]ネット\n  Jaring penahan burung. Batasi juga tamu, dan jaga kandang dari hewan liar (野生動物[やせいどうぶつ]).\n- オールイン・オールアウト\n  Kosongkan kandang, cuci, keringkan, disinfeksi, baru isi lagi.\n- 家畜伝染病[かちくでんせんびょう]\n  Penyakit menular ternak, wajib dilaporkan: 口蹄疫[こうていえき] (mulut dan kuku), 豚熱[ぶたねつ] (demam babi), アフリカ豚熱[ぶたねつ], 鳥[とり]インフルエンザ (flu burung).\n- Jangan membawa daging dan olahannya (肉製品[にくせいひん]) dari luar negeri ke Jepang",
           "tag": "materi"
         },
         {
@@ -4096,17 +4096,17 @@
         },
         {
           "h": "6. Keselamatan",
-          "p": "- Dekati ternak pelan dari arah yang terlihat, sambil bersuara. Jangan tiba-tiba dari belakang\n- Siapkan jalan keluar, jangan terjepit di dinding\n- Gas dari penampungan kotoran (hidrogen sulfida, amonia) mematikan. Ventilasi dan jangan masuk sendirian\n- Mesin pakan\n  Matikan sebelum membersihkan.",
+          "p": "- Dekati ternak pelan dari arah yang terlihat, sambil bersuara (声[こえ]をかける). Jangan tiba-tiba dari belakang (後[うし]ろ)\n- Siapkan jalan keluar (逃[に]げ道[みち]), jangan sampai terjepit (挟[はさ]まれる) di dinding\n- Gas dari penampungan kotoran mematikan: 硫化水素[りゅうかすいそ], yaitu hidrogen sulfida, dan アンモニア. Lakukan ventilasi (換気[かんき]) dan jangan masuk sendirian\n- 給餌機[きゅうじき]\n  Mesin pemberi pakan. Matikan sebelum membersihkan.",
           "tag": "materi"
         },
         {
           "h": "7. Kesejahteraan hewan",
-          "p": "Ternak bebas dari lapar, haus, sakit, takut, dan sesak.\nTernak yang tenang tumbuh lebih baik dan lebih aman bagi pekerja.",
+          "p": "アニマルウェルフェア artinya merawat ternak supaya tidak menderita.\nTernak bebas dari lapar (空腹[くうふく]), haus (渇[かわ]き), sakit (病気[びょうき]), takut (恐怖[きょうふ]), dan kandang yang terlalu sempit.\nTernak yang tenang tumbuh lebih baik dan lebih aman bagi pekerja.",
           "tag": "materi"
         },
         {
           "h": "8. Pakaian dan pola kerja",
-          "p": "Pakai baju kerja, sepatu bot, dan topi khusus kandang.\nMandi atau cuci tangan sebelum dan sesudah.\nTernak perlu dirawat setiap hari, jadi libur diatur bergiliran.",
+          "p": "Pakai baju kerja (作業着[さぎょうぎ]), sepatu bot (長靴[ながぐつ]), dan topi (帽子[ぼうし]) khusus kandang.\nMandi atau cuci tangan sebelum dan sesudah.\nTernak perlu dirawat setiap hari, jadi libur diatur bergiliran (交代[こうたい]).",
           "tag": "materi"
         },
         {
