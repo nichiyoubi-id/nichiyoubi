@@ -603,6 +603,60 @@
       "use": "Gaji bulanan, kenaikan gaji, rencana penerimaan",
       "checked": "2026-12-24",
       "kind": "page"
+    },
+    {
+      "id": "imj-ikusei",
+      "org": "IM Japan",
+      "title": "Berita 1 Desember 2026: perjanjian Ikusei Shuro dengan Kemnaker",
+      "url": "https://imm.or.jp/cms/jp_news/20261201intl01/",
+      "use": "Perjanjian 22 Oktober dan 25 November 2026",
+      "checked": "2026-12-26",
+      "kind": "page"
+    },
+    {
+      "id": "otit-pengirim",
+      "org": "OTIT",
+      "title": "Daftar lembaga pengirim Ikusei Shuro per negara",
+      "url": "https://www.otit.go.jp/employment_for_skill_development/05/",
+      "use": "Status MOC dan daftar lembaga pengirim Indonesia",
+      "checked": "2026-12-26",
+      "kind": "page"
+    },
+    {
+      "id": "otit-magang-akhir",
+      "org": "OTIT",
+      "title": "Leaflet pengajuan rencana Ginou Jisshu menjelang Ikusei Shuro, Februari 2026 (PDF)",
+      "url": "https://www.otit.go.jp/upload/docs/260226%E3%80%80%E6%8A%80%E8%83%BD%E5%AE%9F%E7%BF%92%E8%A8%88%E7%94%BB%E8%AA%8D%E5%AE%9A%E7%94%B3%E8%AB%8B%E3%83%AA%E3%83%BC%E3%83%95%E3%83%AC%E3%83%83%E3%83%88.pdf",
+      "use": "Batas pengajuan, batas masuk Jepang, syarat 3号",
+      "checked": "2026-12-26",
+      "kind": "page"
+    },
+    {
+      "id": "mhlw-transisi",
+      "org": "MHLW",
+      "title": "Leaflet aturan peralihan Ginou Jisshu (PDF)",
+      "url": "https://www.mhlw.go.jp/content/001622488.pdf",
+      "use": "Syarat 3号 dan batas masuk 30 Juni 2027",
+      "checked": "2026-12-26",
+      "kind": "page"
+    },
+    {
+      "id": "antara-esdp",
+      "org": "ANTARA",
+      "title": "Berita 23 Oktober 2026: Kemnaker dan IM Japan menyiapkan peserta magang",
+      "url": "https://www.antaranews.com/berita/5806603/kemnaker-perkuat-kesiapan-peserta-magang-ke-jepang-jelang-esdp-berlaku",
+      "use": "Cakupan kesepahaman Kemnaker dan IM Japan",
+      "checked": "2026-12-26",
+      "kind": "page"
+    },
+    {
+      "id": "antara-kp2mi",
+      "org": "ANTARA",
+      "title": "Berita 11 November 2026: KP2MI mendapat mandat pemagangan luar negeri",
+      "url": "https://www.antaranews.com/berita/5845971/wamen-christina-kp2mi-dapat-mandat-kelola-pemagangan-luar-negeri",
+      "use": "Peralihan izin dari Kemnaker ke KP2MI",
+      "checked": "2026-12-26",
+      "kind": "page"
     }
   ]
 }

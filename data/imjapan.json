@@ -19,6 +19,18 @@
    "pending"
   ]
  },
+ "transisi": {
+  "h": "IM Japan sedang masa transisi ke Ikusei Shuro",
+  "label": "resmi",
+  "checked": "2026-12-26",
+  "p": "IM Japan mengumumkan sudah membuat perjanjian program Ikusei Shuro dengan Kemnaker pada 22 Oktober dan 25 November 2026. Sistem baru ini berlaku di Jepang mulai 1 April 2027 dan menggantikan magang (ginou jisshu) secara bertahap.",
+  "p2": "Syarat seleksi, uang saku, dan DUM versi Ikusei Shuro belum diumumkan. Panduan di NICHIYOUBI masih mengikuti program magang yang tercantum di portal IM Japan.",
+  "short": "IM Japan sedang masa transisi, menyesuaikan diri dengan program baru Ikusei Shuro. Syarat dan tahap seleksi bisa berubah.",
+  "src": [
+   "imj-ikusei",
+   "otit-magang-akhir"
+  ]
+ },
  "info": [
   {
    "id": "apa",
@@ -35,9 +47,10 @@
    "h": "Ini program PEMAGANGAN, bukan lowongan kerja biasa",
    "label": "resmi",
    "src": [
-    "imj-alur"
+    "imj-alur",
+    "mhlw-transisi"
    ],
-   "p": "Peserta berangkat sebagai peserta magang teknis di bawah skema pemagangan luar negeri Kemnaker, bukan sebagai pekerja migran yang melamar lowongan. Artinya: ada seleksi bertahap yang menggugurkan, pelatihan pra-pemberangkatan berbulan-bulan, penempatan perusahaan ditentukan penyelenggara, dan masa magang 3 tahun (dapat diperpanjang sampai 5 tahun bagi yang berprestasi)."
+   "p": "Peserta berangkat sebagai peserta magang teknis di bawah skema pemagangan luar negeri Kemnaker, bukan sebagai pekerja migran yang melamar lowongan. Artinya: ada seleksi bertahap yang menggugurkan, pelatihan pra-pemberangkatan berbulan-bulan, penempatan perusahaan ditentukan penyelenggara, dan masa magang 3 tahun. Portal resmi masih mencantumkan perpanjangan sampai 5 tahun, tetapi aturan peralihan Jepang membatasinya. Tahun ke-4 dan ke-5 hanya untuk peserta yang pada 1 April 2027 sudah menjalani magang tahap kedua (2号) minimal 1 tahun."
   },
   {
    "id": "kemnaker",
@@ -100,7 +113,7 @@
     "imj-alur",
     "imj-tunjangan"
    ],
-   "p": "Bulan pertama di Jepang diisi pelatihan di IM Japan Training Center. Bulan ke-2 sampai ke-36 (atau 60) adalah praktik kerja teknis di bidang produksi/manufaktur, konstruksi, atau perawatan lansia. Peserta tinggal di asrama yang disediakan, mendapat transportasi asrama–perusahaan, asuransi, dan pendampingan IM Japan Tokyo."
+   "p": "Bulan pertama di Jepang diisi pelatihan di IM Japan Training Center. Bulan ke-2 sampai ke-36 adalah praktik kerja teknis di bidang produksi/manufaktur, konstruksi, atau perawatan lansia. Peserta tinggal di asrama yang disediakan, mendapat transportasi asrama–perusahaan, asuransi, dan pendampingan IM Japan Tokyo."
   },
   {
    "id": "hak",
@@ -179,7 +192,7 @@
     "Transportasi asrama–perusahaan, sertifikat IM Japan, tiket pesawat PP, asuransi kesehatan & kecelakaan kerja, tunjangan pensiun"
    ]
   ],
-  "note": "Angka adalah yang tercantum di portal resmi saat diperiksa. Besaran dapat berubah; potongan (pajak, asrama, dll.) tidak dirinci di portal."
+  "note": "Angka adalah yang tercantum di portal resmi saat diperiksa. Besaran dapat berubah; potongan (pajak, asrama, dll.) tidak dirinci di portal. Angka ini untuk program magang; angka untuk Ikusei Shuro belum diumumkan."
  },
  "faq": [
   {
@@ -243,9 +256,10 @@
    "q": "Berapa lama programnya?",
    "label": "resmi",
    "src": [
-    "imj-alur"
+    "imj-alur",
+    "mhlw-transisi"
    ],
-   "a": "Magang 3 tahun; peserta berprestasi dapat diperpanjang sampai 5 tahun. Sebelumnya ada pelatihan di Indonesia sekitar 4–5 bulan (pendalaman materi 9 hari, pelatihan daerah ±2 bulan 10 hari, pelatihan pusat ±2 bulan)."
+   "a": "Magang 3 tahun. Sebelumnya ada pelatihan di Indonesia sekitar 4–5 bulan (pendalaman materi 9 hari, pelatihan daerah ±2 bulan 10 hari, pelatihan pusat ±2 bulan). Portal resmi masih mencantumkan perpanjangan sampai 5 tahun, tetapi aturan peralihan Jepang membatasinya. Tahun ke-4 dan ke-5 hanya untuk peserta yang pada 1 April 2027 sudah menjalani magang tahap kedua (2号) minimal 1 tahun."
   },
   {
    "q": "Apa itu nenkin dan bagaimana mengambilnya?",
@@ -1361,7 +1375,7 @@
      "id": "im-magang",
      "title": "Pelaksanaan program pemagangan",
      "label": "resmi",
-     "desc": "Masa magang 3 tahun dengan uang saku bulanan, asuransi, dan pendampingan IM Japan Tokyo. Peserta berprestasi dapat diperpanjang sampai 5 tahun.",
+     "desc": "Masa magang 3 tahun dengan uang saku bulanan, asuransi, dan pendampingan IM Japan Tokyo. Portal resmi masih mencantumkan perpanjangan sampai 5 tahun, tetapi aturan peralihan Jepang membatasinya. Tahun ke-4 dan ke-5 hanya untuk peserta yang pada 1 April 2027 sudah menjalani magang tahap kedua (2号) minimal 1 tahun.",
      "req": [],
      "prep": [],
      "learn": [],
@@ -1370,7 +1384,8 @@
      ],
      "src": [
       "imj-alur",
-      "imj-tunjangan"
+      "imj-tunjangan",
+      "mhlw-transisi"
      ]
     },
     {
@@ -1514,8 +1529,39 @@
   }
  ],
  "esdp": {
-  "intro": "Jepang akan mengganti Technical Intern Training Program (技能実習, ginou jisshu) dengan Employment for Skill Development (育成就労, ikusei shūrō / ESD) mulai 1 April 2027. Halaman ini menjelaskan perubahannya bagi calon peserta — tanpa menyimpulkan bahwa ketentuan IM Japan otomatis ikut berubah.",
+  "intro": "Jepang akan mengganti Technical Intern Training Program (技能実習, ginou jisshu) dengan Employment for Skill Development (育成就労, ikusei shūrō / ESD) mulai 1 April 2027. Halaman ini menjelaskan perubahannya, termasuk apa yang sudah dan belum diumumkan untuk jalur IM Japan.",
   "sections": [
+   {
+    "h": "IM Japan sedang masa transisi",
+    "label": "resmi",
+    "src": [
+     "imj-ikusei",
+     "antara-esdp",
+     "antara-kp2mi"
+    ],
+    "p": "IM Japan sedang menyesuaikan diri dengan program baru Ikusei Shuro.",
+    "list": [
+     "22 Oktober 2026: IM Japan dan Kemnaker membuat perjanjian dasar program Ikusei Shuro.",
+     "25 November 2026: keduanya membuat perjanjian pelaksanaannya.",
+     "Cakupannya menurut Kemnaker: rekrutmen dan seleksi, pelatihan sebelum berangkat, dan pendampingan di Jepang.",
+     "Izin pemagangan luar negeri akan berpindah dari Kemnaker ke KP2MI. Selama masa peralihan, paling lambat sampai 28 Oktober 2027, layanannya masih di Kemnaker."
+    ]
+   },
+   {
+    "h": "Yang belum diumumkan untuk jalur IM Japan",
+    "label": "unverified",
+    "src": [
+     "otit-pengirim",
+     "imj-home"
+    ],
+    "p": "Kami belum menemukan pengumuman resmi tentang hal-hal ini sampai 26 Desember 2026. Tanyakan ke Disnaker atau IM Japan sebelum mendaftar.",
+    "list": [
+     "Syarat, bahasa, dan jadwal seleksi versi Ikusei Shuro.",
+     "Uang saku atau upah, dan apakah DUM tetap ada.",
+     "Sistem mana yang dipakai peserta yang sudah lulus seleksi 2026 tetapi belum berangkat.",
+     "Perjanjian antarnegara (MOC) Ikusei Shuro Indonesia dan Jepang: belum tercatat di OTIT per 24 Desember 2026. Pada prinsipnya Jepang hanya menerima peserta dari negara yang sudah punya MOC."
+    ]
+   },
    {
     "h": "Apa itu ESD (育成就労[いくせいしゅうろう])?",
     "label": "resmi",
@@ -1548,13 +1594,20 @@
     ]
    },
    {
-    "h": "Masa transisi",
+    "h": "Aturan peralihan untuk peserta magang",
     "label": "resmi",
     "src": [
-     "isa-ikusei",
+     "otit-magang-akhir",
+     "mhlw-transisi",
      "isa-transition"
     ],
-    "p": "Peralihan tidak terjadi serentak.\nPeserta yang sedang menjalani ginou jisshu pada tanggal berlaku mendapat ketentuan peralihan, sehingga dua sistem akan berjalan berdampingan selama beberapa waktu."
+    "p": "Peralihan tidak terjadi serentak. Dua sistem berjalan berdampingan selama beberapa waktu.",
+    "list": [
+     "Sudah magang di Jepang pada 1 April 2027: boleh melanjutkan dengan status ginou jisshu.",
+     "Baru akan berangkat sebagai magang: rencana magangnya harus diajukan ke OTIT paling lambat 31 Maret 2027. OTIT meminta pengajuan paling lambat Februari 2027 supaya sempat diperiksa.",
+     "Masuk Jepang sebagai magang baru: pada prinsipnya paling lambat 30 Juni 2027.",
+     "Tahun ke-4 dan ke-5 (3号): hanya untuk yang pada 1 April 2027 sudah menjalani tahap kedua (2号) minimal 1 tahun. OTIT mengingatkan bahwa peserta yang masuk Jepang sejak 2 April 2025 mungkin tidak bisa ke tahap ini."
+    ]
    },
    {
     "h": "Dampak bagi calon peserta Indonesia",
@@ -1565,12 +1618,6 @@
      "Jalur menuju Tokutei Ginou lebih jelas: catat keterampilan dan ikuti ujian.",
      "Tetap waspada calo: aturan baru justru memperketat lembaga pengirim dan biaya."
     ]
-   },
-   {
-    "h": "Bagaimana hubungannya dengan jalur IM Japan?",
-    "label": "unverified",
-    "src": [],
-    "p": "BELUM TERKONFIRMASI.\nSaat diperiksa, portal resmi IM Japan dan Kemnaker belum mengumumkan bagaimana program Kemnaker–IM Japan menyesuaikan diri dengan ESD (misalnya nama program, persyaratan bahasa, atau masa magang).\nBedakan tiga hal:\n1) peraturan Jepang (ESD)\n2) kebijakan pemerintah Indonesia (Kemnaker)\n3) ketentuan penyelenggara IM Japan\nIkuti pengumuman resmi masing-masing."
    },
    {
     "h": "Apa yang perlu dipersiapkan?",
