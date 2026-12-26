@@ -18,7 +18,7 @@
       {
         "step": "Daftar lewat jalur resmi",
         "where": "Indonesia",
-        "note": "Melalui lembaga pengirim (送出機関) yang sah. Status kerja sama Indonesia: cek halaman MOC di ISA."
+        "note": "Melalui lembaga pengirim (送出機関) yang sah. Perjanjian (MOC) Indonesia belum tercatat per 24 Desember 2026."
       },
       {
         "step": "Seleksi & kontrak",
@@ -54,10 +54,12 @@
       {
         "title": "Masa transisi dari Ginou Jisshu",
         "status": "set",
-        "body": "Peserta Ginou Jisshu yang rencananya disetujui sebelum 1 April 2027 dan sedang berjalan boleh melanjutkan dengan status Ginou Jisshu. Yang sudah mendapat persetujuan rencana dan COE sebelum tanggal itu harus masuk Jepang paling lambat 30 Juni 2027. Permohonan rencana Ikusei Shuro sebelum tanggal berlaku sudah diterima OTIT sejak 1 September 2026.",
+        "body": "Peserta Ginou Jisshu yang rencananya disetujui sebelum 1 April 2027 dan sedang berjalan boleh melanjutkan dengan status Ginou Jisshu. Yang sudah mendapat persetujuan rencana dan COE sebelum tanggal itu harus masuk Jepang paling lambat 30 Juni 2027. Rencana Ginou Jisshu baru hanya bisa diajukan sampai 31 Maret 2027. Tahun ke-4 dan ke-5 (3号) hanya untuk yang pada 1 April 2027 sudah menjalani tahap 2号 minimal 1 tahun. Permohonan rencana Ikusei Shuro sebelum tanggal berlaku sudah diterima OTIT sejak 1 September 2026.",
         "sources": [
           "isa-transition",
-          "isa-preapp"
+          "isa-preapp",
+          "mhlw-transisi",
+          "otit-magang-akhir"
         ]
       },
       {
@@ -146,9 +148,9 @@
       {
         "title": "Lembaga pengirim & kesepakatan bilateral",
         "status": "impl",
-        "body": "Ikusei Shuro berjalan dengan kesepakatan kerja sama bilateral (二国間協力覚書, MOC) yang terus diperbarui ISA sepanjang 2026. Status MOC khusus Indonesia belum diverifikasi oleh platform ini — cek daftar MOC di halaman Ikusei ISA dan informasi KP2MI.",
+        "body": "Pada prinsipnya Jepang hanya menerima peserta dari negara yang sudah punya perjanjian Ikusei Shuro (二国間取決め, MOC). Per 24 Desember 2026, MOC Indonesia belum tercatat di OTIT, dan daftar lembaga pengirim Indonesia masih berstatus sementara (暫定).",
         "sources": [
-          "isa-ikusei",
+          "otit-pengirim",
           "kp2mi"
         ]
       },
