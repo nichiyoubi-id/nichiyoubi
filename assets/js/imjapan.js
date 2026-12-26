@@ -96,7 +96,7 @@ window.IM = (function () {
   const linkA = (t, h) => /^https?:\/\//.test(h) ? `<a href="${escUrl(h)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : `<a href="${esc(h.startsWith('#') ? h : '#' + h)}">${esc(t)}</a>`;
   const disc = () => `<p class="note" style="margin-top:14px">${esc(J().disclaimer)}</p>`;
   /* keterangan masa transisi IM Japan ke Ikusei Shuro (data: imjapan.json "transisi") */
-  const transCard = () => { const t = J().transisi; return t ? `<div class="card sec"><div class="row between"><h3>${esc(t.h)}</h3>${lbl(t.label)}</div><p class="mute">${esc(t.p)}</p><p class="mute">${esc(t.p2)}</p><p style="margin-top:10px"><a class="btn sm" href="#im-2027">Lihat perubahan 2027 ${ic('arrow', 16)}</a></p><p class="tiny" style="margin-top:8px">Diperiksa ${fmtDate(t.checked)}.</p>${N.srcLinks(t.src)}</div>` : ''; };
+  const transCard = () => { const t = J().transisi; return t ? `<div class="card sec"><div class="row between"><h3>${esc(t.h)}</h3>${lbl(t.label)}</div><p class="mute">${esc(t.p)}</p><p class="mute">${esc(t.p2)}</p><p style="margin-top:10px"><a class="btn sm" href="#im-2027">Lihat perubahan 2027 ${ic('arrow', 16)}</a></p>${N.srcLinks(t.src)}</div>` : ''; };
   const transNote = () => { const t = J().transisi; return t ? `<p class="note sec">${esc(t.short)} <a href="#im-2027">Lihat perubahan 2027</a></p>` : ''; };
   const list = a => a && a.length ? `<ul class="steps">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   const STATUS_ANN = { aktif: ['Aktif', 'done'], akan_datang: ['Akan Datang', 'prog'], ditutup: ['Ditutup', 'lock'], perlu_verifikasi: ['Perlu Verifikasi', 'pending'] };
