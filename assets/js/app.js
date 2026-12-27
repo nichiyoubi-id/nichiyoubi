@@ -161,7 +161,7 @@ function lineBody(id, p) {
 }
 const secBody0 = (id, p) => FMT_MODS.has(id) ? `<div class="mute jp-mix fmt">${fmtSec(/(^|\s)(Soal 1|Cara baca):/.test(p) ? esc(p) : TJ(id, p))}</div>` : D.mods[id] && D.mods[id].premium ? `<div class="mute jp-mix fmt">${fmtLines(TJ(id, p))}</div>` : `<p class="mute jp-mix">${TJ(id, p)}</p>`;
 /* teks yang sudah ditulis per baris (ada baris baru) memakai rich(); semua jalur diberi furigana dari tanda 漢字[かな] */
-const secBody = (id, p) => /\n/.test(p || '') ? `<div class="mute jp-mix fmt">${rich(p, s => TB(id, s))}</div>` : rb(secBody0(id, p));
+const secBody = (id, p) => /\n/.test(p || '') ? `<div class="mute jp-mix fmt">${rich(p, s => TB(id, s), id === 'np' || npMod(id))}</div>` : rb(secBody0(id, p));
 const goalBody = (id, g) => rb(FMT_MODS.has(id) ? esc(g).split(/\s*(?=Bab \d+:)/).filter(Boolean).join('<br>') : esc(g));
 const rrq = (m, list) => isRR(m.id) ? list.map(q => q.np ? q : Object.assign({}, q, { rr: true })) : list;
 const modQs = m => m.locked ? [] : tidy(m) && rrq(m, [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || []), ...(m.kanaRows ? kanaQuiz(m, m.randomCount || (m.quiz ? 5 : 10)) : [])]);
