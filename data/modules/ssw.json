@@ -505,7 +505,7 @@
       "sections": [
         {
           "h": "1. Apa itu kaigo?",
-          "p": "介護[かいご] adalah membantu orang yang kesulitan menjalani hidup sehari-hari karena usia atau disabilitas: makan, mandi, ke toilet, berpindah, dan menikmati hidup.\nOrang yang dilayani disebut 利用者[りようしゃ].",
+          "p": "介護[かいご] adalah membantu orang yang kesulitan menjalani hidup sehari-hari karena usia atau disabilitas.\nYang dibantu:\n- makan\n- mandi\n- ke toilet\n- berpindah\n- menikmati hidup\nOrang yang dilayani disebut 利用者[りようしゃ].",
           "tag": "materi"
         },
         {
@@ -523,7 +523,7 @@
         },
         {
           "h": "4. Etika profesi",
-          "p": "- プライバシー保護[ほご]\n  Menjaga privasi. Tutup tirai dan pintu saat membantu toilet atau mandi.\n- 秘密保持[ひみつほじ]\n  Menjaga rahasia. Rahasia pengguna tidak boleh diceritakan, juga di media sosial dan setelah berhenti bekerja.\n- 身体拘束[しんたいこうそく] (membatasi gerak) pada dasarnya dilarang: mengikat, mengurung, memagari ranjang supaya tidak bisa turun, memberi obat penenang berlebihan",
+          "p": "- プライバシー保護[ほご]\n  Menjaga privasi. Tutup tirai dan pintu saat membantu toilet atau mandi.\n- 秘密保持[ひみつほじ]\n  Menjaga rahasia. Rahasia pengguna tidak boleh diceritakan, juga di media sosial dan setelah berhenti bekerja.\n- 身体拘束[しんたいこうそく]\n  Membatasi gerak. Pada dasarnya dilarang.\nContoh yang dilarang:\n- mengikat\n- mengurung\n- memagari ranjang supaya tidak bisa turun\n- memberi obat penenang berlebihan",
           "tag": "materi"
         },
         {
@@ -1826,7 +1826,7 @@
       "sections": [
         {
           "h": "1. Pekerjaannya",
-          "p": "Pekerja SSW 1 melakukan 日常点検整備[にちじょうてんけんせいび] (pemeriksaan harian), 定期点検整備[ていきてんけんせいび] (pemeriksaan berkala), 特定整備[とくていせいび] (pembongkaran bagian penting seperti rem dan mesin), dan pekerjaan terkait.",
+          "p": "Pekerja SSW 1 melakukan:\n- 日常点検整備[にちじょうてんけんせいび]\n  Pemeriksaan harian.\n- 定期点検整備[ていきてんけんせいび]\n  Pemeriksaan berkala.\n- 特定整備[とくていせいび]\n  Pembongkaran bagian penting seperti rem dan mesin.\n- Pekerjaan terkait",
           "tag": "materi"
         },
         {
@@ -2285,7 +2285,7 @@
         },
         {
           "h": "5. Satu hari di proyek",
-          "p": "朝礼[ちょうれい] (apel pagi) → senam radio → KY活動[かつどう] (prediksi bahaya) → kerja → istirahat → kerja → 片付[かたづ]け (beres-beres) → laporan. Salam khas: ご安全[あんぜん]に.",
+          "p": "1) 朝礼[ちょうれい]\n  Apel pagi.\n2) Senam radio\n3) KY活動[かつどう]\n  Prediksi bahaya.\n4) Kerja, istirahat, lalu kerja lagi\n5) 片付[かたづ]け\n  Beres-beres.\n6) Laporan\nSalam khas: ご安全[あんぜん]に.",
           "tag": "materi"
         },
         {
@@ -2759,7 +2759,7 @@
       "sections": [
         {
           "h": "1. Kategori utama",
-          "p": "- 機械金属加工[きかいきんぞくかこう] (pengolahan mesin dan logam)\n  Pengecoran, tempa, die casting, pemesinan, pres, las, pelat, perakitan, cat, inspeksi (検査[けんさ], kensa), perawatan mesin, plastik, kemasan.\n- 電気電子機器組立[でんきでんしききくみた]て (perakitan listrik dan elektronik)\n- 金属表面処理[きんぞくひょうめんしょり] (pelapisan logam)\n  めっき dan anodisasi aluminium.",
+          "p": "- 機械金属加工[きかいきんぞくかこう] (pengolahan mesin dan logam)\n  Pengecoran, tempa, die casting, pemesinan, pres, las, pelat.\n  Perakitan, cat, inspeksi (検査[けんさ]), perawatan mesin, plastik, kemasan.\n- 電気電子機器組立[でんきでんしききくみた]て (perakitan listrik dan elektronik)\n- 金属表面処理[きんぞくひょうめんしょり] (pelapisan logam)\n  めっき dan anodisasi aluminium.",
           "tag": "materi"
         },
         {
@@ -3119,7 +3119,7 @@
         },
         {
           "h": "4. Bagian kapal",
-          "p": "船首[せんしゅ] atau おもて (haluan), 船尾[せんび] atau とも (buritan), 右舷[うげん] (kanan), 左舷[さげん] (kiri), 甲板[かんぱん] (geladak), 操舵室[そうだしつ] atau ブリッジ (anjungan), 機関室[きかんしつ] (kamar mesin), 舵[かじ] (kemudi), スクリュー, 魚倉[ぎょそう] (palka ikan).\nPerintah kemudi: 面舵[おもかじ] ke kanan, 取舵[とりかじ] ke kiri.\nLampu: 航海灯[こうかいとう]. Kanan hijau (右舷灯[うげんとう]), kiri merah (左舷灯[さげんとう]), tiang (マスト灯[とう]) dan buritan (船尾灯[せんびとう]) putih.",
+          "p": "- 船首[せんしゅ] atau おもて\n  Haluan.\n- 船尾[せんび] atau とも\n  Buritan.\n- 右舷[うげん]\n  Kanan.\n- 左舷[さげん]\n  Kiri.\n- 甲板[かんぱん]\n  Geladak.\n- 操舵室[そうだしつ] atau ブリッジ\n  Anjungan.\n- 機関室[きかんしつ]\n  Kamar mesin.\n- 舵[かじ]\n  Kemudi.\n- スクリュー\n- 魚倉[ぎょそう]\n  Palka ikan.\nPerintah kemudi:\n- 面舵[おもかじ]: ke kanan\n- 取舵[とりかじ]: ke kiri\nLampu (航海灯[こうかいとう]):\n- Kanan hijau (右舷灯[うげんとう])\n- Kiri merah (左舷灯[さげんとう])\n- Tiang (マスト灯[とう]) dan buritan (船尾灯[せんびとう]) putih",
           "tag": "materi"
         },
         {
@@ -4068,7 +4068,7 @@
       "sections": [
         {
           "h": "1. Ujian",
-          "p": "農業技能測定試験[のうぎょうぎのうそくていしけん] tingkat 1 bagian 畜産[ちくさん]: sekitar 70 soal dalam 60 menit, terdiri dari teori, praktik dari gambar, dan mendengar bahasa Jepang.\nCakupannya sifat ternak, pembiakan, pemberian pakan (飼料[しりょう], shiryō), pengamatan, keselamatan, dan hasil ternak.",
+          "p": "農業技能測定試験[のうぎょうぎのうそくていしけん] tingkat 1 bagian 畜産[ちくさん]: sekitar 70 soal dalam 60 menit.\nBentuknya:\n- teori\n- praktik dari gambar\n- mendengar bahasa Jepang\nCakupannya:\n- sifat ternak\n- pembiakan\n- pemberian pakan (飼料[しりょう])\n- pengamatan\n- keselamatan\n- hasil ternak",
           "tag": "guide",
           "src": [
             "ujian-pertanian"
@@ -4081,7 +4081,7 @@
         },
         {
           "h": "3. Pekerjaan harian",
-          "p": "Amati → beri pakan dan air → bersihkan → perah atau kumpulkan telur → catat. Amati nafsu makan, kotoran (糞[ふん], fun), napas, cara berjalan, dan mata. \"Berbeda dari biasanya\" langsung dilaporkan.",
+          "p": "1) Amati\n2) Beri pakan dan air\n3) Bersihkan\n4) Perah atau kumpulkan telur\n5) Catat\nYang diamati:\n- nafsu makan\n- kotoran (糞[ふん])\n- napas\n- cara berjalan\n- mata\n\"Berbeda dari biasanya\" langsung dilaporkan.",
           "tag": "materi"
         },
         {

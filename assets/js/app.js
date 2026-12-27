@@ -1,6 +1,6 @@
 /* NICHIYOUBI — halaman, router (#hash), aksi, dan boot. Bergantung pada store.js, core.js, engine.js. */
 {
-const { locked, $, esc, escUrl, fmtDate, shuffle, furi, rb, rich, ic, D, S, TAG, STATUS, level, trackOf, levelMods, levelChecks, levelParts, levelPct, levelStatus, overallPct, nextAction, modState, srcMap, srcLinks, toast, say } = N;
+const { locked, $, esc, escUrl, fmtDate, shuffle, furi, rb, rich, para, cell, ic, D, S, TAG, STATUS, level, trackOf, levelMods, levelChecks, levelParts, levelPct, levelStatus, overallPct, nextAction, modState, srcMap, srcLinks, toast, say } = N;
 
 /* ---------- navigasi ---------- */
 const NAV = [
@@ -41,7 +41,7 @@ const pdfBox = m => { if (!m.pdf || !ADMIN_WA()) return '';
   return `<section class="sec"><a class="pdfwa" href="${escUrl(waAdmin(t))}" target="_blank" rel="noopener"><span class="pdfwa-t">${ic('chat', 22)}<b>Minta PDF asli via WhatsApp</b></span><span class="pdfwa-d">Ketuk kotak ini untuk chat admin NichiYoubi di ${esc(waAdminLabel())}. Pesan sudah terisi nama bidang, buku, dan bab. Kamu tinggal menekan kirim.</span><span class="pdfwa-d">${m.pdf.link ? 'Admin mengirim tautan unduhan resmi dari penerbitnya. Gratis.' : 'PDF berbahasa Jepang dan gratis.'}</span></a></section>`; };
 const foot = () => `${window.SARAN ? SARAN.strip() : ''}${donateStrip()}<footer class="foot">${esc(D.config.disclaimer)}<br>Informasi regulasi terakhir diperiksa ${fmtDate(D.config.lastChecked)} · Versi ${esc(D.config.version)}${ADMIN_WA() ? `<br>Pertanyaan atau keluhan: <a href="${escUrl(waAdmin())}" target="_blank" rel="noopener">WhatsApp Admin ${esc(waAdminLabel())}</a>` : ''}</footer>`;
 function head(o) {
-  return `<header class="phead${o.prem ? ' prem' : ''}${o.art ? ' has-art' : ''}">${o.art || ''}${o.crumb ? `<div class="crumb">${o.crumb}</div>` : ''}<div class="term"><span class="k jp">${esc(o.jp)}</span>${o.kana ? `<span class="jp mute">${esc(o.kana)}</span>` : ''}<span class="mute rmj">${esc(o.romaji || '')}</span></div><h1 style="margin-top:6px">${esc(o.title)}</h1>${o.prem ? '<span class="pbadge big">★ Materi Premium · terbuka untukmu</span>' : ''}${o.sub ? `<p class="mute lead2">${o.sub}</p>` : ''}</header>`;
+  return `<header class="phead${o.prem ? ' prem' : ''}${o.art ? ' has-art' : ''}">${o.art || ''}${o.crumb ? `<div class="crumb">${o.crumb}</div>` : ''}<div class="term"><span class="k jp">${esc(o.jp)}</span>${o.kana ? `<span class="jp mute">${esc(o.kana)}</span>` : ''}<span class="mute rmj">${esc(o.romaji || '')}</span></div><h1 style="margin-top:6px">${esc(o.title)}</h1>${o.prem ? '<span class="pbadge big">★ Materi Premium · terbuka untukmu</span>' : ''}${o.sub ? String(o.sub).split('\n').map(x => `<p class="mute lead2">${x}</p>`).join('') : ''}</header>`;
 }
 function ring(pct, size = 132) {
   const r = 54, c = 2 * Math.PI * r;
@@ -55,7 +55,7 @@ function modRow(id) {
 }
 const modList = ids => `<ul class="lessons">${ids.map(modRow).join('')}</ul>`;
 /* materi tambahan sebuah level (mis. Bab 1–25 premium di Level 3 N5); tidak dihitung dalam progres level */
-const bonusBlock = L => L && L.bonus && L.bonus.some(id => D.mods[id]) ? `<div class="card" style="margin-top:12px"><div class="row between"><h3>${esc(L.bonusTitle || 'Materi tambahan')}</h3>${L.bonus.some(locked) ? `<span class="chip prem">${ic('lock', 12)}Premium</span>` : ''}</div>${L.bonusNote ? `<p class="tiny">${esc(L.bonusNote)}</p>` : ''}${modList(L.bonus.filter(id => D.mods[id]))}</div>` : '';
+const bonusBlock = L => L && L.bonus && L.bonus.some(id => D.mods[id]) ? `<div class="card" style="margin-top:12px"><div class="row between"><h3>${esc(L.bonusTitle || 'Materi tambahan')}</h3>${L.bonus.some(locked) ? `<span class="chip prem">${ic('lock', 12)}Premium</span>` : ''}</div>${L.bonusNote ? para(L.bonusNote, 'tiny') : ''}${modList(L.bonus.filter(id => D.mods[id]))}</div>` : '';
 function checkList(items) {
   return `<ul class="check">${items.map(c => `<li><label><input type="checkbox" data-act="check" data-k="${c.key}" data-i="${c.i}" ${Store.check(c.key, c.i) ? 'checked' : ''}><span>${esc(c.t)}</span></label></li>`).join('')}</ul>`;
 }
@@ -699,9 +699,9 @@ function regPage(key) {
   <div class="grid g2" style="align-items:start">
     <section class="card"><h2 class="h20">Timeline: Indonesia → Jepang</h2><ol class="tl">${R.timeline.map(t => `<li><div class="wh">${esc(t.where)}</div><b>${esc(t.step)}</b><div class="small mute">${esc(t.note)}</div></li>`).join('')}</ol></section>
     <section class="reg">${R.items.map((it, n) => `<details class="card acc" ${n < 2 ? 'open' : ''}><summary><span>${esc(it.title)}</span><span class="chip ${it.status}">${L[it.status]}</span></summary>
-      ${it.body ? `<p class="small mute" style="margin-top:8px">${esc(it.body)}</p>` : ''}
+      ${it.body ? para(it.body, 'small mute', 'margin-top:8px') : ''}
       ${it.table ? `<div style="margin-top:10px"><table class="stack"><thead><tr>${it.table[0].map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${it.table.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
-      ${it.rows ? `<div style="margin-top:10px"><table class="stack"><tbody>${it.rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      ${it.rows ? `<div style="margin-top:10px"><table class="stack"><tbody>${it.rows.map(r => `<tr><th>${esc(r[0])}</th><td>${cell(r[1])}</td></tr>`).join('')}</tbody></table></div>` : ''}
       ${srcLinks(it.sources)}</details>`).join('')}</section>
   </div>
   <div class="row" style="margin-top:22px"><a class="btn pri" href="#level-lv5">Checklist & evaluasi Level 5</a><a class="btn" href="#${key === 'ikusei' ? 'ssw' : 'ikusei'}">Bandingkan: ${key === 'ikusei' ? 'Tokutei Ginou' : 'Ikusei Shuro'}</a><a class="btn" href="#sumber">Sumber resmi</a></div>${foot()}`;
@@ -713,7 +713,7 @@ V.bidang = () => {
   const F = D.fields, cur = S().field, L = level('lv6');
   return `${head({ jp: '分野', kana: 'ぶんや', romaji: "bun'ya", title: 'Bidang & Spesialisasi', sub: esc(F.note) })}
   <section class="sec"><h2>Spesialisasi (Level 6)</h2><p class="tiny" style="margin-bottom:12px">Ketuk bidang untuk melihat daftar modulnya.</p>${trackPicker(true)}</section>
-  <section class="sec grid g2" style="align-items:start">${['konstruksi', 'manufaktur', 'makanan'].filter(k => F.priority[k]).map(k => { const x = F.priority[k]; return `<div class="card"><div class="row between"><h3 class="jp">${esc(x.title)}</h3><span class="chip ${x.status}">${D.regs.statusLabels[x.status]}</span></div><p class="small mute" style="margin-top:8px">${esc(x.summary)}</p>${srcLinks(x.sources)}</div>`; }).join('')}</section>
+  <section class="sec grid g2" style="align-items:start">${['konstruksi', 'manufaktur', 'makanan'].filter(k => F.priority[k]).map(k => { const x = F.priority[k]; return `<div class="card"><div class="row between"><h3 class="jp">${esc(x.title)}</h3><span class="chip ${x.status}">${D.regs.statusLabels[x.status]}</span></div>${para(x.summary, 'small mute', 'margin-top:8px')}${srcLinks(x.sources)}</div>`; }).join('')}</section>
   <section class="sec"><h2>19 bidang resmi</h2><p class="tiny" style="margin-bottom:12px">Ketuk untuk memilih bidangmu. Diperiksa ${fmtDate(F.checked)}.</p>
   <div class="fields">${F.fields.map(f => `<button type="button" class="fld ${cur === f.id ? 'on' : ''}" data-act="field" data-v="${f.id}"><span class="jp">${esc(f.jp)}</span><span class="tiny rmj">${esc(f.romaji)}</span><b style="font-weight:500">${esc(f.id_name)}</b><span class="row" style="gap:6px;margin-top:6px">${f.ikusei ? '<span class="chip set">Ikusei + SSW</span>' : '<span class="chip pending">Hanya SSW</span>'}${f.isNew ? '<span class="chip impl">Bidang baru</span>' : ''}${f.priority ? '<span class="chip prog">Ada modul</span>' : ''}</span></button>`).join('')}</div>${srcLinks(F.source)}</section>${foot()}`;
 };

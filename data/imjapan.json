@@ -22,8 +22,7 @@
  "transisi": {
   "h": "IM Japan sedang masa transisi ke Ikusei Shuro",
   "label": "resmi",
-  "p": "IM Japan mengumumkan sudah membuat perjanjian program Ikusei Shuro dengan Kemnaker pada 22 Oktober dan 25 November 2026. Sistem baru ini berlaku di Jepang mulai 1 April 2027 dan menggantikan magang (ginou jisshu) secara bertahap.",
-  "p2": "Syarat seleksi, uang saku, dan DUM versi Ikusei Shuro belum diumumkan. Panduan di NichiYoubi masih mengikuti program magang yang tercantum di portal IM Japan.",
+  "p": "IM Japan sudah membuat perjanjian program Ikusei Shuro dengan Kemnaker, menurut pengumumannya:\n- 22 Oktober 2026\n- 25 November 2026\nSistem baru ini berlaku di Jepang mulai 1 April 2027 dan menggantikan magang (ginou jisshu) secara bertahap.\nVersi Ikusei Shuro, belum diumumkan:\n- syarat seleksi\n- uang saku\n- DUM\nPanduan di NichiYoubi masih mengikuti program magang yang tercantum di portal IM Japan.",
   "short": "IM Japan sedang masa transisi, menyesuaikan diri dengan program baru Ikusei Shuro. Syarat dan tahap seleksi bisa berubah.",
   "src": [
    "imj-ikusei",
@@ -39,7 +38,7 @@
     "imj-home",
     "imj-program"
    ],
-   "p": "Program pemagangan ke Jepang hasil kerja sama Kementerian Ketenagakerjaan RI (Kemnaker) dengan International Manpower Development Organization, Japan (IM Japan). Program ini berjalan sejak 1993. Peserta belajar keterampilan kerja langsung di perusahaan Jepang, mendapat pelatihan bahasa Jepang, uang saku bulanan, dan dana usaha setelah program selesai."
+   "p": "Program pemagangan ke Jepang hasil kerja sama dua pihak:\n- Kementerian Ketenagakerjaan RI (Kemnaker)\n- International Manpower Development Organization, Japan (IM Japan)\nProgram ini berjalan sejak 1993.\nYang didapat peserta:\n- belajar keterampilan kerja langsung di perusahaan Jepang\n- pelatihan bahasa Jepang\n- uang saku bulanan\n- dana usaha setelah program selesai"
   },
   {
    "id": "magang",
@@ -49,7 +48,7 @@
     "imj-alur",
     "mhlw-transisi"
    ],
-   "p": "Peserta berangkat sebagai peserta magang teknis di bawah skema pemagangan luar negeri Kemnaker, bukan sebagai pekerja migran yang melamar lowongan. Artinya: ada seleksi bertahap yang menggugurkan, pelatihan pra-pemberangkatan berbulan-bulan, penempatan perusahaan ditentukan penyelenggara, dan masa magang 3 tahun. Portal resmi masih mencantumkan perpanjangan sampai 5 tahun, tetapi aturan peralihan Jepang membatasinya. Tahun ke-4 dan ke-5 hanya untuk peserta yang pada 1 April 2027 sudah menjalani magang tahap kedua (2号) minimal 1 tahun."
+   "p": "Peserta berangkat sebagai peserta magang teknis di bawah skema pemagangan luar negeri Kemnaker, bukan sebagai pekerja migran yang melamar lowongan.\nArtinya:\n- ada seleksi bertahap yang menggugurkan\n- pelatihan pra-pemberangkatan berbulan-bulan\n- penempatan perusahaan ditentukan penyelenggara\n- masa magang 3 tahun\nPerpanjangan sampai 5 tahun:\n- Portal resmi masih mencantumkannya, tetapi aturan peralihan Jepang membatasinya.\n- Tahun ke-4 dan ke-5 hanya untuk peserta yang pada 1 April 2027 sudah menjalani magang tahap kedua (2号) minimal 1 tahun."
   },
   {
    "id": "kemnaker",
@@ -60,7 +59,7 @@
     "imj-alur",
     "kemnaker"
    ],
-   "p": "Kemnaker bersama Disnaker daerah menyelenggarakan rekrutmen, seleksi daerah, dan pelatihan pra-pemberangkatan (pelatihan daerah di BLK dan pelatihan pusat di CEVEST Bekasi). IM Japan berperan sebagai organisasi di Jepang yang mewawancarai calon peserta, menyiapkan penempatan di perusahaan Jepang, dan mendampingi peserta selama magang."
+   "p": "Tugas Kemnaker bersama Disnaker daerah:\n- menyelenggarakan rekrutmen\n- menyelenggarakan seleksi daerah\n- menyelenggarakan pelatihan pra-pemberangkatan: pelatihan daerah di BLK dan pelatihan pusat di CEVEST Bekasi\nPeran IM Japan, organisasi di Jepang:\n- mewawancarai calon peserta\n- menyiapkan penempatan di perusahaan Jepang\n- mendampingi peserta selama magang"
   },
   {
    "id": "manfaat",
@@ -71,7 +70,7 @@
     "imj-tunjangan",
     "imj-alur"
    ],
-   "p": "Tujuan program adalah meningkatkan keterampilan tenaga kerja Indonesia melalui praktik kerja di Jepang. Manfaat yang disebut portal resmi: pengalaman kerja di industri Jepang, pelatihan bahasa Jepang, sertifikat dari JITCO/OTIT dan IM Japan, uang saku bulanan, asuransi, tiket pesawat pulang-pergi, pengembalian iuran pensiun (nenkin) sesuai ketentuan, dan Dana Usaha Mandiri (DUM)."
+   "p": "Tujuan program adalah meningkatkan keterampilan tenaga kerja Indonesia melalui praktik kerja di Jepang.\nManfaat yang disebut portal resmi:\n- pengalaman kerja di industri Jepang\n- pelatihan bahasa Jepang\n- sertifikat dari JITCO/OTIT dan IM Japan\n- uang saku bulanan\n- asuransi\n- tiket pesawat pulang-pergi\n- pengembalian iuran pensiun (nenkin) sesuai ketentuan\n- Dana Usaha Mandiri (DUM)"
   },
   {
    "id": "siapa",
@@ -102,7 +101,7 @@
     "imj-alur",
     "imj-khusus"
    ],
-   "p": "Halaman Alur Pemagangan mencantumkan standar fisik untuk perempuan dan menyebut bidang caregiver, sementara halaman Syarat Khusus menulis peserta pria. Belum jelas apakah jalur perempuan dibuka pada setiap angkatan. Tanyakan langsung ke Disnaker daerah atau kontak resmi IM Japan sebelum mempersiapkan diri."
+   "p": "Belum jelas apakah jalur perempuan dibuka pada setiap angkatan, karena halaman resminya berbeda:\n- Halaman Alur Pemagangan\n  Mencantumkan standar fisik untuk perempuan dan menyebut bidang caregiver.\n- Halaman Syarat Khusus\n  Menulis peserta pria.\nTanyakan langsung ke Disnaker daerah atau kontak resmi IM Japan sebelum mempersiapkan diri."
   },
   {
    "id": "hidup",
@@ -112,7 +111,7 @@
     "imj-alur",
     "imj-tunjangan"
    ],
-   "p": "Bulan pertama di Jepang diisi pelatihan di IM Japan Training Center. Bulan ke-2 sampai ke-36 adalah praktik kerja teknis di bidang produksi/manufaktur, konstruksi, atau perawatan lansia. Peserta tinggal di asrama yang disediakan, mendapat transportasi asrama–perusahaan, asuransi, dan pendampingan IM Japan Tokyo."
+   "p": "- Bulan pertama di Jepang\n  Pelatihan di IM Japan Training Center.\n- Bulan ke-2 sampai ke-36\n  Praktik kerja teknis di bidang produksi/manufaktur, konstruksi, atau perawatan lansia.\nYang disediakan untuk peserta:\n- asrama\n- transportasi asrama–perusahaan\n- asuransi\n- pendampingan IM Japan Tokyo"
   },
   {
    "id": "hak",
@@ -123,15 +122,7 @@
     "imj-alur",
     "imj-administrasi"
    ],
-   "list": [
-    "HAK: uang saku bulanan minimal sesuai tabel resmi, asuransi kesehatan & kecelakaan kerja, tunjangan pensiun, tiket pesawat PP, transportasi asrama–perusahaan, sertifikat, DUM bila memenuhi ketentuan.",
-    "HAK: pendampingan IM Japan selama magang.",
-    "KEWAJIBAN: lulus setiap tahap seleksi dan evaluasi pelatihan (tahap gugur).",
-    "KEWAJIBAN: mengikuti pelatihan daerah (±2 bulan 10 hari) dan pelatihan pusat (±2 bulan) dengan disiplin.",
-    "KEWAJIBAN: menaati aturan perusahaan, asrama, dan hukum Jepang selama magang.",
-    "KEWAJIBAN: menyerahkan dokumen asli dan surat izin orang tua/wali/istri."
-   ],
-   "p": "Detail hak dan kewajiban mengikat ada di kontrak/perjanjian yang diberikan resmi saat pelatihan pusat — baca dengan teliti sebelum tanda tangan."
+   "p": "Hak peserta:\n- uang saku bulanan minimal sesuai tabel resmi\n- asuransi kesehatan & kecelakaan kerja\n- tunjangan pensiun\n- tiket pesawat PP\n- transportasi asrama–perusahaan\n- sertifikat\n- DUM bila memenuhi ketentuan\n- pendampingan IM Japan selama magang\nKewajiban peserta:\n- lulus setiap tahap seleksi dan evaluasi pelatihan (tahap gugur)\n- mengikuti pelatihan daerah (±2 bulan 10 hari) dan pelatihan pusat (±2 bulan) dengan disiplin\n- menaati aturan perusahaan, asrama, dan hukum Jepang selama magang\n- menyerahkan dokumen asli dan surat izin orang tua/wali/istri\nDetail hak dan kewajiban mengikat ada di kontrak/perjanjian yang diberikan resmi saat pelatihan pusat. Baca dengan teliti sebelum tanda tangan."
   },
   {
    "id": "biaya",
@@ -140,21 +131,14 @@
    "src": [
     "imj-alur"
    ],
-   "p": "Portal resmi menyebut pelatihan pusat di CEVEST Bekasi dibiayai pemerintah pusat (asrama, makan, pelatihan) dan tiket pesawat ditanggung penyelenggara. Biaya pribadi seperti pembuatan dokumen (SKCK, paspor 48 halaman, surat keterangan bebas narkoba, MCU, perjalanan ke lokasi tes) belum dirinci di portal — tanyakan ke Disnaker daerahmu. Waspadai pihak yang meminta uang dengan janji 'pasti lulus'."
+   "p": "Yang ditanggung menurut portal resmi:\n- pelatihan pusat di CEVEST Bekasi (asrama, makan, pelatihan), dibiayai pemerintah pusat\n- tiket pesawat, ditanggung penyelenggara\nBiaya pribadi, belum dirinci di portal:\n- pembuatan dokumen: SKCK, paspor 48 halaman, surat keterangan bebas narkoba\n- MCU\n- perjalanan ke lokasi tes\nTanyakan biaya pribadi ini ke Disnaker daerahmu.\nWaspadai pihak yang meminta uang dengan janji 'pasti lulus'."
   },
   {
    "id": "risiko",
    "h": "Risiko, tantangan, dan yang perlu dipersiapkan",
    "label": "tips",
    "src": [],
-   "list": [
-    "Setiap tahap seleksi menggugurkan — persiapan matematika, fisik, dan bahasa harus dimulai jauh sebelum pendaftaran dibuka.",
-    "Jadwal pembukaan tidak tetap dan berbeda tiap daerah; kamu harus rajin memantau pengumuman resmi.",
-    "Pelatihan pra-pemberangkatan berasrama dan ketat; siapkan mental berpisah dari keluarga.",
-    "Bidang dan perusahaan penempatan ditentukan penyelenggara, belum tentu sesuai keinginan.",
-    "Musim dingin, bahasa, dan budaya kerja Jepang butuh adaptasi.",
-    "Penipuan: tidak ada pihak luar yang bisa 'meloloskan' seleksi. Laporkan pungutan liar ke Kemnaker."
-   ]
+   "p": "- Setiap tahap seleksi menggugurkan\n  Persiapan matematika, fisik, dan bahasa harus dimulai jauh sebelum pendaftaran dibuka.\n- Jadwal pembukaan tidak tetap dan berbeda tiap daerah\n  Kamu harus rajin memantau pengumuman resmi.\n- Pelatihan pra-pemberangkatan berasrama dan ketat\n  Siapkan mental berpisah dari keluarga.\n- Bidang dan perusahaan penempatan ditentukan penyelenggara\n  Belum tentu sesuai keinginan.\n- Musim dingin, bahasa, dan budaya kerja Jepang\n  Butuh adaptasi.\n- Penipuan\n  Tidak ada pihak luar yang bisa 'meloloskan' seleksi. Laporkan pungutan liar ke Kemnaker."
   }
  ],
  "allowances": {
@@ -172,15 +156,15 @@
    ],
    [
     "Uang saku minimal/bulan — tahun 1",
-    "Konstruksi & Caregiver ¥105.000 · Manufaktur & lainnya ¥100.000"
+    "- Konstruksi & Caregiver: ¥105.000\n- Manufaktur & lainnya: ¥100.000"
    ],
    [
     "Uang saku minimal/bulan — tahun 2",
-    "Konstruksi & Caregiver ¥110.000 · Manufaktur & lainnya ¥105.000"
+    "- Konstruksi & Caregiver: ¥110.000\n- Manufaktur & lainnya: ¥105.000"
    ],
    [
     "Uang saku minimal/bulan — tahun 3",
-    "Konstruksi & Caregiver ¥120.000 · Manufaktur & lainnya ¥110.000"
+    "- Konstruksi & Caregiver: ¥120.000\n- Manufaktur & lainnya: ¥110.000"
    ],
    [
     "Dana Usaha Mandiri (DUM)",
@@ -188,10 +172,10 @@
    ],
    [
     "Fasilitas lain",
-    "Transportasi asrama–perusahaan, sertifikat IM Japan, tiket pesawat PP, asuransi kesehatan & kecelakaan kerja, tunjangan pensiun"
+    "- Transportasi asrama–perusahaan\n- Sertifikat IM Japan\n- Tiket pesawat PP\n- Asuransi kesehatan & kecelakaan kerja\n- Tunjangan pensiun"
    ]
   ],
-  "note": "Angka adalah yang tercantum di portal resmi saat diperiksa. Besaran dapat berubah; potongan (pajak, asrama, dll.) tidak dirinci di portal. Angka ini untuk program magang; angka untuk Ikusei Shuro belum diumumkan."
+  "note": "Catatan:\n- Angka adalah yang tercantum di portal resmi saat diperiksa. Besaran dapat berubah.\n- Potongan (pajak, asrama, dll.) tidak dirinci di portal.\n- Angka ini untuk program magang. Angka untuk Ikusei Shuro belum diumumkan."
  },
  "faq": [
   {
@@ -200,7 +184,7 @@
    "src": [
     "imj-alur"
    ],
-   "a": "Portal resmi menyebut pelatihan pusat dibiayai pemerintah dan tiket ditanggung penyelenggara, tetapi tidak merinci biaya dokumen pribadi. Tanyakan Disnaker daerahmu. Jangan membayar pihak yang menjanjikan kelulusan."
+   "a": "Menurut portal resmi:\n- pelatihan pusat dibiayai pemerintah\n- tiket ditanggung penyelenggara\n- biaya dokumen pribadi tidak dirinci\nTanyakan Disnaker daerahmu.\nJangan membayar pihak yang menjanjikan kelulusan."
   },
   {
    "q": "Di mana mendaftar?",
@@ -209,7 +193,7 @@
     "imj-home",
     "imj-daftar"
    ],
-   "a": "Buat akun di portal resmi imjapan.id, lengkapi biodata (NIK diverifikasi ke Dukcapil), lalu pilih jadwal yang dibuka sesuai domisili dan unggah dokumen."
+   "a": "1) Buat akun di portal resmi imjapan.id\n2) Lengkapi biodata (NIK diverifikasi ke Dukcapil)\n3) Pilih jadwal yang dibuka sesuai domisili\n4) Unggah dokumen"
   },
   {
    "q": "Kapan pendaftaran dibuka?",
@@ -217,7 +201,7 @@
    "src": [
     "imj-home"
    ],
-   "a": "Tidak ada jadwal tetap. Saat diperiksa, portal menampilkan 'Belum Ada Jadwal Rekrutmen Aktif'. Pantau portal dan Disnaker kabupaten/kota secara berkala. Lihat halaman Info Seleksi di NICHIYOUBI."
+   "a": "Tidak ada jadwal tetap.\nSaat diperiksa, portal menampilkan 'Belum Ada Jadwal Rekrutmen Aktif'.\nPantau secara berkala:\n- portal\n- Disnaker kabupaten/kota\n- halaman Info Seleksi di NICHIYOUBI"
   },
   {
    "q": "Tes matematikanya seperti apa?",
@@ -233,7 +217,7 @@
    "src": [
     "imj-alur"
    ],
-   "a": "Pria: lari 2,4 km maksimal 12 menit, push-up 35 kali, sit-up 25 kali. (Portal juga mencantumkan standar perempuan: lari 1,5 km maks. 11 menit, push-up 20, sit-up 15.)"
+   "a": "Pria:\n- lari 2,4 km maksimal 12 menit\n- push-up 35 kali\n- sit-up 25 kali\nPerempuan, juga tercantum di portal:\n- lari 1,5 km maks. 11 menit\n- push-up 20\n- sit-up 15"
   },
   {
    "q": "Apakah harus sudah bisa bahasa Jepang sebelum daftar?",
@@ -241,7 +225,7 @@
    "src": [
     "imj-alur"
    ],
-   "a": "Tes bahasa Jepang dilakukan setelah MCU dan mencakup hiragana, katakana, kosakata, dan tata bahasa dari Bab 1–12 buku resmi IM Japan, dengan kesempatan remedial sampai 2 kali. Pemegang JLPT N5/N4/N3 bisa dites lebih awal. Mulai belajar sejak sekarang sangat membantu."
+   "a": "Tes bahasa Jepang dilakukan setelah MCU. Mulai belajar sejak sekarang sangat membantu.\nYang diujikan:\n- hiragana\n- katakana\n- kosakata\n- tata bahasa dari Bab 1–12 buku resmi IM Japan\nAda kesempatan remedial sampai 2 kali.\nPemegang JLPT N5/N4/N3 bisa dites lebih awal."
   },
   {
    "q": "Saya berkacamata, boleh ikut?",
@@ -258,7 +242,7 @@
     "imj-alur",
     "mhlw-transisi"
    ],
-   "a": "Magang 3 tahun. Sebelumnya ada pelatihan di Indonesia sekitar 4–5 bulan (pendalaman materi 9 hari, pelatihan daerah ±2 bulan 10 hari, pelatihan pusat ±2 bulan). Portal resmi masih mencantumkan perpanjangan sampai 5 tahun, tetapi aturan peralihan Jepang membatasinya. Tahun ke-4 dan ke-5 hanya untuk peserta yang pada 1 April 2027 sudah menjalani magang tahap kedua (2号) minimal 1 tahun."
+   "a": "Magang 3 tahun.\nSebelumnya ada pelatihan di Indonesia sekitar 4–5 bulan:\n- pendalaman materi 9 hari\n- pelatihan daerah ±2 bulan 10 hari\n- pelatihan pusat ±2 bulan\nPerpanjangan sampai 5 tahun:\n- Portal resmi masih mencantumkannya, tetapi aturan peralihan Jepang membatasinya.\n- Tahun ke-4 dan ke-5 hanya untuk peserta yang pada 1 April 2027 sudah menjalani magang tahap kedua (2号) minimal 1 tahun."
   },
   {
    "q": "Apa itu nenkin dan bagaimana mengambilnya?",
@@ -266,13 +250,13 @@
    "src": [
     "nenkin-dattai"
    ],
-   "a": "Nenkin adalah iuran pensiun Jepang. Warga asing yang sudah membayar minimal 6 bulan dan meninggalkan Jepang dapat mengajukan 脱退一時金 (dattai ichijikin, pengembalian sekaligus) ke Japan Pension Service dalam 2 tahun sejak tidak lagi beralamat di Jepang. Perhitungan maksimal 60 bulan."
+   "a": "Nenkin adalah iuran pensiun Jepang. Pengembaliannya disebut 脱退一時金 (dattai ichijikin, pengembalian sekaligus).\nWarga asing dapat mengajukannya kalau:\n- sudah membayar minimal 6 bulan\n- dan meninggalkan Jepang\nAjukan ke Japan Pension Service dalam 2 tahun sejak tidak lagi beralamat di Jepang.\nPerhitungan maksimal 60 bulan."
   },
   {
    "q": "Apakah NICHIYOUBI bisa membantu saya lolos?",
    "label": "tips",
    "src": [],
-   "a": "NICHIYOUBI hanya membantu kamu belajar dan berlatih secara mandiri. Kami bukan penyelenggara, tidak menerima pendaftaran, dan tidak bisa memengaruhi hasil seleksi."
+   "a": "NICHIYOUBI hanya membantu kamu belajar dan berlatih secara mandiri.\nKami:\n- bukan penyelenggara\n- tidak menerima pendaftaran\n- tidak bisa memengaruhi hasil seleksi"
   }
  ],
  "phases": [
@@ -348,7 +332,7 @@
      "id": "im-usia",
      "title": "Cek persyaratan usia dan pendidikan",
      "label": "resmi",
-     "desc": "Hitung usiamu pada perkiraan tanggal tes. SMK teknik 18–26 tahun; SMA 18 tahun 6 bulan – 26 tahun. Pendidikan minimal SLTA/sederajat.",
+     "desc": "Hitung usiamu pada perkiraan tanggal tes:\n- SMK teknik: 18–26 tahun\n- SMA: 18 tahun 6 bulan – 26 tahun\nPendidikan minimal SLTA/sederajat.",
      "req": [
       "Usia sesuai batas saat tes seleksi",
       "Ijazah SLTA/sederajat"
@@ -446,7 +430,7 @@
      "id": "im-mtk-awal",
      "title": "Belajar matematika dasar",
      "label": "resmi",
-     "desc": "Tes matematika: 50 soal dalam 30 menit, lulus minimal 35 benar. Artinya rata-rata 36 detik per soal — kecepatan berhitung tanpa kalkulator sangat penting.",
+     "desc": "Tes matematika: 50 soal dalam 30 menit, lulus minimal 35 benar.\nArtinya rata-rata 36 detik per soal. Kecepatan berhitung tanpa kalkulator sangat penting.",
      "req": [
       "Lulus tes matematika: minimal 35 benar dari 50 soal dalam 30 menit (sistem gugur)."
      ],
@@ -1090,7 +1074,7 @@
      "id": "im-wawancara",
      "title": "Wawancara",
      "label": "resmi",
-     "desc": "Wawancara kompetensi dan kepribadian: penampilan, sikap, komunikasi, motivasi kerja, dan rencana usaha setelah magang. Bawa dokumen asli.",
+     "desc": "Wawancara kompetensi dan kepribadian.\nYang dinilai:\n- penampilan\n- sikap\n- komunikasi\n- motivasi kerja\n- rencana usaha setelah magang\nBawa dokumen asli.",
      "req": [],
      "prep": [],
      "learn": [
@@ -1120,7 +1104,7 @@
      "id": "im-mcu",
      "title": "Medical Check Up",
      "label": "resmi",
-     "desc": "Pemeriksaan darah, urine, rontgen dada (TBC), narkoba, asam urat, fungsi ginjal/hati, hepatitis, HIV/AIDS, dan EKG. Harus 'Fit to Work'.",
+     "desc": "Harus 'Fit to Work'. Yang diperiksa:\n- darah dan urine\n- rontgen dada (TBC)\n- narkoba\n- asam urat\n- fungsi ginjal/hati\n- hepatitis\n- HIV/AIDS\n- EKG",
      "req": [],
      "prep": [
       "Jaga pola tidur, makan, dan hindari rokok/alkohol menjelang MCU.",
@@ -1183,7 +1167,7 @@
      "id": "im-pelatda",
      "title": "Pelatihan daerah",
      "label": "resmi",
-     "desc": "Setelah paspor terbit (48 halaman, berlaku 10 tahun, dengan rekomendasi Kemnaker): pendalaman materi 9 hari, lalu Pelatihan Tahap I di BLK daerah sekitar 2 bulan 10 hari. Evaluasi mingguan ketat dan menggugurkan.",
+     "desc": "Dimulai setelah paspor terbit (48 halaman, berlaku 10 tahun, dengan rekomendasi Kemnaker).\n1) Pendalaman materi 9 hari\n2) Pelatihan Tahap I di BLK daerah sekitar 2 bulan 10 hari\nEvaluasi mingguan ketat dan menggugurkan.",
      "req": [],
      "prep": [],
      "learn": [
@@ -1209,7 +1193,7 @@
      "id": "im-pelatnas",
      "title": "Pelatihan pusat",
      "label": "resmi",
-     "desc": "Pelatihan Tahap II berasrama sekitar 2 bulan di CEVEST Bekasi, dibiayai pemerintah pusat. Diakhiri penerbitan CoE (Certificate of Eligibility) visa magang dan pengenalan kontrak perusahaan Jepang.",
+     "desc": "Pelatihan Tahap II berasrama sekitar 2 bulan di CEVEST Bekasi, dibiayai pemerintah pusat.\nDiakhiri dengan:\n- penerbitan CoE (Certificate of Eligibility) visa magang\n- pengenalan kontrak perusahaan Jepang",
      "req": [],
      "prep": [],
      "learn": [],
@@ -1250,7 +1234,7 @@
      "id": "im-disiplin",
      "title": "Pendidikan kedisiplinan dan budaya kerja",
      "label": "resmi",
-     "desc": "Latihan baris-berbaris dan budaya kerja Jepang: tepat waktu, laporan–konsultasi, kebersihan, keselamatan kerja.",
+     "desc": "Latihan baris-berbaris dan budaya kerja Jepang.\nBudaya kerjanya:\n- tepat waktu\n- laporan–konsultasi\n- kebersihan\n- keselamatan kerja",
      "req": [],
      "prep": [],
      "learn": [
@@ -1374,7 +1358,7 @@
      "id": "im-magang",
      "title": "Pelaksanaan program pemagangan",
      "label": "resmi",
-     "desc": "Masa magang 3 tahun dengan uang saku bulanan, asuransi, dan pendampingan IM Japan Tokyo. Portal resmi masih mencantumkan perpanjangan sampai 5 tahun, tetapi aturan peralihan Jepang membatasinya. Tahun ke-4 dan ke-5 hanya untuk peserta yang pada 1 April 2027 sudah menjalani magang tahap kedua (2号) minimal 1 tahun.",
+     "desc": "Masa magang 3 tahun dengan:\n- uang saku bulanan\n- asuransi\n- pendampingan IM Japan Tokyo\nPerpanjangan sampai 5 tahun:\n- Portal resmi masih mencantumkannya, tetapi aturan peralihan Jepang membatasinya.\n- Tahun ke-4 dan ke-5 hanya untuk peserta yang pada 1 April 2027 sudah menjalani magang tahap kedua (2号) minimal 1 tahun.",
      "req": [],
      "prep": [],
      "learn": [],
@@ -1467,7 +1451,7 @@
      "id": "im-nenkin",
      "title": "Informasi nenkin",
      "label": "resmi",
-     "desc": "Warga asing yang membayar iuran pensiun min. 6 bulan dapat mengajukan 脱退一時金 dalam 2 tahun sejak tidak beralamat di Jepang. Perhitungan maksimal 60 bulan. Ketentuan detail di Japan Pension Service.",
+     "desc": "Warga asing yang membayar iuran pensiun min. 6 bulan dapat mengajukan 脱退一時金.\n- Batas waktu: dalam 2 tahun sejak tidak beralamat di Jepang\n- Perhitungan: maksimal 60 bulan\nKetentuan detail di Japan Pension Service.",
      "req": [],
      "prep": [],
      "learn": [],
@@ -1500,7 +1484,7 @@
      "id": "im-karier",
      "title": "Peluang kerja dan wirausaha setelah kembali",
      "label": "resmi",
-     "desc": "Penyelenggara menyebut job matching dengan perusahaan PMA Jepang di Indonesia atau inkubasi wirausaha melalui IKAPEKSI. Pilihan lain: kembali ke Jepang lewat Tokutei Ginou.",
+     "desc": "Yang disebut penyelenggara:\n- job matching dengan perusahaan PMA Jepang di Indonesia\n- inkubasi wirausaha melalui IKAPEKSI\nPilihan lain: kembali ke Jepang lewat Tokutei Ginou.",
      "req": [],
      "prep": [],
      "learn": [
@@ -1528,7 +1512,7 @@
   }
  ],
  "esdp": {
-  "intro": "Jepang akan mengganti Technical Intern Training Program (技能実習, ginou jisshu) dengan Employment for Skill Development (育成就労, ikusei shūrō / ESD) mulai 1 April 2027. Halaman ini menjelaskan perubahannya, termasuk apa yang sudah dan belum diumumkan untuk jalur IM Japan.",
+  "intro": "Mulai 1 April 2027, Jepang akan mengganti 技能実習 (ginou jisshu, Technical Intern Training Program) dengan 育成就労 (ikusei shūrō, Employment for Skill Development / ESD).\nHalaman ini menjelaskan perubahannya, termasuk apa yang sudah dan belum diumumkan untuk jalur IM Japan.",
   "sections": [
    {
     "h": "IM Japan sedang masa transisi",
@@ -1538,13 +1522,7 @@
      "antara-esdp",
      "antara-kp2mi"
     ],
-    "p": "IM Japan sedang menyesuaikan diri dengan program baru Ikusei Shuro.",
-    "list": [
-     "22 Oktober 2026: IM Japan dan Kemnaker membuat perjanjian dasar program Ikusei Shuro.",
-     "25 November 2026: keduanya membuat perjanjian pelaksanaannya.",
-     "Cakupannya menurut Kemnaker: rekrutmen dan seleksi, pelatihan sebelum berangkat, dan pendampingan di Jepang.",
-     "Izin pemagangan luar negeri akan berpindah dari Kemnaker ke KP2MI. Selama masa peralihan, paling lambat sampai 28 Oktober 2027, layanannya masih di Kemnaker."
-    ]
+    "p": "IM Japan sedang menyesuaikan diri dengan program baru Ikusei Shuro.\n- 22 Oktober 2026\n  IM Japan dan Kemnaker membuat perjanjian dasar program Ikusei Shuro.\n- 25 November 2026\n  Keduanya membuat perjanjian pelaksanaannya.\nCakupannya menurut Kemnaker:\n- rekrutmen dan seleksi\n- pelatihan sebelum berangkat\n- pendampingan di Jepang\nIzin pemagangan luar negeri akan berpindah dari Kemnaker ke KP2MI.\nSelama masa peralihan, paling lambat sampai 28 Oktober 2027, layanannya masih di Kemnaker."
    },
    {
     "h": "Yang belum diumumkan untuk jalur IM Japan",
@@ -1553,13 +1531,7 @@
      "otit-pengirim",
      "imj-home"
     ],
-    "p": "Kami belum menemukan pengumuman resmi tentang hal-hal ini sampai 26 Desember 2026. Tanyakan ke Disnaker atau IM Japan sebelum mendaftar.",
-    "list": [
-     "Syarat, bahasa, dan jadwal seleksi versi Ikusei Shuro.",
-     "Uang saku atau upah, dan apakah DUM tetap ada.",
-     "Sistem mana yang dipakai peserta yang sudah lulus seleksi 2026 tetapi belum berangkat.",
-     "Perjanjian antarnegara (MOC) Ikusei Shuro Indonesia dan Jepang: belum tercatat di OTIT per 24 Desember 2026. Pada prinsipnya Jepang hanya menerima peserta dari negara yang sudah punya MOC."
-    ]
+    "p": "Kami belum menemukan pengumuman resmi tentang hal-hal ini sampai 26 Desember 2026:\n- Syarat, bahasa, dan jadwal seleksi versi Ikusei Shuro\n- Uang saku atau upah, dan apakah DUM tetap ada\n- Sistem mana yang dipakai peserta yang sudah lulus seleksi 2026 tetapi belum berangkat\n- Perjanjian antarnegara (MOC) Ikusei Shuro Indonesia dan Jepang. Belum tercatat di OTIT per 24 Desember 2026. Pada prinsipnya Jepang hanya menerima peserta dari negara yang sudah punya MOC.\nTanyakan ke Disnaker atau IM Japan sebelum mendaftar."
    },
    {
     "h": "Apa itu ESD (育成就労[いくせいしゅうろう])?",
@@ -1567,7 +1539,7 @@
     "src": [
      "isa-ikusei"
     ],
-    "p": "Sistem penerimaan tenaga kerja asing baru yang bertujuan mengembangkan sekaligus mengamankan SDM di bidang kekurangan tenaga kerja.\nPeserta bekerja sekitar 3 tahun dengan target mencapai level keterampilan Tokutei Ginou 1.\nUndang-undangnya disahkan Juni 2024 dan berlaku 1 April 2027."
+    "p": "Sistem penerimaan tenaga kerja asing baru. Tujuannya mengembangkan sekaligus mengamankan SDM di bidang kekurangan tenaga kerja.\nPeserta bekerja sekitar 3 tahun dengan target mencapai level keterampilan Tokutei Ginou 1.\nUndang-undangnya disahkan Juni 2024 dan berlaku 1 April 2027."
    },
    {
     "h": "Mengapa Jepang mengubah sistem?",
@@ -1575,7 +1547,7 @@
     "src": [
      "isa-ikusei"
     ],
-    "p": "Tujuan sistem lama adalah transfer keterampilan ke negara berkembang (kontribusi internasional), tetapi dalam praktik dikritik karena pindah kerja tidak diizinkan dan muncul pelanggaran hak.\nSistem baru secara resmi menjadikan 'pengembangan dan pengamanan SDM' sebagai tujuannya."
+    "p": "Sistem lama:\n- Tujuannya transfer keterampilan ke negara berkembang (kontribusi internasional).\n- Dalam praktik dikritik karena pindah kerja tidak diizinkan dan muncul pelanggaran hak.\nSistem baru:\n- Secara resmi menjadikan 'pengembangan dan pengamanan SDM' sebagai tujuannya."
    },
    {
     "h": "Perbedaan konsep lama dan baru",
@@ -1583,14 +1555,7 @@
     "src": [
      "isa-ikusei"
     ],
-    "list": [
-     "Tujuan: kontribusi internasional → pengembangan & pengamanan SDM.",
-     "Pindah kerja atas kemauan sendiri: praktis tidak bisa → dimungkinkan dengan syarat tertentu.",
-     "Bahasa: sistem baru menetapkan target bahasa (A1 sebelum mulai kerja, kesempatan kursus menuju A2).",
-     "Kelanjutan: diarahkan ke Tokutei Ginou 1 setelah sekitar 3 tahun.",
-     "Lembaga: 監理団体[かんりだんたい] diganti 監理支援機関[かんりしえんきかん] yang wajib izin baru.",
-     "Bidang: pada prinsipnya mengikuti bidang Tokutei Ginou."
-    ]
+    "p": "- Tujuan\n  Lama: kontribusi internasional.\n  Baru: pengembangan & pengamanan SDM.\n- Pindah kerja atas kemauan sendiri\n  Lama: praktis tidak bisa.\n  Baru: dimungkinkan dengan syarat tertentu.\n- Bahasa\n  Sistem baru menetapkan target bahasa: A1 sebelum mulai kerja, kesempatan kursus menuju A2.\n- Kelanjutan\n  Diarahkan ke Tokutei Ginou 1 setelah sekitar 3 tahun.\n- Lembaga\n  監理団体[かんりだんたい] diganti 監理支援機関[かんりしえんきかん] yang wajib izin baru.\n- Bidang\n  Pada prinsipnya mengikuti bidang Tokutei Ginou."
    },
    {
     "h": "Aturan peralihan untuk peserta magang",
@@ -1600,13 +1565,7 @@
      "mhlw-transisi",
      "isa-transition"
     ],
-    "p": "Peralihan tidak terjadi serentak. Dua sistem berjalan berdampingan selama beberapa waktu.",
-    "list": [
-     "Sudah magang di Jepang pada 1 April 2027: boleh melanjutkan dengan status ginou jisshu.",
-     "Baru akan berangkat sebagai magang: rencana magangnya harus diajukan ke OTIT paling lambat 31 Maret 2027. OTIT meminta pengajuan paling lambat Februari 2027 supaya sempat diperiksa.",
-     "Masuk Jepang sebagai magang baru: pada prinsipnya paling lambat 30 Juni 2027.",
-     "Tahun ke-4 dan ke-5 (3号): hanya untuk yang pada 1 April 2027 sudah menjalani tahap kedua (2号) minimal 1 tahun. OTIT mengingatkan bahwa peserta yang masuk Jepang sejak 2 April 2025 mungkin tidak bisa ke tahap ini."
-    ]
+    "p": "Peralihan tidak terjadi serentak. Dua sistem berjalan berdampingan selama beberapa waktu.\n- Sudah magang di Jepang pada 1 April 2027\n  Boleh melanjutkan dengan status ginou jisshu.\n- Baru akan berangkat sebagai magang\n  Rencana magangnya harus diajukan ke OTIT paling lambat 31 Maret 2027.\n  OTIT meminta pengajuan paling lambat Februari 2027 supaya sempat diperiksa.\n- Masuk Jepang sebagai magang baru\n  Pada prinsipnya paling lambat 30 Juni 2027.\n- Tahun ke-4 dan ke-5 (3号)\n  Hanya untuk yang pada 1 April 2027 sudah menjalani tahap kedua (2号) minimal 1 tahun.\n  OTIT mengingatkan bahwa peserta yang masuk Jepang sejak 2 April 2025 mungkin tidak bisa ke tahap ini."
    },
    {
     "h": "Dampak bagi calon peserta Indonesia",
@@ -2073,19 +2032,19 @@
   "guide": [
    {
     "h": "Lari",
-    "p": "Mulai dengan lari-jalan (misalnya 2 menit lari, 1 menit jalan). Tambah durasi lari sedikit demi sedikit setiap minggu. Seminggu sekali uji waktu 2,4 km di lintasan yang jaraknya pasti (lapangan 400 m = 6 putaran)."
+    "p": "1) Mulai dengan lari-jalan, misalnya 2 menit lari, 1 menit jalan\n2) Tambah durasi lari sedikit demi sedikit setiap minggu\n3) Seminggu sekali uji waktu 2,4 km di lintasan yang jaraknya pasti (lapangan 400 m = 6 putaran)"
    },
    {
     "h": "Push-up",
-    "p": "Badan lurus dari kepala ke tumit, tangan selebar bahu, dada turun hampir menyentuh lantai, lalu dorong penuh. Jika belum kuat, latih dari lutut atau tangan di bangku, lalu kembali ke posisi penuh."
+    "p": "1) Badan lurus dari kepala ke tumit\n2) Tangan selebar bahu\n3) Dada turun hampir menyentuh lantai\n4) Dorong penuh\nJika belum kuat, latih dari lutut atau tangan di bangku, lalu kembali ke posisi penuh."
    },
    {
     "h": "Sit-up",
-    "p": "Lutut ditekuk, kaki menapak. Naik dengan otot perut, bukan menarik leher. Tanyakan teknik yang dipakai panitia saat sosialisasi karena cara hitung bisa berbeda."
+    "p": "1) Lutut ditekuk, kaki menapak\n2) Naik dengan otot perut, bukan menarik leher\nTanyakan teknik yang dipakai panitia saat sosialisasi karena cara hitung bisa berbeda."
    },
    {
     "h": "Daya tahan & pemulihan",
-    "p": "Latih 3–4 kali seminggu dengan hari istirahat di antaranya. Pemanasan 5–10 menit, pendinginan dan peregangan setelahnya. Tidur cukup dan minum air. Hentikan latihan dan periksa ke tenaga kesehatan jika muncul nyeri dada, pusing berat, atau cedera."
+    "p": "- Latih 3–4 kali seminggu dengan hari istirahat di antaranya\n- Pemanasan 5–10 menit\n- Pendinginan dan peregangan setelahnya\n- Tidur cukup dan minum air\nHentikan latihan dan periksa ke tenaga kesehatan jika muncul nyeri dada, pusing berat, atau cedera."
    }
   ],
   "week": [
@@ -2154,7 +2113,7 @@
   }
  ],
  "jpIntro": {
-  "scope": "Menurut portal resmi, tes bahasa Jepang seleksi mencakup hiragana, katakana, kosakata, dan tata bahasa dari Bab 1–12 buku resmi IM Japan, dengan remedial sampai 2 kali. NICHIYOUBI tidak menyalin buku resmi tersebut; modul di bawah adalah materi orisinal untuk membangun fondasi yang sama.",
+  "scope": "Menurut portal resmi, tes bahasa Jepang seleksi mencakup:\n- hiragana\n- katakana\n- kosakata\n- tata bahasa dari Bab 1–12 buku resmi IM Japan\nRemedial sampai 2 kali.\nNICHIYOUBI tidak menyalin buku resmi tersebut. Modul di bawah adalah materi orisinal untuk membangun fondasi yang sama.",
   "free": [
    [
     "Pengenalan bahasa Jepang",

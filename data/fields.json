@@ -149,7 +149,7 @@
   "priority": {
     "konstruksi": {
       "title": "建設 · Konstruksi",
-      "summary": "Bidang konstruksi berada di bawah MLIT. Ujian SSW 1 punya tiga kategori, dipilih sesuai pekerjaan: teknik sipil (土木), bangunan (建築), dan lifeline/instalasi (ライフライン・設備). Teori 30 soal dalam 60 menit dan praktik 20 soal dalam 40 menit, keduanya di komputer. Lulus kalau tiap bagian minimal 65%. Penyelenggaranya JAC (建設技能人材機構). Angka ini dari pedoman MLIT revisi Oktober 2022, jadi cek situs JAC sebelum mendaftar.",
+      "summary": "Bidang konstruksi berada di bawah MLIT. Penyelenggara ujiannya JAC (建設技能人材機構).\nUjian SSW 1 punya tiga kategori, dipilih sesuai pekerjaan:\n- teknik sipil (土木)\n- bangunan (建築)\n- lifeline/instalasi (ライフライン・設備)\nIsi ujian, semuanya di komputer:\n- Teori: 30 soal dalam 60 menit\n- Praktik: 20 soal dalam 40 menit\nLulus kalau tiap bagian minimal 65%.\nAngka ini dari pedoman MLIT revisi Oktober 2022, jadi cek situs JAC sebelum mendaftar.",
       "status": "set",
       "sources": [
         "ujian-konstruksi",
@@ -172,7 +172,7 @@
     },
     "manufaktur": {
       "title": "工業製品製造業 · Manufaktur produk industri",
-      "summary": "PENTING: manufaktur tidak satu kategori ujian. Manufaktur produk industri (工業製品製造業), manufaktur makanan & minuman (飲食料品製造業), dan galangan kapal (造船・舶用工業) adalah bidang terpisah. Di dalam 工業製品製造業 pun ada beberapa kategori kerja; tahun 2024 ditambah 7 kategori: kotak kertas & karton, produk beton, keramik, tekstil, jahit (縫製), RPF, cetak & jilid.",
+      "summary": "PENTING: manufaktur tidak satu kategori ujian.\nTiga bidang yang terpisah:\n- Manufaktur produk industri (工業製品製造業)\n- Manufaktur makanan & minuman (飲食料品製造業)\n- Galangan kapal (造船・舶用工業)\nDi dalam 工業製品製造業 pun ada beberapa kategori kerja.\nTahun 2024 ditambah 7 kategori:\n- kotak kertas & karton\n- produk beton\n- keramik\n- tekstil\n- jahit (縫製)\n- RPF\n- cetak & jilid",
       "status": "set",
       "sources": [
         "isa-2024",
@@ -194,7 +194,7 @@
     },
     "makanan": {
       "title": "飲食料品製造業 · Pengolahan Makanan & Minuman",
-      "summary": "Bidang terpisah dari manufaktur produk industri, dengan ujian keterampilan sendiri yang berfokus pada kebersihan pangan (食品衛生, termasuk HACCP) dan keselamatan kerja (労働安全). Buku belajar resmi diterbitkan OTAFF; versi terbaru 5.1 (April 2026).",
+      "summary": "Bidang terpisah dari manufaktur produk industri, dengan ujian keterampilan sendiri.\nFokus ujiannya:\n- kebersihan pangan (食品衛生, termasuk HACCP)\n- keselamatan kerja (労働安全)\nBuku belajar resmi diterbitkan OTAFF. Versi terbaru 5.1 (April 2026).",
       "status": "set",
       "sources": [
         "isa-policy",

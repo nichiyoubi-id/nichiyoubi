@@ -8,7 +8,7 @@
     "title": "育成就労 · Ikusei Shuro",
     "reading": "いくせいしゅうろう · ikusei shūrō",
     "meaning": "Pengembangan keterampilan melalui kerja",
-    "intro": "Sistem baru yang menggantikan Ginou Jisshu (技能実習, magang teknis). Tujuannya dua: mengembangkan SDM sekaligus mengamankan tenaga kerja di bidang yang kekurangan pekerja. Peserta ditargetkan mencapai level keterampilan Tokutei Ginou 1 dalam kurang lebih 3 tahun.",
+    "intro": "Sistem baru yang menggantikan Ginou Jisshu (技能実習, magang teknis).\nTujuannya dua: mengembangkan SDM sekaligus mengamankan tenaga kerja di bidang yang kekurangan pekerja.\nPeserta ditargetkan mencapai level keterampilan Tokutei Ginou 1 dalam kurang lebih 3 tahun.",
     "timeline": [
       {
         "step": "Belajar bahasa sampai A1",
@@ -45,7 +45,7 @@
       {
         "title": "Kapan mulai berlaku?",
         "status": "set",
-        "body": "Penerimaan peserta Ikusei Shuro dimulai 1 April 2027. Sistem Ginou Jisshu dihapus secara bertahap. ISA terus menerbitkan pedoman operasional per bidang sepanjang 2026.",
+        "body": "Penerimaan peserta Ikusei Shuro dimulai 1 April 2027.\n- Sistem Ginou Jisshu dihapus secara bertahap.\n- ISA terus menerbitkan pedoman operasional per bidang sepanjang 2026.",
         "sources": [
           "kagawa",
           "isa-ikusei"
@@ -54,7 +54,7 @@
       {
         "title": "Masa transisi dari Ginou Jisshu",
         "status": "set",
-        "body": "Peserta Ginou Jisshu yang rencananya disetujui sebelum 1 April 2027 dan sedang berjalan boleh melanjutkan dengan status Ginou Jisshu. Yang sudah mendapat persetujuan rencana dan COE sebelum tanggal itu harus masuk Jepang paling lambat 30 Juni 2027. Rencana Ginou Jisshu baru hanya bisa diajukan sampai 31 Maret 2027. Tahun ke-4 dan ke-5 (3号) hanya untuk yang pada 1 April 2027 sudah menjalani tahap 2号 minimal 1 tahun. Permohonan rencana Ikusei Shuro sebelum tanggal berlaku sudah diterima OTIT sejak 1 September 2026.",
+        "body": "- Rencana disetujui sebelum 1 April 2027 dan sedang berjalan\n  Peserta Ginou Jisshu boleh melanjutkan dengan status Ginou Jisshu.\n- Sudah mendapat persetujuan rencana dan COE sebelum tanggal itu\n  Harus masuk Jepang paling lambat 30 Juni 2027.\n- Rencana Ginou Jisshu baru\n  Hanya bisa diajukan sampai 31 Maret 2027.\n- Tahun ke-4 dan ke-5 (3号)\n  Hanya untuk yang pada 1 April 2027 sudah menjalani tahap 2号 minimal 1 tahun.\n- Permohonan rencana Ikusei Shuro sebelum tanggal berlaku\n  Sudah diterima OTIT sejak 1 September 2026.",
         "sources": [
           "isa-transition",
           "isa-preapp",
@@ -104,7 +104,7 @@
       {
         "title": "Kemampuan bahasa sebelum masuk",
         "status": "set",
-        "body": "Sebelum mulai bekerja: lulus ujian bahasa Jepang setara A1, atau mengikuti kursus bahasa Jepang setara A1 yang diakui. JLPT N5 tidak disebut sebagai satu-satunya syarat — JFT-Basic level A1 juga merupakan ujian setara A1.",
+        "body": "Sebelum mulai bekerja, penuhi salah satu:\n- lulus ujian bahasa Jepang setara A1\n- mengikuti kursus bahasa Jepang setara A1 yang diakui\nJLPT N5 tidak disebut sebagai satu-satunya syarat. JFT-Basic level A1 juga merupakan ujian setara A1.",
         "sources": [
           "kagawa",
           "isa-ikusei-qa"
@@ -113,7 +113,7 @@
       {
         "title": "Bahasa selama program",
         "status": "set",
-        "body": "Perusahaan penerima wajib memberi kesempatan kepada peserta untuk mengikuti kursus target A2 (A2目標講習). Untuk pindah kerja atas kemauan sendiri, peserta harus lulus ujian keterampilan tingkat dasar dan ujian bahasa pada level yang ditentukan per bidang (dalam rentang A1–A2).",
+        "body": "Perusahaan penerima wajib memberi kesempatan kepada peserta untuk mengikuti kursus target A2 (A2目標講習).\nSyarat pindah kerja atas kemauan sendiri:\n- lulus ujian keterampilan tingkat dasar\n- lulus ujian bahasa pada level yang ditentukan per bidang (dalam rentang A1–A2)",
         "sources": [
           "isa-ikusei-qa",
           "mhlw-shimane"
@@ -122,7 +122,7 @@
       {
         "title": "Bidang yang menerima peserta",
         "status": "set",
-        "body": "17 dari 19 bidang Tokutei Ginou dibuka untuk Ikusei Shuro. Dua bidang yang TIDAK dibuka: transportasi otomotif (自動車運送業) dan penerbangan (航空). Lihat daftar lengkap di halaman Bidang.",
+        "body": "17 dari 19 bidang Tokutei Ginou dibuka untuk Ikusei Shuro.\nDua bidang yang TIDAK dibuka:\n- transportasi otomotif (自動車運送業)\n- penerbangan (航空)\nLihat daftar lengkap di halaman Bidang.",
         "sources": [
           "isa-policy",
           "mhlw-shimane"
@@ -131,7 +131,7 @@
       {
         "title": "Target setelah 3 tahun & transisi ke SSW 1",
         "status": "set",
-        "body": "Untuk pindah ke Tokutei Ginou 1: lulus ujian keterampilan (Ginou Kentei level 3 atau ujian evaluasi SSW 1, dll.) DAN ujian bahasa setara A2 (JFT-Basic, JLPT N4, dll.). Tidak ada lagi pembebasan ujian seperti di Ginou Jisshu.",
+        "body": "Untuk pindah ke Tokutei Ginou 1, harus lulus KEDUANYA:\n- ujian keterampilan\n  Ginou Kentei level 3 atau ujian evaluasi SSW 1, dll.\n- ujian bahasa setara A2\n  JFT-Basic, JLPT N4, dll.\nTidak ada lagi pembebasan ujian seperti di Ginou Jisshu.",
         "sources": [
           "kagawa",
           "mhlw-shimane"
@@ -140,7 +140,7 @@
       {
         "title": "Kuota penerimaan",
         "status": "set",
-        "body": "Perkiraan kuota sampai akhir tahun fiskal 2028 (令和10年度末): sekitar 1,23 juta orang — 805.700 SSW 1 dan 426.200 Ikusei Shuro. Jika suatu bidang diperkirakan melampaui kuota, pemerintah dapat mengambil tindakan.",
+        "body": "Perkiraan kuota sampai akhir tahun fiskal 2028 (令和10年度末): sekitar 1,23 juta orang.\n- SSW 1: 805.700\n- Ikusei Shuro: 426.200\nJika suatu bidang diperkirakan melampaui kuota, pemerintah dapat mengambil tindakan.",
         "sources": [
           "isa-ikusei-qa"
         ]
@@ -148,7 +148,7 @@
       {
         "title": "Lembaga pengirim & kesepakatan bilateral",
         "status": "impl",
-        "body": "Pada prinsipnya Jepang hanya menerima peserta dari negara yang sudah punya perjanjian Ikusei Shuro (二国間取決め, MOC). Per 24 Desember 2026, MOC Indonesia belum tercatat di OTIT, dan daftar lembaga pengirim Indonesia masih berstatus sementara (暫定).",
+        "body": "Pada prinsipnya Jepang hanya menerima peserta dari negara yang sudah punya perjanjian Ikusei Shuro (二国間取決め, MOC).\nPer 24 Desember 2026:\n- MOC Indonesia belum tercatat di OTIT\n- daftar lembaga pengirim Indonesia masih berstatus sementara (暫定)",
         "sources": [
           "otit-pengirim",
           "kp2mi"
@@ -157,7 +157,7 @@
       {
         "title": "Lembaga pengawas & pendukung di Jepang",
         "status": "impl",
-        "body": "Ada dua lembaga yang berbeda. 監理支援機関 (kanri shien kikan) mendampingi kamu dan memeriksa perusahaanmu. 外国人育成就労機構 (gaikokujin ikusei shūrō kikō) adalah lembaga nasional yang mengawasi semuanya, pengganti OTIT mulai 1 April 2027.",
+        "body": "Ada dua lembaga yang berbeda.\n- 監理支援機関 (kanri shien kikan)\n  Mendampingi kamu dan memeriksa perusahaanmu.\n- 外国人育成就労機構 (gaikokujin ikusei shūrō kikō)\n  Lembaga nasional yang mengawasi semuanya, pengganti OTIT mulai 1 April 2027.",
         "rows": [
           [
             "Izin",
@@ -165,7 +165,7 @@
           ],
           [
             "Memeriksa perusahaan",
-            "Datang memeriksa minimal 3 bulan sekali dan berbicara langsung dengan sebagian peserta. Selama tahun pertama, ada juga kunjungan minimal sebulan sekali."
+            "- Datang memeriksa minimal 3 bulan sekali dan berbicara langsung dengan sebagian peserta\n- Selama tahun pertama, ada juga kunjungan minimal sebulan sekali"
           ],
           [
             "Mendampingi kamu",
@@ -185,7 +185,7 @@
           ],
           [
             "Lembaga nasional",
-            "Mengesahkan rencana kerja tiap peserta, memeriksa perusahaan dan 監理支援機関, menerima pengaduan, dan membantu pindah kerja. Peserta SSW 1 juga bisa berkonsultasi."
+            "- Mengesahkan rencana kerja tiap peserta\n- Memeriksa perusahaan dan 監理支援機関\n- Menerima pengaduan\n- Membantu pindah kerja\nPeserta SSW 1 juga bisa berkonsultasi."
           ],
           [
             "Pengecualian",
@@ -203,7 +203,7 @@
       {
         "title": "Persyaratan peserta lainnya (usia, kesehatan, biaya)",
         "status": "pending",
-        "body": "Belum diverifikasi oleh platform ini. Peraturan menteri 30 Sept 2025 mengatur antara lain biaya yang dibayar pekerja ke lembaga pengirim. Jangan percaya angka biaya dari pihak tidak resmi.",
+        "body": "Belum diverifikasi oleh platform ini.\n- Peraturan menteri 30 Sept 2025 mengatur antara lain biaya yang dibayar pekerja ke lembaga pengirim.\n- Jangan percaya angka biaya dari pihak tidak resmi.",
         "sources": [
           "kagawa",
           "isa-ikusei-qa"
@@ -220,7 +220,7 @@
           ],
           [
             "Jam kerja",
-            "Pada dasarnya maksimal 8 jam sehari dan 40 jam seminggu, dengan libur minimal 1 hari seminggu. Pertanian, peternakan, dan perikanan punya pengecualian."
+            "- Pada dasarnya maksimal 8 jam sehari dan 40 jam seminggu\n- Libur minimal 1 hari seminggu\nPertanian, peternakan, dan perikanan punya pengecualian."
           ],
           [
             "Lembur",
@@ -228,11 +228,11 @@
           ],
           [
             "Cuti",
-            "Cuti berbayar didapat setelah 6 bulan bekerja dengan kehadiran minimal 80%. Kalau kamu ingin pulang sementara, perusahaan harus memberi cuti berbayar yang diperlukan."
+            "- Cuti berbayar didapat setelah 6 bulan bekerja dengan kehadiran minimal 80%\n- Kalau kamu ingin pulang sementara, perusahaan harus memberi cuti berbayar yang diperlukan"
           ],
           [
             "Asuransi",
-            "Kecelakaan kerja (労災保険), asuransi kerja (雇用保険), kesehatan (健康保険), dan pensiun (厚生年金), sesuai ketentuan masing-masing."
+            "- Kecelakaan kerja (労災保険)\n- Asuransi kerja (雇用保険)\n- Kesehatan (健康保険)\n- Pensiun (厚生年金)\nSesuai ketentuan masing-masing."
           ],
           [
             "Potongan makan & tempat tinggal",
@@ -244,11 +244,11 @@
           ],
           [
             "Yang dilarang",
-            "Menahan paspor atau kartu izin tinggalmu (walaupun kamu setuju), meminta uang jaminan, membuat denda kontrak, mengelola tabunganmu, dan melarangmu keluar tanpa alasan yang sah."
+            "- Menahan paspor atau kartu izin tinggalmu (walaupun kamu setuju)\n- Meminta uang jaminan\n- Membuat denda kontrak\n- Mengelola tabunganmu\n- Melarangmu keluar tanpa alasan yang sah"
           ],
           [
             "Kalau ada masalah",
-            "Kamu boleh melapor ke pemerintah Jepang, dan perusahaan tidak boleh merugikanmu karena laporan itu. Untuk soal upah dan jam kerja ada Labour Standards Advice Hotline: gratis dari seluruh Jepang, tersedia bahasa Indonesia."
+            "- Kamu boleh melapor ke pemerintah Jepang, dan perusahaan tidak boleh merugikanmu karena laporan itu.\n- Untuk soal upah dan jam kerja ada Labour Standards Advice Hotline: gratis dari seluruh Jepang, tersedia bahasa Indonesia."
           ],
           [
             "Kewajibanmu",
@@ -272,7 +272,7 @@
     "title": "特定技能 · Tokutei Ginou (SSW)",
     "reading": "とくていぎのう · tokutei ginō",
     "meaning": "Keterampilan khusus (Specified Skilled Worker)",
-    "intro": "Status tinggal untuk tenaga kerja asing yang langsung siap bekerja di bidang yang kekurangan pekerja. Bisa ditempuh langsung dari Indonesia (lulus ujian di luar Jepang) atau setelah Ikusei Shuro.",
+    "intro": "Status tinggal untuk tenaga kerja asing yang langsung siap bekerja di bidang yang kekurangan pekerja.\nBisa ditempuh langsung dari Indonesia (lulus ujian di luar Jepang) atau setelah Ikusei Shuro.",
     "timeline": [
       {
         "step": "Bahasa sampai A2",
@@ -343,7 +343,7 @@
       {
         "title": "Syarat bahasa: JLPT N4 atau JFT-Basic",
         "status": "set",
-        "body": "Untuk SSW 1 dibutuhkan bahasa Jepang setara A2. Cukup salah satu: JFT-Basic (lulus level A2) atau JLPT N4. Pada 5 Okt 2026, ISA menerbitkan imbauan agar yang sedang mempertimbangkan JLPT N4/N5 juga memanfaatkan JFT-Basic (jadwal ujian lebih sering). Bidang perawatan (介護) punya ujian bahasa tambahan.",
+        "body": "Untuk SSW 1 dibutuhkan bahasa Jepang setara A2.\nCukup salah satu:\n- JFT-Basic (lulus level A2)\n- JLPT N4\nBidang perawatan (介護) punya ujian bahasa tambahan.\nImbauan ISA, 5 Okt 2026:\n- Yang sedang mempertimbangkan JLPT N4/N5 diimbau juga memanfaatkan JFT-Basic (jadwal ujian lebih sering).",
         "sources": [
           "mhlw-shimane",
           "isa-ikusei"
@@ -352,7 +352,7 @@
       {
         "title": "Tentang JFT-Basic",
         "status": "set",
-        "body": "JFT-Basic dari Japan Foundation mengukur bahasa Jepang untuk kehidupan sehari-hari, dipakai untuk SSW 1 dan Ikusei Shuro, dan pada prinsipnya diadakan setiap bulan. Format & kriteria kelulusan: cek halaman resmi.",
+        "body": "JFT-Basic dari Japan Foundation mengukur bahasa Jepang untuk kehidupan sehari-hari.\n- Dipakai untuk SSW 1 dan Ikusei Shuro\n- Pada prinsipnya diadakan setiap bulan\nFormat & kriteria kelulusan: cek halaman resmi.",
         "sources": [
           "jft"
         ]
@@ -368,7 +368,7 @@
       {
         "title": "19 bidang (keputusan kabinet 23 Jan 2026)",
         "status": "set",
-        "body": "Kebijakan per bidang SSW dan Ikusei Shuro kini disatukan. Bidang baru (antara lain logistik gudang 物流倉庫, daur ulang sumber daya 資源循環, dan linen supply リネンサプライ) dibuka setelah peraturan pelaksanaannya siap.",
+        "body": "Kebijakan per bidang SSW dan Ikusei Shuro kini disatukan.\nBidang baru, antara lain:\n- logistik gudang (物流倉庫)\n- daur ulang sumber daya (資源循環)\n- linen supply (リネンサプライ)\nBidang baru dibuka setelah peraturan pelaksanaannya siap.",
         "sources": [
           "isa-policy",
           "isa-ssw-policy"
@@ -377,7 +377,7 @@
       {
         "title": "Penangguhan COE bidang restoran (外食業)",
         "status": "impl",
-        "body": "Pemerintah daerah Kagawa melaporkan bahwa sejak 13 April 2026 penerbitan COE SSW 1 bidang restoran dihentikan sementara karena kuota hampir terlampaui. Status terkini belum diverifikasi — cek ISA sebelum memilih bidang ini.",
+        "body": "Menurut laporan pemerintah daerah Kagawa:\n- sejak 13 April 2026 penerbitan COE SSW 1 bidang restoran dihentikan sementara\n- penyebabnya kuota hampir terlampaui\nStatus terkini belum diverifikasi. Cek ISA sebelum memilih bidang ini.",
         "sources": [
           "kagawa",
           "isa-ssw-policy"
@@ -386,11 +386,11 @@
       {
         "title": "Proses perekrutan, kontrak, COE, visa",
         "status": "set",
-        "body": "Perusahaan mengurus COE di Jepang, kamu mengurus visa di Indonesia. Ini alur untuk yang berangkat dari Indonesia. Daftar dokumen bisa berubah, jadi cek lagi sebelum mengajukan.",
+        "body": "Ini alur untuk yang berangkat dari Indonesia:\n- Perusahaan mengurus COE di Jepang\n- Kamu mengurus visa di Indonesia\nDaftar dokumen bisa berubah, jadi cek lagi sebelum mengajukan.",
         "rows": [
           [
             "1. Kontrak kerja",
-            "Biasanya ditandatangani setelah lulus ujian. Melamar bisa langsung lewat IPKOL atau lewat P3MI. Kalau lewat P3MI, kontraknya diperiksa dulu oleh KBRI Tokyo."
+            "- Biasanya ditandatangani setelah lulus ujian\n- Melamar bisa langsung lewat IPKOL atau lewat P3MI\nKalau lewat P3MI, kontraknya diperiksa dulu oleh KBRI Tokyo."
           ],
           [
             "2. Penjelasan awal (事前ガイダンス)",
@@ -398,7 +398,7 @@
           ],
           [
             "3. COE",
-            "Perusahaan mengajukan ke kantor imigrasi. Dokumennya antara lain bukti lulus ujian keterampilan dan bahasa, hasil cek kesehatan (maksimal 3 bulan sebelum pengajuan), kontrak dan lembar syarat kerja, serta rencana dukungan. COE berlaku 3 bulan."
+            "Perusahaan mengajukan ke kantor imigrasi.\nDokumennya antara lain:\n- bukti lulus ujian keterampilan dan bahasa\n- hasil cek kesehatan (maksimal 3 bulan sebelum pengajuan)\n- kontrak dan lembar syarat kerja\n- rencana dukungan\nCOE berlaku 3 bulan."
           ],
           [
             "4. Daftar SISKOP2MI",
@@ -406,7 +406,7 @@
           ],
           [
             "5. Visa",
-            "Siapkan paspor, formulir dan foto, fotokopi KTP, COE, serta bukti terdaftar di SISKOP2MI. Punya COE belum menjamin visa keluar."
+            "Siapkan:\n- paspor\n- formulir dan foto\n- fotokopi KTP\n- COE\n- bukti terdaftar di SISKOP2MI\nPunya COE belum menjamin visa keluar."
           ],
           [
             "6. Sebelum berangkat",
@@ -418,7 +418,7 @@
           ],
           [
             "Standar kontrak: pulang",
-            "Kalau kamu ingin pulang sementara, perusahaan harus memberi cuti (berbayar atau tidak), kecuali ada keperluan kerja yang mendesak. Kalau kontrak selesai dan kamu tidak mampu membeli tiket pulang, perusahaan yang menanggung."
+            "- Kalau kamu ingin pulang sementara, perusahaan harus memberi cuti (berbayar atau tidak), kecuali ada keperluan kerja yang mendesak.\n- Kalau kontrak selesai dan kamu tidak mampu membeli tiket pulang, perusahaan yang menanggung."
           ],
           [
             "Yang dilarang",
@@ -426,7 +426,7 @@
           ],
           [
             "Khusus konstruksi",
-            "Perusahaan harus punya rencana penerimaan yang disetujui MLIT, membayar gaji bulanan, dan menaikkan gaji minimal setahun sekali."
+            "Perusahaan harus:\n- punya rencana penerimaan yang disetujui MLIT\n- membayar gaji bulanan\n- menaikkan gaji minimal setahun sekali"
           ],
           [
             "Khusus pertanian & perikanan",
@@ -444,7 +444,7 @@
       {
         "title": "Prosedur penempatan dari Indonesia",
         "status": "pending",
-        "body": "Prosedur penempatan PMI ke Jepang (termasuk lembaga penempatan resmi) mengikuti ketentuan KP2MI. Belum diverifikasi oleh platform ini — cek langsung di KP2MI/SISKOP2MI.",
+        "body": "Prosedur penempatan PMI ke Jepang (termasuk lembaga penempatan resmi) mengikuti ketentuan KP2MI.\nBelum diverifikasi oleh platform ini. Cek langsung di KP2MI/SISKOP2MI.",
         "sources": [
           "kp2mi",
           "siskop2mi"

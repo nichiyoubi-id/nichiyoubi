@@ -43,6 +43,9 @@ window.N = (function () {
       return `<p>${g(l)}</p>`;
     }).join('')) + '</div>';
   }
+  /* teks informasi (IM Japan, regulasi, bidang): satu baris = paragraf biasa, beberapa baris = poin dan bagian pendek lewat rich() */
+  const para = (t, cls = 'mute', st = '') => { const s = st ? ` style="${st}"` : ''; return /\n/.test(t || '') ? `<div class="${cls} fmt info"${s}>${rich(t)}</div>` : `<p class="${cls}"${s}>${rb(esc(t))}</p>`; };
+  const cell = t => /\n/.test(t || '') ? `<div class="fmt info">${rich(t)}</div>` : esc(t);
 
   const P = {
     home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', map: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
@@ -135,5 +138,5 @@ window.N = (function () {
     try { const parts = Array.isArray(t) ? t : [t]; speechSynthesis.cancel(); parts.forEach(x => { const u = new SpeechSynthesisUtterance(unrb(x)); u.lang = 'ja-JP'; u.rate = .85; speechSynthesis.speak(u); }); } catch (e) { toast('Suara tidak tersedia'); }
   }
   const escUrl = u => esc(safeUrl(u));
-  return { locked, $, esc, escUrl, safeUrl, fmtDate, shuffle, furi, rb, unrb, rich, ic, D, S, TAG, STATUS, load, level, trackOf, levelMods, levelChecks, levelParts, levelPct, levelStatus, overallPct, nextAction, modState, srcMap, srcLinks, toast, say };
+  return { locked, $, esc, escUrl, safeUrl, fmtDate, shuffle, furi, rb, unrb, rich, para, cell, ic, D, S, TAG, STATUS, load, level, trackOf, levelMods, levelChecks, levelParts, levelPct, levelStatus, overallPct, nextAction, modState, srcMap, srcLinks, toast, say };
 })();

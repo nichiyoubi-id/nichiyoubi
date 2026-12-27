@@ -96,7 +96,7 @@ window.IM = (function () {
   const linkA = (t, h) => /^https?:\/\//.test(h) ? `<a href="${escUrl(h)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : `<a href="${esc(h.startsWith('#') ? h : '#' + h)}">${esc(t)}</a>`;
   const disc = () => `<p class="note" style="margin-top:14px">${esc(J().disclaimer)}</p>`;
   /* keterangan masa transisi IM Japan ke Ikusei Shuro (data: imjapan.json "transisi") */
-  const transCard = () => { const t = J().transisi; return t ? `<div class="card sec"><div class="row between"><h3>${esc(t.h)}</h3>${lbl(t.label)}</div><p class="mute">${esc(t.p)}</p><p class="mute">${esc(t.p2)}</p><p style="margin-top:10px"><a class="btn sm" href="#im-2027">Lihat perubahan 2027 ${ic('arrow', 16)}</a></p>${N.srcLinks(t.src)}</div>` : ''; };
+  const transCard = () => { const t = J().transisi; return t ? `<div class="card sec"><div class="row between"><h3>${esc(t.h)}</h3>${lbl(t.label)}</div>${N.para(t.p)}<p style="margin-top:12px"><a class="btn sm" href="#im-2027">Lihat perubahan 2027 ${ic('arrow', 16)}</a></p>${N.srcLinks(t.src)}</div>` : ''; };
   const transNote = () => { const t = J().transisi; return t ? `<p class="note sec">${esc(t.short)} <a href="#im-2027">Lihat perubahan 2027</a></p>` : ''; };
   const list = a => a && a.length ? `<ul class="steps">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   const STATUS_ANN = { aktif: ['Aktif', 'done'], akan_datang: ['Akan Datang', 'prog'], ditutup: ['Ditutup', 'lock'], perlu_verifikasi: ['Perlu Verifikasi', 'pending'] };
@@ -153,9 +153,9 @@ window.IM = (function () {
     return `${head({ crumb: crumb('Info Program'), jp: '技能実習プログラム', kana: 'ぎのう じっしゅう プログラム', romaji: 'ginō jisshū puroguramu', title: 'Info Program IM Japan', sub: `Dirangkum dari portal resmi. Diperiksa ${fmtDate(J().checked)}. Persyaratan dapat berubah setiap angkatan.` })}
     <div class="note" style="margin:16px 0">Label: ${lbl('resmi')} dari sumber resmi · ${lbl('alumni')} pengalaman pribadi alumni · ${lbl('tips')} saran edukatif NICHIYOUBI · ${lbl('unverified')} belum dipastikan.</div>
     ${transCard()}
-    <div class="secs sec">${J().info.map(s => `<div class="card" id="info-${esc(s.id)}"><div class="row between"><h3>${esc(s.h)}</h3>${lbl(s.label)}</div>${s.p ? `<p class="mute">${esc(s.p)}</p>` : ''}${list(s.list)}${N.srcLinks(s.src)}</div>`).join('')}</div>
-    <section class="sec"><h2>Gambaran biaya & fasilitas</h2><div class="card"><div class="row between"><h3>Tunjangan resmi</h3>${lbl('resmi')}</div><table class="imtbl"><tbody>${a.rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table><p class="tiny" style="margin-top:8px">${esc(a.note)}</p>${N.srcLinks(a.src)}</div></section>
-    <section class="sec"><h2>FAQ calon peserta</h2><div class="acc">${J().faq.map(f => `<details class="card"><summary><b>${esc(f.q)}</b></summary><div style="margin-top:8px">${lbl(f.label)}<p class="mute" style="margin-top:6px">${esc(f.a)}</p>${N.srcLinks(f.src)}</div></details>`).join('')}</div></section>
+    <div class="secs sec">${J().info.map(s => `<div class="card" id="info-${esc(s.id)}"><div class="row between"><h3>${esc(s.h)}</h3>${lbl(s.label)}</div>${s.p ? N.para(s.p) : ''}${list(s.list)}${N.srcLinks(s.src)}</div>`).join('')}</div>
+    <section class="sec"><h2>Gambaran biaya & fasilitas</h2><div class="card"><div class="row between"><h3>Tunjangan resmi</h3>${lbl('resmi')}</div><table class="imtbl"><tbody>${a.rows.map(r => `<tr><th>${esc(r[0])}</th><td>${N.cell(r[1])}</td></tr>`).join('')}</tbody></table>${N.para(a.note, 'tiny', 'margin-top:10px')}${N.srcLinks(a.src)}</div></section>
+    <section class="sec"><h2>FAQ calon peserta</h2><div class="acc">${J().faq.map(f => `<details class="card"><summary><b>${esc(f.q)}</b></summary><div style="margin-top:8px">${lbl(f.label)}${N.para(f.a, 'mute', 'margin-top:8px')}${N.srcLinks(f.src)}</div></details>`).join('')}</div></section>
     ${arts.length ? `<section class="sec"><h2>Artikel IM Japan</h2><div class="secs">${arts.map(x => `<div class="card"><div class="row between"><h3>${esc(x.title)}</h3>${lbl(x.label)}</div>${String(x.body || '').split(/\n{2,}/).map(p => `<p class="mute">${esc(p)}</p>`).join('')}${x.src_url ? `<div class="src">Sumber: <a href="${escUrl(x.src_url)}" target="_blank" rel="noopener">${esc(x.src_url)}</a></div>` : ''}<div class="tiny">Diperbarui ${fmtDate(String(x.updated_at || x.created_at || '').slice(0, 10))}</div></div>`).join('')}</div></section>` : ''}
     <div class="row sec"><a class="btn pri" href="#im-roadmap">${ic('map', 18)}Buka roadmap</a><a class="btn" href="#im-seleksi">Info seleksi terbaru</a></div>${disc()}${foot()}`;
   };
@@ -183,7 +183,7 @@ window.IM = (function () {
     const trk = has('im-tracker');
     return `${head({ crumb: crumb(`<a href="#im-roadmap">Roadmap</a>`, `Fase ${s.phase.no}`), jp: s.phase.jp, romaji: `Fase ${s.phase.no} · ${s.phase.title}`, title: s.title })}
     <div class="row" style="margin:12px 0">${stChip(st)}${lbl(s.label)}</div>
-    <div class="card"><h3>Penjelasan</h3><p class="mute">${esc(s.desc)}</p>${N.srcLinks(s.src, 'Referensi resmi')}</div>
+    <div class="card"><h3>Penjelasan</h3>${N.para(s.desc)}${N.srcLinks(s.src, 'Referensi resmi')}</div>
     <div class="grid g2 sec" style="margin-top:16px">
       <div class="card"><h3>Persyaratan</h3>${s.req.length ? list(s.req) : '<p class="small mute">Tidak ada persyaratan khusus untuk langkah ini.</p>'}</div>
       <div class="card"><h3>Yang harus dipersiapkan</h3>${s.prep.length ? list(s.prep) : '<p class="small mute">—</p>'}</div>
@@ -326,7 +326,7 @@ window.IM = (function () {
     const ji = J().jpIntro, prem = meta('im-jepang');
     return `${head({ crumb: crumb(`<a href="#im-latihan">Latihan</a>`, 'Bahasa Jepang'), jp: '日本語試験', kana: 'にほんご しけん', romaji: 'nihongo shiken', title: 'Bahasa Jepang untuk Seleksi IM Japan' })}
     <div class="row" style="margin:10px 0">${badge('im-jp-intro')}</div>
-    <div class="card"><div class="row between"><h3>Cakupan tes bahasa</h3>${lbl('resmi')}</div><p class="mute">${esc(ji.scope)}</p>${N.srcLinks(['imj-alur'])}</div>
+    <div class="card"><div class="row between"><h3>Cakupan tes bahasa</h3>${lbl('resmi')}</div>${N.para(ji.scope)}${N.srcLinks(['imj-alur'])}</div>
     <section class="sec"><h2 class="h20">Materi gratis yang relevan</h2><div class="row">${ji.free.map(([t, h]) => `<a class="btn sm" href="${esc(h)}">${esc(t)}</a>`).join('')}</div></section>
     <section class="sec">${modCard(prem)}</section>${foot()}`;
   };
@@ -343,7 +343,7 @@ window.IM = (function () {
     return `${head({ crumb: crumb(`<a href="#im-latihan">Latihan</a>`, 'Fisik'), jp: '体力テスト', kana: 'たいりょく テスト', romaji: 'tairyoku tesuto', title: 'Panduan Latihan Fisik' })}
     <div class="row" style="margin:10px 0">${badge('im-fisik-panduan')}</div>
     <div class="card"><div class="row between"><h3>Standar tes (pria)</h3>${lbl('resmi')}</div><table class="imtbl"><tbody>${f.std.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table><p class="tiny" style="margin-top:6px">${esc(f.stdF)}</p>${N.srcLinks(['imj-alur'])}</div>
-    <section class="sec"><h2 class="h20">Panduan latihan</h2><div class="secs">${f.guide.map(g => `<div class="card"><div class="row between"><h3>${esc(g.h)}</h3>${lbl('tips')}</div><p class="mute">${esc(g.p)}</p></div>`).join('')}</div></section>
+    <section class="sec"><h2 class="h20">Panduan latihan</h2><div class="secs">${f.guide.map(g => `<div class="card"><div class="row between"><h3>${esc(g.h)}</h3>${lbl('tips')}</div>${N.para(g.p)}</div>`).join('')}</div></section>
     <section class="sec card"><h3>Kalender latihan mingguan (contoh)</h3><table class="imtbl"><tbody>${f.week.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></section>
     <section class="sec card"><h3>Catatan progres</h3><p class="tiny">Tersimpan hanya di perangkat ini.</p>
     <form id="fitForm" class="grid g3" style="gap:10px;align-items:end;margin-top:8px"><label class="tiny">Tanggal<input class="inp" type="date" name="d" value="${Store.today()}" required></label><label class="tiny">Lari 2,4 km (mm:dd)<input class="inp" name="run" placeholder="12:30" pattern="\\d{1,2}:\\d{2}"></label><label class="tiny">Push-up<input class="inp" type="number" min="0" max="500" name="pu"></label><label class="tiny">Sit-up<input class="inp" type="number" min="0" max="500" name="su"></label><button class="btn pri" type="submit">Simpan</button></form>
@@ -460,7 +460,7 @@ window.IM = (function () {
   V['im-2027'] = () => {
     const e = J().esdp;
     return `${head({ crumb: crumb('Perubahan 2027'), jp: '育成就労制度', kana: 'いくせい しゅうろう せいど', romaji: 'ikusei shūrō seido', title: 'Mengenal Perubahan Sistem Pemagangan Jepang 2027', sub: esc(e.intro) })}
-    <div class="secs sec">${e.sections.map(s => `<div class="card"><div class="row between"><h3>${N.rb(esc(s.h))}</h3>${lbl(s.label)}</div>${s.p ? (/\n/.test(s.p) ? `<div class="mute fmt">${N.rich(s.p)}</div>` : `<p class="mute">${N.rb(esc(s.p))}</p>`) : ''}${N.rb(list(s.list))}${N.srcLinks(s.src)}</div>`).join('')}</div>
+    <div class="secs sec">${e.sections.map(s => `<div class="card"><div class="row between"><h3>${N.rb(esc(s.h))}</h3>${lbl(s.label)}</div>${s.p ? N.para(s.p) : ''}${N.rb(list(s.list))}${N.srcLinks(s.src)}</div>`).join('')}</div>
     <div class="row sec"><a class="btn pri" href="#ikusei">Detail Ikusei Shuro di NICHIYOUBI</a><a class="btn" href="#ssw">Tokutei Ginou</a></div>${foot()}`;
   };
 
