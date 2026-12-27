@@ -22,13 +22,13 @@ window.N = (function () {
     + '<g class="rd-ticks"><path d="M80 42v6M118 80h-6M80 118v-6M42 80h6"/></g>'
     + '<path class="rd-h rd-hh" d="M80 80V58"/><path class="rd-h rd-mh" d="M80 80V48"/><circle class="rd-dot" cx="80" cy="80" r="3.5"/></svg>';
   const isRead = ls => ls.length >= 4 && ls.every(l => !/^(- | {2}|\d{1,2}\))/.test(l) && /[\u3040-\u30ff\u4e00-\u9fff]/.test(unrb(l)) && !/[A-Za-z]{3}/.test(unrb(l)));
-  function rich(t, f = esc) {
+  function rich(t, f = esc, noRo = false) {
     const ls = String(t ?? '').split('\n').filter(l => l.trim());
     if (isRead(ls)) return '<div class="rc rd"><div class="rd-t">' + rb(ls.map(l => `<p>${f(l)}</p>`).join('')) + '</div>' + DAY_ART + '</div>';
     /* baris yang diikuti "Cara baca: … (romaji)" tidak diberi romaji otomatis lagi, agar romaji tidak muncul dua kali */
     const hasRo = l => /^\s*Cara baca:.*\([A-Za-zāīūēō' .,?!~→-]+\)\s*$/.test(l || '');
-    /* baris menjorok berisi romaji saja (huruf kecil di awal) tepat di bawah baris Jepang: romaji tampil di bawah, bukan dalam kurung */
-    const isRo = (l, prev) => /^ {2,}[a-zāīūēō][A-Za-zāīūēō' .,?!~-]*$/.test(l || '') && /[\u3040-\u30ff\u4e00-\u9fff]/.test(prev || '');
+    /* baris menjorok berisi romaji saja (huruf kecil di awal) tepat di bawah baris Jepang: romaji tampil di bawah, bukan dalam kurung. noRo: modul tanpa romaji, jadi baris seperti itu adalah arti */
+    const isRo = (l, prev) => !noRo && /^ {2,}[a-zāīūēō][A-Za-zāīūēō' .,?!~-]*$/.test(l || '') && /[\u3040-\u30ff\u4e00-\u9fff]/.test(prev || '');
     return '<div class="rc">' + rb(ls.map((l, i) => {
       const g = f !== esc && (hasRo(ls[i + 1]) || isRo(ls[i + 1], l)) ? esc : f;
       if (isRo(l, ls[i - 1])) return `<p class="fd fro"><span class="rr rmj">${esc(l.trim())}</span></p>`;
