@@ -60,7 +60,7 @@ const bonusBlock = L => L && L.bonus && L.bonus.some(id => D.mods[id]) ? `<div c
    Tidak ada di levels.json, jadi tidak ikut hitungan modul, progres, evaluasi, atau syarat lanjut. Setelah materinya jadi: hapus "soon". */
 const n3Soon = () => (D.curriculum.levels || []).find(c => c.id === 'L4' && c.soon);
 const SOON = '<span class="chip prog">Segera hadir</span>';
-const n3Rows = c => `<ul class="n3-list">${c.topics.map(x => `<li><span class="st" aria-hidden="true">${ic('clock', 16)}</span><span><b>${esc(x.t)}</b><span class="tiny">${esc(x.p)}</span></span></li>`).join('')}</ul>`;
+const n3Rows = list => `<ul class="n3-list">${list.map(x => `<li><span class="st" aria-hidden="true">${ic('clock', 16)}</span><span><b>${esc(x.t)}</b><span class="tiny">${esc(x.p)}</span></span></li>`).join('')}</ul>`;
 function checkList(items) {
   return `<ul class="check">${items.map(c => `<li><label><input type="checkbox" data-act="check" data-k="${c.key}" data-i="${c.i}" ${Store.check(c.key, c.i) ? 'checked' : ''}><span>${esc(c.t)}</span></label></li>`).join('')}</ul>`;
 }
@@ -586,7 +586,8 @@ V.n3 = () => {
   return `${head({ crumb: '<a href="#belajar">Bahasa Jepang</a> / N3', jp: c.jp, kana: c.kana, title: c.title, sub: 'Materi lanjutan setelah N4.' })}
   <div class="row" style="margin:12px 0 4px">${SOON}<span class="chip">Tambahan</span></div>
   <div class="sec">${MK.say('miya-sekolah', '<b class="mk-t">Materi N3 sedang disiapkan.</b><span>Sambil menunggu, kuatkan dulu N4 bersamaku, ya!</span>')}</div>
-  <section class="sec"><h2 class="h20">Yang akan kamu pelajari</h2><div class="card">${n3Rows(c)}</div></section>
+  <section class="sec"><h2 class="h20">Yang akan kamu pelajari</h2><div class="card">${n3Rows(c.topics)}</div></section>
+  ${(c.extra || []).length ? `<section class="sec"><h2 class="h20">Materi tambahan</h2><div class="card">${n3Rows(c.extra)}</div></section>` : ''}
   <section class="sec"><h2 class="h20">Siapa yang perlu N3?</h2><div class="card"><ul class="plain">${c.forWho.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${srcLinks(c.sources)}</div></section>
   <div class="row" style="margin-top:22px"><a class="btn pri" href="#level-lv4">Belajar N4 dulu ${ic('arrow', 16)}</a><a class="btn" href="#belajar">Semua materi bahasa</a></div>${foot()}`;
 };
@@ -712,7 +713,7 @@ V.belajar = () => {
   return `${head({ jp: '日本語', kana: 'にほんご', romaji: 'nihongo', title: 'Bahasa Jepang', sub: 'Level 2–4 roadmap. Setiap sertifikat punya fungsi berbeda — tidak semuanya wajib untuk setiap jalur.' })}
   <section class="sec"><h2 class="h20">Fungsi sertifikat untuk jalurmu</h2><div class="card"><table class="stack"><thead><tr><th>Sertifikat</th><th>Ikusei Shuro</th><th>Tokutei Ginou</th></tr></thead><tbody>${D.curriculum.levels.filter(c => c.id !== 'L0').map(c => `<tr><td><b>${esc(c.title)}</b></td><td>${esc(c.requiredFor.ikusei)}</td><td>${esc(c.requiredFor.ssw)}</td></tr>`).join('')}</tbody></table>${srcLinks(['kagawa', 'mhlw-shimane', 'jft'])}<p class="tiny" style="margin-top:6px">Ini ringkasan aturan resmi. Isi materi bahasa di bawah adalah rekomendasi belajar NICHIYOUBI.${p ? '' : ' Pilih jalur di Level 5 untuk melihat jalurmu disorot.'}</p></div></section>
   ${['lv2', 'lv3', 'lv4'].map(lid => { const L = level(lid), pc = levelPct(L); return `<section class="sec"><div class="row between"><h2>Level ${L.no} · ${esc(L.title)}</h2><a class="small" href="#level-${lid}">Checklist & evaluasi →</a></div><div class="card"><div class="row" style="margin-bottom:8px">${chipSt(levelStatus(L), pc)}${L.starter ? '<span class="chip impl">Paket awal</span>' : ''}</div>${bar(pc)}${modList(L.modules)}</div>${bonusBlock(L)}</section>`; }).join('')}
-  ${n3Soon() ? `<section class="sec"><div class="row between"><h2>${esc(n3Soon().title)}</h2><a class="small" href="#n3">Lihat rencana materi →</a></div><a class="card n3-card" href="#n3"><span class="row" style="margin-bottom:8px">${SOON}<span class="chip">Tambahan setelah Level 4</span></span>${n3Rows(n3Soon())}</a></section>` : ''}
+  ${n3Soon() ? `<section class="sec"><div class="row between"><h2>${esc(n3Soon().title)}</h2><a class="small" href="#n3">Lihat rencana materi →</a></div><a class="card n3-card" href="#n3"><span class="row" style="margin-bottom:8px">${SOON}<span class="chip">Tambahan setelah Level 4</span></span>${n3Rows(n3Soon().topics)}${(n3Soon().extra || []).length ? `<span class="n3-more"><b>Materi tambahan</b><span class="tiny">${n3Soon().extra.map(x => esc(x.t)).join(' · ')}</span></span>` : ''}</a></section>` : ''}
   ${foot()}`;
 };
 
