@@ -13,7 +13,7 @@ const NAV = [
 ];
 function drawNav(cur) {
   const top = cur.split('-')[0];
-  const map = { mod: 'belajar', level: 'roadmap', eval: 'roadmap', job: 'karier', fc: 'flashcard', kartu: 'kartu-huruf' };
+  const map = { mod: 'belajar', level: 'roadmap', eval: 'roadmap', job: 'karier', fc: 'flashcard', kartu: 'kartu-huruf', n3: 'belajar' };
   let active = map[top] || cur;
   if (top === 'im') { const im = { 'im-step': 'im-roadmap', 'im-tracker': 'im-roadmap', 'im-mod': 'im-latihan' }; const k = Object.keys(im).find(p => cur === p || cur.startsWith(p + '-')); active = k ? im[k] : (NAV.some(n => n.h === cur) ? cur : (/^im-(mtk|bank|sim|gabungan|jepang|fisik|wawancara|kurikulum|evaluasi)/.test(cur) ? 'im-latihan' : 'im')); }
   if (top === 'mod' && /^mod-im-/.test(cur)) active = 'im-latihan';
@@ -56,6 +56,11 @@ function modRow(id) {
 const modList = ids => `<ul class="lessons">${ids.map(modRow).join('')}</ul>`;
 /* materi tambahan sebuah level (mis. Bab 1–25 premium di Level 3 N5); tidak dihitung dalam progres level */
 const bonusBlock = L => L && L.bonus && L.bonus.some(id => D.mods[id]) ? `<div class="card" style="margin-top:12px"><div class="row between"><h3>${esc(L.bonusTitle || 'Materi tambahan')}</h3>${L.bonus.some(locked) ? `<span class="chip prem">${ic('lock', 12)}Premium</span>` : ''}</div>${L.bonusNote ? para(L.bonusNote, 'tiny') : ''}${modList(L.bonus.filter(id => D.mods[id]))}</div>` : '';
+/* JLPT N3 "Segera hadir": kartu tambahan setelah Level 4, bukan level bernomor. Isinya dari data/curriculum.json (soon: true).
+   Tidak ada di levels.json, jadi tidak ikut hitungan modul, progres, evaluasi, atau syarat lanjut. Setelah materinya jadi: hapus "soon". */
+const n3Soon = () => (D.curriculum.levels || []).find(c => c.id === 'L4' && c.soon);
+const SOON = '<span class="chip prog">Segera hadir</span>';
+const n3Rows = c => `<ul class="n3-list">${c.topics.map(x => `<li><span class="st" aria-hidden="true">${ic('clock', 16)}</span><span><b>${esc(x.t)}</b><span class="tiny">${esc(x.p)}</span></span></li>`).join('')}</ul>`;
 function checkList(items) {
   return `<ul class="check">${items.map(c => `<li><label><input type="checkbox" data-act="check" data-k="${c.key}" data-i="${c.i}" ${Store.check(c.key, c.i) ? 'checked' : ''}><span>${esc(c.t)}</span></label></li>`).join('')}</ul>`;
 }
@@ -571,8 +576,19 @@ V['mulai-bahasa'] = () => {
   return `<section class="mkj-head"><a class="mkj-crumb" href="#home"><span class="jp">日本語</span> Belajar Bahasa Jepang</a></section>
   <section class="sec" style="margin-top:14px">
     <div class="mkj-ask">${MK.img('chibi-guru')}<div class="mkj-b"><span class="mkj-lbl">Chibi bertanya:</span><h2 class="mkj-q">Mau mulai dari level mana?</h2><span class="mkj-why">Pilih yang sesuai kemampuanmu sekarang. Kamu bisa pindah level kapan saja.</span></div></div>
-    <div class="mkm-opts">${opts.map(o => { const m = D.mods[o.id]; return `<a class="mkm-opt" href="#mod-${o.id}"><span class="mkm-ic jp" aria-hidden="true">${o.ic}</span><span class="mkm-t"><b>${esc(o.t)}</b><span>${esc(o.p)}</span><span class="mkm-m">Modul pertama: ${esc(m.title)}${m.locked ? ' · Premium' : ''}</span></span><span class="mkm-ar" aria-hidden="true">›</span></a>`; }).join('')}</div>
+    <div class="mkm-opts">${opts.map(o => { const m = D.mods[o.id]; return `<a class="mkm-opt" href="#mod-${o.id}"><span class="mkm-ic jp" aria-hidden="true">${o.ic}</span><span class="mkm-t"><b>${esc(o.t)}</b><span>${esc(o.p)}</span><span class="mkm-m">Modul pertama: ${esc(m.title)}${m.locked ? ' · Premium' : ''}</span></span><span class="mkm-ar" aria-hidden="true">›</span></a>`; }).join('')}${n3Soon() ? `<a class="mkm-opt soon" href="#n3"><span class="mkm-ic jp" aria-hidden="true">N3</span><span class="mkm-t"><b>Level N3</b><span>Lanjutan setelah N4. Lihat dulu materi yang sedang disiapkan.</span><span class="mkm-m">Segera hadir</span></span><span class="mkm-ar" aria-hidden="true">›</span></a>` : ''}</div>
   </section>${foot()}`;
+};
+
+/* halaman yang terbuka saat kartu N3 ditekan */
+V.n3 = () => {
+  const c = n3Soon(); if (!c) return V.notfound();
+  return `${head({ crumb: '<a href="#belajar">Bahasa Jepang</a> / N3', jp: c.jp, kana: c.kana, title: c.title, sub: 'Materi lanjutan setelah N4.' })}
+  <div class="row" style="margin:12px 0 4px">${SOON}<span class="chip">Tambahan</span></div>
+  <div class="sec">${MK.say('miya-sekolah', '<b class="mk-t">Materi N3 sedang disiapkan.</b><span>Sambil menunggu, kuatkan dulu N4 bersamaku, ya!</span>')}</div>
+  <section class="sec"><h2 class="h20">Yang akan kamu pelajari</h2><div class="card">${n3Rows(c)}</div></section>
+  <section class="sec"><h2 class="h20">Siapa yang perlu N3?</h2><div class="card"><ul class="plain">${c.forWho.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${srcLinks(c.sources)}</div></section>
+  <div class="row" style="margin-top:22px"><a class="btn pri" href="#level-lv4">Belajar N4 dulu ${ic('arrow', 16)}</a><a class="btn" href="#belajar">Semua materi bahasa</a></div>${foot()}`;
 };
 
 /* tombol ke halaman pilih level di atas; dipakai semua halaman penjelasan program (IM Japan, Ikusei Shuro, Tokutei Ginou).
@@ -615,6 +631,7 @@ V.home = () => {
   <div id="installBox"></div>${foot()}`;
 };
 
+const n3Node = () => { const c = n3Soon(); return c ? `<li class="n3-node"><a class="node" href="#n3"><span class="st" aria-hidden="true">N3</span><span class="nb"><span class="tiny">Tambahan setelah Level 4</span><br><span class="nt">${esc(c.title)}</span> <span class="nj jp">${esc(c.jp)}</span><span class="small mute" style="display:block;margin-top:4px">Tidak wajib untuk lanjut ke Level 5.</span><span class="nm">${SOON}</span></span></a></li>` : ''; };
 V.roadmap = () => {
   const nx = nextAction();
   return `${head({ jp: '道のり', kana: 'みちのり', romaji: 'michinori', title: 'Roadmap 8 Level', sub: 'Dari nol sampai bekerja di Jepang. Setiap level punya tujuan, modul, checklist, evaluasi, dan syarat lanjut. Level terkunci tetap bisa dibuka untuk dibaca.' })}
@@ -624,7 +641,7 @@ V.roadmap = () => {
     let extra = '';
     if (L.branches) extra = `<div class="forks">${Object.entries(L.branches).map(([k, b]) => `<span class="fk ${S().path === k ? 'on' : ''}"><span class="jp">${esc(b.jp)}</span> ${esc(b.title.split(' · ')[0])}</span>`).join('')}</div>`;
     if (L.tracks) extra = `<div class="forks">${Object.entries(L.tracks).map(([k, t]) => `<span class="fk ${trackOf() === k ? 'on' : ''}"><span class="jp">${esc(t.jp)}</span> ${esc(t.title)}</span>`).join('')}</div>`;
-    return `<li><a class="node ${s === 'lock' ? 'locked' : ''} ${isN ? 'isnext' : ''}" href="#level-${L.id}"><span class="st ${s} ${isN ? 'next' : ''}" style="--p:${p}%">${s === 'done' ? ic('check', 18) : s === 'lock' ? ic('lock', 16) : L.no}</span><span class="nb"><span class="tiny">Level ${L.no}</span><br><span class="nt">${esc(L.title)}</span> <span class="nj jp">${esc(L.jp)}</span><span class="small mute" style="display:block;margin-top:4px">${esc(L.goal)}</span>${extra}<span class="nm">${chipSt(s, p)}<span class="chip">${esc(L.estimate)}</span>${L.starter ? '<span class="chip impl">Paket awal</span>' : ''}${L.premium ? (Auth.state.entitled ? '<span class="chip premon">★ Premium aktif</span>' : `<span class="chip prem">${ic('lock', 12)}Premium</span>`) : '<span class="chip set">Gratis</span>'}</span>${bar(p)}</span></a></li>`;
+    return `<li><a class="node ${s === 'lock' ? 'locked' : ''} ${isN ? 'isnext' : ''}" href="#level-${L.id}"><span class="st ${s} ${isN ? 'next' : ''}" style="--p:${p}%">${s === 'done' ? ic('check', 18) : s === 'lock' ? ic('lock', 16) : L.no}</span><span class="nb"><span class="tiny">Level ${L.no}</span><br><span class="nt">${esc(L.title)}</span> <span class="nj jp">${esc(L.jp)}</span><span class="small mute" style="display:block;margin-top:4px">${esc(L.goal)}</span>${extra}<span class="nm">${chipSt(s, p)}<span class="chip">${esc(L.estimate)}</span>${L.starter ? '<span class="chip impl">Paket awal</span>' : ''}${L.premium ? (Auth.state.entitled ? '<span class="chip premon">★ Premium aktif</span>' : `<span class="chip prem">${ic('lock', 12)}Premium</span>`) : '<span class="chip set">Gratis</span>'}</span>${bar(p)}</span></a></li>${L.id === 'lv4' ? n3Node() : ''}`;
   }).join('')}</ol>${foot()}`;
 };
 
@@ -695,6 +712,7 @@ V.belajar = () => {
   return `${head({ jp: '日本語', kana: 'にほんご', romaji: 'nihongo', title: 'Bahasa Jepang', sub: 'Level 2–4 roadmap. Setiap sertifikat punya fungsi berbeda — tidak semuanya wajib untuk setiap jalur.' })}
   <section class="sec"><h2 class="h20">Fungsi sertifikat untuk jalurmu</h2><div class="card"><table class="stack"><thead><tr><th>Sertifikat</th><th>Ikusei Shuro</th><th>Tokutei Ginou</th></tr></thead><tbody>${D.curriculum.levels.filter(c => c.id !== 'L0').map(c => `<tr><td><b>${esc(c.title)}</b></td><td>${esc(c.requiredFor.ikusei)}</td><td>${esc(c.requiredFor.ssw)}</td></tr>`).join('')}</tbody></table>${srcLinks(['kagawa', 'mhlw-shimane', 'jft'])}<p class="tiny" style="margin-top:6px">Ini ringkasan aturan resmi. Isi materi bahasa di bawah adalah rekomendasi belajar NICHIYOUBI.${p ? '' : ' Pilih jalur di Level 5 untuk melihat jalurmu disorot.'}</p></div></section>
   ${['lv2', 'lv3', 'lv4'].map(lid => { const L = level(lid), pc = levelPct(L); return `<section class="sec"><div class="row between"><h2>Level ${L.no} · ${esc(L.title)}</h2><a class="small" href="#level-${lid}">Checklist & evaluasi →</a></div><div class="card"><div class="row" style="margin-bottom:8px">${chipSt(levelStatus(L), pc)}${L.starter ? '<span class="chip impl">Paket awal</span>' : ''}</div>${bar(pc)}${modList(L.modules)}</div>${bonusBlock(L)}</section>`; }).join('')}
+  ${n3Soon() ? `<section class="sec"><div class="row between"><h2>${esc(n3Soon().title)}</h2><a class="small" href="#n3">Lihat rencana materi →</a></div><a class="card n3-card" href="#n3"><span class="row" style="margin-bottom:8px">${SOON}<span class="chip">Tambahan setelah Level 4</span></span>${n3Rows(n3Soon())}</a></section>` : ''}
   ${foot()}`;
 };
 
@@ -1183,6 +1201,7 @@ const DEVN = { hp: 'HP', tablet: 'Tablet', komputer: 'Komputer' };
 function pageName(p) {
   const n = NAV.find(x => x.h === p); if (n) return n.t;
   if (p === 'home') return 'Beranda';
+  if (p === 'n3') return 'JLPT N3 (Segera hadir)';
   const sub = (pre, f) => { if (!p.startsWith(pre)) return null; const m = D.mods[p.slice(pre.length)]; return m ? f(m.title.split(': ')[1] || m.title) : null; };
   return sub('mod-', t => 'Materi · ' + t) || sub('fc-', t => 'Flashcard · ' + t) || sub('eval-', t => 'Evaluasi · ' + t)
     || (p.startsWith('kartu-huruf') ? 'Kartu Huruf' + (p.length > 11 ? ' · ' + p.slice(12) : '') : null)
