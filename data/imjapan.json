@@ -1616,11 +1616,32 @@
   "entries": []
  },
  "alumni": {
-  "intro": "Cerita nyata dari alumni program IM Japan yang membangun NICHIYOUBI. Bagian ini adalah PENGALAMAN PRIBADI, bukan informasi resmi IM Japan.",
+  "intro": "NichiYoubi dibangun oleh alumni program IM Japan yang pernah bekerja di Jepang. Situs ini bukan situs resmi IM Japan.",
+  "why": [
+   {
+    "t": "Edukasi",
+    "d": "Mempermudah persiapan bahasa Jepang dan keterampilan kerja.",
+    "i": "book"
+   },
+   {
+    "t": "Informasi",
+    "d": "Memberikan informasi jalur dan proses kerja di Jepang.",
+    "i": "map"
+   },
+   {
+    "t": "Perlindungan",
+    "d": "Membantu calon pekerja terhindar dari penipuan.",
+    "i": "shield"
+   },
+   {
+    "t": "Peluang",
+    "d": "Menghubungkan calon pekerja dengan informasi lowongan yang transparan.",
+    "i": "brief"
+   }
+  ],
   "facts": [
-   "Mengikuti jalur IM Japan.",
-   "Bekerja di Jepang periode 2023 – Januari 2026.",
-   "Pengalaman membaca gambar/sketsa pekerjaan, memperkirakan kebutuhan material, dan memahami proses pekerjaan.",
+   "Alumni IM Japan.",
+   "Bekerja di Jepang periode 2023 – 2026.",
    "Pengalaman langsung tentang kehidupan dan budaya kerja di Jepang."
   ],
   "stories": [
@@ -1698,10 +1719,10 @@
    "id": "im-alumni-mod",
    "tier": "free",
    "fixed": true,
-   "cat": "Alumni",
-   "title": "Cerita alumni",
+   "cat": "Info",
+   "title": "Tentang Kami",
    "href": "#im-alumni",
-   "desc": "Pengalaman nyata alumni IM Japan."
+   "desc": "Alasan kami membangun NichiYoubi dan siapa kami."
   },
   {
    "id": "im-2027-mod",

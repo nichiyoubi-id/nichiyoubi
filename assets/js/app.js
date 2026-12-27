@@ -9,7 +9,7 @@ const NAV = [
   { g: 'Jalur & bidang' }, { h: 'ikusei', t: 'Ikusei Shuro', i: 'leaf' }, { h: 'ssw', t: 'Tokutei Ginou', i: 'badge' }, { h: 'bidang', t: 'Bidang & Spesialisasi', i: 'helmet' }, { h: 'karier', t: 'Japan Career · Lowongan', i: 'brief' },
   { g: 'Latihan' }, { h: 'flashcard', t: 'Flashcard Kotoba', i: 'cards' }, { h: 'kartu-huruf', t: 'Kartu Huruf', i: 'cards' }, { h: 'ujian', t: 'Exam Center', i: 'pen' }, { h: 'simulasi', t: 'Simulasi Kerja', i: 'chat' }, { h: 'kesiapan', t: 'Career Readiness', i: 'gauge' },
   { g: 'Milik saya' }, { h: 'akun', t: 'Akun & Premium', i: 'user' }, { h: 'catatan', t: 'Target & Catatan', i: 'note' }, { h: 'progres', t: 'Progres & Data', i: 'chart' },
-  { g: 'Info' }, { h: 'sumber', t: 'Sumber Resmi', i: 'link' }, { h: 'saran', t: 'Berikan Saran', i: 'chat' }, { h: 'dukung', t: 'Dukung Kami', i: 'heart' }
+  { g: 'Info' }, { h: 'im-alumni', t: 'Tentang Kami', i: 'user' }, { h: 'sumber', t: 'Sumber Resmi', i: 'link' }, { h: 'saran', t: 'Berikan Saran', i: 'chat' }, { h: 'dukung', t: 'Dukung Kami', i: 'heart' }
 ];
 function drawNav(cur) {
   const top = cur.split('-')[0];
@@ -614,7 +614,7 @@ V.home = () => {
       
       ${st.target ? (() => { const left = Math.ceil((new Date(st.target.date + 'T00:00') - new Date(Store.today() + 'T00:00')) / 864e5); return `<a class="tcard" href="#catatan">${ic('target', 18)}<span><b>${esc(st.target.label)}</b><br><span class="tiny">${left >= 0 ? left + ' hari lagi' : 'Tanggal target lewat'} · ${fmtDate(st.target.date)}</span></span></a>`; })() : `<a class="tcard" href="#catatan">${ic('target', 18)}<span>Pasang target belajar<br><span class="tiny">mis. JLPT N4 Juli 2027</span></span></a>`}
   </div></section>
-  <a class="card imbanner sec" href="#im"><span class="imbadge">${ic('flag', 22)}</span><span><b>Jalur IM Japan — Panduan dari Nol Sampai ke Jepang</b><br><span class="small mute">Info resmi program Kemnaker–IM Japan, roadmap seleksi interaktif, latihan matematika, fisik, bahasa, wawancara, dan cerita alumni.</span></span>${ic('arrow', 20)}</a>
+  <a class="card imbanner sec" href="#im"><span class="imbadge">${ic('flag', 22)}</span><span><b>Jalur IM Japan — Panduan dari Nol Sampai ke Jepang</b><br><span class="small mute">Info resmi program Kemnaker–IM Japan, roadmap seleksi interaktif, latihan matematika, fisik, bahasa, dan wawancara.</span></span>${ic('arrow', 20)}</a>
   <section class="sec"><div class="row between"><h2>Roadmap utama</h2><a href="#roadmap" class="small">Lihat semua level →</a></div>
     <div class="strip">${D.levels.levels.map(L => { const s = levelStatus(L), p = levelPct(L); return `<a href="#level-${L.id}" class="${s}"><span class="st ${s} ${nx.level && nx.level.id === L.id ? 'next' : ''}" style="--p:${p}%">${s === 'done' ? ic('check', 18) : L.no}</span><span>${esc(L.title)}</span><span class="tiny">${p}%</span></a>`; }).join('')}</div>
   </section>

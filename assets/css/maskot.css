@@ -424,3 +424,11 @@
 .n3-more{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .n3-more b,.n3-more .tiny{display:block}
 .n3-more .tiny{margin-top:3px;line-height:1.5}
+
+/* ---------- Tentang Kami (#im-alumni) ---------- */
+.tk-why{list-style:none;margin:0;padding:4px 16px!important}
+.tk-why li{display:flex;gap:14px;align-items:flex-start;padding:16px 0}
+.tk-why li+li{border-top:1px solid var(--line)}
+.tk-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#EAF6FB;color:#1590BA}
+.tk-why h3{margin:0 0 4px;font-size:17px;line-height:1.3}
+.tk-why p{margin:0;color:var(--mute);line-height:1.5}
