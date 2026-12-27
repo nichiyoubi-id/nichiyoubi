@@ -231,5 +231,25 @@ window.JR = (function () {
         return m && isRomaji(m[2], m[1]) ? `${sp}(${m[1]})` : all;
       });
   }
-  return { bare, perKana, toRomaji, sentenceRomaji, romajiOf, reading, annotate, stack, learn, learnModule, DICT };
+  /* buang baris bacaan di bawah kalimat Jepang: "Cara baca: …" dan baris menjorok yang isinya romaji saja. Baris arti (Indonesia) tetap:
+     sebuah baris dianggap romaji jika bunyinya cocok dengan kalimat Jepang di atasnya, atau semua katanya romaji dan ada partikelnya. Daftar nama tanpa tulisan Jepang (gobō, renkon) tetap. */
+  const letters = t => rn(t).replace(/[^a-z]/g, '');
+  function sameSound(jp, ro) {
+    const a = letters(toRomaji(jp.replace(MK, (_, k, r) => r).replace(/^\s*(?:\d{1,2}\)|-)\s*/, ''))), b = letters(ro);
+    if (!a || !b) return false;
+    let prev = new Array(b.length + 1).fill(0);
+    for (let i = 1; i <= a.length; i++) { const cur = [0]; for (let j = 1; j <= b.length; j++) cur[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]); prev = cur; }
+    return prev[b.length] / Math.max(a.length, b.length) >= 0.7;
+  }
+  function noLines(text) {
+    const ls = String(text ?? '').split('\n');
+    return ls.filter((l, i) => {
+      const up = ls[i - 1] || '';
+      if (!/[\u3040-\u30ff\u4e00-\u9fff]/.test(up)) return true;
+      if (/^\s*Cara baca:/.test(l)) return false;
+      if (/^ {2,}[a-zāīūēō][A-Za-zāīūēōŌ' .,?!"~-]*$/.test(l) && sameSound(up, l)) return false;
+      return !(/^ {2,}[A-Za-zāīūēōŌ' .,?!"~-]+$/.test(l) && /\b(wa|ga|o|no|ni|desu|kudasai)\b/.test(l) && isRomaji(l.replace(/["!?.]/g, ' '), ''));
+    }).join('\n');
+  }
+  return { bare, noLines, perKana, toRomaji, sentenceRomaji, romajiOf, reading, annotate, stack, learn, learnModule, DICT };
 })();

@@ -85,17 +85,21 @@ function kanaQuiz(m, n = 10) {
   });
 }
 /* Level 2 (Bahasa Jepang Dasar) dan Bab 1–25: semua teks Jepang diberi romaji otomatis (assets/js/romaji.js) */
-const rrMod = (id, lv) => lv === 'lv2' || /^lv[24]-bab\d/.test(id || ''); /* Bab 1–25 (lv2-bab) dan Bab 26–50 (lv4-bab) diberi romaji otomatis */
-/* Mulai N5 Bab 20, semua N4, dan semua modul SSW: tanpa romaji dalam kurung dan tanpa romaji otomatis; furigana tetap.
-   Modul lv2-bab16 berisi Bab 16–20, jadi hanya bagian dan soal Bab 20 yang dirapikan. */
-const npMod = id => ['lv4', 'lv6'].includes(D.modLevel[id]) || /^(lv2-bab21|lv4-bab\d+)$/.test(id || '');
+const rrMod = (id, lv) => lv === 'lv2' || /^lv[24]-bab\d/.test(id || ''); /* romaji otomatis; modul npMod dan bagian bertanda np dikecualikan (lihat tidy) */
+/* Mulai Bab 2 sampai semua modul SSW: tanpa romaji sama sekali (baris Romaji / Cara baca, romaji kecil di bawah huruf, romaji dalam kurung).
+   Tulisan Jepang, furigana, arti, dan suara tetap. Modul lv2-bab01 berisi Bab 1–5 (8 kosakata dan 4 soal per bab), jadi hanya Bab 1 yang masih memakai romaji. */
+const npMod = id => ['lv4', 'lv6'].includes(D.modLevel[id]) || /^(lv2-bab(06|11|16|21)|lv4-bab\d+)$/.test(id || '');
+const B1 = 'lv2-bab01';
+const npItem = (id, i) => id === B1 ? i >= 8 : npMod(id);
+const npSec = (id, h) => id === B1 ? +(/^Bab (\d+)\b/.exec(h || '') || [])[1] >= 2 : npMod(id);
+const npEx = (id, i) => id === B1 ? i >= 4 : npMod(id);
 function tidy(m) {
-  if (!m || m._np || m.locked || !window.JR || !(npMod(m.id) || m.id === 'lv2-bab16')) return m;
+  if (!m || m._np || m.locked || !window.JR || !(npMod(m.id) || m.id === B1)) return m;
   const all = npMod(m.id), b = JR.bare;
   if (all) ['title', 'goal'].forEach(k => { if (m[k]) m[k] = b(m[k]); });
-  if (m.sections) m.sections = m.sections.map(x => all || /^Bab 20\b/.test(x.h || '') ? Object.assign({}, x, { h: b(x.h), p: b(x.p), np: 1 }) : x);
-  const q20 = q => /ことが\s*(あり|＿)|たり[、\s]/.test([q.q, q.why, ...(q.opts || []), ...(q.tiles || [])].join(' '));
-  ['quiz', 'ex'].forEach(k => { if (m[k]) m[k] = m[k].map(q => all || q20(q) ? Object.assign({}, q, { q: b(q.q), why: b(q.why), np: 1 }, q.opts ? { opts: q.opts.map(b) } : {}) : q); });
+  if (m.credit) m.credit = m.credit.replace(/\s*Romaji tampil otomatis dan bisa disembunyikan\./, all ? '' : ' Romaji hanya tampil di Bab 1 dan bisa disembunyikan.');
+  if (m.sections) m.sections = m.sections.map(x => npSec(m.id, x.h) ? Object.assign({}, x, { h: b(x.h), p: JR.noLines(b(x.p)).replace('sembunyikan romaji setelah', 'sembunyikan furigana setelah'), np: 1 }) : x);
+  ['quiz', 'ex'].forEach(k => { if (m[k]) m[k] = m[k].map((q, i) => npEx(m.id, i) ? Object.assign({}, q, { q: b(q.q), why: b(q.why), np: 1 }, q.opts ? { opts: q.opts.map(b) } : {}) : q); });
   m._np = 1;
   return m;
 }
@@ -232,7 +236,7 @@ function bankPool() {
   D.levels.levels.forEach(L => {
     const ids = [...L.modules, ...(L.bonus || []), ...(L.tracks ? Object.values(L.tracks).flatMap(t => t.modules) : [])];
     ids.forEach(id => { const m = D.mods[id]; if (!m || m.locked) return; const trk = trkOf(id);
-      tidy(m); [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || [])].forEach(q => out.push(Object.assign({ lv: L.id, mod: id, trk }, q, rrMod(id, L.id) ? { rr: true } : {})));
+      tidy(m); [...(m.quiz || []).map(q => Object.assign({ t: 'mc' }, q)), ...(m.ex || [])].forEach(q => out.push(Object.assign({ lv: L.id, mod: id, trk }, q, rrMod(id, L.id) && !q.np ? { rr: true } : {})));
       if (m.items && !NO_GEN.has(id)) groups.push([L.id, trk, id, m.items]); });
   });
   (D.decks || []).forEach(d => groups.push([d.level, d.track || '', d.id, d.items]));
@@ -247,7 +251,7 @@ function bankPool() {
     if (pools.word.length < 4) pools.word = all.filter(x => !isSent(x));
     if (pools.sent.length < 4) pools.sent = all.filter(isSent);
     if (pools.kanji.length < 4) pools.kanji = all.filter(x => /[々一-鿿]/.test(x.jp) && x.kana && !/[々一-鿿 ]/.test(x.kana));
-    genFrom(items, lv, trk, id, pools).forEach(q => out.push(rrMod(id, lv) ? Object.assign(q, { rr: true }) : q));
+    genFrom(items, lv, trk, id, pools).forEach(q => out.push(rrMod(id, lv) && !npMod(id) ? Object.assign(q, { rr: true }) : q));
   });
   (D.bank || []).forEach(q => out.push(Object.assign({ mod: '' }, q, q.lv === 'lv2' ? { rr: true } : {})));
   BANK = { key: bankKey(), list: out };
@@ -662,7 +666,7 @@ V.mod = id => {
   /* batas lulus per modul: m.pass (mis. 60 = benar 2 dari 3 soal di modul sebelum Hiragana), selain itu 70% */
   const passMk = m.pass || 70, nQ = qs().length, passLbl = m.pass && nQ ? `benar minimal ${Math.ceil(passMk * nQ / 100)} dari ${nQ} soal` : '';
   setTimeout(() => { const b = $('#quiz'); if (b) Engine.start(b, qs(), { step: true, title: m.title, regen: qs, pass: passMk, passLabel: passLbl, next: next ? '#mod-' + next : (L ? '#level-' + L.id : '#belajar'), onDone: sc => { if (sc >= passMk) { Store.finishLesson(id, sc); return 'Modul ditandai selesai.'; } return ''; } }); });
-  return `${head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: m.romaji, title: m.title, prem: m.premium, art: MK.headArt(m) })}
+  return `${head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: npMod(id) ? '' : m.romaji, title: m.title, prem: m.premium, art: MK.headArt(m) })}
   <div class="row" style="margin:12px 0 8px"><span class="chip">${esc(m.estimate)}</span><span class="chip ${s && s.status === 'done' ? 'done' : 'prog'}">${s && s.status === 'done' ? 'Selesai' : 'Sedang dipelajari'}</span></div>
   ${m.goal ? `<p class="lead2"><b>Tujuan:</b>${FMT_MODS.has(id) ? '<br>' : ' '}${goalBody(id, m.goal)}</p>` : ''}${m.credit ? `<p class="tiny">${esc(m.credit)}</p>` : ''}
   <div class="secs" style="margin-top:14px">${(m.sections || []).map((x, k) => { const id = x.np && isRR(m.id) ? 'np' : m.id; if (x.tag === 'maskot') return MK.tip(id, x, { h: rb(TJ(id, x.h)), p: secBody(id, x.p) }, k);
@@ -673,7 +677,7 @@ V.mod = id => {
   ${m.kanaRows ? `<section class="sec"><div class="row between"><h2>Tabel ${esc(m.script)}</h2><a class="btn sm" href="#kartu-huruf-${m.script === 'katakana' ? 'k1' : 'h1'}">${ic('cards', 16)}Latih di Kartu Huruf</a></div><p class="tiny" style="margin-bottom:10px">Ketuk huruf untuk mendengarkan (suara sintetis perangkat, bukan rekaman resmi).</p>${kgrid(m.kanaRows.flat())}<h3 style="margin:22px 0 10px">Tenten ゛ & maru ゜</h3>${kgrid(m.kanaExtra.flat())}<h3 style="margin:22px 0 10px">Gabungan (yōon)</h3>${kgrid(m.kanaYoon, 'yo')}</section>` : ''}
   ${m.kanaRows && D.strokes ? strokeSection(m, id) : ''}
   ${m.writing ? `<section class="sec"><h2>Latihan menulis</h2><p class="tiny" style="margin-bottom:8px">Tulis setiap huruf di kertas minimal 5 kali sambil mengucapkannya. Centang baris yang sudah dilatih.</p><div class="card"><div class="tiny" id="wcount">${m.writing.filter((_, k) => Store.check('w-' + id, k)).length} dari ${m.writing.length} baris dilatih</div><ul class="check">${m.writing.map((w, k) => `<li><label><input type="checkbox" data-act="wcheck" data-k="w-${id}" data-i="${k}" data-len="${m.writing.length}" ${Store.check('w-' + id, k) ? 'checked' : ''}><span class="jp" style="font-size:20px;letter-spacing:.12em">${esc(w)}</span>${isRR(id) ? `<span class="rmj rr" style="display:block;letter-spacing:.04em">${esc(JR.perKana(w))}</span>` : ''}</label></li>`).join('')}</ul></div></section>` : ''}
-  ${m.items ? `<section class="sec"><div class="row between"><h2>${m.kind === 'kana' ? 'Contoh kata' : 'Kosakata & contoh kalimat'}</h2><span class="row small"><a class="btn sm" href="#fc-${id}">${ic('cards', 16)}Flashcard</a><button class="btn ghost sm" data-act="togfuri">${S().settings.furi ? 'Sembunyikan' : 'Tampilkan'} furigana</button><button class="btn ghost sm" data-act="togromaji">${S().settings.romaji ? 'Sembunyikan' : 'Tampilkan'} romaji</button></span></div><div class="vocab">${m.items.map(it => `<div class="vc"><div><div class="w jp">${it.furi ? furi(it.furi) : esc(it.jp)}</div>${!it.furi && it.kana !== it.jp ? `<div class="jp mute small">${esc(it.kana)}</div>` : ''}</div><button type="button" class="say" data-act="say" data-t="${esc(String(it.kana).split(' / ')[0])}" aria-label="Dengarkan">${ic('sound', 18)}</button><div class="meta"><span class="rmj">Romaji: <b>${esc(it.romaji)}</b> · Cara baca: <b>${esc(it.baca)}</b><br></span>Arti: <b>${TJ(id, it.arti)}</b></div></div>`).join('')}</div></section>` : ''}
+  ${m.items ? `<section class="sec"><div class="row between"><h2>${m.kind === 'kana' ? 'Contoh kata' : 'Kosakata & contoh kalimat'}</h2><span class="row small"><a class="btn sm" href="#fc-${id}">${ic('cards', 16)}Flashcard</a><button class="btn ghost sm" data-act="togfuri">${S().settings.furi ? 'Sembunyikan' : 'Tampilkan'} furigana</button>${!npMod(id) ? `<button class="btn ghost sm" data-act="togromaji">${S().settings.romaji ? 'Sembunyikan' : 'Tampilkan'} romaji</button>` : ''}</span></div><div class="vocab">${m.items.map((it, i) => `<div class="vc"><div><div class="w jp">${it.furi ? furi(it.furi) : esc(it.jp)}</div>${!it.furi && it.kana !== it.jp ? `<div class="jp mute small">${esc(it.kana)}</div>` : ''}</div><button type="button" class="say" data-act="say" data-t="${esc(String(it.kana).split(' / ')[0])}" aria-label="Dengarkan">${ic('sound', 18)}</button><div class="meta">${npItem(id, i) ? '' : `<span class="rmj">Romaji: <b>${esc(it.romaji)}</b> · Cara baca: <b>${esc(it.baca)}</b><br></span>`}Arti: <b>${npItem(id, i) ? esc(it.arti) : TJ(id, it.arti)}</b></div></div>`).join('')}</div></section>` : ''}
   <section class="sec"><h2>Latihan</h2><p class="tiny" style="margin-bottom:12px">${passLbl ? passLbl[0].toUpperCase() + passLbl.slice(1) : 'Skor ≥70%'} menandai modul selesai. Soal orisinal NICHIYOUBI.</p><div id="quiz"></div></section>
   ${pdfBox(m)}
   ${MK.next(id, ids.slice(i + 1, i + 3).filter(x => D.mods[x]).map(x => ({ id: x, title: D.mods[x].title, locked: locked(x), prem: !!D.mods[x].premium })))}
@@ -892,7 +896,7 @@ function pcRows() {
     ['Latihan & flashcard materi gratis', 'Kuis, Exam Center, simulasi dasar', 1, 1],
     ['Simpan progres di akun', 'Sinkron antar perangkat, perlu akun gratis', 1, 1],
     ['JLPT N5 dan N4', 'Level 3 dan 4, kosakata, kanji, tata bahasa', 0, 1],
-    ['Bab 1–50: pola kalimat N5–N4', 'Disusun per situasi kerja, dengan romaji', 0, 1],
+    ['Bab 1–50: pola kalimat N5–N4', 'Disusun per situasi kerja, dengan furigana', 0, 1],
     ['Bidang kerja, seleksi, siap kerja', 'Materi SSW: Level 6, 7, dan 8', 0, 1],
     ['Lowongan Tokutei Ginou 72 jam lebih awal', 'Buka lowongan baru sejak terbit. Akun gratis bisa membukanya 72 jam kemudian.', 0, 1],
     ['Notifikasi job Tokutei Ginou', 'Akan hadir · Jadi yang pertama tahu saat job incaranmu masuk.', 0, 1],
