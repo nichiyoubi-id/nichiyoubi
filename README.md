@@ -87,7 +87,7 @@ Materi premium (Level 3, 4, 6, 7, 8) TIDAK ada di folder ini — isinya ada di d
 
 ## PWA
 
-Di hosting HTTPS (GitHub/Cloudflare Pages), NICHIYOUBI bisa dipasang ke layar utama dan dibuka offline. Ini web app, bukan aplikasi Play Store/App Store. Saat merilis versi baru, ubah `CACHE` di `sw.js` agar pengguna mendapat file terbaru.
+Di hosting HTTPS (GitHub/Cloudflare Pages), NICHIYOUBI bisa dipasang ke layar utama dan dibuka offline. Ini web app, bukan aplikasi Play Store/App Store. Saat merilis versi baru, ubah `CACHE` di `sw.js` agar pengguna mendapat file terbaru. Nomor itu juga yang tampil di Menu dan di bawah halaman, dan perubahannya memunculkan pesan "Versi baru tersedia" (`assets/js/update.js`).
 
 ## Perubahan v0.9.0 · Japan Career (lowongan Tokutei Ginou)
 

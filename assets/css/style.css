@@ -83,6 +83,24 @@ th{color:var(--mute);font-weight:500}
 .empty{padding:32px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:var(--r)}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:60;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
+/* pesan versi baru + nomor versi di Menu (assets/js/update.js). Di atas bilah menu bawah (z 30), di bawah menu samping (z 40) */
+.upd{position:fixed;z-index:35;right:20px;bottom:20px;width:min(380px,calc(100vw - 24px));padding:14px;border-radius:14px;background:var(--nv1);border:1px solid rgba(85,213,244,.45);color:#F3F6FA;box-shadow:0 14px 32px -12px rgba(0,0,0,.6)}
+.upd[hidden]{display:none}
+.upd-t b{display:block;font-size:16px}.upd-t span{display:block;margin-top:2px;font-size:14px;line-height:1.45;color:#C3CFDD}
+.upd-b{display:flex;gap:10px;margin-top:12px}.upd-b .btn{flex:1;min-height:44px}
+.upd-b .btn.ghost{color:#F3F6FA;border-color:#3A5678}
+.upd-go,.upd-go:hover{background:var(--cy2);border-color:var(--cy2);color:var(--nv0);font-weight:600}
+.sidever{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;padding:0 4px 8px 12px;font-size:13px;color:#A9B8CB}
+.sidever[hidden],.sidever [hidden]{display:none}
+.sidever b{font-weight:500;color:#F3F6FA}
+.sidever button{min-height:44px;padding:0 8px;background:none;border:0;font:inherit;color:var(--cy2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sidever button.on{min-height:36px;padding:0 14px;border-radius:9px;background:var(--cy2);color:var(--nv0);font-weight:600;text-decoration:none}
+.sidever .sv-i{flex-basis:100%;font-size:13px;color:#C3CFDD}
+@media(max-width:860px){
+  .upd{left:12px;right:12px;width:auto;bottom:calc(68px + env(safe-area-inset-bottom))}
+  .tabbar.tb-off~.upd{display:none}
+  .has-upd .toast{bottom:calc(222px + env(safe-area-inset-bottom))}
+}
 .loading{padding:60px 0;color:var(--mute)}
 
 /* dashboard hero */

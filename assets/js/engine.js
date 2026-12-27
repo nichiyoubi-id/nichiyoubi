@@ -136,5 +136,7 @@ window.Engine = (function () {
     return false;
   }
   const active = () => !!Q;
-  return { start, stop, handle, active, TYPE };
+  /* sedang dikerjakan: ujian yang belum dikumpulkan, atau latihan yang sudah mulai dijawab (dipakai update.js) */
+  const busy = () => !!Q && !Q.over && !!Q.qs.length && (Q.mode === 'exam' || Object.keys(Q.ans).length > 0);
+  return { start, stop, handle, active, busy, TYPE };
 })();
