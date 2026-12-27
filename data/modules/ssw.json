@@ -1470,7 +1470,7 @@
         },
         {
           "h": "2. Bidang kerja dan ujian",
-          "p": "Ujian teori dan praktik memakai bahasa Jepang dan mencakup:\n- フロント (resepsionis)\n- 企画[きかく]・広報[こうほう] (perencanaan dan promosi)\n- 接客[せっきゃく] (pelayanan tamu)\n- レストランサービス (pelayanan restoran)\n- 安全衛生[あんぜんえいせい]\n  Keselamatan dan kebersihan, serta pengetahuan umum penginapan.\nPenyelenggara: 宿泊業技能試験[しゅくはくぎょうぎのうしけん]センター.\nMenurut pedoman 1号 revisi Januari 2024, soalnya pilihan tiga jawaban, sekitar 30 soal.\nTeori dan praktik masing-masing lulus dengan minimal 65%.\nPraktiknya sekitar 6 soal keputusan.\nWaktu dan jumlah soal bisa berubah, jadi cek pengumuman penyelenggara.",
+          "p": "Ujian teori dan praktik memakai bahasa Jepang dan mencakup:\n- フロント (resepsionis)\n- 企画[きかく]・広報[こうほう] (perencanaan dan promosi)\n- 接客[せっきゃく] (pelayanan tamu)\n- レストランサービス (pelayanan restoran)\n- 安全衛生[あんぜんえいせい]\n  Keselamatan dan kebersihan, serta pengetahuan umum penginapan.\nPenyelenggara: 宿泊業技能試験[しゅくはくぎょうぎのうしけん]センター.\nMenurut pedoman 1号[いちごう] revisi Januari 2024, soalnya pilihan tiga jawaban, sekitar 30 soal.\nTeori dan praktik masing-masing lulus dengan minimal 65%.\nPraktiknya sekitar 6 soal keputusan.\nWaktu dan jumlah soal bisa berubah, jadi cek pengumuman penyelenggara.",
           "tag": "guide",
           "src": [
             "ujian-hotel"
@@ -2580,7 +2580,7 @@
             "Makanan"
           ],
           "a": 0,
-          "why": "工程 = tahapan pekerjaan."
+          "why": "工程[こうてい] = tahapan pekerjaan."
         },
         {
           "t": "mc",
@@ -3101,7 +3101,7 @@
       "sections": [
         {
           "h": "1. Ujian",
-          "p": "Ada dua ujian SSW 1: 漁業[ぎょぎょう] (penangkapan) dan 養殖業[ようしょくぎょう] (budidaya).\nUjian terdiri dari teori (terutama ○✕) dan praktik dengan gambar (terutama pilihan).\nLulus penangkapan: 65% dari jumlah kedua bagian.\nPenyelenggara: 大日本水産会 (Japan Fisheries Association).",
+          "p": "Ada dua ujian SSW 1: 漁業[ぎょぎょう] (penangkapan) dan 養殖業[ようしょくぎょう] (budidaya).\nUjian terdiri dari teori (terutama ○✕) dan praktik dengan gambar (terutama pilihan).\nLulus penangkapan: 65% dari jumlah kedua bagian.\nPenyelenggara: 大日本水産会[だいにほんすいさんかい] (Japan Fisheries Association).",
           "tag": "guide",
           "src": [
             "ujian-perikanan"
@@ -3109,7 +3109,7 @@
         },
         {
           "h": "2. Jenis perikanan",
-          "p": "- 沿岸[えんがん]漁業\n  Dekat pantai dengan kapal kecil.\n- 沖合[おきあい]漁業\n  Di dalam 200 mil laut.\n- 遠洋[えんよう]漁業\n  Di luar 200 mil laut.\n- 内水面[ないすいめん]漁業\n  Sungai dan danau.\n- 養殖[ようしょく]\n  Membesarkan ikan, kerang, atau rumput laut.",
+          "p": "- 沿岸[えんがん]漁業[ぎょぎょう]\n  Dekat pantai dengan kapal kecil.\n- 沖合[おきあい]漁業[ぎょぎょう]\n  Di dalam 200 mil laut.\n- 遠洋[えんよう]漁業[ぎょぎょう]\n  Di luar 200 mil laut.\n- 内水面[ないすいめん]漁業[ぎょぎょう]\n  Sungai dan danau.\n- 養殖[ようしょく]\n  Membesarkan ikan, kerang, atau rumput laut.",
           "tag": "materi"
         },
         {
@@ -3404,7 +3404,7 @@
             "潮目[しおめ]"
           ],
           "a": 0,
-          "why": "黒潮 = arus hangat."
+          "why": "黒潮[くろしお] = arus hangat."
         },
         {
           "t": "kanji",
@@ -3672,7 +3672,7 @@
         },
         {
           "h": "Tiga kata sulit",
-          "p": "光合成 butuh cahaya, 呼吸 tidak.\nMalam hari tanaman hanya bernapas, jadi malam yang panas menghabiskan gula dan hasilnya kurang manis.",
+          "p": "光合成[こうごうせい] butuh cahaya, 呼吸[こきゅう] tidak.\nMalam hari tanaman hanya bernapas, jadi malam yang panas menghabiskan gula dan hasilnya kurang manis.",
           "tag": "tip"
         }
       ],
