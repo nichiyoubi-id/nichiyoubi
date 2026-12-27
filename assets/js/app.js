@@ -601,7 +601,7 @@ V.home = () => {
   const pct = overallPct(), nx = nextAction(), st = S();
   const learning = Object.entries(st.lessons).filter(([id, v]) => v.status === 'prog' && D.mods[id]).sort((a, b) => b[1].at - a[1].at).slice(0, 4).map(([id]) => id);
   const days7 = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; return { k, on: !!st.days[k], l: ['M', 'S', 'S', 'R', 'K', 'J', 'S'][d.getDay()] }; });
-  const lv5 = level('lv5'), lv6 = level('lv6');
+  const lv5 = level('lv5');
   /* 3 pilihan sambutan: langsung membuka halaman sesuai labelnya */
   const firstJp = level('lv2').modules.find(id => D.mods[id]) || 'l0-pengenalan';
   const lastMod = st.last && D.mods[st.last] ? st.last : (learning[0] || null);
@@ -621,9 +621,6 @@ V.home = () => {
   <section class="sec grid g2">
     ${Object.entries(lv5.branches).map(([k, b]) => { const on = S().path === k; const c = b.checklist.filter((_, i) => Store.check('b-' + k, i)).length; return `<a class="card pcard ${on ? 'on' : ''}" href="#${b.page}"><div class="row between"><span class="jp" style="font-size:26px">${esc(b.jp)}</span>${on ? '<span class="chip prog">Jalur pilihanmu</span>' : ''}</div><h3>${esc(b.title)}</h3><p class="small mute">${esc(b.topics.slice(0, 3).join(' · '))}</p>${bar(Math.round(c / b.checklist.length * 100))}<span class="tiny">Checklist jalur ${c}/${b.checklist.length}</span></a>`; }).join('')}
   </section>
-  <section class="sec"><div class="row between"><h2>Spesialisasi pekerjaan</h2><a href="#bidang" class="small">Bidang resmi →</a></div><div class="grid g2">
-    ${Object.entries(lv6.tracks).map(([k, t]) => { const d = t.modules.filter(id => modState(id) === 'done').length; return `<a class="card pcard ${trackOf() === k ? 'on' : ''}" href="#level-lv6" data-act="track" data-v="${k}" data-nav="1"><div class="row between"><span class="jp" style="font-size:26px">${esc(t.jp)}</span>${ic(k === 'konstruksi' ? 'helmet' : k === 'makanan' ? 'food' : k === 'penerbangan' ? 'plane' : 'gear', 26)}</div><h3>${esc(t.title)}</h3><p class="small mute">${t.modules.slice(0, 4).map(id => (D.mods[id].title.split(': ')[1] || D.mods[id].title).split(' & ')[0].split(' (')[0]).join(' · ')}${t.modules.length > 4 ? ' …' : ''}</p>${bar(Math.round(d / t.modules.length * 100))}<span class="tiny">${d}/${t.modules.length} modul</span></a>`; }).join('')}
-  </div></section>
   <section class="sec grid g2" style="align-items:start">
     <div class="card"><h2 class="h20">Sedang dipelajari</h2>${learning.length ? modList(learning) : '<p class="mute small">Belum ada modul yang sedang dibuka. Mulai dari tombol Lanjutkan di atas.</p>'}</div>
     <div class="card"><h2 class="h20">Informasi regulasi terbaru</h2><ul class="news">${D.news.items.slice(0, 5).map(n => { const s = srcMap()[n.source]; return `<li><time>${fmtDate(n.date)}</time><span>${esc(n.title)}${s ? ` · <a href="${escUrl(s.url)}" target="_blank" rel="noopener">${esc(s.org.split(' (')[0].split(' —')[0])}</a>` : ''}</span></li>`; }).join('')}</ul></div>
@@ -1367,7 +1364,7 @@ document.addEventListener('click', e => {
   if (a === 'menu') { $('#side').classList.toggle('open'); }
   else if (a === 'path') { Store.set('path', b.dataset.v); toast(b.dataset.v === 'ssw' ? 'Jalur Tokutei Ginou dipilih' : 'Jalur Ikusei Shuro dipilih'); rerender(); }
   else if (a === 'track' && b.dataset.fold) foldTrack(b);
-  else if (a === 'track') { Store.set('track', b.dataset.v); if (b.dataset.nav) return; toast('Spesialisasi disimpan'); rerender(); }
+  else if (a === 'track') { Store.set('track', b.dataset.v); toast('Spesialisasi disimpan'); rerender(); }
   else if (a === 'field') { Store.set('field', b.dataset.v); if (['konstruksi', 'manufaktur'].includes(b.dataset.v) && !S().track) Store.set('track', b.dataset.v); toast('Bidang disimpan'); rerender(); }
   else if (a === 'needchoice') { e.preventDefault(); toast('Pilih dulu jalur/spesialisasi di halaman ini'); }
   else if (a === 'say') say(b.dataset.t);
