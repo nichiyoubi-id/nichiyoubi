@@ -31,8 +31,20 @@
       "id": "L4", "code": "Level 4", "title": "JLPT N3", "jp": "日本語能力試験 N3", "romaji": "nihongo nōryoku shiken enu san",
       "fn": "Bukti level B1. Dibutuhkan untuk SSW 2 menurut desain sistem baru; berguna untuk posisi koordinator/leader.",
       "requiredFor": { "ikusei": "Tidak wajib", "ssw": "Untuk SSW 2" },
-      "available": false, "phase": 2,
-      "topics": ["Tata bahasa lanjutan", "Kanji dan kosakata", "Membaca teks panjang", "Mendengarkan percakapan kompleks", "Komunikasi tempat kerja"]
+      "available": false, "phase": 2, "soon": true, "kana": "にほんごのうりょくしけん N3",
+      "topics": [
+        { "t": "Kosakata N3", "p": "Kata yang sering muncul di tempat kerja dan kehidupan sehari-hari." },
+        { "t": "Kanji N3", "p": "Lanjutan kanji N4, lengkap dengan furigana dan arti." },
+        { "t": "Tata Bahasa N3", "p": "Pola kalimat untuk menjelaskan alasan, dugaan, dan perbandingan." },
+        { "t": "Membaca N3", "p": "Teks yang lebih panjang, seperti pengumuman dan email kerja." },
+        { "t": "Mendengarkan N3", "p": "Percakapan yang lebih cepat dan lebih alami." }
+      ],
+      "forWho": [
+        "Lanjutan setelah N4, jadi tidak wajib untuk mulai bekerja.",
+        "Tokutei Ginou 1: cukup setara A2, yaitu JLPT N4 atau JFT-Basic.",
+        "Tokutei Ginou 2: setara B1, misalnya JLPT N3, menurut desain sistem baru."
+      ],
+      "sources": ["mhlw-shimane"]
     }
   ]
 }
