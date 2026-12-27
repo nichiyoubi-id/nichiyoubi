@@ -459,11 +459,12 @@ window.IM = (function () {
   /* --- alumni --- */
   const photoOk = u => { const base = String(C().supabaseUrl || ''); return typeof u === 'string' && base && u.startsWith(base + '/storage/v1/object/public/im-alumni/'); };
   V['im-alumni'] = () => {
-    const al = J().alumni, map = {}; DB.stories.forEach(s => { if (s.published) map[s.slot] = s; });
+    const al = J().alumni, map = {}; DB.stories.forEach(s => { if (s.published && (String(s.body || '').trim() || (s.photos || []).some(photoOk))) map[s.slot] = s; });
+    const ada = al.stories.filter(s => map[s.slot]); /* judul tanpa isi disembunyikan; muncul sendiri setelah ceritanya ditayangkan dari dashboard */
     return `${head({ crumb: crumb('Cerita Alumni'), jp: '先輩の体験談', kana: 'せんぱいの たいけんだん', romaji: 'senpai no taikendan', title: 'Cerita Alumni — Dari Indonesia Menuju Jepang', sub: esc(al.intro) })}
     ${startJp()}
     <div class="card sec"><div class="row between"><h3>Tentang alumni</h3>${lbl('alumni')}</div>${list(al.facts)}</div>
-    <div class="secs sec">${al.stories.map(s => { const d = map[s.slot]; return `<article class="card" id="cerita-${s.slot}"><div class="row between"><h3>${s.slot}. ${esc(d && d.title ? d.title : s.title)}</h3>${lbl('alumni')}</div>${d ? `${String(d.body || '').split(/\n{2,}/).map(p => `<p>${esc(p)}</p>`).join('')}${(d.photos || []).filter(photoOk).length ? `<div class="imphotos">${d.photos.filter(photoOk).map(u => `<img src="${esc(u)}" alt="Dokumentasi alumni" loading="lazy">`).join('')}</div>` : ''}<div class="tiny">Diperbarui ${fmtDate(String(d.updated_at || '').slice(0, 10))}</div>` : '<p class="small mute">Cerita ini sedang ditulis oleh alumni. Belum ada isi.</p>'}</article>`; }).join('')}</div>
+    ${ada.length ? `<div class="secs sec">${ada.map((s, i) => { const d = map[s.slot]; return `<article class="card" id="cerita-${s.slot}"><div class="row between"><h3>${i + 1}. ${esc(d.title || s.title)}</h3>${lbl('alumni')}</div>${String(d.body || '').split(/\n{2,}/).map(p => `<p>${esc(p)}</p>`).join('')}${(d.photos || []).filter(photoOk).length ? `<div class="imphotos">${d.photos.filter(photoOk).map(u => `<img src="${esc(u)}" alt="Dokumentasi alumni" loading="lazy">`).join('')}</div>` : ''}<div class="tiny">Diperbarui ${fmtDate(String(d.updated_at || '').slice(0, 10))}</div></article>`; }).join('')}</div>` : ''}
     ${startJp(true)}
     <p class="note sec">Cerita alumni adalah pengalaman pribadi satu orang dan bisa berbeda dengan pengalaman peserta lain. Ketentuan resmi selalu mengacu ke IM Japan dan Kemnaker.</p>${foot()}`;
   };
