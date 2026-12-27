@@ -323,6 +323,16 @@
 .mkm-t span{font-size:13px;line-height:1.45;color:var(--tx2,#55657A)}
 .mkm-t .mkm-m{font-size:12px;color:var(--cy,#19A9D6);font-weight:600}
 .mkm-ar{font-size:22px;color:#9AA9BB;flex:none}
+/* tombol ke halaman pilih level, di semua halaman penjelasan program */
+.mkm-go{display:flex;align-items:center;gap:12px;max-width:460px;min-height:60px;margin:14px 0;padding:10px 16px 10px 10px;border-radius:14px;background:linear-gradient(180deg,#7BE3F8,#2BB3DD);color:var(--nv0,#101E32)!important;text-decoration:none;box-shadow:0 10px 20px -14px rgba(20,38,63,.6);transition:transform .15s ease}
+.mkm-go.end{margin:24px 0 0}
+.mkm-go .mkm-ic{width:40px;height:40px;border-radius:10px;background:var(--nv0,#101E32);color:var(--cy2,#55D5F4)}
+.mkm-go .mkm-t{gap:1px}
+.mkm-go .mkm-t span{color:#17364F}
+.mkm-go svg{flex:none}
+.mkm-go:active{transform:scale(.985)}
+@media (max-width:760px){.mkm-go{max-width:none}}
+@media (prefers-reduced-motion:reduce){.mkm-go,.mkm-go:active{transition:none;transform:none}}
 
 /* ---------- Kartu Huruf (pengulangan berjarak) ---------- */
 .kschar{font-size:clamp(64px,22vw,110px);line-height:1.1;font-weight:500}

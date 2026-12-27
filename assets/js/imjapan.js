@@ -91,7 +91,7 @@ window.IM = (function () {
   /* ---------- komponen ---------- */
   const lbl = k => { const t = (J().labels || {})[k] || J().labels.tips; return `<span class="chip ${t[1]}">${esc(t[0])}</span>`; };
   const badge = id => tier(id) === 'free' ? '<span class="badge free">FREE</span>' : '<span class="badge prem">PREMIUM</span>';
-  const head = o => UIx().head(o), foot = () => UIx().foot();
+  const head = o => UIx().head(o), foot = () => UIx().foot(), startJp = end => UIx().startJp(end);
   const crumb = (...xs) => [`<a href="#im">IM Japan</a>`, ...xs].join(' / ');
   const linkA = (t, h) => /^https?:\/\//.test(h) ? `<a href="${escUrl(h)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : `<a href="${esc(h.startsWith('#') ? h : '#' + h)}">${esc(t)}</a>`;
   const disc = () => `<p class="note" style="margin-top:14px">${esc(J().disclaimer)}</p>`;
@@ -140,34 +140,40 @@ window.IM = (function () {
       ['im-premium', 'Premium IM Japan', 'Bank soal, simulasi, evaluasi, program terstruktur', 'lock']
     ];
     return `${head({ jp: 'IMジャパン', kana: 'アイエム ジャパン', romaji: 'aiemu japan', title: 'Jalur IM Japan — Panduan dari Nol Sampai ke Jepang', sub: 'Persiapkan Dirimu. Bangun Karier di Jepang. Panduan program pemagangan Kemnaker RI – IM Japan: informasi resmi, roadmap persiapan, latihan seleksi, dan pengalaman alumni nyata.' })}
+    ${startJp()}
     <div class="card sec imhero"><div class="row between"><div><div class="tiny">Progres roadmap IM Japan</div><div class="score">${pct}%</div>${UIx().bar(pct, 360)}</div>
     ${nx ? `<a class="btn pri big" href="#im-step-${esc(nx.id)}">${ic('arrow', 18)}<span>Langkah berikutnya: ${esc(nx.title)}<small>Fase ${ph.no} · ${esc(ph.title)}</small></span></a>` : `<a class="btn pri" href="#im-roadmap">Semua langkah selesai — lihat roadmap</a>`}</div>
     ${recs.length ? `<div class="tiny" style="margin-top:16px">Materi yang direkomendasikan untuk tahapmu</div><div class="row" style="margin-top:8px">${recs.map(r => `<span class="chip">${linkA(r.t, r.href)}</span>`).join('')}</div>` : ''}</div>
     ${transNote()}
     <div class="grid g3 sec">${tiles.map(([h, t, d, i]) => `<a class="card imtile" href="#${h}">${ic(i, 22)}<h3>${esc(t)}</h3><p class="small mute">${esc(d)}</p></a>`).join('')}</div>
+    ${startJp(true)}
     ${disc()}${foot()}`;
   };
 
   V['im-info'] = () => {
     const a = J().allowances, arts = DB.articles.filter(x => x.published);
     return `${head({ crumb: crumb('Info Program'), jp: '技能実習プログラム', kana: 'ぎのう じっしゅう プログラム', romaji: 'ginō jisshū puroguramu', title: 'Info Program IM Japan', sub: `Dirangkum dari portal resmi. Diperiksa ${fmtDate(J().checked)}. Persyaratan dapat berubah setiap angkatan.` })}
+    ${startJp()}
     <div class="note" style="margin:16px 0">Label: ${lbl('resmi')} dari sumber resmi · ${lbl('alumni')} pengalaman pribadi alumni · ${lbl('tips')} saran edukatif NICHIYOUBI · ${lbl('unverified')} belum dipastikan.</div>
     ${transCard()}
     <div class="secs sec">${J().info.map(s => `<div class="card" id="info-${esc(s.id)}"><div class="row between"><h3>${esc(s.h)}</h3>${lbl(s.label)}</div>${s.p ? N.para(s.p) : ''}${list(s.list)}${N.srcLinks(s.src)}</div>`).join('')}</div>
     <section class="sec"><h2>Gambaran biaya & fasilitas</h2><div class="card"><div class="row between"><h3>Tunjangan resmi</h3>${lbl('resmi')}</div><table class="imtbl"><tbody>${a.rows.map(r => `<tr><th>${esc(r[0])}</th><td>${N.cell(r[1])}</td></tr>`).join('')}</tbody></table>${N.para(a.note, 'tiny', 'margin-top:10px')}${N.srcLinks(a.src)}</div></section>
     <section class="sec"><h2>FAQ calon peserta</h2><div class="acc">${J().faq.map(f => `<details class="card"><summary><b>${esc(f.q)}</b></summary><div style="margin-top:8px">${lbl(f.label)}${N.para(f.a, 'mute', 'margin-top:8px')}${N.srcLinks(f.src)}</div></details>`).join('')}</div></section>
     ${arts.length ? `<section class="sec"><h2>Artikel IM Japan</h2><div class="secs">${arts.map(x => `<div class="card"><div class="row between"><h3>${esc(x.title)}</h3>${lbl(x.label)}</div>${String(x.body || '').split(/\n{2,}/).map(p => `<p class="mute">${esc(p)}</p>`).join('')}${x.src_url ? `<div class="src">Sumber: <a href="${escUrl(x.src_url)}" target="_blank" rel="noopener">${esc(x.src_url)}</a></div>` : ''}<div class="tiny">Diperbarui ${fmtDate(String(x.updated_at || x.created_at || '').slice(0, 10))}</div></div>`).join('')}</div></section>` : ''}
+    ${startJp(true)}
     <div class="row sec"><a class="btn pri" href="#im-roadmap">${ic('map', 18)}Buka roadmap</a><a class="btn" href="#im-seleksi">Info seleksi terbaru</a></div>${disc()}${foot()}`;
   };
 
   V['im-roadmap'] = () => {
     const pct = allPct();
     return `${head({ crumb: crumb('Roadmap'), jp: 'ロードマップ', kana: 'ロードマップ', romaji: 'rōdomappu', title: 'Roadmap Interaktif Seleksi IM Japan', sub: 'Ketuk setiap langkah untuk melihat penjelasan, persyaratan, persiapan, materi, checklist, dan sumber resmi. Progres tersimpan di perangkat (dan di akun jika login).' })}
+    ${startJp()}
     ${transNote()}
     <div class="card sec"><div class="row between"><b>Progres keseluruhan</b><span>${pct}%</span></div>${UIx().bar(pct)}<div class="row" style="margin-top:10px">${stChip('open')}${stChip('prog')}${stChip('done')}</div></div>
     <div class="imroad sec">${J().phases.map(p => { const pp = phasePct(p); return `<section class="imphase ${pp >= 100 ? 'done' : pp > 0 ? 'prog' : ''}"><div class="imph"><span class="imno">${p.no}</span><div><div class="tiny">FASE ${p.no} · <span class="jp">${esc(p.jp)}</span></div><h2 class="h20" style="margin:0">${esc(p.title)}</h2></div><span class="tiny" style="margin-left:auto">${pp}%</span></div>${UIx().bar(pp)}
       <ol class="imsteps">${p.steps.map(s => { const st = stepStatus(s); return `<li class="${st}"><a href="#im-step-${esc(s.id)}"><span class="imdot">${ic(st === 'done' ? 'check' : st === 'prog' ? 'play' : 'dot', 14)}</span><span class="imst">${esc(s.title)}${s.checklist.length ? `<small>${ckDone(s)}/${s.checklist.length} checklist</small>` : ''}</span>${stChip(st)}</a></li>`; }).join('')}</ol></section>`; }).join('')}</div>
     ${has('im-tracker') ? `<p class="sec"><a class="btn" href="#im-tracker">${ic('chart', 18)}Progress tracker lanjutan</a></p>` : `<p class="sec small mute">${badge('im-tracker')} Target tanggal per fase, catatan per langkah, dan ringkasan mingguan tersedia di <a href="#im-tracker">Progress tracker lanjutan</a>.</p>`}
+    ${startJp(true)}
     ${disc()}${foot()}`;
   };
 
@@ -182,6 +188,7 @@ window.IM = (function () {
     const tips = DB.content.alumni_tips && typeof DB.content.alumni_tips === 'object' ? DB.content.alumni_tips[id] : '';
     const trk = has('im-tracker');
     return `${head({ crumb: crumb(`<a href="#im-roadmap">Roadmap</a>`, `Fase ${s.phase.no}`), jp: s.phase.jp, romaji: `Fase ${s.phase.no} · ${s.phase.title}`, title: s.title })}
+    ${startJp()}
     <div class="row" style="margin:12px 0">${stChip(st)}${lbl(s.label)}</div>
     <div class="card"><h3>Penjelasan</h3>${N.para(s.desc)}${N.srcLinks(s.src, 'Referensi resmi')}</div>
     <div class="grid g2 sec" style="margin-top:16px">
@@ -194,6 +201,7 @@ window.IM = (function () {
     <section class="sec card"><div class="row between"><h3>Tips dari pengalaman alumni</h3>${lbl('alumni')}</div>${tips ? String(tips).split(/\n{2,}/).map(p => `<p class="mute">${esc(p)}</p>`).join('') : '<p class="small mute">Tips alumni untuk langkah ini belum ditulis.</p>'}</section>
     ${trk ? `<section class="sec card"><div class="row between"><h3>Tracker lanjutan</h3>${badge('im-tracker')}</div><label class="tiny">Target tanggal selesai<input class="inp" type="date" data-imact="target" data-k="${esc(s.id)}" value="${esc(L.targets[s.id] || '')}"></label><label class="tiny" style="display:block;margin-top:10px">Catatan langkah ini<textarea class="inp note-in" data-imnote="${esc(s.id)}" maxlength="3000" placeholder="Kontak Disnaker, tanggal sosialisasi, hal yang perlu ditanyakan…">${esc(L.notes[s.id] || '')}</textarea></label></section>` : ''}
     <div class="row sec"><span class="tiny">Tandai status:</span>${['open', 'prog', 'done'].map(v => `<button class="btn sm ${st === v ? 'pri' : 'ghost'}" data-imact="status" data-id="${esc(s.id)}" data-v="${v}">${N.STATUS[v]}</button>`).join('')}</div>
+    ${startJp(true)}
     <div class="row" style="margin-top:20px">${prev ? `<a class="btn" href="#im-step-${esc(prev.id)}">← ${esc(prev.title)}</a>` : ''}${next ? `<a class="btn" href="#im-step-${esc(next.id)}">${esc(next.title)} →</a>` : ''}</div>${disc()}${foot()}`;
   }
 
@@ -431,10 +439,12 @@ window.IM = (function () {
     const sel = J().seleksi, src = DB.ann != null ? DB.ann : (sel.entries || []);
     const items = src.filter(a => annF === 'all' || annStatus(a) === annF);
     return `${head({ crumb: crumb('Info Seleksi'), jp: '募集情報', kana: 'ぼしゅう じょうほう', romaji: 'boshū jōhō', title: 'Info Seleksi IM Japan Terbaru', sub: 'Hanya informasi dari sumber resmi. NICHIYOUBI tidak membuat jadwal, kuota, atau lowongan sendiri dan tidak menerima pendaftaran.' })}
+    ${startJp()}
     ${transNote()}
     <div class="row sec">${[['all', 'Semua'], ...Object.entries(STATUS_ANN).map(([k, v]) => [k, v[0]])].map(([v, t]) => `<button class="btn sm ${annF === v ? 'pri' : 'ghost'}" data-imact="annf" data-v="${v}">${esc(t)}</button>`).join('')}</div>
     ${src.length === 0 ? `<div class="card sec"><p><b>${esc(sel.empty)}</b></p></div>` : items.length ? `<div class="secs sec">${items.map(annCard).join('')}</div>` : '<div class="empty sec">Tidak ada info dengan status ini.</div>'}
     <section class="sec"><h2 class="h20">Pantau sumber resmi</h2><div class="grid g2">${sel.watch.map(w => `<div class="card"><h3>${w.url ? `<a href="${escUrl(w.url)}" target="_blank" rel="noopener">${esc(w.t)} ↗</a>` : esc(w.t)}</h3><p class="small mute">${esc(w.note)}</p></div>`).join('')}</div></section>
+    ${startJp(true)}
     <p class="note sec">Hati-hati penipuan: pendaftaran resmi tidak dilakukan lewat pesan pribadi. Jangan mengirim dokumen atau uang kepada pihak yang tidak tercantum sebagai penyelenggara resmi.</p>${foot()}`;
   };
   function annCard(a) {
@@ -451,8 +461,10 @@ window.IM = (function () {
   V['im-alumni'] = () => {
     const al = J().alumni, map = {}; DB.stories.forEach(s => { if (s.published) map[s.slot] = s; });
     return `${head({ crumb: crumb('Cerita Alumni'), jp: '先輩の体験談', kana: 'せんぱいの たいけんだん', romaji: 'senpai no taikendan', title: 'Cerita Alumni — Dari Indonesia Menuju Jepang', sub: esc(al.intro) })}
+    ${startJp()}
     <div class="card sec"><div class="row between"><h3>Tentang alumni</h3>${lbl('alumni')}</div>${list(al.facts)}</div>
     <div class="secs sec">${al.stories.map(s => { const d = map[s.slot]; return `<article class="card" id="cerita-${s.slot}"><div class="row between"><h3>${s.slot}. ${esc(d && d.title ? d.title : s.title)}</h3>${lbl('alumni')}</div>${d ? `${String(d.body || '').split(/\n{2,}/).map(p => `<p>${esc(p)}</p>`).join('')}${(d.photos || []).filter(photoOk).length ? `<div class="imphotos">${d.photos.filter(photoOk).map(u => `<img src="${esc(u)}" alt="Dokumentasi alumni" loading="lazy">`).join('')}</div>` : ''}<div class="tiny">Diperbarui ${fmtDate(String(d.updated_at || '').slice(0, 10))}</div>` : '<p class="small mute">Cerita ini sedang ditulis oleh alumni. Belum ada isi.</p>'}</article>`; }).join('')}</div>
+    ${startJp(true)}
     <p class="note sec">Cerita alumni adalah pengalaman pribadi satu orang dan bisa berbeda dengan pengalaman peserta lain. Ketentuan resmi selalu mengacu ke IM Japan dan Kemnaker.</p>${foot()}`;
   };
 
@@ -460,7 +472,9 @@ window.IM = (function () {
   V['im-2027'] = () => {
     const e = J().esdp;
     return `${head({ crumb: crumb('Perubahan 2027'), jp: '育成就労制度', kana: 'いくせい しゅうろう せいど', romaji: 'ikusei shūrō seido', title: 'Mengenal Perubahan Sistem Pemagangan Jepang 2027', sub: esc(e.intro) })}
+    ${startJp()}
     <div class="secs sec">${e.sections.map(s => `<div class="card"><div class="row between"><h3>${N.rb(esc(s.h))}</h3>${lbl(s.label)}</div>${s.p ? N.para(s.p) : ''}${N.rb(list(s.list))}${N.srcLinks(s.src)}</div>`).join('')}</div>
+    ${startJp(true)}
     <div class="row sec"><a class="btn pri" href="#ikusei">Detail Ikusei Shuro di NICHIYOUBI</a><a class="btn" href="#ssw">Tokutei Ginou</a></div>${foot()}`;
   };
 

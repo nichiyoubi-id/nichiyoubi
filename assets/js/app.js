@@ -575,6 +575,10 @@ V['mulai-bahasa'] = () => {
   </section>${foot()}`;
 };
 
+/* tombol ke halaman pilih level di atas; dipakai semua halaman penjelasan program (IM Japan, Ikusei Shuro, Tokutei Ginou).
+   Dipasang dua kali per halaman: di bawah judul, dan di akhir isi (end = true) */
+const startJp = end => `<a class="mkm-go${end ? ' end' : ''}" href="#mulai-bahasa"><span class="mkm-ic jp" aria-hidden="true">あ</span><span class="mkm-t"><b>Mulai dari sini</b><span>Belajar bahasa Jepang, pilih levelmu</span></span>${ic('arrow', 20)}</a>`;
+
 /* ---------- halaman ---------- */
 V.home = () => {
   const pct = overallPct(), nx = nextAction(), st = S();
@@ -668,7 +672,7 @@ V.mod = id => {
   setTimeout(() => { const b = $('#quiz'); if (b) Engine.start(b, qs(), { step: true, title: m.title, regen: qs, pass: passMk, passLabel: passLbl, next: next ? '#mod-' + next : (L ? '#level-' + L.id : '#belajar'), onDone: sc => { if (sc >= passMk) { Store.finishLesson(id, sc); return 'Modul ditandai selesai.'; } return ''; } }); });
   return `${head({ crumb: L ? `<a href="#roadmap">Roadmap</a> / <a href="#level-${L.id}">Level ${L.no} · ${esc(L.title)}</a>` : '', jp: m.jp, kana: m.kana, romaji: npMod(id) ? '' : m.romaji, title: m.title, prem: m.premium, art: MK.headArt(m) })}
   <div class="row" style="margin:12px 0 8px"><span class="chip">${esc(m.estimate)}</span><span class="chip ${s && s.status === 'done' ? 'done' : 'prog'}">${s && s.status === 'done' ? 'Selesai' : 'Sedang dipelajari'}</span></div>
-  ${m.goal ? `<p class="lead2"><b>Tujuan:</b>${FMT_MODS.has(id) ? '<br>' : ' '}${goalBody(id, m.goal)}</p>` : ''}${m.credit ? `<p class="tiny">${esc(m.credit)}</p>` : ''}
+  ${m.goal ? `<p class="lead2"><b>Tujuan:</b>${FMT_MODS.has(id) ? '<br>' : ' '}${goalBody(id, m.goal)}</p>` : ''}${m.credit ? `<p class="tiny">${esc(m.credit)}</p>` : ''}${id === 'lv1-jalur' ? startJp() : ''}
   <div class="secs" style="margin-top:14px">${(m.sections || []).map((x, k) => { const id = x.np && isRR(m.id) ? 'np' : m.id; if (x.tag === 'maskot') return MK.tip(id, x, { h: rb(TJ(id, x.h)), p: secBody(id, x.p) }, k);
     const t = TAG[x.tag || 'tip'], pn = m.premium ? ' pneon' : '';
     /* kotak contoh kalimat tertutup dulu: hanya judul dan tombol, isinya muncul setelah tombol ditekan */
@@ -679,7 +683,7 @@ V.mod = id => {
   ${m.writing ? `<section class="sec"><h2>Latihan menulis</h2><p class="tiny" style="margin-bottom:8px">Tulis setiap huruf di kertas minimal 5 kali sambil mengucapkannya. Centang baris yang sudah dilatih.</p><div class="card"><div class="tiny" id="wcount">${m.writing.filter((_, k) => Store.check('w-' + id, k)).length} dari ${m.writing.length} baris dilatih</div><ul class="check">${m.writing.map((w, k) => `<li><label><input type="checkbox" data-act="wcheck" data-k="w-${id}" data-i="${k}" data-len="${m.writing.length}" ${Store.check('w-' + id, k) ? 'checked' : ''}><span class="jp" style="font-size:20px;letter-spacing:.12em">${esc(w)}</span>${isRR(id) ? `<span class="rmj rr" style="display:block;letter-spacing:.04em">${esc(JR.perKana(w))}</span>` : ''}</label></li>`).join('')}</ul></div></section>` : ''}
   ${m.items ? `<section class="sec"><div class="row between"><h2>${m.kind === 'kana' ? 'Contoh kata' : 'Kosakata & contoh kalimat'}</h2><span class="row small"><a class="btn sm" href="#fc-${id}">${ic('cards', 16)}Flashcard</a><button class="btn ghost sm" data-act="togfuri">${S().settings.furi ? 'Sembunyikan' : 'Tampilkan'} furigana</button>${!npMod(id) ? `<button class="btn ghost sm" data-act="togromaji">${S().settings.romaji ? 'Sembunyikan' : 'Tampilkan'} romaji</button>` : ''}</span></div><div class="vocab">${m.items.map((it, i) => `<div class="vc"><div><div class="w jp">${it.furi ? furi(it.furi) : esc(it.jp)}</div>${!it.furi && it.kana !== it.jp ? `<div class="jp mute small">${esc(it.kana)}</div>` : ''}</div><button type="button" class="say" data-act="say" data-t="${esc(String(it.kana).split(' / ')[0])}" aria-label="Dengarkan">${ic('sound', 18)}</button><div class="meta">${npItem(id, i) ? '' : `<span class="rmj">Romaji: <b>${esc(it.romaji)}</b> · Cara baca: <b>${esc(it.baca)}</b><br></span>`}Arti: <b>${npItem(id, i) ? esc(it.arti) : TJ(id, it.arti)}</b></div></div>`).join('')}</div></section>` : ''}
   <section class="sec"><h2>Latihan</h2><p class="tiny" style="margin-bottom:12px">${passLbl ? passLbl[0].toUpperCase() + passLbl.slice(1) : 'Skor ≥70%'} menandai modul selesai. Soal orisinal NICHIYOUBI.</p><div id="quiz"></div></section>
-  ${pdfBox(m)}
+  ${pdfBox(m)}${id === 'lv1-jalur' ? startJp(true) : ''}
   ${MK.next(id, ids.slice(i + 1, i + 3).filter(x => D.mods[x]).map(x => ({ id: x, title: D.mods[x].title, locked: locked(x), prem: !!D.mods[x].premium })))}
   <section class="sec"><h2 class="h20">Catatan pribadi</h2><textarea class="inp note-in" data-note="${id}" placeholder="Tulis istilah dari tempat kerjamu, hal yang sulit, atau pertanyaan untuk senpai…">${esc(Store.note(id))}</textarea><p class="tiny">Tersimpan otomatis di perangkat ini.</p></section>
   <div class="row" style="margin-top:24px">${prev ? `<a class="btn" href="#mod-${prev}">← ${esc(D.mods[prev].title)}</a>` : ''}${next ? `<a class="btn" href="#mod-${next}">${esc(D.mods[next].title)} →</a>` : ''}
@@ -698,6 +702,7 @@ function regPage(key) {
   const R = D.regs[key], L = D.regs.statusLabels;
   const [jp, ...rest] = R.title.split(' · ');
   return `${head({ jp, kana: R.reading.split(' · ')[0], romaji: R.reading.split(' · ')[1], title: rest.join(' · '), sub: esc(R.intro) })}
+  ${startJp()}
   <div class="note red" style="margin:16px 0">Informasi regulasi — diperiksa ${fmtDate(D.config.lastChecked)}. Bukan nasihat hukum; prioritaskan ketentuan terbaru dari otoritas resmi.</div>
   <div class="row small" style="margin-bottom:18px">${Object.entries(L).map(([k, v]) => `<span class="chip ${k}">${v}</span>`).join('')}</div>
   <div class="grid g2" style="align-items:start">
@@ -708,6 +713,7 @@ function regPage(key) {
       ${it.rows ? `<div style="margin-top:10px"><table class="stack"><tbody>${it.rows.map(r => `<tr><th>${esc(r[0])}</th><td>${cell(r[1])}</td></tr>`).join('')}</tbody></table></div>` : ''}
       ${srcLinks(it.sources)}</details>`).join('')}</section>
   </div>
+  ${startJp(true)}
   <div class="row" style="margin-top:22px"><a class="btn pri" href="#level-lv5">Checklist & evaluasi Level 5</a><a class="btn" href="#${key === 'ikusei' ? 'ssw' : 'ikusei'}">Bandingkan: ${key === 'ikusei' ? 'Tokutei Ginou' : 'Ikusei Shuro'}</a><a class="btn" href="#sumber">Sumber resmi</a></div>${foot()}`;
 }
 V.ikusei = () => regPage('ikusei');
@@ -1317,7 +1323,7 @@ function foldTrack(b) {
 }
 function rerender() { const y = pageY(); render(); pageTo(0, y); }
 /* dipakai imjapan.js */
-window.UI = { head, foot, bar, chipSt, ring, rerender, waAdmin, visitorId, visitDevice, pageName };
+window.UI = { head, foot, startJp, bar, chipSt, ring, rerender, waAdmin, visitorId, visitDevice, pageName };
 addEventListener('hashchange', () => { render(); pageTo(0, 0); });
 
 /* ---------- aksi ---------- */
