@@ -1,5 +1,5 @@
 /* NICHIYOUBI — Jalur IM Japan: panduan, roadmap 5 fase, latihan seleksi, info seleksi,
-   cerita alumni, perubahan 2027, sistem FREE/PREMIUM, dan dashboard admin.
+   tentang kami + cerita alumni, perubahan 2027, sistem FREE/PREMIUM, dan dashboard admin.
    Bergantung pada core.js (N), store.js, engine.js, auth.js, app.js (window.UI).
    Konten gratis: data/imjapan.json. Konten premium & konten admin: tabel Supabase
    (lihat nichiyoubi-admin/im-japan/04_im_japan.sql). Keamanan akses ada di RLS database. */
@@ -135,11 +135,11 @@ window.IM = (function () {
       ['im-roadmap', 'Roadmap Interaktif', '5 fase · 34 langkah · checklist & progres', 'map'],
       ['im-latihan', 'Latihan Seleksi', 'Matematika, fisik, bahasa Jepang, wawancara', 'pen'],
       ['im-seleksi', 'Info Seleksi Terbaru', 'Jadwal resmi + sumber & tanggal diperiksa', 'pin'],
-      ['im-alumni', 'Cerita Alumni', 'Dari Indonesia menuju Jepang', 'user'],
+      ['im-alumni', 'Tentang Kami', 'Alasan kami membangun NichiYoubi', 'user'],
       ['im-2027', 'Perubahan Sistem 2027', 'Ginou jisshu → ikusei shūrō (ESD)', 'flag'],
       ['im-premium', 'Premium IM Japan', 'Bank soal, simulasi, evaluasi, program terstruktur', 'lock']
     ];
-    return `${head({ jp: 'IMジャパン', kana: 'アイエム ジャパン', romaji: 'aiemu japan', title: 'Jalur IM Japan — Panduan dari Nol Sampai ke Jepang', sub: 'Persiapkan Dirimu. Bangun Karier di Jepang. Panduan program pemagangan Kemnaker RI – IM Japan: informasi resmi, roadmap persiapan, latihan seleksi, dan pengalaman alumni nyata.' })}
+    return `${head({ jp: 'IMジャパン', kana: 'アイエム ジャパン', romaji: 'aiemu japan', title: 'Jalur IM Japan — Panduan dari Nol Sampai ke Jepang', sub: 'Persiapkan Dirimu. Bangun Karier di Jepang. Panduan program pemagangan Kemnaker RI – IM Japan: informasi resmi, roadmap persiapan, dan latihan seleksi.' })}
     ${startJp()}
     <div class="card sec imhero"><div class="row between"><div><div class="tiny">Progres roadmap IM Japan</div><div class="score">${pct}%</div>${UIx().bar(pct, 360)}</div>
     ${nx ? `<a class="btn pri big" href="#im-step-${esc(nx.id)}">${ic('arrow', 18)}<span>Langkah berikutnya: ${esc(nx.title)}<small>Fase ${ph.no} · ${esc(ph.title)}</small></span></a>` : `<a class="btn pri" href="#im-roadmap">Semua langkah selesai — lihat roadmap</a>`}</div>
@@ -456,17 +456,17 @@ window.IM = (function () {
     <div class="src">Sumber: ${a.source_url ? `<a href="${escUrl(a.source_url)}" target="_blank" rel="noopener">${esc(a.source_name || a.source_url)}</a>` : '<span class="chip pending">Tanpa sumber</span>'} · Dipublikasikan ${a.published_at ? fmtDate(a.published_at) : '—'} · <b>Diperiksa ${a.checked_at ? fmtDate(a.checked_at) : '—'}</b></div></div>`;
   }
 
-  /* --- alumni --- */
+  /* --- tentang kami (alamat lama #im-alumni tetap dipakai) + cerita alumni --- */
   const photoOk = u => { const base = String(C().supabaseUrl || ''); return typeof u === 'string' && base && u.startsWith(base + '/storage/v1/object/public/im-alumni/'); };
   V['im-alumni'] = () => {
     const al = J().alumni, map = {}; DB.stories.forEach(s => { if (s.published && (String(s.body || '').trim() || (s.photos || []).some(photoOk))) map[s.slot] = s; });
     const ada = al.stories.filter(s => map[s.slot]); /* judul tanpa isi disembunyikan; muncul sendiri setelah ceritanya ditayangkan dari dashboard */
-    return `${head({ crumb: crumb('Cerita Alumni'), jp: '先輩の体験談', kana: 'せんぱいの たいけんだん', romaji: 'senpai no taikendan', title: 'Cerita Alumni — Dari Indonesia Menuju Jepang', sub: esc(al.intro) })}
-    ${startJp()}
-    <div class="card sec"><div class="row between"><h3>Tentang alumni</h3>${lbl('alumni')}</div>${list(al.facts)}</div>
-    ${ada.length ? `<div class="secs sec">${ada.map((s, i) => { const d = map[s.slot]; return `<article class="card" id="cerita-${s.slot}"><div class="row between"><h3>${i + 1}. ${esc(d.title || s.title)}</h3>${lbl('alumni')}</div>${String(d.body || '').split(/\n{2,}/).map(p => `<p>${esc(p)}</p>`).join('')}${(d.photos || []).filter(photoOk).length ? `<div class="imphotos">${d.photos.filter(photoOk).map(u => `<img src="${esc(u)}" alt="Dokumentasi alumni" loading="lazy">`).join('')}</div>` : ''}<div class="tiny">Diperbarui ${fmtDate(String(d.updated_at || '').slice(0, 10))}</div></article>`; }).join('')}</div>` : ''}
-    ${startJp(true)}
-    <p class="note sec">Cerita alumni adalah pengalaman pribadi satu orang dan bisa berbeda dengan pengalaman peserta lain. Ketentuan resmi selalu mengacu ke IM Japan dan Kemnaker.</p>${foot()}`;
+    const why = (al.why || []).map((w, n) => `<li><span class="tk-ic">${ic(w.i, 22)}</span><div><h3>${n + 1}. ${esc(w.t)}</h3><p>${esc(w.d)}</p></div></li>`).join('');
+    return `${head({ crumb: crumb('Tentang Kami'), jp: '私たちについて', kana: 'わたしたちについて', romaji: 'watashitachi ni tsuite', title: 'Tentang Kami', sub: esc(al.intro) })}
+    <section class="sec"><h2 class="h20">Alasan Kami Membangun NichiYoubi</h2><ol class="card tk-why">${why}</ol></section>
+    <div class="card sec"><div class="row between"><h3>Siapa kami</h3>${lbl('alumni')}</div>${list(al.facts)}</div>
+    ${ada.length ? `<section class="sec"><h2 class="h20">Cerita alumni</h2><div class="secs">${ada.map((s, i) => { const d = map[s.slot]; return `<article class="card" id="cerita-${s.slot}"><div class="row between"><h3>${i + 1}. ${esc(d.title || s.title)}</h3>${lbl('alumni')}</div>${String(d.body || '').split(/\n{2,}/).map(p => `<p>${esc(p)}</p>`).join('')}${(d.photos || []).filter(photoOk).length ? `<div class="imphotos">${d.photos.filter(photoOk).map(u => `<img src="${esc(u)}" alt="Dokumentasi alumni" loading="lazy">`).join('')}</div>` : ''}<div class="tiny">Diperbarui ${fmtDate(String(d.updated_at || '').slice(0, 10))}</div></article>`; }).join('')}</div><p class="note" style="margin-top:12px">Cerita alumni adalah pengalaman pribadi satu orang dan bisa berbeda dengan pengalaman peserta lain. Ketentuan resmi selalu mengacu ke IM Japan dan Kemnaker.</p></section>` : ''}
+    ${startJp(true)}${foot()}`;
   };
 
   /* --- 2027 --- */
