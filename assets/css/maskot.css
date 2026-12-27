@@ -421,3 +421,6 @@
 .main .n3-node .st{border-style:dashed;border-color:var(--cy);color:var(--cyt);background:#EAF6FB;font-size:13px}
 .main .n3-node .nb{border-style:dashed;border-color:rgba(25,169,214,.55)}
 .mkm-opt.soon{border-style:dashed}
+.n3-more{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.n3-more b,.n3-more .tiny{display:block}
+.n3-more .tiny{margin-top:3px;line-height:1.5}

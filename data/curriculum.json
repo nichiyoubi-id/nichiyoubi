@@ -39,6 +39,12 @@
         { "t": "Membaca N3", "p": "Teks yang lebih panjang, seperti pengumuman dan email kerja." },
         { "t": "Mendengarkan N3", "p": "Percakapan yang lebih cepat dan lebih alami." }
       ],
+      "extra": [
+        { "t": "Keigo untuk Kerja", "p": "Lanjutan Bab 49–50, untuk telepon, tamu, dan atasan." },
+        { "t": "Percakapan Kerja", "p": "Melapor, berkonsultasi, dan menyampaikan pendapat saat rapat." },
+        { "t": "Menulis Email dan Laporan", "p": "Email singkat, laporan harian, dan laporan masalah." },
+        { "t": "Latihan Soal N3", "p": "Soal buatan NichiYoubi, lengkap dengan pembahasan." }
+      ],
       "forWho": [
         "Lanjutan setelah N4, jadi tidak wajib untuk mulai bekerja.",
         "Tokutei Ginou 1: cukup setara A2, yaitu JLPT N4 atau JFT-Basic.",
