@@ -1269,6 +1269,12 @@ V.statistik = () => {
 };
 
 /* ---------- router ---------- */
+/* modul awal N5 dan N4 (sebelum kumpulan bab): tombol pertama di baris "Lompat ke" membuka bab pertama level itu */
+const babJump = id => {
+  const L = level(D.modLevel[id]), nm = L && { lv3: 'N5', lv4: 'N4' }[L.id];
+  const b = nm && L.modules.includes(id) && D.mods[(L.bonus || [])[0]], no = b && /^Bab \d+/.exec(b.title);
+  return no ? `<a class="jump-bab" href="#mod-${b.id}" aria-label="Buka ${no[0]} ${nm}">${no[0]} ${nm}${ic('arrow', 15)}</a>` : '';
+};
 let deferredPrompt = null;
 function installUI() {
   ['#installBox', '#installBox2'].forEach(sel => { const b = $(sel); if (b) b.innerHTML = deferredPrompt ? `<div class="card row between" style="margin-top:${sel === '#installBox' ? 36 : 0}px"><span>Pasang NICHIYOUBI di layar utama untuk akses cepat dan mode offline.</span><button class="btn pri" data-act="install">${ic('download', 16)}Pasang aplikasi</button></div>` : ''; });
@@ -1301,7 +1307,7 @@ function render() {
   else html = (Object.prototype.hasOwnProperty.call(V, h) ? V[h] : V.notfound)();
   $('#view').innerHTML = html;
   /* Tema 4A: baris "Lompat ke" di halaman modul, dibuat dari judul bagian yang sudah ada (tampilan saja) */
-  if (h.startsWith('mod-')) { const hs = [...document.querySelectorAll('#view h2')].filter(x => !x.closest('.phead')); if (hs.length > 2) { const lab = t => (t.split(/[　-鿿]/)[0] || t).trim(); hs.forEach((x, i) => { x.id = x.id || 'bag-' + (i + 1); }); const nav = document.createElement('nav'); nav.className = 'jump'; nav.setAttribute('aria-label', 'Lompat ke bagian'); nav.innerHTML = '<span class="jump-l">Lompat ke</span>' + hs.map(x => `<a href="#${location.hash.slice(1)}" data-jump="${x.id}">${esc(lab(x.textContent))}</a>`).join(''); const ph = document.querySelector('#view .phead'); (ph && ph.nextElementSibling ? ph.nextElementSibling : ph).after(nav); } }
+  if (h.startsWith('mod-')) { const hs = [...document.querySelectorAll('#view h2')].filter(x => !x.closest('.phead')); if (hs.length > 2) { const lab = t => (t.split(/[　-鿿]/)[0] || t).trim(); hs.forEach((x, i) => { x.id = x.id || 'bag-' + (i + 1); }); const nav = document.createElement('nav'); nav.className = 'jump'; nav.setAttribute('aria-label', 'Lompat ke bagian'); nav.innerHTML = '<span class="jump-l">Lompat ke</span>' + babJump(h.slice(4)) + hs.map(x => `<a href="#${location.hash.slice(1)}" data-jump="${x.id}">${esc(lab(x.textContent))}</a>`).join(''); const ph = document.querySelector('#view .phead'); (ph && ph.nextElementSibling ? ph.nextElementSibling : ph).after(nav); } }
   /* Tema 4A: label kolom untuk tabel bertumpuk di HP (tampilan saja) */
   document.querySelectorAll('#view table.stack').forEach(t => { const hs = [...t.querySelectorAll('thead th')].map(th => th.textContent); t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (!td.dataset.l && hs[i]) td.dataset.l = hs[i]; })); });
   document.body.dataset.page = h.split('-')[0];

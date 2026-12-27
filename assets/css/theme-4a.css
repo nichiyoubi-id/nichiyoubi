@@ -266,6 +266,9 @@ body[data-page=home] .main :is(.card,.ringbox){color-scheme:light}
 .jump a{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:99px;border:1px solid #E2D7C5;background:var(--wh);color:var(--nv1)!important;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;transition:border-color .15s,background-color .15s}
 .jump a:hover,.jump a:focus-visible{border-color:var(--cy);background:#EAF6FB}
 .jump a:active{background:#DDF1F9}
+.jump a.jump-bab,.jump a.jump-bab:hover,.jump a.jump-bab:focus-visible{gap:6px;border-color:#2BB3DD;background:linear-gradient(180deg,#7BE3F8,#2BB3DD);color:var(--nv0,#101E32)!important;font-weight:700}
+.jump a.jump-bab:active{background:#2BB3DD}
+.jump a.jump-bab svg{flex:none}
 .main textarea.note-in{font-family:"Noto Sans JP",Lexend,system-ui,sans-serif;font-size:16px;line-height:1.55;background:var(--wh)}
 @media(max-width:860px){
   html{scroll-padding-top:128px}
