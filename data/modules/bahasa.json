@@ -155,9 +155,9 @@
           "t": "order",
           "q": "Susun: \"Saya pergi ke stasiun.\"",
           "tiles": [
-            "私は",
-            "駅へ",
-            "行きます。"
+            "私[わたし]は",
+            "駅[えき]へ",
+            "行[い]きます。"
           ],
           "why": "私[わたし]は 駅[えき]へ 行[い]きます。 Kata kerja di akhir; へ menunjukkan arah."
         },
@@ -302,7 +302,7 @@
           "q": "Susun: \"Ini bukan helm saya.\"",
           "tiles": [
             "これは",
-            "私の",
+            "私[わたし]の",
             "ヘルメット",
             "じゃありません。"
           ],
@@ -312,9 +312,9 @@
           "t": "order",
           "q": "Susun: \"Saya bangun jam 6.\"",
           "tiles": [
-            "私は",
-            "六時に",
-            "起きます。"
+            "私[わたし]は",
+            "六時[ろくじ]に",
+            "起[お]きます。"
           ],
           "why": "私[わたし]は 六時[ろくじ]に 起[お]きます。 に menandai waktu."
         }

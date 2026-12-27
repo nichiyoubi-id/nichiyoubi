@@ -1594,7 +1594,7 @@
         },
         {
           "h": "Partikel yang dibaca berbeda",
-          "p": "Sebagai partikel:\n- は dibaca 'wa'\n- へ dibaca 'e'\n- を dibaca 'o'"
+          "p": "Sebagai partikel:\n- は dibaca わ\n- へ dibaca え\n- を dibaca お"
         },
         {
           "h": "Latih telinga dulu",
@@ -1649,7 +1649,7 @@
             "Kakak"
           ],
           "a": 1,
-          "why": "Vokal panjang ばあ: obaasan = nenek. Obasan = bibi."
+          "why": "Vokal panjang ばあ: おばあさん = nenek. おばさん = bibi."
         },
         {
           "q": "です biasanya diucapkan…",
@@ -1665,13 +1665,13 @@
         {
           "q": "Partikel は dibaca…",
           "opts": [
-            "ha",
-            "wa",
-            "a",
-            "ba"
+            "は",
+            "わ",
+            "あ",
+            "ば"
           ],
           "a": 1,
-          "why": "Sebagai partikel topik, は dibaca 'wa'."
+          "why": "Sebagai partikel topik, は dibaca わ."
         },
         {
           "q": "きって (kitte) berarti…",
@@ -1682,18 +1682,18 @@
             "Kunci"
           ],
           "a": 1,
-          "why": "っ kecil menambah jeda: kitte = perangko."
+          "why": "っ kecil menambah jeda: きって = perangko."
         },
         {
           "q": "Partikel を dibaca…",
           "opts": [
-            "wo",
-            "o",
-            "wa",
-            "e"
+            "ほ",
+            "お",
+            "わ",
+            "え"
           ],
           "a": 1,
-          "why": "Sebagai partikel, を dibaca 'o'."
+          "why": "Sebagai partikel, を dibaca お."
         }
       ]
     },
