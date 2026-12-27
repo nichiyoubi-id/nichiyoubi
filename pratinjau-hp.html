@@ -1,4 +1,4 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Pratinjau ukuran HP</title>
-<style>html,body{margin:0;height:100vh;overflow:hidden}iframe{border:0;width:50vw;height:50vh;transform:scale(2);transform-origin:0 0;display:block}</style></head>
-<body><iframe id="f" title="HP"></iframe><script>document.getElementById('f').src='pratinjau.html#'+(/^#[a-z0-9-]+$/.test(location.hash)?location.hash.slice(1):'n3');addEventListener('hashchange',()=>location.reload())</script></body></html>
+<style>html,body{margin:0;height:100vh;overflow:hidden}iframe{border:0;width:390px;transform-origin:0 0;display:block}</style></head>
+<body><iframe id="f" title="HP"></iframe><script>const f=document.getElementById('f'),z=()=>{const k=innerWidth/390;f.style.transform='scale('+k+')';f.style.height=innerHeight/k+'px'};z();addEventListener('resize',z);f.src='pratinjau.html#'+(/^#[a-z0-9-]+$/.test(location.hash)?location.hash.slice(1):'n3');addEventListener('hashchange',()=>location.reload())</script></body></html>
