@@ -40,7 +40,7 @@ window.Engine = (function () {
   /* mode bertahap (latihan di materi): satu soal per layar, kepala latihan dengan progres, tombol Soal berikutnya */
   function stepHead() {
     const n = Q.qs.length, k = Math.min(Q.cur + 1, n), done = Object.keys(Q.done).length;
-    return `<div class="mkq-head"><div class="mkq-row"><span class="mkq-jp"><span class="jp">練習</span><small>れんしゅう · renshuu</small></span><span class="mkq-n">Soal ${k}/${n}</span></div>${Q.title ? `<div class="mkq-title">Latihan ${esc(Q.title)}</div>` : ''}<div class="mkq-bar"><i style="width:${Math.round(done / n * 100)}%"></i></div></div>`;
+    return `<div class="mkq-head"><div class="mkq-row"><span class="mkq-jp"><span class="jp">練習</span><small>れんしゅう${Q.qs.some(q => q.np) ? '' : ' · renshuu'}</small></span><span class="mkq-n">Soal ${k}/${n}</span></div>${Q.title ? `<div class="mkq-title">Latihan ${esc(Q.title)}</div>` : ''}<div class="mkq-bar"><i style="width:${Math.round(done / n * 100)}%"></i></div></div>`;
   }
   function drawHead() { const h = Q.box.querySelector('.mkq-head'); if (h) h.outerHTML = stepHead(); }
   function render() {
