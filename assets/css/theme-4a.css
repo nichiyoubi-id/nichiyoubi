@@ -501,6 +501,9 @@ body.pcopen{overflow:hidden}
 .pcprice span{font-size:15px;font-weight:500;color:var(--mute)}
 .pcwas{margin:0 0 2px;font-size:13px;color:var(--mute)}
 .pcsub{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.pcpromo{margin:0 0 10px;line-height:1}
+.pcpromo span{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(25,169,214,.14);border:1px solid rgba(85,213,244,.35);color:var(--cy2);font-size:13px;font-weight:600;line-height:1.2}
+.pcpromonote{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--ink)}
 .pctrial{grid-area:trial;display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:rgba(25,169,214,.14);border:1px solid rgba(85,213,244,.35);color:var(--ink)}
 .pctrial svg{flex:none;color:var(--cy2);margin-top:2px}
 .pctrial p{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}

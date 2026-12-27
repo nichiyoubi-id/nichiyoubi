@@ -892,6 +892,9 @@ function ordersCard(A) {
 let pcSel = null;
 /* ajakan trial 14 hari di perbandingan paket: dimatikan atas permintaan Andrian (15 Des 2026) */
 const PC_TRIAL = false;
+/* keterangan harga promo di semua paket berbayar (permintaan Andrian, 28 Des 2026).
+   Setelah masa promo selesai: ubah harga di Kelola Premium, lalu isi PC_PROMO dengan null. */
+const PC_PROMO = { label: 'Harga promo peluncuran', note: 'Harga akan naik setelah masa promo berakhir.' };
 const PC_SEEN = 'ncy_pc_seen';
 const pcShort = p => String(p.name_id || p.id).replace(/^Premium\s+/i, '');
 function pcRows() {
@@ -920,7 +923,7 @@ function planCompare(mode) {
   const ok = `<span class="pcok" aria-label="Termasuk">${ic('check', 20)}</span>`, no = '<span class="pcno" aria-label="Tidak termasuk">–</span>';
   const price = free
     ? `<p class="pcprice">Rp0</p><p class="pcsub">Tanpa batas waktu. Cukup daftar akun gratis.</p>`
-    : `${refOk(p) ? `<p class="pcwas"><s>${money(p.price_amount, p.price_currency)}</s> · potongan kode ${esc(R.code)}</p>` : ''}<p class="pcprice">${money(pay, p.price_currency)}<span>${p.duration_months == null ? ' sekali bayar' : p.duration_months === 1 ? ' / bulan' : ` / ${p.duration_months} bulan`}</span></p><p class="pcsub">${p.duration_months == null ? 'Berlaku tanpa batas waktu selama NICHIYOUBI berjalan.' : p.duration_months > 1 ? `Setara ${money(Math.round(pay / p.duration_months), p.price_currency)} per bulan. Masa aktif ${p.duration_months} bulan.` : 'Masa aktif 1 bulan.'}</p>`;
+    : `${PC_PROMO ? `<p class="pcpromo"><span>${esc(PC_PROMO.label)}</span></p>` : ''}${refOk(p) ? `<p class="pcwas"><s>${money(p.price_amount, p.price_currency)}</s> · potongan kode ${esc(R.code)}</p>` : ''}<p class="pcprice">${money(pay, p.price_currency)}<span>${p.duration_months == null ? ' sekali bayar' : p.duration_months === 1 ? ' / bulan' : ` / ${p.duration_months} bulan`}</span></p><p class="pcsub">${p.duration_months == null ? 'Berlaku tanpa batas waktu selama NICHIYOUBI berjalan.' : p.duration_months > 1 ? `Setara ${money(Math.round(pay / p.duration_months), p.price_currency)} per bulan. Masa aktif ${p.duration_months} bulan.` : 'Masa aktif 1 bulan.'}</p>${PC_PROMO ? `<p class="pcpromonote">${esc(PC_PROMO.note)}</p>` : ''}`;
   const cta = free
     ? `<button class="pcbtn" data-act="pcfree">${A.entitled ? 'Lanjutkan belajar' : 'Mulai belajar gratis'}</button>`
     : `<button class="pcbtn" data-act="buyplan" data-v="${esc(p.id)}" ${A.busy ? 'disabled' : ''}>Pilih ${esc(pcShort(p))} · ${money(pay, p.price_currency)}</button>`;
