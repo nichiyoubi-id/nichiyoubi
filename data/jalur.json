@@ -1,0 +1,148 @@
+{
+  "_cara_ubah": "Semua status, tanggal, dan sumber jalur ke Jepang ada di file ini. Kalau aturan berubah: ganti kode 'status' (aktif, transisi, segera), sesuaikan 'note' dan isinya, lalu perbarui 'checked'. Isi 'src' memakai id dari sources.json.",
+  "checked": "2026-12-28",
+  "status": {
+    "aktif": { "label": "Aktif / Berjalan", "cls": "set", "desc": "Sudah berjalan dan bisa ditempuh sekarang." },
+    "transisi": { "label": "Masa Transisi", "cls": "impl", "desc": "Masih berjalan, tetapi sistemnya sedang diganti bertahap." },
+    "segera": { "label": "Segera Diberlakukan", "cls": "guide", "desc": "Sudah ditetapkan, tetapi belum mulai." }
+  },
+  "kategori": [
+    {
+      "id": "im",
+      "nama": "IM Japan",
+      "jp": "技能実習",
+      "jenis": "Jalur pemberangkatan",
+      "desc": "Program pemagangan melalui IM Japan.",
+      "status": "transisi",
+      "note": "Masih berjalan, sambil bersiap pindah ke Ikusei Shuro.",
+      "href": "#im",
+      "btn": "Buka panduan IM Japan",
+      "src": ["imj-home", "imj-ikusei"]
+    },
+    {
+      "id": "so",
+      "nama": "Magang Swasta (SO)",
+      "jp": "技能実習",
+      "jenis": "Jalur pemberangkatan",
+      "desc": "Program pemagangan melalui lembaga pengirim swasta.",
+      "status": "transisi",
+      "note": "Masih berjalan. Tidak semuanya berhenti pada 1 April 2027.",
+      "href": "#magang-so",
+      "btn": "Pelajari Magang Swasta",
+      "src": ["isa-ikusei-qa", "mhlw-moc-indonesia"]
+    },
+    {
+      "id": "ssw",
+      "nama": "Tokutei Ginou (SSW)",
+      "jp": "特定技能",
+      "jenis": "Status izin tinggal",
+      "desc": "Jalur pekerja berketerampilan spesifik.",
+      "status": "aktif",
+      "note": "Sudah berjalan. Pembukaan tiap bidang bisa berbeda.",
+      "href": "#ssw",
+      "btn": "Pelajari Tokutei Ginou",
+      "src": ["mofa-ssw", "isa-restoran"]
+    },
+    {
+      "id": "ikusei",
+      "nama": "Ikusei Shuro",
+      "jp": "育成就労",
+      "jenis": "Jenis program",
+      "desc": "Sistem baru yang dijadwalkan mulai 1 April 2027.",
+      "status": "segera",
+      "note": "Belum mulai beroperasi. Mulai 1 April 2027.",
+      "href": "#ikusei",
+      "btn": "Pelajari Ikusei Shuro",
+      "src": ["isa-ikusei-qa", "isa-ikusei-uu"]
+    }
+  ],
+  "beda": {
+    "h": "Jangan tertukar: jalur, program, dan izin tinggal",
+    "arti": [
+      ["Jalur pemberangkatan", "Lewat siapa kamu berangkat. Contohnya IM Japan atau lembaga pengirim swasta (SO)."],
+      ["Jenis program", "Sistem yang kamu ikuti di Jepang. Contohnya Ginou Jisshuu atau Ikusei Shuro."],
+      ["Status izin tinggal", "Izin resmi yang tercatat atas namamu di Jepang (在留資格)."]
+    ],
+    "tabel": [
+      ["Kategori", "Berangkat lewat", "Program", "Izin tinggal"],
+      ["IM Japan", "IM Japan dan Kemnaker", "Ginou Jisshuu, sedang bersiap pindah ke Ikusei Shuro", "技能実習"],
+      ["Magang Swasta (SO)", "Lembaga pengirim swasta", "Ginou Jisshuu", "技能実習"],
+      ["Tokutei Ginou (SSW)", "Melamar ke perusahaan Jepang, lalu ikut prosedur penempatan resmi Indonesia", "Bukan magang. Bekerja sebagai tenaga terampil", "特定技能"],
+      ["Ikusei Shuro", "Lembaga pengirim resmi, mulai 1 April 2027", "Ikusei Shuro", "育成就労"]
+    ],
+    "src": ["isa-ikusei-qa", "mhlw-transisi", "mhlw-moc-indonesia"]
+  },
+  "perkembangan": {
+    "h": "Perkembangan Sistem Pemagangan Jepang",
+    "info": {
+      "h": "Jepang sedang dalam masa transisi",
+      "p": "Jepang sedang melakukan perubahan sistem pemagangan. Mulai 1 April 2027, sistem Ikusei Shuro akan diberlakukan untuk menggantikan Ginou Jisshuu. Namun, peserta yang sudah memenuhi ketentuan peralihan masih dapat melanjutkan program Ginou Jisshuu sesuai aturan yang berlaku."
+    },
+    "program": [
+      {
+        "nama": "Ginou Jisshuu",
+        "jp": "技能実習",
+        "status": "transisi",
+        "statusTeks": "Masih berlaku pada masa transisi.",
+        "poin": [
+          "Merupakan sistem pemagangan yang saat ini masih digunakan.",
+          "Akan digantikan secara bertahap oleh sistem Ikusei Shuro."
+        ],
+        "src": ["isa-ikusei-qa", "mhlw-transisi"]
+      },
+      {
+        "nama": "Ikusei Shuro",
+        "jp": "育成就労",
+        "status": "segera",
+        "statusTeks": "Belum mulai beroperasi.",
+        "poin": [
+          "Jadwal resmi pemberlakuan: 1 April 2027.",
+          "Dirancang untuk mengembangkan kemampuan tenaga kerja sekaligus memenuhi kebutuhan tenaga kerja Jepang.",
+          "Masa program pada prinsipnya maksimal 3 tahun.",
+          "Ditujukan untuk membangun kemampuan menuju Tokutei Ginou 1.",
+          "Memiliki ketentuan perpindahan tempat kerja (転籍 / Tenseki) dengan persyaratan tertentu."
+        ],
+        "src": ["isa-ikusei-qa", "isa-ikusei-uu", "mhlw-ikusei"]
+      }
+    ],
+    "peralihan": {
+      "h": "Siapa yang masih bisa ikut Ginou Jisshuu?",
+      "rows": [
+        ["Sudah magang di Jepang pada 1 April 2027", "Boleh melanjutkan sesuai rencana magang yang sudah disahkan."],
+        ["Baru akan berangkat", "Rencana magangnya diajukan paling lambat 31 Maret 2027, dan pada prinsipnya magang dimulai paling lambat 30 Juni 2027."],
+        ["Belum mengajukan sampai 31 Maret 2027", "Tidak bisa lagi memakai Ginou Jisshuu. Pilihannya Ikusei Shuro setelah dibuka, atau Tokutei Ginou."]
+      ],
+      "src": ["isa-ikusei-qa", "mhlw-transisi"]
+    },
+    "indonesia": {
+      "h": "Ikusei Shuro untuk peserta Indonesia",
+      "p": "Pada prinsipnya Jepang hanya menerima peserta dari negara yang sudah punya perjanjian Ikusei Shuro.\nPer 28 Desember 2026:\n- Indonesia belum tercantum di daftar perjanjian imigrasi Jepang.\n- Daftar lembaga pengirim Indonesia masih berstatus sementara.",
+      "src": ["isa-moc-ikusei", "otit-pengirim"]
+    }
+  },
+  "so": {
+    "nama": "Magang Swasta (SO)",
+    "jp": "技能実習",
+    "kana": "ぎのうじっしゅう",
+    "romaji": "Ginou Jisshuu",
+    "desc": "Jalur pemagangan ke Jepang melalui Lembaga Pengirim (Sending Organization/SO) swasta yang bekerja sama dengan organisasi pengawas dan perusahaan penerima di Jepang.",
+    "alur": [
+      "Mencari dan memilih Lembaga Pengirim (SO).",
+      "Mengikuti pendaftaran dan seleksi.",
+      "Mengikuti pelatihan bahasa Jepang dan persiapan kerja.",
+      "Mengikuti proses wawancara dengan perusahaan Jepang.",
+      "Mengurus dokumen dan persyaratan keberangkatan.",
+      "Berangkat ke Jepang setelah seluruh persyaratan terpenuhi."
+    ],
+    "catatan": "Alur dan persyaratan dapat berbeda berdasarkan SO, bidang pekerjaan, serta perusahaan penerima.",
+    "aturan": {
+      "h": "Aturan resmi tentang lembaga pengirim",
+      "p": "Menurut perjanjian Indonesia dan Jepang untuk Ginou Jisshuu:\n- Lembaga pengirim harus diakui pemerintah Indonesia.\n- Jepang hanya menerima peserta magang yang dikirim lembaga pengirim yang diakui.\n- Lembaga pengirim wajib mengumumkan dasar perhitungan biayanya dan menjelaskan rinciannya kepadamu.\n- Uang jaminan dan kontrak dengan denda dilarang.",
+      "src": ["mhlw-moc-indonesia", "moc-magang-2019"]
+    },
+    "belum": {
+      "h": "Yang belum kami tulis",
+      "p": "Biaya, batas usia, lama seleksi, dan syarat tiap SO belum kami verifikasi, jadi tidak kami cantumkan. Tanyakan langsung ke SO dan minta rinciannya secara tertulis sebelum membayar."
+    }
+  }
+}

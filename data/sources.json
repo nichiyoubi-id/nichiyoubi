@@ -25,7 +25,7 @@
       "title": "育成就労制度 Q&A",
       "url": "https://www.moj.go.jp/isa/applications/faq/ikusei_qa_00002.html",
       "use": "Tanya-jawab resmi: kuota, kursus A1/A2, kesepakatan bilateral",
-      "checked": "2026-12-05",
+      "checked": "2026-12-28",
       "kind": "page"
     },
     {
@@ -656,6 +656,51 @@
       "url": "https://www.antaranews.com/berita/5845971/wamen-christina-kp2mi-dapat-mandat-kelola-pemagangan-luar-negeri",
       "use": "Peralihan izin dari Kemnaker ke KP2MI",
       "checked": "2026-12-26",
+      "kind": "page"
+    },
+    {
+      "id": "isa-ikusei-uu",
+      "org": "ISA",
+      "title": "Undang-undang & peraturan Ikusei Shuro",
+      "url": "https://www.moj.go.jp/isa/03_00163.html",
+      "use": "Tanggal berlaku 1 April 2027 dan daftar peraturannya",
+      "checked": "2026-12-28",
+      "kind": "page"
+    },
+    {
+      "id": "isa-moc-ikusei",
+      "org": "ISA",
+      "title": "Daftar perjanjian Ikusei Shuro per negara",
+      "url": "https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri05_00002.html",
+      "use": "Status perjanjian Ikusei Shuro Indonesia",
+      "checked": "2026-12-28",
+      "kind": "page"
+    },
+    {
+      "id": "mhlw-ikusei",
+      "org": "MHLW",
+      "title": "Halaman utama Ikusei Shuro",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/global_cooperation/index_00029.html",
+      "use": "Tujuan sistem dan tautan aturan peralihan",
+      "checked": "2026-12-28",
+      "kind": "page"
+    },
+    {
+      "id": "mhlw-moc-indonesia",
+      "org": "MHLW",
+      "title": "Perjanjian Ginou Jisshu dengan Indonesia",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000188516_00011.html",
+      "use": "Lembaga pengirim yang diakui; perjanjian 2019, diperpanjang 3 tahun sejak 25 Juni 2024",
+      "checked": "2026-12-28",
+      "kind": "page"
+    },
+    {
+      "id": "moc-magang-2019",
+      "org": "Pemerintah Jepang & Indonesia",
+      "title": "Isi perjanjian Ginou Jisshu 2019 (PDF)",
+      "url": "https://www.moj.go.jp/isa/content/930004350.pdf",
+      "use": "Syarat lembaga pengirim, biaya, larangan uang jaminan dan denda",
+      "checked": "2026-12-28",
       "kind": "page"
     }
   ]
