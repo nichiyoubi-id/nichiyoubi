@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Pratinjau HP</title><style>body{margin:0;background:#fff;overflow:hidden}.p{position:absolute;top:0;width:640px;height:1384px;overflow:hidden}iframe{border:0;width:405px;height:844px;transform-origin:0 0;transform:scale(1.641)}</style><div id="w" aria-hidden="true"></div><p id="s" style="position:fixed;opacity:0">memuat</p><script>
+const q=new URLSearchParams(location.search),w=document.getElementById('w'),F=(q.get('f')||'hari:.note.small:,bulan:.note.small:,bulan:.stleg:').split(',').map(x=>x.split(':'));
+const wait=(f,n=100)=>new Promise((r,j)=>{const t=setInterval(()=>{let v;try{v=f()}catch(_){}if(v){clearInterval(t);r(v)}else if(!--n){clearInterval(t);j(f)}},100)});
+Promise.all(F.map(async([u,sel,act],i)=>{const d=document.createElement('div');d.className='p';d.style.left=i*640+'px';d.style.marginTop=(q.get('t')?-392:0)+'px';const f=document.createElement('iframe');d.append(f);w.append(d);f.src='./#statistik';
+ const D=()=>f.contentDocument;await wait(()=>D().querySelector('.sthero'));
+ if(u!=='hari'){D().querySelector(`[data-act=statunit][data-v=${u}]`).click();await wait(()=>D().querySelector(`.sttabs .on[data-v=${u}]`)&&D().querySelector('.stbody:not(.busy)'));}
+ if(act){D().querySelector(act).click();await new Promise(r=>setTimeout(r,300));}
+ await D().fonts.ready;const W=f.contentWindow,e=D().querySelector('main '+sel),y=e.getBoundingClientRect().top+W.pageY()-(sel==='.stleg'?130:76);W.pageTo(0,y);await new Promise(r=>setTimeout(r,500));
+ return [u,'lebar',D().documentElement.scrollWidth,W.innerWidth].join(' ');
+})).then(async r=>{if(q.get('uji')){const W=w.querySelector('iframe').contentWindow,D=W.document,$=x=>D.querySelector(x),o=[];const st=async(n,f)=>{f();await new Promise(r=>setTimeout(r,500));o.push(n+' -> '+$('.sttabs .on').textContent+' / '+($('b.stnav-n')||$('.stnav-n')||{}).textContent+' / '+($('.stper select')||{}).value+' / '+$('.sthero-n').textContent+' / '+$('.stcap').textContent+' / next mati:'+(($('[aria-label="Periode berikutnya"]')||{}).disabled))};
+ await st('mundur',()=>$('[aria-label="Periode sebelumnya"]').click());await st('maju',()=>$('[aria-label="Periode berikutnya"]').click());
+ await st('tanggal 24',()=>{$('#stD').value='2026-12-24';$('[data-act=statdate]').click()});await st('batang jam 12',()=>$('[data-act=statbar][data-v="12"]').click());await st('batang lagi',()=>$('[data-act=statbar][data-v="12"]').click());
+ await st('minggu',()=>$('[data-act=statunit][data-v=minggu]').click());await st('pilih minggu lalu',()=>{const e=$('[data-act=statpick]');e.value=e.options[1].value;e.dispatchEvent(new W.Event('change',{bubbles:true}))});
+ await st('tahun',()=>$('[data-act=statunit][data-v=tahun]').click());await st('ketuk Des di tabel',()=>$('.stlink').click());await st('ketuk 28 Des',()=>$('.stlink').click());
+ await st('rentang',()=>$('[data-act=statunit][data-v=rentang]').click());await st('30 hari',()=>$('[data-act=statlast][data-v="30"]').click());await st('rentang 24-28',()=>{$('#stA').value='2026-12-24';$('[data-act=statrange]').click()});await st('semua',()=>$('[data-act=statunit][data-v=semua]').click());
+ r=o;s.style.cssText='position:fixed;inset:0;margin:0;background:#fff;opacity:1;white-space:pre;font:16px/1.7 sans-serif';} s.textContent='SIAP '+r.join('\n')},e=>s.textContent='GAGAL '+e);
+</script>

@@ -1274,7 +1274,7 @@ V.statistik = () => {
   if (!A.user || !A.admin) return `${intro}<div class="card sec"><p class="small mute">Halaman ini khusus admin. <a href="#akun">Masuk</a> dengan akun admin.</p></div>${foot()}`;
   if (!STAT.data && !STAT.err && !STAT.busy) { setTimeout(() => statLoad(STAT.unit, STAT.ref, STAT.to), 0); STAT.busy = true; }
   const S0 = STAT.data, U = STAT.unit;
-  const tabs = `<div class="sttabs" role="group" aria-label="Pilih periode">${STU.map(([k, t]) => `<button type="button" class="${k === U ? 'on' : ''}" aria-pressed="${k === U}" data-act="statunit" data-v="${k}">${t}</button>`).join('')}</div>`;
+  const tabs = `<p class="note small" style="margin:0 0 12px"><b>CONTOH, angka karangan.</b></p><div class="sttabs" role="group" aria-label="Pilih periode">${STU.map(([k, t]) => `<button type="button" class="${k === U ? 'on' : ''}" aria-pressed="${k === U}" data-act="statunit" data-v="${k}">${t}</button>`).join('')}</div>`;
   if (STAT.err) return `${intro}${tabs}<div class="card sec note red"><p class="small" style="margin:0">${/admin_site_period|function|does not exist|schema cache/i.test(STAT.err) ? 'Statistik per periode belum aktif. Jalankan file <b>supabase/migrations/20261228_01_site_stats_period.sql</b> sekali di Supabase → SQL Editor, lalu buka halaman ini lagi.' : esc(STAT.err)}</p></div>${foot()}`;
   if (!S0) return `${intro}${tabs}<p class="loading">Mengambil statistik…</p>`;
   /* selama periode baru dimuat, angka lama tampil redup dengan judul periodenya sendiri */
@@ -1312,7 +1312,7 @@ V.statistik = () => {
     ${notes ? `<p class="tiny mute" style="margin:12px 0 0">${notes}</p>` : ''}</div>
     <div class="stc two"><div class="card stk"><b>${fmtN(VS.all)}</b><span>Pengunjung berbeda</span><small>${fmtN(VS.signed)} dengan akun, ${fmtN(VS.anon)} tanpa akun</small></div>
     <div class="card stk"><b>${fmtN(S0.views)}</b><span>Halaman dibuka</span></div></div></section>
-  <section class="sec"><h2 class="h20">Kunjungan per ${word}</h2><div class="card">
+  <section class="sec"><h2 class="h20">Kunjungan per ${word} (contoh)</h2><div class="card">
     <p class="tiny stleg"><span><i class="dot st-s"></i>Dengan akun</span><span><i class="dot st-a"></i>Tanpa akun</span></p>
     <div class="stplot"><div class="stgrid" aria-hidden="true">${[1, .5, 0].map(f => `<span style="bottom:${f * 100}%"><i>${fmtN(ymax * f)}</i></span>`).join('')}</div><div class="stbars${nl > 40 ? ' dense' : ''}">${bars}</div></div>
     <p class="small stcap" aria-live="polite">${sel ? `<b>${bn(sel)}</b>: ${fmtN(sel.visits)} kunjungan, ${fmtN(sel.signed)} dengan akun, ${fmtN(sel.visits - sel.signed)} tanpa akun.` : 'Ketuk satu batang untuk melihat angkanya.'}</p>
