@@ -46,6 +46,8 @@ window.Engine = (function () {
   function render() {
     Q.box.innerHTML = (Q.step ? stepHead() : '') + Q.qs.map(qHTML).join('') + `<div class="qzend">${Q.mode === 'exam' ? '<button class="btn pri" data-act="submit">Kumpulkan jawaban</button>' : ''}</div>`;
   }
+  /* opts.turns: Miya dan Chibi bergiliran per soal; panel hasil memakai giliran sesudah soal terakhir */
+  const whoAt = i => Q.turns ? MK.turn(Q.first, i) : '';
   function showWhy(i) {
     const q = Q.qs[i], box = Q.box.querySelector(`.q[data-q="${i}"]`), ans = Q.ans[i], good = ok(q, ans);
     if (q.t === 'order') { box.querySelectorAll('button').forEach(b => b.disabled = true); box.querySelector('.ordans').classList.add(good ? 'ok' : 'no'); }
@@ -64,8 +66,8 @@ window.Engine = (function () {
       w.hidden = true;
       if (Q.step) {
         const last = i === Q.qs.length - 1;
-        box.insertAdjacentHTML('afterend', `<div class="mkq-after" data-q="${i}">${MK.react(q, good, Q.combo, Q.nr, whyH, ansH)}<button type="button" class="mkq-next" data-act="qnext" data-q="${i}">${last ? 'Lihat hasil' : 'Soal berikutnya'} <span aria-hidden="true">→</span></button></div>`);
-      } else w.insertAdjacentHTML('beforebegin', MK.react(q, good, Q.combo, Q.nr, whyH, ansH));
+        box.insertAdjacentHTML('afterend', `<div class="mkq-after" data-q="${i}">${MK.react(q, good, Q.combo, Q.nr, whyH, ansH, whoAt(i))}<button type="button" class="mkq-next" data-act="qnext" data-q="${i}">${last ? 'Lihat hasil' : 'Soal berikutnya'} <span aria-hidden="true">→</span></button></div>`);
+      } else w.insertAdjacentHTML('beforebegin', MK.react(q, good, Q.combo, Q.nr, whyH, ansH, whoAt(i)));
     }
     Q.done[i] = true;
     if (Q.step) drawHead();
@@ -80,12 +82,12 @@ window.Engine = (function () {
     const passTxt = Q.pass != null && Q.pass !== 70 ? Q.pass : 70;
     const passMsg = Q.passLabel ? (pass ? `Lulus: ${Q.passLabel}.` : `Belum lulus: perlu ${Q.passLabel}. Ulangi materi lalu coba lagi.`) : (pass ? `Lulus ambang ${passTxt}%.` : `Belum mencapai ${passTxt}%. Ulangi materi lalu coba lagi.`);
     const msg = Q.onDone ? Q.onDone(score, pass, Math.round((Date.now() - Q.t0) / 1000), Q.qs.map((q, i) => ({ topic: q.topic, ok: ok(q, Q.ans[i]) }))) : '';
-    Q.box.querySelector('.qzend').innerHTML = `${window.MK && Q.mode !== 'exam' ? MK.done(Q.qs, pass, Q.xp || 0) : ''}<div class="card result"><div class="score">${score}%</div><p>${passMsg} ${msg || ''}</p><div class="row"><button class="btn" data-act="retry">${ic('play', 16)}Ulangi dengan soal diacak</button>${Q.next ? `<a class="btn pri" href="${Q.next}">Lanjut ${ic('arrow', 16)}</a>` : ''}</div></div>`;
+    Q.box.querySelector('.qzend').innerHTML = `${window.MK && Q.mode !== 'exam' ? MK.done(Q.qs, pass, Q.xp || 0, whoAt(Q.qs.length)) : ''}<div class="card result"><div class="score">${score}%</div><p>${passMsg} ${msg || ''}</p><div class="row"><button class="btn" data-act="retry">${ic('play', 16)}Ulangi dengan soal diacak</button>${Q.next ? `<a class="btn pri" href="${Q.next}">Lanjut ${ic('arrow', 16)}</a>` : ''}</div></div>`;
   }
   function start(box, raw, opts = {}) {
     stop();
     const qs = raw.map(norm);
-    Q = Object.assign({ box, raw, qs, ans: {}, done: {}, mode: 'learn', t0: Date.now(), over: false, cur: 0 }, opts);
+    Q = Object.assign({ box, raw, qs, ans: {}, done: {}, mode: 'learn', t0: Date.now(), over: false, cur: 0, first: Math.random() < .5 ? 'miya' : 'chibi' }, opts);
     if (Q.mode === 'exam') Q.step = false;
     box.classList.toggle('mkq', !!Q.step);
     if (!qs.length) { box.innerHTML = '<div class="empty">Belum ada soal untuk pilihan ini.</div>'; return; }
@@ -108,7 +110,7 @@ window.Engine = (function () {
   function handle(b) {
     if (!Q) return false;
     const a = b.dataset.act, i = +b.dataset.q, q = Q.qs[i];
-    if (a === 'retry') { start(Q.box, Q.regen ? Q.regen() : Q.raw, { mode: Q.mode, limit: Q.limit, onDone: Q.onDone, next: Q.next, regen: Q.regen, pass: Q.pass, passLabel: Q.passLabel, step: Q.step, title: Q.title }); Q.box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
+    if (a === 'retry') { start(Q.box, Q.regen ? Q.regen() : Q.raw, { mode: Q.mode, limit: Q.limit, onDone: Q.onDone, next: Q.next, regen: Q.regen, pass: Q.pass, passLabel: Q.passLabel, step: Q.step, title: Q.title, turns: Q.turns }); Q.box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; }
     if (Q.over && a !== 'playdlg') return a === 'ans' || a === 'tile' || a === 'untile' || a === 'submit';
     if (a === 'playdlg') { say(q.lines.map(l => l[1])); return true; }
     if (a === 'ans') {

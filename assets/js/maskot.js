@@ -41,13 +41,15 @@ window.MK = (function () {
     miya: [['Daijoubu! 大丈夫!', 'daijōbu = tidak apa-apa']],
     chibi: [['Tidak apa-apa, coba lagi!', '']]
   };
-  function react(q, good, combo, n, why, answer) {
-    const who = forQ(q), list = good ? GOOD[who] : BAD[who], [t, ro] = list[n % list.length];
+  /* bergiliran (Exam Center): yang pertama diacak per paket, lalu soal berikutnya selalu maskot yang lain */
+  const turn = (first, i) => (i % 2 === 0) === (first === 'miya') ? 'miya' : 'chibi';
+  function react(q, good, combo, n, why, answer, w) {
+    const who = w || forQ(q), list = good ? GOOD[who] : BAD[who], [t, ro] = list[n % list.length];
     const art = who === 'miya' ? 'miya-kimono' : 'chibi-guru';
     return `<div class="mkr mkr-${who} ${good ? 'ok' : 'no'}"><div class="mkr-b"><b class="mkr-t">${t}</b>${ro ? `<span class="mkr-ro">${esc(ro)}</span>` : ''}${!good && answer ? `<span class="mkr-ans">Jawaban yang benar: ${answer}</span>` : ''}${why ? `<div class="mkr-why">${why}</div>` : ''}</div>${img(art)}<div class="mkr-chips">${good ? '<span class="mk-chip xp">+10 XP</span>' : ''}${good && combo >= 2 ? `<span class="mk-chip gold">${combo} benar beruntun</span>` : ''}</div></div>`;
   }
-  function done(qs, pass, xp) {
-    const miya = qs.filter(q => forQ(q) === 'miya').length >= qs.length / 2;
+  function done(qs, pass, xp, w) {
+    const miya = w ? w === 'miya' : qs.filter(q => forQ(q) === 'miya').length >= qs.length / 2;
     const art = miya ? 'miya-kimono' : 'chibi-guru', who = miya ? 'miya' : 'chibi';
     const t = pass ? (miya ? 'Omedetou! おめでとう' : 'Selamat, kamu lulus!') : (miya ? 'Ganbatte! がんばって' : 'Belum lulus, tidak apa-apa.');
     const ro = miya ? (pass ? 'omedetō = selamat' : 'ganbatte = semangat') : '';
@@ -233,5 +235,5 @@ window.MK = (function () {
     return `<span class="mkw">${kimg(keyOf(who, c))}</span>`;
   }
 
-  return { img, say, forMod, costume, headArt, secArt, wordArt, modKey, kimg, forQ, react, done, streak, streakMsg, tip, next, hello, helloStreak, helloInit, NAME };
+  return { img, say, forMod, costume, headArt, secArt, wordArt, modKey, kimg, forQ, turn, react, done, streak, streakMsg, tip, next, hello, helloStreak, helloInit, NAME };
 })();

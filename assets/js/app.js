@@ -1472,7 +1472,7 @@ document.addEventListener('click', e => {
   else if (a === 'lessondone') { Store.finishLesson(b.dataset.l, null); toast('Modul ditandai selesai'); rerender(); }
   else if (a === 'lessonreset') { Store.resetLesson(b.dataset.l); toast('Status modul direset'); rerender(); }
   else if (a === 'simf') { simFilter = b.dataset.v; rerender(); }
-  else if (a === 'bank') { Engine.start($('#bankq'), bankSet(10), { regen: () => bankSet(10) }); $('#timerBox').innerHTML = ''; }
+  else if (a === 'bank') { Engine.start($('#bankq'), bankSet(10), { regen: () => bankSet(10), turns: true }); $('#timerBox').innerHTML = ''; }
   else if (a === 'sim') {
     const name = 'Simulasi ' + (bankF.trk !== 'all' ? level('lv6').tracks[bankF.trk].title : bankF.lv === 'all' ? 'semua level' : 'Level ' + level(bankF.lv).no);
     $('#timerBox').innerHTML = `<div class="row between" style="margin-top:14px"><b>${esc(name)}</b><span class="timer" id="timer">10:00</span></div>`;
