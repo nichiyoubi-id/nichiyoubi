@@ -1181,7 +1181,7 @@ V.gate = h => {
   <p class="tiny mute" style="margin:12px 0 0">${h.startsWith('job-') ? 'Daftar lowongan, Beranda, dan Cek Jalur tetap bisa dibuka tanpa akun.' : 'Beranda dan Cek Jalur tetap bisa dibuka tanpa akun.'}</p></div>${foot()}`;
 };
 
-/* ---------- statistik pengunjung (tanpa layanan luar; lihat supabase/migrations/20261222_01_site_stats.sql) ---------- */
+/* ---------- statistik pengunjung (tanpa layanan luar; lihat supabase/migrations/20261222_01_site_stats.sql dan 20261228_01_site_stats_period.sql) ---------- */
 const TRK = { last: '', at: 0, wait: null };
 function visitorId() {
   try { let v = localStorage.getItem('ncy_vid'); if (!/^[0-9a-f-]{36}$/.test(v || '')) { v = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }); localStorage.setItem('ncy_vid', v); } return v; } catch (_) { return null; }
@@ -1207,7 +1207,9 @@ function trackView(h) {
   TRK.last = path; TRK.at = Date.now();
   const vid = visitorId(); if (vid) Auth.track(vid, path, visitDevice(), visitSource());
 }
-const STAT = { days: 7, data: null, err: null, busy: false, demo: false };
+/* Periode statistik: hari | minggu | bulan | tahun | semua | rentang. ref = tanggal mana saja di dalam periode (null = hari ini). */
+const STAT = { unit: 'hari', ref: null, to: null, data: null, err: null, busy: false, bar: null };
+const STU = [['hari', 'Harian'], ['minggu', 'Mingguan'], ['bulan', 'Bulanan'], ['tahun', 'Tahunan'], ['semua', 'Sejak awal'], ['rentang', 'Atur tanggal']];
 const DEVN = { hp: 'HP', tablet: 'Tablet', komputer: 'Komputer' };
 function pageName(p) {
   const n = NAV.find(x => x.h === p); if (n) return n.t;
@@ -1218,20 +1220,33 @@ function pageName(p) {
     || (p.startsWith('kartu-huruf') ? 'Kartu Huruf' + (p.length > 11 ? ' · ' + p.slice(12) : '') : null)
     || (p.startsWith('level-lv') ? 'Level ' + p.slice(8) : null) || p;
 }
-function statLoad(days) {
-  STAT.days = days; STAT.busy = true; STAT.err = null;
-  Auth.siteStats(days).then(r => { STAT.busy = false; if (r.error) { STAT.err = r.error; STAT.data = null; } else STAT.data = r.data; if (location.hash === '#statistik') rerender(); });
+function statLoad(unit, ref, to) {
+  STAT.unit = unit; STAT.ref = ref || null; STAT.to = to || null; STAT.busy = true; STAT.err = null; STAT.bar = null;
+  const no = STAT.no = (STAT.no || 0) + 1;
+  if (location.hash === '#statistik') rerender();
+  Auth.siteStats(unit, STAT.ref, STAT.to).then(r => { if (no !== STAT.no) return; STAT.busy = false; if (r.error) { STAT.err = r.error; STAT.data = null; } else STAT.data = r.data; if (location.hash === '#statistik') rerender(); });
 }
-function statDemo(days) {
-  const t = new Date(), daily = [], signups = [];
-  for (let i = days - 1; i >= 0; i--) { const d = new Date(t - i * 864e5), k = d.toISOString().slice(0, 10), v = 38 + ((i * 37) % 29) + (i < 3 ? 15 : 0), sg = Math.round(v * 0.42); daily.push({ day: k, visitors: v, signed: sg, views: v * 4 + (i % 5) * 7 }); signups.push({ day: k, n: 2 + (i * 7) % 5 }); }
-  const sum = (a, f) => a.reduce((x, y) => x + f(y), 0), last = daily[daily.length - 1];
-  return { days, today: { visitors: last.visitors, signed: last.signed, anon: last.visitors - last.signed, views: last.views },
-    range: { visitors: Math.round(sum(daily, x => x.visitors) * 0.7), signed: Math.round(sum(daily, x => x.signed) * 0.6), views: sum(daily, x => x.views) },
-    daily, signups, accounts: { total: 412, new_range: sum(signups, x => x.n), new_today: last && signups[signups.length - 1].n, premium: 23 },
-    pages: [['home', 920], ['mod-l0-hiragana', 610], ['kartu-huruf', 540], ['cek-jalur', 410], ['fc-fc-kerja', 330], ['mod-l0-pengenalan', 290], ['ssw', 240], ['ikusei', 205]].map(([path, views]) => ({ path, views, visitors: Math.round(views * 0.6) })),
-    sources: [['langsung', 520], ['google.com', 310], ['youtube.com', 140], ['facebook.com', 95], ['tiktok.com', 60]].map(([source, visitors]) => ({ source, visitors })),
-    devices: [{ device: 'hp', visitors: 810 }, { device: 'komputer', visitors: 190 }, { device: 'tablet', visitors: 25 }], archived: 0 };
+/* tanggal 'YYYY-MM-DD' dihitung dalam UTC supaya zona waktu perangkat tidak menggesernya */
+const STB = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const dUtc = k => new Date(String(k).slice(0, 10) + 'T00:00:00Z'), dKey = d => d.toISOString().slice(0, 10);
+const dAdd = (k, n) => dKey(new Date(+dUtc(k) + n * 864e5));
+const dTxt = (k, y) => { const d = dUtc(k); return `${d.getUTCDate()} ${STB[d.getUTCMonth()].slice(0, 3)}${y ? ' ' + d.getUTCFullYear() : ''}`; };
+const dSpan = (a, b) => a === b ? dTxt(a, 1) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)}–${dTxt(b, 1)}` : `${dTxt(a, a.slice(0, 4) !== b.slice(0, 4))} – ${dTxt(b, 1)}`;
+function statName(unit, from, to) {
+  const d = dUtc(from);
+  if (unit === 'hari') return `${['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][d.getUTCDay()]}, ${dTxt(from, 1)}`;
+  if (unit === 'bulan') return `${STB[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  return unit === 'tahun' ? String(d.getUTCFullYear()) : dSpan(from, to);
+}
+/* daftar periode untuk pilihan minggu/bulan/tahun, terbaru di atas; nilainya hari pertama periode */
+function statOpts(unit, first, from, to, today) {
+  let k = today; const out = [];
+  for (let i = 0; i < 600; i++) {
+    const d = dUtc(k), a = unit === 'minggu' ? dAdd(k, -((d.getUTCDay() + 6) % 7)) : unit === 'bulan' ? k.slice(0, 8) + '01' : k.slice(0, 4) + '-01-01';
+    out.push(`<option value="${a}"${a === from ? ' selected' : ''}>${statName(unit, a, unit === 'minggu' ? dAdd(a, 6) : a)}</option>`);
+    if (a <= first) break; k = dAdd(a, -1);
+  }
+  return out.join('');
 }
 const fmtN = n => Number(n || 0).toLocaleString('id-ID');
 /* Backup semua catatan kunjungan (aktif + arsip) sebagai CSV, disimpan lewat unduhan browser */
@@ -1239,8 +1254,7 @@ async function statBackup() {
   if (STAT.saving) return; STAT.saving = true; toast('Menyiapkan backup…');
   try {
     let rows = [], after = 0;
-    if (STAT.demo) rows = [[1, '2026-12-21T01:02:03Z', '2026-12-21', '00000000-0000-4000-8000-000000000001', 'home', false, 'hp', 'langsung', false]];
-    else for (let i = 0; i < 400; i++) { const r = await Auth.siteBackup(after); const b = (r && r.rows) || []; rows = rows.concat(b); if (b.length < 5000) break; after = b[b.length - 1][0]; }
+    for (let i = 0; i < 400; i++) { const r = await Auth.siteBackup(after); const b = (r && r.rows) || []; rows = rows.concat(b); if (b.length < 5000) break; after = b[b.length - 1][0]; }
     const q = v => { const t = String(v == null ? '' : v); return /[",;\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
     const head = ['id', 'waktu_utc', 'tanggal_wib', 'kode_pengunjung', 'halaman', 'nama_halaman', 'masuk_akun', 'perangkat', 'asal', 'dari_arsip'];
     const lines = [head.join(',')].concat(rows.map(r => [r[0], r[1], r[2], r[3], r[4], pageName(r[4]), r[5] ? 'ya' : 'tidak', DEVN[r[6]] || r[6], r[7], r[8] ? 'ya' : 'tidak'].map(q).join(',')));
@@ -1256,37 +1270,61 @@ async function statBackup() {
 V.statistik = () => {
   const A = Auth.state;
   const intro = head({ jp: '統計', kana: 'とうけい', romaji: 'tōkei', title: 'Statistik Situs', sub: 'Khusus admin. Pengunjung dihitung per browser, tanpa IP, email, atau lokasi. Kunjunganmu sendiri sebagai admin tidak dihitung.' });
-  STAT.demo = /\.pages\.dev$/.test(location.hostname) && /[?&]contoh=1/.test(location.search);
-  if (!STAT.demo) {
-    if (A.configured && !A.ready) return `${intro}<p class="loading">Memeriksa sesi…</p>`;
-    if (!A.user || !A.admin) return `${intro}<div class="card sec"><p class="small mute">Halaman ini khusus admin. <a href="#akun">Masuk</a> dengan akun admin.</p></div>${foot()}`;
-    if (!STAT.data && !STAT.err && !STAT.busy) { statLoad(STAT.days); return `${intro}<p class="loading">Mengambil statistik…</p>`; }
-    if (STAT.busy && !STAT.data) return `${intro}<p class="loading">Mengambil statistik…</p>`;
-    if (STAT.err) return `${intro}<div class="card sec note red"><p class="small" style="margin:0">${/admin_site_stats|function|does not exist|schema cache/i.test(STAT.err) ? 'Statistik belum aktif. Jalankan file <b>supabase/migrations/20261222_01_site_stats.sql</b> sekali di Supabase → SQL Editor, lalu buka halaman ini lagi.' : esc(STAT.err)}</p></div>${foot()}`;
-  }
-  const S0 = STAT.demo ? statDemo(STAT.days) : STAT.data, d = STAT.days;
-  const tabs = [7, 30, 90].map(n => `<button type="button" class="${n === d ? 'on' : ''}" data-act="statdays" data-v="${n}">${n} hari</button>`).join('');
-  const T = S0.today || {}, R = S0.range || {}, AC = S0.accounts || {};
-  const max = Math.max(1, ...(S0.daily || []).map(x => x.visitors));
-  const lbl = k => { const p = String(k).split('-'); return `${+p[2]}/${+p[1]}`; };
-  const bars = (S0.daily || []).map(x => `<div class="stb" title="${lbl(x.day)}: ${x.visitors} pengunjung, ${x.signed} dengan akun"><div class="stb-c"><span class="stb-a" style="height:${(x.visitors - x.signed) / max * 100}%"></span><span class="stb-s" style="height:${x.signed / max * 100}%"></span></div>${d <= 30 ? `<span class="stb-l">${(S0.daily.length <= 7 || x === S0.daily[0] || x === S0.daily[S0.daily.length - 1]) ? lbl(x.day) : ''}</span>` : ''}</div>`).join('');
+  if (A.configured && !A.ready) return `${intro}<p class="loading">Memeriksa sesi…</p>`;
+  if (!A.user || !A.admin) return `${intro}<div class="card sec"><p class="small mute">Halaman ini khusus admin. <a href="#akun">Masuk</a> dengan akun admin.</p></div>${foot()}`;
+  if (!STAT.data && !STAT.err && !STAT.busy) { setTimeout(() => statLoad(STAT.unit, STAT.ref, STAT.to), 0); STAT.busy = true; }
+  const S0 = STAT.data, U = STAT.unit;
+  const tabs = `<div class="sttabs" role="group" aria-label="Pilih periode">${STU.map(([k, t]) => `<button type="button" class="${k === U ? 'on' : ''}" aria-pressed="${k === U}" data-act="statunit" data-v="${k}">${t}</button>`).join('')}</div>`;
+  if (STAT.err) return `${intro}${tabs}<div class="card sec note red"><p class="small" style="margin:0">${/admin_site_period|function|does not exist|schema cache/i.test(STAT.err) ? 'Statistik per periode belum aktif. Jalankan file <b>supabase/migrations/20261228_01_site_stats_period.sql</b> sekali di Supabase → SQL Editor, lalu buka halaman ini lagi.' : esc(STAT.err)}</p></div>${foot()}`;
+  if (!S0) return `${intro}${tabs}<p class="loading">Mengambil statistik…</p>`;
+  /* selama periode baru dimuat, angka lama tampil redup dengan judul periodenya sendiri */
+  const u = S0.unit, name = statName(u, S0.from, S0.to), TT = S0.total || {}, VS = S0.visitors || {}, AC = S0.accounts || {}, pct = n => TT.visits ? Math.round(n / TT.visits * 100) : 0;
+  const isNow = S0.to >= S0.today, step = ['hari', 'minggu', 'bulan', 'tahun'].includes(u);
+  const lblNow = { hari: 'hari ini', minggu: 'minggu ini', bulan: 'bulan ini', tahun: 'tahun ini' }[u], perName = step && isNow ? lblNow : u === 'semua' ? 'sejak awal' : name;
+  const lim = `min="${S0.first}" max="${S0.today}"`;
+  const nav = step ? `<div class="stnav"><button type="button" class="btn" data-act="statgo" data-v="${u}" data-k="${dAdd(S0.from, -1)}" aria-label="Periode sebelumnya"${S0.from <= S0.first ? ' disabled' : ''}>‹</button>
+    ${u === 'hari' ? `<b class="stnav-n">${name}</b>` : `<select class="inp stnav-n" data-act="statpick" data-v="${u}" aria-label="Pilih periode">${statOpts(u, S0.first, S0.from, S0.to, S0.today)}</select>`}
+    <button type="button" class="btn" data-act="statgo" data-v="${u}" data-k="${dAdd(S0.to, 1)}" aria-label="Periode berikutnya"${isNow ? ' disabled' : ''}>›</button></div>
+    ${u === 'hari' ? `<div class="stpick"><input type="date" class="inp" id="stD" value="${S0.from}" ${lim} aria-label="Pilih tanggal"><button type="button" class="btn" data-act="statdate">Lihat tanggal ini</button></div>` : ''}`
+    : u === 'semua' ? `<p class="stnav-n" style="margin:0"><b>${name}</b></p>`
+      : `<div class="stpick two"><label>Dari<input type="date" class="inp" id="stA" value="${S0.from}" ${lim}></label><label>Sampai<input type="date" class="inp" id="stB" value="${S0.to}" ${lim}></label><button type="button" class="btn pri" data-act="statrange">Lihat</button></div>
+      <div class="stquick">${[7, 30, 90].map(n => `<button type="button" class="btn sm" data-act="statlast" data-v="${n}">${n} hari terakhir</button>`).join('')}</div>`;
+  const notes = [step && isNow && u !== 'hari' ? 'Periode ini masih berjalan.' : '', step && S0.from < S0.first ? `Dihitung sejak ${dTxt(S0.first, 1)}, saat pencatatan dimulai.` : '',
+    S0.prev ? `${{ hari: 'Sehari', minggu: 'Minggu', bulan: 'Bulan', tahun: 'Tahun' }[u]} sebelumnya: ${fmtN(S0.prev.visits)} kunjungan.` : ''].filter(Boolean).join(' ');
+  /* grafik: satu batang per jam/hari/minggu/bulan, ketuk untuk melihat angkanya; angka lengkap ada di tabel */
+  const B = S0.bucket, SR = S0.series || [], word = { hour: 'jam', day: 'hari', week: 'minggu', month: 'bulan' }[B];
+  const wk = x => dSpan(x.at.slice(0, 10) < S0.counted_from ? S0.counted_from : x.at.slice(0, 10), [dAdd(x.at, 6), S0.counted_to].sort()[0]);
+  const bn = x => B === 'hour' ? `Jam ${x.at.slice(11, 13)}.00–${x.at.slice(11, 13)}.59` : B === 'day' ? dTxt(x.at, 1) : B === 'week' ? wk(x) : statName('bulan', x.at);
+  const bs = x => B === 'hour' ? x.at.slice(11, 13) : B === 'month' ? STB[+x.at.slice(5, 7) - 1].slice(0, 3) : dTxt(x.at);
+  const top = Math.max(0, ...SR.map(x => x.visits)), mag = 10 ** Math.floor(Math.log10(top || 1)), ymax = top <= 4 ? 4 : [1, 2, 4, 6, 8, 10].map(m => m * mag).find(m => m >= top);
+  const nl = SR.length, every = Math.max(1, Math.ceil(nl / (B === 'hour' ? 8 : 6))), sel = STAT.bar != null && SR[STAT.bar];
+  const bars = SR.map((x, i) => { const an = x.visits - x.signed; return `<button type="button" class="stb${STAT.bar === i ? ' on' : ''}" data-act="statbar" data-v="${i}" aria-label="${bn(x)}: ${x.visits} kunjungan, ${x.signed} dengan akun, ${an} tanpa akun"><span class="stb-c">${an ? `<span class="stb-a" style="height:${an / ymax * 100}%"></span>` : ''}${x.signed ? `<span class="stb-s" style="height:${x.signed / ymax * 100}%"></span>` : ''}</span><span class="stb-l">${i % every === 0 ? bs(x) : ''}</span></button>`; }).join('');
+  const drill = { day: 'hari', month: 'bulan', week: 'minggu' }[B];
+  const rows = SR.map(x => `<tr><td>${drill ? `<button type="button" class="stlink" data-act="statgo" data-v="${drill}" data-k="${[x.at.slice(0, 10), S0.counted_from].sort()[1]}">${bn(x)}</button>` : bn(x)}</td><td><b>${fmtN(x.visits)}</b></td><td>${fmtN(x.signed)}</td><td>${fmtN(x.visits - x.signed)}</td></tr>`).reverse().join('');
   const list = (rows, name, val, unit) => rows && rows.length ? `<div class="stl">${rows.map(r => { const mx = rows[0][val] || 1; return `<div class="stl-r"><span class="stl-n">${esc(name(r))}</span><span class="stl-v">${fmtN(r[val])}${unit ? ' ' + unit : ''}</span><span class="stl-b" style="width:${r[val] / mx * 100}%"></span></div>`; }).join('')}</div>` : '<p class="small mute">Belum ada data.</p>';
   const devTot = (S0.devices || []).reduce((a, x) => a + x.visitors, 0) || 1;
-  return `${intro}${STAT.demo ? '<p class="note small">Contoh tampilan dengan angka karangan (hanya di salinan pratinjau).</p>' : ''}
-  <div class="tabs sttabs">${tabs}<button type="button" data-act="statrefresh">Muat ulang</button></div>
-  <section class="sec"><h2 class="h20">Hari ini</h2><div class="stc">
-    <div class="card stk"><b>${fmtN(T.visitors)}</b><span>Pengunjung</span></div>
-    <div class="card stk"><b class="st-s">${fmtN(T.signed)}</b><span>Dengan akun</span></div>
-    <div class="card stk"><b class="st-a">${fmtN(T.anon)}</b><span>Tanpa akun</span></div>
-    <div class="card stk"><b>${fmtN(T.views)}</b><span>Halaman dibuka</span></div></div></section>
-  <section class="sec"><h2 class="h20">Pengunjung per hari · ${d} hari</h2><div class="card">
-    <div class="stbars ${d > 30 ? 'dense' : ''}">${bars}</div>
-    <p class="tiny" style="margin:10px 0 0"><span class="dot st-s"></span> Dengan akun <span class="dot st-a" style="margin-left:10px"></span> Tanpa akun</p>
-    <p class="small" style="margin:8px 0 0">${fmtN(R.visitors)} pengunjung berbeda, ${fmtN(R.signed)} di antaranya masuk akun, ${fmtN(R.views)} halaman dibuka.</p></div></section>
-  <section class="sec"><h2 class="h20">Akun</h2><div class="stc">
+  return `${intro}${tabs}<div class="stbody${STAT.busy ? ' busy' : ''}" aria-busy="${STAT.busy}">
+  <div class="card stper">${nav}</div>
+  <section class="sec"><h2 class="h20">Total kunjungan ${esc(perName)}</h2><div class="card sthero">
+    <p class="sthero-n"><b>${fmtN(TT.visits)}</b> kunjungan</p>
+    ${TT.visits ? `<div class="stsplit" aria-hidden="true">${TT.signed ? `<span class="dot st-s" style="flex:${TT.signed}"></span>` : ''}${TT.anon ? `<span class="dot st-a" style="flex:${TT.anon}"></span>` : ''}</div>` : ''}
+    <div class="stduo"><div><span><i class="dot st-s"></i>Dengan akun</span><b>${fmtN(TT.signed)}</b> <small>${pct(TT.signed)}%</small></div><div><span><i class="dot st-a"></i>Tanpa akun</span><b>${fmtN(TT.anon)}</b> <small>${TT.visits ? 100 - pct(TT.signed) : 0}%</small></div></div>
+    ${notes ? `<p class="tiny mute" style="margin:12px 0 0">${notes}</p>` : ''}</div>
+    <div class="stc two"><div class="card stk"><b>${fmtN(VS.all)}</b><span>Pengunjung berbeda</span><small>${fmtN(VS.signed)} dengan akun, ${fmtN(VS.anon)} tanpa akun</small></div>
+    <div class="card stk"><b>${fmtN(S0.views)}</b><span>Halaman dibuka</span></div></div></section>
+  <section class="sec"><h2 class="h20">Kunjungan per ${word}</h2><div class="card">
+    <p class="tiny stleg"><span><i class="dot st-s"></i>Dengan akun</span><span><i class="dot st-a"></i>Tanpa akun</span></p>
+    <div class="stplot"><div class="stgrid" aria-hidden="true">${[1, .5, 0].map(f => `<span style="bottom:${f * 100}%"><i>${fmtN(ymax * f)}</i></span>`).join('')}</div><div class="stbars${nl > 40 ? ' dense' : ''}">${bars}</div></div>
+    <p class="small stcap" aria-live="polite">${sel ? `<b>${bn(sel)}</b>: ${fmtN(sel.visits)} kunjungan, ${fmtN(sel.signed)} dengan akun, ${fmtN(sel.visits - sel.signed)} tanpa akun.` : 'Ketuk satu batang untuk melihat angkanya.'}</p>
+    <details class="stdet"${B === 'hour' ? '' : ' open'}><summary>Angka per ${word}</summary><table class="sttab"><thead><tr><th>${B === 'hour' ? 'Jam' : word[0].toUpperCase() + word.slice(1)}</th><th>Total</th><th>Dengan akun</th><th>Tanpa akun</th></tr></thead><tbody>${rows}</tbody></table>${drill && drill !== u ? `<p class="tiny mute" style="margin:8px 0 0">Ketuk ${word === 'hari' ? 'tanggalnya' : word + 'nya'} untuk membuka rinciannya.</p>` : ''}</details></div></section>
+  <section class="sec"><h2 class="h20">Cara membaca angka</h2><div class="card small stread">
+    <p><b>Kunjungan:</b> satu kali datang ke situs. Kalau lebih dari 30 menit tidak membuka halaman lalu kembali, dihitung kunjungan baru.</p>
+    <p><b>Pengunjung berbeda:</b> dihitung per browser. Orang yang memakai HP dan laptop terhitung dua. Yang datang tiap hari tetap satu dalam sebulan, jadi angka bulanan bukan penjumlahan angka harian.</p>
+    <p><b>Dengan akun:</b> sempat masuk akun. Yang membuka situs dulu lalu masuk tetap terhitung dengan akun. Yang punya akun tetapi tidak masuk terhitung tanpa akun.</p>
+    <p><b>Mulai dicatat:</b> ${dTxt(S0.first, 1)}. Kunjungan sebelum itu tidak tercatat. Semua waktu dalam WIB.</p></div></section>
+  <section class="sec"><h2 class="h20">Akun</h2><div class="stc three">
+    <div class="card stk"><b>${fmtN(AC.new_period)}</b><span>Daftar ${esc(perName)}</span></div>
     <div class="card stk"><b>${fmtN(AC.total)}</b><span>Total akun</span></div>
-    <div class="card stk"><b>${fmtN(AC.new_today)}</b><span>Daftar hari ini</span></div>
-    <div class="card stk"><b>${fmtN(AC.new_range)}</b><span>Daftar ${d} hari</span></div>
     <div class="card stk"><b>${fmtN(AC.premium)}</b><span>Premium aktif</span></div></div></section>
   <section class="sec"><h2 class="h20">Halaman paling sering dibuka</h2><div class="card">${list(S0.pages, r => pageName(r.path), 'views', 'kali')}</div></section>
   <div class="grid g2 sec" style="align-items:start">
@@ -1295,7 +1333,8 @@ V.statistik = () => {
   <section class="sec"><h2 class="h20">Backup data kunjungan</h2><div class="card stbak">
     <p class="small" style="margin:0 0 10px">Semua catatan kunjungan disimpan sebagai satu file CSV yang bisa dibuka di Excel atau Google Sheets. Catatan yang lebih dari 400 hari tidak dihapus, tetapi dipindah ke arsip dan ikut masuk ke file ini.</p>
     <div class="row between" style="gap:10px;flex-wrap:wrap"><span class="tiny mute">Di arsip: ${fmtN(S0.archived)} catatan</span><button type="button" class="btn pri" data-act="statbackup">Unduh backup</button></div>
-    <p class="tiny mute" style="margin:10px 0 0">Supaya bisa memilih folder NichiYoubi-Backup di laptop: buka pengaturan Chrome, bagian Downloads, lalu nyalakan "Ask where to save each file before downloading".</p></div></section>${foot()}`;
+    <p class="tiny mute" style="margin:10px 0 0">Supaya bisa memilih folder NichiYoubi-Backup di laptop: buka pengaturan Chrome, bagian Downloads, lalu nyalakan "Ask where to save each file before downloading".</p></div></section>
+  <p class="sec"><button type="button" class="btn" data-act="statrefresh">Muat ulang angka</button></p></div>${foot()}`;
 };
 
 /* ---------- router ---------- */
@@ -1419,8 +1458,13 @@ document.addEventListener('click', e => {
   else if (a === 'fcreset') { const m = D.mods[FC.id]; m.items.forEach((_, i) => Store.toggleCheck('fc-' + FC.id, i, false)); fcStart(FC.id, false); toast('Hafalan direset'); fcRedraw(); }
   else if (a === 'authtab') { authTab = b.dataset.v; rerender(); }
   else if (a === 'gate') { authTab = b.dataset.v === 'daftar' ? 'daftar' : 'masuk'; try { sessionStorage.setItem('ncy_next', location.hash.slice(1)); } catch (_) { } if (location.hash === '#akun') rerender(); }
-  else if (a === 'statdays') { const n = +b.dataset.v; if ([7, 30, 90].includes(n)) { if (STAT.demo) { STAT.days = n; rerender(); } else statLoad(n); } }
-  else if (a === 'statrefresh') { if (!STAT.demo) statLoad(STAT.days); }
+  else if (a === 'statunit') { const v = b.dataset.v, t = STAT.data && STAT.data.today; if (v !== STAT.unit || STAT.err) statLoad(v, v === 'rentang' && t ? dAdd(t, -6) : null, v === 'rentang' ? t : null); }
+  else if (a === 'statgo') { const y = b.closest('table'); statLoad(b.dataset.v, b.dataset.k); if (y) pageTo(0, 0); }
+  else if (a === 'statdate') { const v = $('#stD').value; if (v) statLoad('hari', v); else toast('Pilih tanggalnya dulu'); }
+  else if (a === 'statrange') { const x = $('#stA').value, y = $('#stB').value; if (x && y) statLoad('rentang', x, y); else toast('Isi kedua tanggalnya dulu'); }
+  else if (a === 'statlast') { const t = STAT.data.today; statLoad('rentang', dAdd(t, 1 - b.dataset.v), t); }
+  else if (a === 'statbar') { STAT.bar = STAT.bar === +b.dataset.v ? null : +b.dataset.v; rerender(); }
+  else if (a === 'statrefresh') statLoad(STAT.unit, STAT.ref, STAT.to);
   else if (a === 'statbackup') statBackup();
   else if (a === 'cancelrec') { e.preventDefault(); authTab = 'lupa'; Auth.cancelRecovery(); location.hash = 'akun'; }
   else if (a === 'logout') authDo(Auth.signOut());
@@ -1448,7 +1492,8 @@ document.addEventListener('change', e => {
   const t = e.target, a = t.dataset.act;
   if (window.IM && t.dataset.imact && IM.change(t)) return;
   if (window.JOBS && t.dataset.lact && JOBS.change(t)) return;
-  if (a === 'check') { Store.toggleCheck(t.dataset.k, +t.dataset.i, t.checked); rerender(); }
+  if (a === 'statpick') statLoad(t.dataset.v, t.value);
+  else if (a === 'check') { Store.toggleCheck(t.dataset.k, +t.dataset.i, t.checked); rerender(); }
   else if (a === 'wcheck') { Store.toggleCheck(t.dataset.k, +t.dataset.i, t.checked); const c = $('#wcount'), n = +t.dataset.len; if (c) { let k = 0; for (let i = 0; i < n; i++) if (Store.check(t.dataset.k, i)) k++; c.textContent = `${k} dari ${n} baris dilatih`; } }
   else if (a === 'fieldsel') { Store.set('field', t.value || null); toast(t.value ? 'Bidang disimpan' : 'Bidang dikosongkan'); }
   else if (a === 'bankf') { bankF[t.dataset.k] = t.value; rerender(); }
