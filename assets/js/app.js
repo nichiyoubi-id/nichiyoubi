@@ -596,6 +596,15 @@ V.n3 = () => {
    Dipasang dua kali per halaman: di bawah judul, dan di akhir isi (end = true) */
 const startJp = end => `<a class="mkm-go${end ? ' end' : ''}" href="#mulai-bahasa"><span class="mkm-ic jp" aria-hidden="true">あ</span><span class="mkm-t"><b>Mulai dari sini</b><span>Belajar bahasa Jepang, pilih levelmu</span></span>${ic('arrow', 20)}</a>`;
 
+/* Beranda: dua menu. "Bidang SSW" selalu tertutup saat Beranda dibuka, jadi nama bidang baru terlihat setelah ditekan;
+   tiap bidang membuka kotaknya di halaman Bidang & Spesialisasi (bidGo = bidang yang dituju) */
+let homeBid = false, bidGo = null;
+const homeMenu = () => `<section class="sec hmenu">
+    <div class="hm-box"><button type="button" class="mkm-opt hm-top" data-act="hmenu" aria-expanded="${homeBid}" aria-controls="hmBid"><span class="mkm-ic" aria-hidden="true">${ic('helmet', 22)}</span><span class="mkm-t"><b>Bidang SSW</b><span>Tekan untuk memilih bidang atau spesialisasi</span></span><span class="hm-ch" aria-hidden="true"></span></button>
+      <div id="hmBid" class="hm-list" ${homeBid ? '' : 'hidden'}>${Object.entries(level('lv6').tracks).map(([k, t]) => `<button type="button" data-act="hbid" data-v="${k}"><span class="jp">${esc(t.jp)}</span><b>${esc(t.title)}</b><span class="tiny">${t.modules.length} modul</span></button>`).join('')}</div></div>
+    <a class="mkm-opt" href="#karier"><span class="mkm-ic" aria-hidden="true">${ic('brief', 22)}</span><span class="mkm-t"><b>Japan Career</b><span>Lowongan kerja Tokutei Ginou</span></span><span class="mkm-ar" aria-hidden="true">›</span></a>
+  </section>`;
+
 /* ---------- halaman ---------- */
 V.home = () => {
   const pct = overallPct(), nx = nextAction(), st = S();
@@ -621,6 +630,7 @@ V.home = () => {
   <section class="sec grid g2">
     ${Object.entries(lv5.branches).map(([k, b]) => { const on = S().path === k; const c = b.checklist.filter((_, i) => Store.check('b-' + k, i)).length; return `<a class="card pcard ${on ? 'on' : ''}" href="#${b.page}"><div class="row between"><span class="jp" style="font-size:26px">${esc(b.jp)}</span>${on ? '<span class="chip prog">Jalur pilihanmu</span>' : ''}</div><h3>${esc(b.title)}</h3><p class="small mute">${esc(b.topics.slice(0, 3).join(' · '))}</p>${bar(Math.round(c / b.checklist.length * 100))}<span class="tiny">Checklist jalur ${c}/${b.checklist.length}</span></a>`; }).join('')}
   </section>
+  ${homeMenu()}
   <section class="sec grid g2" style="align-items:start">
     <div class="card"><h2 class="h20">Sedang dipelajari</h2>${learning.length ? modList(learning) : '<p class="mute small">Belum ada modul yang sedang dibuka. Mulai dari tombol Lanjutkan di atas.</p>'}</div>
     <div class="card"><h2 class="h20">Informasi regulasi terbaru</h2><ul class="news">${D.news.items.slice(0, 5).map(n => { const s = srcMap()[n.source]; return `<li><time>${fmtDate(n.date)}</time><span>${esc(n.title)}${s ? ` · <a href="${escUrl(s.url)}" target="_blank" rel="noopener">${esc(s.org.split(' (')[0].split(' —')[0])}</a>` : ''}</span></li>`; }).join('')}</ul></div>
@@ -1350,7 +1360,12 @@ function foldTrack(b) {
 function rerender() { const y = pageY(); render(); pageTo(0, y); }
 /* dipakai imjapan.js */
 window.UI = { head, foot, startJp, bar, chipSt, ring, rerender, waAdmin, visitorId, visitDevice, pageName };
-addEventListener('hashchange', () => { render(); pageTo(0, 0); });
+addEventListener('hashchange', () => {
+  const go = bidGo; bidGo = null; homeBid = false;
+  render(); pageTo(0, 0);
+  const n = go && document.querySelector(`#view [data-fold][data-v="${go}"]`);
+  if (n) { n.focus({ preventScroll: true }); pageTo(0, pageY() + n.getBoundingClientRect().top - 90); }
+});
 
 /* ---------- aksi ---------- */
 document.addEventListener('click', e => {
@@ -1364,6 +1379,8 @@ document.addEventListener('click', e => {
   if (a === 'menu') { $('#side').classList.toggle('open'); }
   else if (a === 'path') { Store.set('path', b.dataset.v); toast(b.dataset.v === 'ssw' ? 'Jalur Tokutei Ginou dipilih' : 'Jalur Ikusei Shuro dipilih'); rerender(); }
   else if (a === 'track' && b.dataset.fold) foldTrack(b);
+  else if (a === 'hmenu') { homeBid = !homeBid; b.setAttribute('aria-expanded', homeBid); $('#hmBid').hidden = !homeBid; }
+  else if (a === 'hbid') { bidGo = trackOpen = b.dataset.v; Store.set('track', bidGo); location.hash = '#bidang'; }
   else if (a === 'track') { Store.set('track', b.dataset.v); toast('Spesialisasi disimpan'); rerender(); }
   else if (a === 'field') { Store.set('field', b.dataset.v); if (['konstruksi', 'manufaktur'].includes(b.dataset.v) && !S().track) Store.set('track', b.dataset.v); toast('Bidang disimpan'); rerender(); }
   else if (a === 'needchoice') { e.preventDefault(); toast('Pilih dulu jalur/spesialisasi di halaman ini'); }
