@@ -63,6 +63,7 @@ body{background:var(--iv);color:var(--ink)}
 .main .donstrip{border-color:var(--sk);background:linear-gradient(90deg,rgba(233,185,180,.25),transparent 70%),var(--wh)}
 .main .doncard{border-color:var(--sk)}
 .main .imbanner{border-color:rgba(25,169,214,.4);background:linear-gradient(90deg,rgba(25,169,214,.10),transparent 70%),var(--wh)}
+.imbanner+.grid{margin-top:16px}
 .main .imbadge{background:var(--nv1);color:var(--cy2)}
 .main .fc{background:var(--wh)}
 .main .fc.flipped{background:radial-gradient(120% 100% at 50% 0%,rgba(25,169,214,.10),transparent 60%),var(--wh)}
