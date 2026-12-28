@@ -702,6 +702,15 @@
       "use": "Syarat lembaga pengirim, biaya, larangan uang jaminan dan denda",
       "checked": "2026-12-28",
       "kind": "page"
+    },
+    {
+      "id": "mhlw-pedoman-magang",
+      "org": "MHLW & ISA",
+      "title": "Pedoman magang Jepang, April 2026 (PDF)",
+      "url": "https://www.mhlw.go.jp/content/001471769.pdf",
+      "use": "Syarat peserta magang: usia minimal 18 tahun, pengalaman atau pelatihan, tidak mengulang tahap yang sama",
+      "checked": "2026-12-28",
+      "kind": "page"
     }
   ]
 }
