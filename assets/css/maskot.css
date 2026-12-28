@@ -269,7 +269,7 @@
 .mkr{align-items:start;--fh:190px;--r:.16}
 .mkr-chibi{--fh:150px;--r:.38}
 .mkr .mk-img{height:var(--fh);align-self:start}
-.mkr-b{align-self:start}
+.mkr-b{align-self:start;overflow-wrap:break-word}
 .mkr-b::after{bottom:auto;top:max(14px,calc(var(--fh)*var(--r) - 7px))}
 /* cek jalur */
 .mkj-ask{align-items:flex-start;--fh:150px;--r:.4}

@@ -43,7 +43,10 @@ window.MK = (function () {
   };
   /* bergiliran (Exam Center): yang pertama diacak per paket, lalu soal berikutnya selalu maskot yang lain */
   const turn = (first, i) => (i % 2 === 0) === (first === 'miya') ? 'miya' : 'chibi';
+  /* kata bergaris miring (sekarang/sebentar) boleh pindah baris setelah garisnya supaya tidak keluar dari gelembung */
+  const slash = h => String(h || '').replace(/([A-Za-z])\/(?=[A-Za-z])/g, '$1/<wbr>');
   function react(q, good, combo, n, why, answer, w) {
+    why = slash(why); answer = slash(answer);
     const who = w || forQ(q), list = good ? GOOD[who] : BAD[who], [t, ro] = list[n % list.length];
     const art = who === 'miya' ? 'miya-kimono' : 'chibi-guru';
     return `<div class="mkr mkr-${who} ${good ? 'ok' : 'no'}"><div class="mkr-b"><b class="mkr-t">${t}</b>${ro ? `<span class="mkr-ro">${esc(ro)}</span>` : ''}${!good && answer ? `<span class="mkr-ans">Jawaban yang benar: ${answer}</span>` : ''}${why ? `<div class="mkr-why">${why}</div>` : ''}</div>${img(art)}<div class="mkr-chips">${good ? '<span class="mk-chip xp">+10 XP</span>' : ''}${good && combo >= 2 ? `<span class="mk-chip gold">${combo} benar beruntun</span>` : ''}</div></div>`;
