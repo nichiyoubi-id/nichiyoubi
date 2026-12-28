@@ -80,7 +80,8 @@ window.N = (function () {
     if (window.JR) Object.values(D.mods).forEach(m => JR.learnModule(m));
     /* tambahan v0.8: dek flashcard orisinal + bank percakapan Exam Center (tidak wajib; situs tetap jalan bila gagal dimuat) */
     const opt = f => get(f).catch(e => { console.warn(e); return null; });
-    const [fc, bank] = await Promise.all([opt('data/flashcards.json'), opt('data/bank.json')]);
+    const [fc, bank, jalur] = await Promise.all([opt('data/flashcards.json'), opt('data/bank.json'), opt('data/jalur.json')]);
+    D.jalur = jalur; /* halaman #jalur dan #magang-so: status, tanggal, sumber */
     D.decks = (fc && fc.decks) || []; D.bank = (bank && bank.questions) || [];
     D.decks.forEach(d => { D.mods[d.id] = d; if (window.JR) JR.learnModule(d); });
     D.catalog.forEach(meta => { if (!D.mods[meta.id]) D.mods[meta.id] = Object.assign({ premium: true, locked: true }, meta); });

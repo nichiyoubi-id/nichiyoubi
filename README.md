@@ -31,6 +31,7 @@ nichiyoubi/
     ├── catalog.json         # daftar modul PREMIUM tanpa isi (isinya di database Supabase)
     ├── curriculum.json      # fungsi sertifikat per jalur
     ├── regulations.json     # halaman Ikusei Shuro & Tokutei Ginou + label status
+    ├── jalur.json           # 4 jalur ke Jepang + Magang Swasta (SO): status, tanggal, sumber
     ├── readiness.json       # item Career Readiness (auto/manual) dan ambang status
     ├── strokes.json         # urutan goresan 142 kana (KanjiVG, CC BY-SA 3.0)
     ├── imjapan.json         # konten GRATIS IM Japan + daftar modul FREE/PREMIUM
@@ -72,6 +73,10 @@ Lalu buka http://localhost:8000
 **GitHub Pages:** buat repo publik → unggah seluruh isi folder `nichiyoubi/` ke root repo → Settings → Pages → Source: *Deploy from a branch*, branch `main`, folder `/ (root)`.
 
 **Cloudflare Pages:** Create project → Direct Upload → unggah folder. Tidak perlu build command.
+
+## Mengubah status jalur
+
+Status keempat jalur dan program (Ginou Jisshuu, Ikusei Shuro) hanya ada di `data/jalur.json`. Ganti kode `status` (`aktif`, `transisi`, `segera`), sesuaikan `note` / `statusTeks`, lalu perbarui `checked`. Halaman `#jalur` dan `#magang-so` mengikuti otomatis.
 
 ## Aturan konten
 

@@ -6,7 +6,7 @@ const { locked, $, esc, escUrl, fmtDate, shuffle, furi, rb, rich, para, cell, ic
 const NAV = [
   { h: 'home', t: 'Beranda', i: 'home' }, { h: 'roadmap', t: 'Roadmap 8 Level', i: 'map' }, { h: 'belajar', t: 'Bahasa Jepang', i: 'book' }, { h: 'cek-jalur', t: 'Cek Jalur yang Cocok', i: 'target' },
   { g: 'Jalur IM Japan' }, { h: 'im', t: 'IM Japan · Panduan', i: 'flag' }, { h: 'im-roadmap', t: 'Roadmap IM Japan', i: 'map' }, { h: 'im-latihan', t: 'Latihan Seleksi IM', i: 'pen' }, { h: 'im-seleksi', t: 'Info Seleksi IM', i: 'pin' },
-  { g: 'Jalur & bidang' }, { h: 'ikusei', t: 'Ikusei Shuro', i: 'leaf' }, { h: 'ssw', t: 'Tokutei Ginou', i: 'badge' }, { h: 'bidang', t: 'Bidang & Spesialisasi', i: 'helmet' }, { h: 'karier', t: 'Japan Career · Lowongan', i: 'brief' },
+  { g: 'Jalur & bidang' }, { h: 'jalur', t: '4 Jalur ke Jepang', i: 'grid' }, { h: 'magang-so', t: 'Magang Swasta (SO)', i: 'plane' }, { h: 'ikusei', t: 'Ikusei Shuro', i: 'leaf' }, { h: 'ssw', t: 'Tokutei Ginou', i: 'badge' }, { h: 'bidang', t: 'Bidang & Spesialisasi', i: 'helmet' }, { h: 'karier', t: 'Japan Career · Lowongan', i: 'brief' },
   { g: 'Latihan' }, { h: 'flashcard', t: 'Flashcard Kotoba', i: 'cards' }, { h: 'kartu-huruf', t: 'Kartu Huruf', i: 'cards' }, { h: 'ujian', t: 'Exam Center', i: 'pen' }, { h: 'simulasi', t: 'Simulasi Kerja', i: 'chat' }, { h: 'kesiapan', t: 'Career Readiness', i: 'gauge' },
   { g: 'Milik saya' }, { h: 'akun', t: 'Akun & Premium', i: 'user' }, { h: 'catatan', t: 'Target & Catatan', i: 'note' }, { h: 'progres', t: 'Progres & Data', i: 'chart' },
   { g: 'Info' }, { h: 'im-alumni', t: 'Tentang Kami', i: 'user' }, { h: 'sumber', t: 'Sumber Resmi', i: 'link' }, { h: 'saran', t: 'Berikan Saran', i: 'chat' }, { h: 'dukung', t: 'Dukung Kami', i: 'heart' }
@@ -708,7 +708,7 @@ V.mod = id => {
   ${m.writing ? `<section class="sec"><h2>Latihan menulis</h2><p class="tiny" style="margin-bottom:8px">Tulis setiap huruf di kertas minimal 5 kali sambil mengucapkannya. Centang baris yang sudah dilatih.</p><div class="card"><div class="tiny" id="wcount">${m.writing.filter((_, k) => Store.check('w-' + id, k)).length} dari ${m.writing.length} baris dilatih</div><ul class="check">${m.writing.map((w, k) => `<li><label><input type="checkbox" data-act="wcheck" data-k="w-${id}" data-i="${k}" data-len="${m.writing.length}" ${Store.check('w-' + id, k) ? 'checked' : ''}><span class="jp" style="font-size:20px;letter-spacing:.12em">${esc(w)}</span>${isRR(id) ? `<span class="rmj rr" style="display:block;letter-spacing:.04em">${esc(JR.perKana(w))}</span>` : ''}</label></li>`).join('')}</ul></div></section>` : ''}
   ${m.items ? `<section class="sec"><div class="row between"><h2>${m.kind === 'kana' ? 'Contoh kata' : 'Kosakata & contoh kalimat'}</h2><span class="row small"><a class="btn sm" href="#fc-${id}">${ic('cards', 16)}Flashcard</a><button class="btn ghost sm" data-act="togfuri">${S().settings.furi ? 'Sembunyikan' : 'Tampilkan'} furigana</button>${!npMod(id) ? `<button class="btn ghost sm" data-act="togromaji">${S().settings.romaji ? 'Sembunyikan' : 'Tampilkan'} romaji</button>` : ''}</span></div><div class="vocab">${m.items.map((it, i) => `<div class="vc"><div><div class="w jp">${it.furi ? furi(it.furi) : esc(it.jp)}</div>${!it.furi && it.kana !== it.jp ? `<div class="jp mute small">${esc(it.kana)}</div>` : ''}</div><button type="button" class="say" data-act="say" data-t="${esc(String(it.kana).split(' / ')[0])}" aria-label="Dengarkan">${ic('sound', 18)}</button><div class="meta">${npMod(id) ? '' : `<span class="rmj">Romaji: <b>${esc(it.romaji)}</b> · Cara baca: <b>${esc(it.baca)}</b><br></span>`}Arti: <b>${npMod(id) ? rb(artiFuri(it.arti)) : TJ(id, it.arti)}</b></div></div>`).join('')}</div></section>` : ''}
   <section class="sec"><h2>Latihan</h2><p class="tiny" style="margin-bottom:12px">${passLbl ? passLbl[0].toUpperCase() + passLbl.slice(1) : 'Skor ≥70%'} menandai modul selesai. Soal orisinal NICHIYOUBI.</p><div id="quiz"></div></section>
-  ${pdfBox(m)}${id === 'lv1-jalur' ? startJp(true) : ''}
+  ${pdfBox(m)}${id === 'lv1-jalur' ? startJp(true) + jalurLink() : ''}
   ${MK.next(id, ids.slice(i + 1, i + 3).filter(x => D.mods[x]).map(x => ({ id: x, title: D.mods[x].title, locked: locked(x), prem: !!D.mods[x].premium })))}
   <section class="sec"><h2 class="h20">Catatan pribadi</h2><textarea class="inp note-in" data-note="${id}" placeholder="Tulis istilah dari tempat kerjamu, hal yang sulit, atau pertanyaan untuk senpai…">${esc(Store.note(id))}</textarea><p class="tiny">Tersimpan otomatis di perangkat ini.</p></section>
   <div class="row" style="margin-top:24px">${prev ? `<a class="btn" href="#mod-${prev}">← ${esc(D.mods[prev].title)}</a>` : ''}${next ? `<a class="btn" href="#mod-${next}">${esc(D.mods[next].title)} →</a>` : ''}
@@ -740,10 +740,53 @@ function regPage(key) {
       ${srcLinks(it.sources)}</details>`).join('')}</section>
   </div>
   ${startJp(true)}
-  <div class="row" style="margin-top:22px"><a class="btn pri" href="#level-lv5">Checklist & evaluasi Level 5</a><a class="btn" href="#${key === 'ikusei' ? 'ssw' : 'ikusei'}">Bandingkan: ${key === 'ikusei' ? 'Tokutei Ginou' : 'Ikusei Shuro'}</a><a class="btn" href="#sumber">Sumber resmi</a></div>${foot()}`;
+  <div class="row" style="margin-top:22px"><a class="btn pri" href="#level-lv5">Checklist & evaluasi Level 5</a><a class="btn" href="#${key === 'ikusei' ? 'ssw' : 'ikusei'}">Bandingkan: ${key === 'ikusei' ? 'Tokutei Ginou' : 'Ikusei Shuro'}</a>${D.jalur ? '<a class="btn" href="#jalur">Lihat 4 jalur ke Jepang</a>' : ''}<a class="btn" href="#sumber">Sumber resmi</a></div>${foot()}`;
 }
 V.ikusei = () => regPage('ikusei');
 V.ssw = () => regPage('ssw');
+
+/* ---------- 4 Jalur ke Jepang (#jalur) dan Magang Swasta (#magang-so) ----------
+   Semua teks, status, tanggal, dan sumbernya di data/jalur.json. Mengubah status = ganti kode "status" di file itu. */
+const jalurLink = () => D.jalur ? `<div class="row" style="margin-top:14px"><a class="btn" href="#jalur">Bandingkan 4 jalur ke Jepang ${ic('arrow', 16)}</a></div>` : '';
+const jSt = k => { const x = D.jalur.status[k]; return x ? `<span class="chip ${x.cls}">${esc(x.label)}</span>` : ''; };
+const jInfo = () => { const x = D.jalur.perkembangan.info; return `<div class="note jk-info"><b>${esc(x.h)}</b><p>${esc(x.p)}</p></div>`; };
+const jProgram = () => `<div class="grid g2" style="align-items:start">${D.jalur.perkembangan.program.map(p => `<article class="card jk"><div class="jk-hd"><h3>${esc(p.nama)} <span class="jp">${esc(p.jp)}</span></h3></div>
+    <div class="jk-st">${jSt(p.status)}<span><b>Status:</b> ${esc(p.statusTeks)}</span></div>
+    <ul class="plain">${p.poin.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${srcLinks(p.src)}</article>`).join('')}</div>`;
+const jPeralihan = open => { const x = D.jalur.perkembangan.peralihan; return `<details class="card acc" ${open ? 'open' : ''}><summary><span>${esc(x.h)}</span></summary><table class="stack"><tbody>${x.rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>${srcLinks(x.src)}</details>`; };
+V.jalur = () => {
+  const J = D.jalur; if (!J) return V.notfound();
+  const B = J.beda, P = J.perkembangan, T = B.tabel;
+  return `${head({ jp: '日本への道', kana: 'にほんへのみち', romaji: 'nihon e no michi', title: '4 Jalur ke Jepang', sub: 'Kenali empat jalurnya, bedanya, dan statusnya sekarang.' })}
+  ${startJp()}
+  <section class="sec"><h2>Pilihan jalur</h2>
+    <div class="grid g2 jk-grid">${J.kategori.map((k, i) => `<article class="card jk"><div class="jk-hd"><span class="jk-no" aria-hidden="true">${i + 1}</span><div><span class="tiny">${esc(k.jenis)}</span><h3>${esc(k.nama)} <span class="jp">${esc(k.jp)}</span></h3></div></div>
+      <p>${esc(k.desc)}</p><div class="jk-st">${jSt(k.status)}<span>${esc(k.note)}</span></div>
+      <a class="btn" href="${esc(k.href)}">${esc(k.btn)} ${ic('arrow', 16)}</a></article>`).join('')}</div>
+    <div class="card jk-leg"><b>Arti label status</b>${Object.keys(J.status).map(k => `<div class="jk-st">${jSt(k)}<span>${esc(J.status[k].desc)}</span></div>`).join('')}<p class="tiny">Status diperiksa ${fmtDate(J.checked)}.</p>${srcLinks([...new Set(J.kategori.flatMap(k => k.src))])}</div>
+  </section>
+  <section class="sec"><h2>${esc(P.h)}</h2>${jInfo()}${jProgram()}
+    <div class="secs" style="margin-top:16px">${jPeralihan(true)}<div class="card"><h3>${esc(P.indonesia.h)}</h3>${para(P.indonesia.p, 'small mute', 'margin-top:8px')}${srcLinks(P.indonesia.src)}</div></div>
+  </section>
+  <section class="sec"><h2>${esc(B.h)}</h2><div class="card">
+    <dl class="jk-dl">${B.arti.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+    <table class="stack"><thead><tr>${T[0].map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${T.slice(1).map(r => `<tr>${r.map((c, i) => `<td>${i ? esc(c) : `<b>${esc(c)}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table>${srcLinks(B.src)}</div></section>
+  ${startJp(true)}
+  <div class="row" style="margin-top:22px"><a class="btn pri" href="#cek-jalur">Cek jalur yang cocok</a><a class="btn" href="#sumber">Sumber resmi</a></div>${foot()}`;
+};
+V['magang-so'] = () => {
+  const J = D.jalur; if (!J) return V.notfound();
+  const X = J.so, k = J.kategori.find(c => c.id === 'so');
+  return `${head({ crumb: '<a href="#jalur">4 Jalur ke Jepang</a> / Magang Swasta', jp: X.jp, kana: X.kana, romaji: X.romaji, title: X.nama, sub: esc(X.desc) })}
+  ${startJp()}
+  <div class="card jk"><div class="jk-st">${jSt(k.status)}<span>${esc(k.note)}</span></div><p class="tiny">Status diperiksa ${fmtDate(J.checked)}.</p></div>
+  <section class="sec"><h2>Alur umum</h2><div class="card"><ol class="tl">${X.alur.map(t => `<li><b>${esc(t)}</b></li>`).join('')}</ol><div class="note"><b>Catatan:</b> ${esc(X.catatan)}</div></div></section>
+  <section class="sec"><h2>Sebelum memilih SO</h2><div class="grid g2" style="align-items:start"><div class="card"><h3>${esc(X.aturan.h)}</h3>${para(X.aturan.p, 'small mute', 'margin-top:8px')}${srcLinks(X.aturan.src)}</div>
+    <div class="card"><h3>${esc(X.belum.h)}</h3>${para(X.belum.p, 'small mute', 'margin-top:8px')}</div></div></section>
+  <section class="sec"><h2>${esc(J.perkembangan.h)}</h2>${jInfo()}${jProgram()}<div style="margin-top:16px">${jPeralihan(false)}</div></section>
+  ${startJp(true)}
+  <div class="row" style="margin-top:22px"><a class="btn pri" href="#jalur">Bandingkan 4 jalur</a><a class="btn" href="#ikusei">Detail Ikusei Shuro</a><a class="btn" href="#sumber">Sumber resmi</a></div>${foot()}`;
+};
 
 V.bidang = () => {
   const F = D.fields, cur = S().field, L = level('lv6');
