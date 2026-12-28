@@ -65,10 +65,10 @@
     ],
     "tabel": [
       ["Kategori", "Berangkat lewat", "Program", "Izin tinggal"],
-      ["IM Japan", "IM Japan dan Kemnaker", "Ginou Jisshuu, sedang bersiap pindah ke Ikusei Shuro", "技能実習"],
-      ["Magang Swasta (SO)", "Lembaga pengirim swasta", "Ginou Jisshuu", "技能実習"],
-      ["Tokutei Ginou (SSW)", "Melamar ke perusahaan Jepang, lalu ikut prosedur penempatan resmi Indonesia", "Bukan magang. Bekerja sebagai tenaga terampil", "特定技能"],
-      ["Ikusei Shuro", "Lembaga pengirim resmi, mulai 1 April 2027", "Ikusei Shuro", "育成就労"]
+      ["IM Japan", "IM Japan dan Kemnaker", "Ginou Jisshuu, sedang bersiap pindah ke Ikusei Shuro", "Ginou Jisshuu (技能実習)"],
+      ["Magang Swasta (SO)", "Lembaga pengirim swasta", "Ginou Jisshuu", "Ginou Jisshuu (技能実習)"],
+      ["Tokutei Ginou (SSW)", "Melamar ke perusahaan Jepang, lalu ikut prosedur penempatan resmi Indonesia", "Bukan magang. Bekerja sebagai tenaga terampil", "Tokutei Ginou (特定技能)"],
+      ["Ikusei Shuro", "Lembaga pengirim resmi, mulai 1 April 2027", "Ikusei Shuro", "Ikusei Shuro (育成就労)"]
     ],
     "src": ["isa-ikusei-qa", "mhlw-transisi", "mhlw-moc-indonesia"]
   },
