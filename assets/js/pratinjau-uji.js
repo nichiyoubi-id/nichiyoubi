@@ -28,3 +28,8 @@ if (/uji/.test(location.search)) window.addEventListener('load', async () => {
   for (let p = 0; p < 30; p++) { const qs = pick(); Engine.start(box, qs, { step: true }); for (let i = 0; i < 10; i++) { const q = box.querySelector(`.q[data-q="${i}"]`), o = q.querySelector('.opts button'); if (o) click(o); else { q.querySelectorAll('.pool .tile').forEach(click); click(q.querySelector('[data-act="checkorder"]')); } const a = box.querySelector(`.mkq-after[data-q="${i}"]`); if (who(a.querySelector('.mkr')) !== MK.forQ(qs[i])) r.materiSalah++; click(a.querySelector('button')); } }
   const h = document.createElement('h1'); h.textContent = 'HASIL UJI ' + JSON.stringify(r); document.body.innerHTML = ''; document.body.appendChild(h);
 });
+/* pratinjau.html?isi : satu paket soal pilihan ganda N5 yang sudah dijawab (soal ke-3 salah) */
+if (/isi/.test(location.search)) window.addEventListener('load', () => setTimeout(() => {
+  document.querySelector('[data-act="bank"]').click();
+  document.querySelectorAll('#bankq .q').forEach((q, i) => { const o = q.querySelectorAll('.opts button'); if (!o.length) { q.querySelectorAll('.pool .tile').forEach(b => b.click()); q.querySelector('[data-act="checkorder"]').click(); } else o[0].click(); });
+}, 1500));
