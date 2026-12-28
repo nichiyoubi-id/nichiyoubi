@@ -462,14 +462,22 @@ function ksBox() {
   const ans = [0, 1, 2, 3].map(a => { const r = ksNext(s, a); return `<button class="btn ks-a ks-a${a}" data-act="ksans" data-v="${a}"><b>${['Lagi', 'Sulit', 'Bisa', 'Mudah'][a]}</b><small>${ksLbl(r)}</small></button>`; }).join('');
   return `<div class="fcmeta tiny"><span class="ks-cnt"><b class="ks-new-t">${nNew}</b> baru · <b class="ks-lrn-t">${nLearn}</b> dihafal · <b class="ks-rev-t">${nRev}</b> diulang</span><span>${st.seen}/${st.n} dipelajari</span></div>
     <div class="ks-stack ks-n${Math.min(2, KS.q.length - 1)}"><button type="button" class="fc ks ${KS.flip ? 'flipped' : ''}" data-act="ksflip" aria-label="${KS.flip ? 'Jawaban' : 'Lihat jawaban'}">${tag}<span class="ks-sw ks-sw-r">Hafal ✓</span><span class="ks-sw ks-sw-l">Belum ✗</span>${KS.flip ? back : front}<span class="fchint tiny">${KS.flip ? 'Geser ke kanan kalau hafal, ke kiri kalau belum' : 'Ketuk kartu untuk melihat jawaban'}</span></button></div>
-    <p class="ks-swhint tiny">← Belum hafal · geser kartu · Sudah hafal →</p>
+    <div class="ks-swhint tiny"><button type="button" class="ks-go-l" data-act="ksgo" data-v="-1"><span aria-hidden="true">←</span> Belum hafal</button><span class="ks-swmid">geser kartu</span><button type="button" class="ks-go-r" data-act="ksgo" data-v="1">Sudah hafal <span aria-hidden="true">→</span></button></div>
     ${KS.flip ? `<div class="ks-ans">${ans}</div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn ghost sm" data-act="say" data-t="${esc(sayT)}">${ic('sound', 16)}Dengarkan</button></div>` : `<div class="row" style="justify-content:center"><button class="btn ghost sm" data-act="say" data-t="${esc(sayT)}">${ic('sound', 16)}Dengarkan</button></div>`}`;
 }
 function ksRedraw() { const b = $('#ksbox'); if (b) { b.innerHTML = ksBox(); applySettings(); } }
-/* geser kartu: kanan = sudah hafal (Bisa), kiri = belum hafal (Lagi); kartu terlempar lalu kartu berikutnya maju */
+/* geser kartu: kanan = sudah hafal (Bisa), kiri = belum hafal (Lagi); kartu terlempar lalu kartu berikutnya maju.
+   Dipakai geseran jari/mouse dan tombol anak panah di bawah kartu. KS.fly mencegah satu kartu dijawab dua kali. */
+function ksFling(d) {
+  const c = $('#ksbox .fc.ks'), card = KS.q[0]; if (!c || !card || KS.fly) return;
+  const kb = document.activeElement && document.activeElement.matches('.ks-swhint button:focus-visible'); /* dipakai lewat keyboard: fokus kembali ke tombol yang sama */
+  KS.fly = true; c.classList.add(d > 0 ? 'sw-r' : 'sw-l'); c.style.animation = 'none';
+  c.style.transition = 'transform .24s ease-in, opacity .24s'; c.style.transform = `translateX(${d * 560}px) rotate(${d * 26}deg)`; c.style.opacity = '0';
+  setTimeout(() => { KS.fly = false; if (KS.q[0] !== card) return; KS.flip = true; ksAnswer(d > 0 ? 2 : 0); if (kb) $(d > 0 ? '.ks-go-r' : '.ks-go-l')?.focus(); }, 210);
+}
 (() => {
   let g = null;
-  addEventListener('pointerdown', e => { const c = e.target.closest && e.target.closest('.fc.ks'); if (!c || !KS.q.length || e.button > 0) return; g = { x: e.clientX, y: e.clientY, c, dx: 0, on: false, id: e.pointerId }; });
+  addEventListener('pointerdown', e => { const c = e.target.closest && e.target.closest('.fc.ks'); if (!c || !KS.q.length || KS.fly || e.button > 0) return; g = { x: e.clientX, y: e.clientY, c, dx: 0, on: false, id: e.pointerId }; });
   addEventListener('pointermove', e => {
     if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
     if (!g.on) { if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { g = null; return; } if (Math.abs(dx) < 10) return; g.on = true; g.c.style.transition = 'none'; g.c.style.animation = 'none'; try { g.c.setPointerCapture(g.id); } catch (_) { } }
@@ -478,13 +486,13 @@ function ksRedraw() { const b = $('#ksbox'); if (b) { b.innerHTML = ksBox(); app
   const end = () => {
     if (!g) return; const s = g; g = null; if (!s.on) return;
     KS.drag = true; setTimeout(() => { KS.drag = false; }, 350);
-    if (Math.abs(s.dx) > 80) { const d = s.dx > 0 ? 1 : -1; s.c.style.transition = 'transform .24s ease-in, opacity .24s'; s.c.style.transform = `translateX(${d * 560}px) rotate(${d * 26}deg)`; s.c.style.opacity = '0'; setTimeout(() => { KS.flip = true; ksAnswer(d > 0 ? 2 : 0); }, 210); }
+    if (Math.abs(s.dx) > 80) ksFling(s.dx > 0 ? 1 : -1);
     else { s.c.style.transition = 'transform .2s ease-out'; s.c.style.transform = ''; s.c.classList.remove('sw-r', 'sw-l'); }
   };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
 })();
 function ksAnswer(a) {
-  const c = KS.q[0]; if (!c || !KS.flip) return;
+  const c = KS.q[0]; if (!c || !KS.flip || KS.fly) return;
   const r = ksNext(Store.srsCard(c.id), a), t = Store.dayNo();
   if (KS.fresh.has(c.id)) { KS.fresh.delete(c.id); Store.srsAddNew(); }
   KS.q.shift(); KS.flip = false; KS.cnt[a]++;
@@ -1488,7 +1496,8 @@ document.addEventListener('click', e => {
   else if (a === 'svch') { SV.i = (SV.i + +b.dataset.v + SV.list.length) % SV.list.length; svDraw(); svPlay(); }
   else if (a === 'svtrace') { SV.trace = !SV.trace; svDraw(); svShow(SV.trace ? 0 : D.strokes[SV.script][SV.list[SV.i][0]].p.length); }
   else if (a === 'svwipe') { const cv = $('#svcv'); if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); }
-  else if (a === 'ksflip') { if (KS.drag) return; KS.flip = !KS.flip; ksRedraw(); }
+  else if (a === 'ksgo') { const n = performance.now(); if (n - (KS.goT || -999) < 400) return; /* klik ganda tetap satu kartu */ KS.goT = n; ksFling(+b.dataset.v); }
+  else if (a === 'ksflip') { if (KS.drag || KS.fly) return; KS.flip = !KS.flip; ksRedraw(); }
   else if (a === 'ksans') ksAnswer(+b.dataset.v);
   else if (a === 'ksmore') { ksStart(KS.dk || ksDeck(KS.deck), 5); ksRedraw(); }
   else if (a === 'ksnew') { Store.srsCfg('n', +b.dataset.v); toast(b.dataset.v + ' huruf baru per hari'); rerender(); }
@@ -1574,7 +1583,7 @@ document.addEventListener('submit', e => {
   if (id !== 'tform') return; e.preventDefault();
   Store.set('target', { label: String(f.get('label')).trim(), date: f.get('date'), minutes: +f.get('minutes') || 30 }); toast('Target disimpan'); rerender();
 });
-addEventListener('keydown', e => { if ($('#ksbox') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!KS.flip && KS.q.length) { KS.flip = true; ksRedraw(); } return; } if (KS.flip && /^[1-4]$/.test(e.key)) { ksAnswer(+e.key - 1); return; } if (KS.q.length && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { KS.flip = true; ksAnswer(e.key === 'ArrowRight' ? 2 : 0); return; } } if ($('#fcbox') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { if (e.key === ' ') { e.preventDefault(); FC.flip = !FC.flip; fcRedraw(); return; } if (FC.i < FC.order.length && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { Store.toggleCheck('fc-' + FC.id, FC.order[FC.i], e.key === 'ArrowRight'); FC.i++; FC.flip = false; fcRedraw(); return; } } if (e.key === 'Escape') { if ($('#pcSheet')) pcClose(true); svClear(); $('#side').classList.remove('open'); document.querySelector('.overlay')?.remove(); } if ($('#sv') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const n = document.querySelectorAll('#sv .spaths path').length; svShow(Math.min(n, Math.max(0, SV.k + (e.key === 'ArrowRight' ? 1 : -1)))); } });
+addEventListener('keydown', e => { if ($('#ksbox') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { if (e.key === ' ' || e.key === 'Enter') { if (document.activeElement.closest('.ks-swhint')) { if (e.repeat) e.preventDefault(); return; } e.preventDefault(); if (!KS.flip && KS.q.length) { KS.flip = true; ksRedraw(); } return; } if (KS.flip && /^[1-4]$/.test(e.key)) { ksAnswer(+e.key - 1); return; } if (KS.q.length && !KS.fly && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { KS.flip = true; ksAnswer(e.key === 'ArrowRight' ? 2 : 0); return; } } if ($('#fcbox') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { if (e.key === ' ') { e.preventDefault(); FC.flip = !FC.flip; fcRedraw(); return; } if (FC.i < FC.order.length && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { Store.toggleCheck('fc-' + FC.id, FC.order[FC.i], e.key === 'ArrowRight'); FC.i++; FC.flip = false; fcRedraw(); return; } } if (e.key === 'Escape') { if ($('#pcSheet')) pcClose(true); svClear(); $('#side').classList.remove('open'); document.querySelector('.overlay')?.remove(); } if ($('#sv') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const n = document.querySelectorAll('#sv .spaths path').length; svShow(Math.min(n, Math.max(0, SV.k + (e.key === 'ArrowRight' ? 1 : -1)))); } });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; installUI(); });
 
 /* ---------- boot ---------- */
