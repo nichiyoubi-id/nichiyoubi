@@ -45,7 +45,7 @@ export async function index(out, live) {
     await go(s.page, r).catch(() => { });
     const d = await s.page.evaluate(() => {
       const B = 'h1,h2,h3,h4,li,p,dt,dd,td,summary,label', v = document.querySelector('#view');
-      if (/tidak ditemukan/i.test(v.textContent.slice(0, 200))) return null;
+      if (/tidak ditemukan|Masuk dulu, ya/i.test(v.textContent.slice(0, 200))) return null;
       const bl = [...v.querySelectorAll(B)].filter(e => !e.querySelector(B) && e.offsetParent && !e.closest('.foot,.donstrip,.phead .crumb')).map(e => e.innerText.replace(/\s+/g, ' ').trim()).filter(t => t.length > 3 && t.length < 260);
       return { title: v.querySelector('h1')?.innerText.trim() || '', blocks: [...new Set(bl)], links: [...v.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href').slice(1)) };
     });
@@ -76,6 +76,7 @@ export async function shots(jobs, dir) {
         await s.page.mouse.click(r.x + r.w / 2, r.y - y + r.h / 2); await s.page.waitForTimeout(a.wait || 350);
       }
       if (/tidak ditemukan/i.test(await s.page.evaluate(() => document.querySelector('#view').innerText.slice(0, 120)))) { bad.push(`halaman #${j.route} tidak ada`); continue; }
+      if (await s.page.evaluate(() => /Masuk dulu, ya/.test(document.querySelector('#view').innerText.slice(0, 200)))) { bad.push(`halaman #${j.route} meminta login; pakai "login": true setelah \`nyv login\`, screenshot, atau halaman lain`); continue; }
       await s.page.evaluate(() => scrollTo(0, 0));
       await s.page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map(i => { i.loading = 'eager'; return i.decode().catch(() => { }); })]));
       const head = await s.page.evaluate(() => document.querySelector('header.top').getBoundingClientRect().height);

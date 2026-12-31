@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -6,8 +7,12 @@ import http from 'node:http';
 import { createRequire } from 'node:module';
 
 export const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const REM = path.join(SKILL, 'remotion');
-export const PY = path.join(SKILL, '.venv/bin/python');
+/* Pasangan berat (node_modules, Python, model) di luar folder skill: tetap ada saat plugin diperbarui. */
+export const DATA = process.env.NYV_DATA || path.join(os.homedir(), '.nichiyoubi-video');
+export const REM = path.join(DATA, 'remotion');
+export const PY = path.join(DATA, 'venv/bin/python');
+if (!fs.existsSync(path.join(REM, 'node_modules/remotion')) || !fs.existsSync(PY)) { console.error(`Belum dipasang. Jalankan: bash "${path.join(SKILL, 'scripts/setup.sh')}"`); process.exit(1); }
+fs.cpSync(path.join(SKILL, 'remotion/src'), path.join(REM, 'src'), { recursive: true });
 export const LIVE = 'https://nichiyoubi.my.id/';
 export const req = createRequire(path.join(REM, 'package.json'));
 export const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -28,10 +33,10 @@ export function chrome(headlessShell) {
   return ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(fs.existsSync) || null;
 }
 
-/* Akar repo situs = folder di atas skill yang punya index.html + data/levels.json. */
+/* Akar repo situs: NYV_SITUS, atau folder di atas skill / folder kerja. null = pakai situs online. */
 export function siteRoot() {
-  let d = SKILL;
-  while (d !== path.dirname(d)) { if (fs.existsSync(path.join(d, 'index.html')) && fs.existsSync(path.join(d, 'data/levels.json'))) return d; d = path.dirname(d); }
+  for (let d of [process.env.NYV_SITUS, SKILL, process.cwd()].filter(Boolean).map(x => path.resolve(x)))
+    for (; ; d = path.dirname(d)) { if (fs.existsSync(path.join(d, 'index.html')) && fs.existsSync(path.join(d, 'data/imjapan.json'))) return d; if (d === path.dirname(d)) break; }
   return null;
 }
 const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webp: 'image/webp', png: 'image/png', svg: 'image/svg+xml', webmanifest: 'application/json' };

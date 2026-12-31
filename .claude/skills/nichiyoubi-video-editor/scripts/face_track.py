@@ -3,14 +3,14 @@
 Skala tetap sepanjang video (tidak berdenyut), posisi mengikuti wajah dengan halus.
 60px teratas layar bawah tertutup subtitle, jadi rambut selalu ditaruh di bawahnya.
 """
-import json, subprocess, sys
+import json, os, subprocess, sys
 from pathlib import Path
 import numpy as np
 import mediapipe as mp
 from mediapipe.tasks.python import BaseOptions, vision
 
 VW, VH, TUTUP = 1080, 960, 60
-SKILL = Path(__file__).resolve().parent.parent
+DATA = Path(os.environ.get("NYV_DATA") or Path.home() / ".nichiyoubi-video")
 video, out = sys.argv[1], Path(sys.argv[2])
 # Bagian tinggi layar bawah yang diisi kepala (rambut..dagu). 0.60 = kepala sampai dada; 0.72 = dekat.
 RASIO = float(sys.argv[3]) if len(sys.argv) > 3 else 0.60
@@ -20,7 +20,7 @@ FPS = 10
 k = min(1.0, 640 / max(W, H))
 w, h = int(W * k) // 2 * 2, int(H * k) // 2 * 2
 det = vision.FaceDetector.create_from_options(vision.FaceDetectorOptions(
-    base_options=BaseOptions(model_asset_path=str(SKILL / "model" / "blaze_face_short_range.tflite")), min_detection_confidence=0.5))
+    base_options=BaseOptions(model_asset_path=str(DATA / "model" / "blaze_face_short_range.tflite")), min_detection_confidence=0.5))
 p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", video, "-vf", f"fps={FPS},scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 kotak = []
 while True:

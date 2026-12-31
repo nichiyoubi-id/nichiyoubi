@@ -8,15 +8,17 @@ description: Edit video talking-head NichiYoubi menjadi video vertikal split-scr
 Masukan: `input.mp4` (wajib), `script.txt` (opsional), screenshot atau rekaman layar (opsional).
 Hasil: `video-output/<nama>/output.mp4`, 1080x1920, 30 atau 60fps mengikuti rekaman, -14 LUFS.
 
-Di bawah, `NYV` = `node .claude/skills/nichiyoubi-video-editor/scripts/nyv.mjs`. Jalankan dari akar repo.
+Di bawah, `SKILL` = folder tempat SKILL.md ini berada, dan `NYV` = `node "SKILL/scripts/nyv.mjs"`. Jalankan dari folder proyek pengguna; hasil masuk ke `video-output/` di sana.
+
+**Sumber tampilan situs**, dipilih otomatis: kode repo NichiYoubi bila skill dijalankan di dalamnya (atau `NYV_SITUS=/path/repo`), selain itu situs online nichiyoubi.my.id. Online tanpa login, halaman `mod-...`, `eval-...`, dan latihan terkunci; panduan jalur, IM Japan, SSW, dan roadmap tetap terbuka. Host yang harus diizinkan: `nichiyoubi.my.id`, `huggingface.co`, `us.aws.cdn.hf.co`.
 
 ## Alur
 
-**0. Pasang (sekali per mesin):** `bash .claude/skills/nichiyoubi-video-editor/scripts/setup.sh`
+**0. Pasang (sekali per mesin):** `bash "SKILL/scripts/setup.sh"` (terpasang di `~/.nichiyoubi-video`)
 
 **1. Siapkan:** `NYV siapkan input.mp4 --nama judul-pendek [--naskah script.txt]`
 Membuat transkrip berwaktu, pelacakan wajah, indeks teks seluruh situs, dan draf `scenes.json`.
-`--online` membaca situs online; tanpa itu dipakai kode situs di repo ini.
+`--online` membaca situs online; tanpa itu dipakai kode repo bila tersedia.
 
 **2. Tinjau transkrip.** Baca `transcript.json`. Betulkan nama atau angka yang salah dengar langsung di kolom `w`.
 
@@ -41,7 +43,7 @@ Format lengkap ada di [references/adegan.md](references/adegan.md); contoh jadi 
 
 ## Halaman Premium
 
-Kode di repo hanya memuat materi gratis. Untuk halaman Premium, pengguna menjalankan `NYV login` di komputernya sendiri: jendela Chrome terbuka, pengguna login sendiri, sesi tersimpan di `~/.nichiyoubi-video` (di luar repo). Lalu beri `"login": true` pada `screen`.
+Tanpa login hanya materi gratis yang terlihat. Untuk halaman Premium, pengguna menjalankan `NYV login` di komputernya sendiri: jendela Chrome terbuka, pengguna login sendiri, sesi tersimpan di `~/.nichiyoubi-video` (di luar repo). Lalu beri `"login": true` pada `screen`.
 - Sesi Chrome harian pengguna tidak bisa dipakai otomatis; Chrome melarangnya. Jangan meminta kata sandi atau kode aktivasi.
 - Di cloud tidak ada jendela Chrome. Minta screenshot dan pakai `screen.type: "image"`.
 - Video ini publik. Tampilkan judul, daftar bab, atau satu contoh; jangan menampilkan isi modul atau kunci jawaban Premium secara utuh. Pastikan email dan nama akun tidak terlihat.
@@ -50,7 +52,7 @@ Kode di repo hanya memuat materi gratis. Untuk halaman Premium, pengguna menjala
 
 - Skill ini tidak memotong jeda atau take ulang. Kalau rekaman masih mentah berjeda, potong dulu (misalnya skill `edit-video-mentah`), baru jalankan langkah 1.
 - Bagian bawah HP memang melewati garis tengah supaya tulisan situs besar dan terbaca.
-- Folder `video-output/` diabaikan git. Jangan commit video pengguna; repo ini dipublikasikan sebagai situs.
+- Jangan commit `video-output/`; di repo NichiYoubi folder itu sudah diabaikan git karena repo dipublikasikan sebagai situs.
 - Whisper mengunduh model dari `huggingface.co` dan `us.aws.cdn.hf.co`. Kalau diblokir, dipakai sherpa-onnx dan waktu per kata menjadi taksiran (pernah meleset sampai 0,7 detik); izinkan kedua host itu untuk hasil terbaik.
 - Remotion gratis untuk perorangan dan tim sampai 3 orang; perusahaan lebih besar perlu lisensi (remotion.dev/license).
 
@@ -59,6 +61,7 @@ Kode di repo hanya memuat materi gratis. Untuk halaman Premium, pengguna menjala
 | Berkas | Tugas |
 |---|---|
 | `scripts/nyv.mjs` | Semua perintah |
+| `scripts/kemas.sh` | Kemas skill menjadi plugin |
 | `scripts/transcribe.py` | Whisper, kamus istilah, penyelarasan naskah |
 | `scripts/face_track.py` | Jendela potong yang mengikuti wajah |
 | `scripts/site.mjs` | Indeks situs, tangkapan layar, koordinat elemen |

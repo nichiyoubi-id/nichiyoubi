@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { read, write, when, probe, siteRoot, norm } from './lib.mjs';
+import { execFileSync } from 'node:child_process';
+import { read, write, when, probe, siteRoot, norm, LIVE } from './lib.mjs';
 import { shots } from './site.mjs';
 
 const UNIT = /^(cm|kg|km|tahun|bulan|minggu|hari|juta|ribu|persen|soal|menit|kali|jam|yen|rupiah)\b/i;
@@ -35,7 +36,7 @@ export async function build(dir, { fps, capture = true } = {}) {
     if (sc.type === 'site') { sc.shot = createHash('md5').update(JSON.stringify([sc.route, !!sc.login, sc.actions || []])).digest('hex').slice(0, 8); const j = jobs[sc.shot] ||= { key: sc.shot, route: sc.route, live: !!sc.login, actions: sc.actions, targets: new Set(), real: [] }; (s.moves || []).forEach(m => { if (m.to) j.targets.add(m.to); if (m.do === 'click' && m.nyata) { if (sc.login) err.push(`${W}: klik nyata tidak boleh di akun login (mengubah progresmu)`); else j.real.push(m.to); } }); }
     else if (sc.type === 'image') { const n = copy(sc.src); if (n) { const p = probe(path.join(pub, n)).v, k = 390 / p.width; sc.shot = n; media[n] = { src: n, topH: 0, w: 390, h: p.height * k, bg: '#101E32', rects: {}, k }; } }
     else if (sc.type === 'video') sc.src = copy(sc.src);
-    else if (sc.type === 'ui') { sc.props = JSON.parse(JSON.stringify(sc.props || {}), (k, x) => k === 'at' ? T(x, start, W + ' ui') : x); if (sc.props.maskot) { const r = siteRoot(); sc.props.maskot = copy(r ? path.join(r, 'assets/img/maskot', sc.props.maskot + '.webp') : sc.props.maskot); } }
+    else if (sc.type === 'ui') { sc.props = JSON.parse(JSON.stringify(sc.props || {}), (k, x) => k === 'at' ? T(x, start, W + ' ui') : x); if (sc.props.maskot) { const r = siteRoot(), n = path.basename(sc.props.maskot) + '.webp', g = r ? path.join(r, 'assets/img/maskot', n) : f(n); if (!r && !fs.existsSync(g)) { try { execFileSync('curl', ['-fsS', '-m', '30', '-o', g, `${LIVE}assets/img/maskot/${n}`]); } catch { } } sc.props.maskot = copy(g); } }
     else err.push(`${W}: screen.type "${sc.type}" tidak dikenal`);
     let last = start;
     o.moves = (s.moves || []).map((m, j) => { const at = T(m.at ?? start, start, `${W} gerakan ${j + 1}`); return { ...m, at, ...(m.for || /highlight|popup|badge/.test(m.do) ? { until: +(at + (m.for || 2.4)).toFixed(3) } : {}) }; }).sort((a, b) => a.at - b.at);

@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # unduhan HTTP biasa; jalur Xet butuh host tambahan dan lama gagalnya
-SKILL = Path(__file__).resolve().parent.parent
+DATA = Path(os.environ.get("NYV_DATA") or Path.home() / ".nichiyoubi-video")
 SR = 16000
 # Salah dengar yang umum. Kunci: regex huruf kecil.
 KAMUS = [
@@ -71,7 +71,7 @@ def sebar(kata, a, b, en, ambang):
 
 def pakai_sherpa(wav):
     import sherpa_onnx
-    d = SKILL / "model" / "sherpa-onnx-whisper-turbo"
+    d = DATA / "model" / "sherpa-onnx-whisper-turbo"
     if not d.exists():
         url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2"
         print("Mengunduh model Whisper turbo (538 MB, sekali saja)...", flush=True)
