@@ -16,6 +16,7 @@ const HELP = `node nyv.mjs <perintah>
   intip   <folder> [--di 3,12.5,20]                                 gambar diam (default: tengah setiap adegan)
   render  <folder> [--fps 30|60] [--draf]                           MP4 1080x1920 + pemeriksaan hasil
   cari    <folder> "kata"                                           cari teks di indeks situs
+  bingkai <folder> --kepala 0.60                                    jarak wajah: 0.50 jauh, 0.60 sampai dada, 0.72 dekat
   login                                                             simpan sesi Premium (Chrome di komputermu)`;
 const dir = pos[0] && path.resolve(pos[0]), f = n => path.join(dir, n);
 const CLI = path.join(REM, 'node_modules/@remotion/cli/remotion-cli.js');
@@ -39,7 +40,7 @@ if (cmd === 'siapkan') {
   write(g('sumber.json'), { src });
   // Empat pekerjaan ini tidak saling menunggu, kecuali wajah (butuh video.mp4)
   const jalan = (c, a) => new Promise((ok, no) => { const p = spawn(c, a); let out = '', e = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => e += d); p.on('error', no); p.on('close', k => k ? no(Error(`${path.basename(a[0]?.endsWith?.('.py') ? a[0] : c)}: ${e.slice(-800)}`)) : ok(out.trim())); });
-  const video = async () => { await jalan('ffmpeg', ['-v', 'error', '-y', '-i', src, '-map', '0:v:0', '-vf', vf, '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-g', '30', '-movflags', '+faststart', g('public/video.mp4')]); return jalan(PY, [path.join(SKILL, 'scripts/face_track.py'), g('public/video.mp4'), g('face.json')]); };
+  const video = async () => { await jalan('ffmpeg', ['-v', 'error', '-y', '-i', src, '-map', '0:v:0', '-vf', vf, '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-g', '30', '-movflags', '+faststart', g('public/video.mp4')]); return jalan(PY, [path.join(SKILL, 'scripts/face_track.py'), g('public/video.mp4'), g('face.json'), ...(o.kepala ? [String(o.kepala)] : [])]); };
   const suara = () => jalan(PY, [path.join(SKILL, 'scripts/transcribe.py'), src, g('transcript.json'), ...(o.naskah ? ['--script', path.resolve(o.naskah)] : []), ...(o.mesin ? ['--engine', o.mesin] : [])]);
   const [wajah, teks, pages] = await Promise.all([video(), suara(), index(g('situs.json'), !!o.online)]).catch(e => die(e.message));
   console.log(teks.split('\n').filter(x => !/^sandbox image/.test(x)).join('\n') + '\n' + wajah);
@@ -63,6 +64,7 @@ else if (cmd === 'intip') {
   if (!o.draf && (q.v.width !== 1080 || q.v.height !== 1920)) bad.push(`ukuran ${q.v.width}x${q.v.height}`); if (Math.abs(q.fps - p.fps) > 0.1) bad.push(`fps ${q.fps}`); if (Math.abs(q.dur - p.duration) > 0.15) bad.push(`durasi ${q.dur} vs ${p.duration}`); if (!q.a) bad.push('tanpa suara'); if (/black_start/.test(lu)) bad.push('ada layar hitam'); if (Math.abs(I + 14) > 1.5) bad.push(`kenyaringan ${I} LUFS`);
   sh('ffmpeg', ['-v', 'error', '-y', '-i', out, '-vf', `fps=${(20 / p.duration).toFixed(4)},scale=270:-1,tile=10x2`, '-frames:v', '1', f('lembar.jpg')]);
   console.log(`${bad.length ? 'PERIKSA: ' + bad.join('; ') : 'Lulus pemeriksaan'} | ${q.v.width}x${q.v.height} ${q.fps}fps ${q.dur.toFixed(1)}dtk ${I} LUFS ${(fs.statSync(out).size / 1e6).toFixed(1)}MB | render ${((Date.now() - t0) / 1000).toFixed(0)} detik\n${out}\nLembar periksa: ${f('lembar.jpg')}`); if (bad.length) process.exit(1);
-} else if (cmd === 'cari') { const q = String(pos[1] || '').toLowerCase(); for (const p of read(f('situs.json'))) p.blocks.filter(b => b.toLowerCase().includes(q)).slice(0, 4).forEach(b => console.log(`#${p.route}  teks:${b}`)); }
+} else if (cmd === 'bingkai') sh(PY, [path.join(SKILL, 'scripts/face_track.py'), f('public/video.mp4'), f('face.json'), String(o.kepala || 0.6)], { stdio: ['ignore', 'inherit', 'ignore'] });
+else if (cmd === 'cari') { const q = String(pos[1] || '').toLowerCase(); for (const p of read(f('situs.json'))) p.blocks.filter(b => b.toLowerCase().includes(q)).slice(0, 4).forEach(b => console.log(`#${p.route}  teks:${b}`)); }
 else if (cmd === 'login') await login();
 else console.log(HELP);

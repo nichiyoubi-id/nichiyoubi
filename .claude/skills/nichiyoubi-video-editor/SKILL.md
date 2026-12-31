@@ -35,6 +35,8 @@ Format lengkap ada di [references/adegan.md](references/adegan.md); contoh jadi 
 
 **6. Render:** `NYV render <folder>` (`--draf` untuk pratinjau cepat setengah ukuran). Harus tertulis "Lulus pemeriksaan". Buka `lembar.jpg` sebelum menyerahkan hasil.
 
+**Jarak wajah:** bawaannya kepala sampai dada. "Terlalu dekat" atau "kejauhan": `NYV bingkai <folder> --kepala 0.50` (makin kecil makin jauh; 0.72 = dekat), lalu langkah 5 dan 6. Kalau bidang yang diminta lebih lebar dari rekaman, sisi kiri-kanan disambung dari tepi latar; periksa sambungannya.
+
 **Revisi:** ubah `scenes.json` atau `transcript.json`, lalu ulangi langkah 5 dan 6. Jangan ulangi langkah 1.
 
 ## Halaman Premium

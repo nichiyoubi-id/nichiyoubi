@@ -63,6 +63,6 @@ export async function build(dir, { fps, capture = true } = {}) {
   warn.forEach(x => console.log('  perhatikan: ' + x));
   if (err.length) { [...new Set(err)].forEach(x => console.log('  SALAH: ' + x)); return null; }
   const rate = fps || (v.fps >= 49 ? 60 : 30);
-  const props = { fps: rate, duration: dur, video: 'video.mp4', brand: sj.brand || 'nichiyoubi.my.id', scenes, captions: captions(tr, sj.captionMax), face, shots: S };
+  const props = { fps: rate, duration: dur, video: face.video || 'video.mp4', brand: sj.brand || 'nichiyoubi.my.id', scenes, captions: captions(tr, sj.captionMax), face, shots: S };
   write(f('props.json'), props); console.log(`Rencana sah: ${scenes.length} adegan, ${props.captions.length} subtitle, ${dur.toFixed(1)} detik, ${rate}fps`); return props;
 }
