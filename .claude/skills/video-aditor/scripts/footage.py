@@ -67,6 +67,7 @@ else:
     d = meta(o.title); f = f"clips/{o.name}.mp4"; os.makedirs(o.work + "/clips", exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(o.i), "-t", str(o.dur), "-i", raw(d), "-an", "-c:v", "libx264", "-crf", "15", "-preset", "fast", "-pix_fmt", "yuv420p", f"{o.work}/{f}"], check=True)
     p = o.work + "/clips.json"; c = json.load(open(p)) if os.path.exists(p) else {}
-    au = re.split(r"[/(|]", d["author"])[0].replace("User:", "").strip()[:26]
-    c[o.name] = {"file": f, "focus": o.focus, "dur": o.dur, "credit": f"Footage: {au}, {d['license']}", "source": {k: d[k] for k in ("title", "author", "license", "license_url", "date", "page")} | {"in": o.i}}
+    au = re.split(r"[/(|]", d["author"])[0].replace("User:", "").strip()
+    au = "U.S. Navy" if "U.S. Navy" in au else au[:26]; lic = "domain publik" if d["license"].lower().startswith(("public", "pdm", "cc0")) else d["license"]
+    c[o.name] = {"file": f, "focus": o.focus, "dur": o.dur, "credit": f"Footage: {au}, {lic}", "source": {k: d[k] for k in ("title", "author", "license", "license_url", "date", "page")} | {"in": o.i}}
     json.dump(c, open(p, "w"), ensure_ascii=False, indent=1); print("OK", o.name, "|", d["license"], "|", d["author"], "|", d["page"])

@@ -1,0 +1,841 @@
+{
+ "fps": 30,
+ "capY": 1390,
+ "capChars": 22,
+ "images": {
+  "logo": "img/logo.png",
+  "jalur": "img/jalur_full.png",
+  "home": "img/home_full.png",
+  "cek": "img/cek-jalur_full.png"
+ },
+ "speech": [
+  {
+   "audio": "clips/hook.mov",
+   "transcript": "hook.json",
+   "at": 0,
+   "in": 0,
+   "out": 4.45,
+   "fixes": {
+    "2": "ke Jepang?",
+    "3": "Jangan",
+    "5": "modal",
+    "6": "nekat"
+   }
+  },
+  {
+   "audio": "audio/vo.mp3",
+   "transcript": "vo_new.json",
+   "in": 4.8,
+   "at": 4.5,
+   "fixes": {
+    "23": "sekadar",
+    "64": "IM",
+    "65": "",
+    "69": "Tokutei Ginou,",
+    "101": "nichiyoubi.my.id",
+    "105": "karier"
+   }
+  }
+ ],
+ "music": {
+  "bpm": 92,
+  "db": -15,
+  "moods": [
+   {
+    "from": 0,
+    "mood": "tense"
+   },
+   {
+    "from": 4.5,
+    "mood": "calm"
+   },
+   {
+    "from": 36.3,
+    "mood": "tense"
+   },
+   {
+    "from": 41.3,
+    "mood": "lift"
+   }
+  ]
+ },
+ "clips": {
+  "wajah": {
+   "file": "clips/hook.mov",
+   "grade": false,
+   "dur": 4.7
+  },
+  "bandara": {
+   "file": "clips/bandara.mp4",
+   "focus": 0.47,
+   "dur": 2.6,
+   "credit": "Footage: Nesnad, CC BY-SA 4.0",
+   "source": {
+    "title": "File:Landing aircraft - Haneda - 2021 3 31.webm",
+    "author": "Nesnad",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "2021-03-31",
+    "page": "https://commons.wikimedia.org/wiki/File:Landing_aircraft_-_Haneda_-_2021_3_31.webm",
+    "in": 9.8
+   }
+  },
+  "tokyo": {
+   "file": "clips/tokyo.mp4",
+   "focus": 0.5,
+   "dur": 2.0,
+   "credit": "Footage: Basile Morin, CC BY-SA 4.0",
+   "source": {
+    "title": "File:Shibuya Crossing, Tokyo, Japan (video).webm",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "2019-06-07",
+    "page": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Tokyo,_Japan_(video).webm",
+    "in": 29.0
+   }
+  },
+  "pabrik": {
+   "file": "clips/pabrik.mp4",
+   "focus": 0.22,
+   "dur": 2.6,
+   "credit": "Footage: U.S. Navy, domain publik",
+   "source": {
+    "title": "File:Sasebo Heavy Industries Factory Tour Day (997544).webm",
+    "author": "U.S. Navy video by Petty Officer 2nd Class  Colin Lightner",
+    "license": "Public domain",
+    "license_url": "",
+    "date": "Taken on 22 February",
+    "page": "https://commons.wikimedia.org/wiki/File:Sasebo_Heavy_Industries_Factory_Tour_Day_(997544).webm",
+    "in": 15.8
+   }
+  },
+  "las": {
+   "file": "clips/las.mp4",
+   "focus": 0.33,
+   "dur": 2.0,
+   "credit": "Footage: U.S. Navy, domain publik",
+   "source": {
+    "title": "File:Sasebo Heavy Industries Factory Tour Day (997544).webm",
+    "author": "U.S. Navy video by Petty Officer 2nd Class  Colin Lightner",
+    "license": "Public domain",
+    "license_url": "",
+    "date": "Taken on 22 February",
+    "page": "https://commons.wikimedia.org/wiki/File:Sasebo_Heavy_Industries_Factory_Tour_Day_(997544).webm",
+    "in": 10.3
+   }
+  },
+  "shinkansen": {
+   "file": "clips/tokyo2.mp4",
+   "focus": 0.5,
+   "dur": 3.6,
+   "credit": "Footage: Basile Morin, CC BY-SA 4.0",
+   "source": {
+    "title": "File:Shibuya Crossing, Tokyo, Japan (video).webm",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "2019-06-07",
+    "page": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Tokyo,_Japan_(video).webm",
+    "in": 0.5
+   },
+   "size": [
+    1080,
+    620
+   ],
+   "crop": "iw:ih*.8:0:ih*.1"
+  },
+  "tokyo2": {
+   "file": "clips/shinkansen.mp4",
+   "focus": 0.5,
+   "dur": 1.6,
+   "credit": "Footage: Tohoku Railway Movies, CC BY 3.0",
+   "source": {
+    "title": "File:Shinkansen E2, E3, E4, E5, E6 and H5.webm",
+    "author": "仙台撮り鉄 / Tohoku Railway Movies",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "date": "2016-11-11",
+    "page": "https://commons.wikimedia.org/wiki/File:Shinkansen_E2,_E3,_E4,_E5,_E6_and_H5.webm",
+    "in": 231.9
+   },
+   "size": [
+    1080,
+    620
+   ],
+   "crop": "iw:ih*.66:0:ih*.12"
+  },
+  "pabrik2": {
+   "file": "clips/pabrik2.mp4",
+   "focus": 0.5,
+   "dur": 1.6,
+   "credit": "Footage: U.S. Navy, domain publik",
+   "source": {
+    "title": "File:Sasebo Heavy Industries Factory Tour Day (997544).webm",
+    "author": "U.S. Navy video by Petty Officer 2nd Class  Colin Lightner",
+    "license": "Public domain",
+    "license_url": "",
+    "date": "Taken on 22 February",
+    "page": "https://commons.wikimedia.org/wiki/File:Sasebo_Heavy_Industries_Factory_Tour_Day_(997544).webm",
+    "in": 12.2
+   },
+   "size": [
+    1080,
+    620
+   ],
+   "crop": "iw*.72:ih*.72:0:ih*.08"
+  },
+  "tani": {
+   "file": "clips/tani.mp4",
+   "focus": 0.5,
+   "dur": 1.6,
+   "credit": "Footage: Nesnad, CC BY-SA 4.0",
+   "source": {
+    "title": "File:Rice transplanter in use - rural Kanagawa - 2023 June 13.webm",
+    "author": "Nesnad",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "2023-06-13",
+    "page": "https://commons.wikimedia.org/wiki/File:Rice_transplanter_in_use_-_rural_Kanagawa_-_2023_June_13.webm",
+    "in": 3.0
+   },
+   "size": [
+    1080,
+    620
+   ],
+   "crop": "iw*.62:ih*.62:iw*.14:ih*.22"
+  },
+  "kota": {
+   "file": "clips/kota.mp4",
+   "focus": 0.5,
+   "dur": 2.0,
+   "credit": "Footage: Tohoku Railway Movies, CC BY 3.0",
+   "source": {
+    "title": "File:Shinkansen E2, E3, E4, E5, E6 and H5.webm",
+    "author": "仙台撮り鉄 / Tohoku Railway Movies",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "date": "2016-11-11",
+    "page": "https://commons.wikimedia.org/wiki/File:Shinkansen_E2,_E3,_E4,_E5,_E6_and_H5.webm",
+    "in": 234.4
+   },
+   "size": [
+    1080,
+    620
+   ],
+   "crop": "iw:ih*.66:0:ih*.12"
+  },
+  "fuji": {
+   "file": "clips/fuji.mp4",
+   "focus": 0.42,
+   "dur": 2.6,
+   "credit": "Footage: Nesnad, CC BY-SA 3.0",
+   "source": {
+    "title": "File:Fujisan-video-views-airplane-bullet-train2014.ogv",
+    "author": "Nesnad",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "date": "2014-01",
+    "page": "https://commons.wikimedia.org/wiki/File:Fujisan-video-views-airplane-bullet-train2014.ogv",
+    "in": 43.8
+   }
+  },
+  "akhir": {
+   "file": "clips/akhir.mp4",
+   "focus": 0.4,
+   "dur": 4.8,
+   "credit": "Footage: Nesnad, CC BY-SA 3.0",
+   "source": {
+    "title": "File:Fuji aerial stabilized video.webm",
+    "author": "Nesnad",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "date": "2022-08-27 04:06",
+    "page": "https://commons.wikimedia.org/wiki/File:Fuji_aerial_stabilized_video.webm",
+    "in": 14.0
+   }
+  }
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "clip": "wajah",
+   "from": 0,
+   "to": 4.5,
+   "punch": [
+    {
+     "at": 1.05,
+     "z": 0.12
+    },
+    {
+     "at": 3.2,
+     "z": 0.1
+    }
+   ],
+   "fx": 0.42,
+   "fy": 0.3
+  },
+  {
+   "type": "footage",
+   "clip": "bandara",
+   "from": 4.5,
+   "to": 6.72,
+   "credit": "Footage: Nesnad, CC BY-SA 4.0"
+  },
+  {
+   "type": "footage",
+   "clip": "tokyo",
+   "from": 6.72,
+   "to": 8.1,
+   "credit": "Footage: Basile Morin, CC BY-SA 4.0"
+  },
+  {
+   "type": "footage",
+   "clip": "pabrik",
+   "from": 8.1,
+   "to": 10.3,
+   "credit": "Footage: U.S. Navy, domain publik",
+   "big": {
+    "text": [
+     "Bukan sekadar",
+     "gaji tinggi"
+    ],
+    "at": 8.2,
+    "y": 300,
+    "size": 118,
+    "strike": 1,
+    "strikeAt": 9.35,
+    "strikeColor": "#55D5F4"
+   }
+  },
+  {
+   "type": "checklist",
+   "from": 10.3,
+   "to": 14.2,
+   "enter": "slide",
+   "glyph": "則",
+   "items": [
+    {
+     "text": "Proses",
+     "sub": "Pendaftaran, seleksi, pelatihan",
+     "at": 10.62
+    },
+    {
+     "text": "Persyaratan",
+     "sub": "Bahasa, keterampilan, dokumen",
+     "at": 11.38
+    },
+    {
+     "text": "Aturan",
+     "sub": "Berbeda di setiap jalur",
+     "at": 12.5
+    }
+   ]
+  },
+  {
+   "type": "route",
+   "from": 14.2,
+   "to": 16.15,
+   "at": 14.25,
+   "pickAt": 15.4,
+   "capY": 1510
+  },
+  {
+   "type": "receipt",
+   "from": 16.15,
+   "to": 18.02,
+   "title": "Rincian biaya",
+   "rows": [
+    "Pelatihan",
+    "Dokumen & visa",
+    "Tiket",
+    "Biaya lembaga"
+   ],
+   "note": "Minta rinciannya secara tertulis",
+   "noteAt": 17.0
+  },
+  {
+   "type": "verify",
+   "from": 18.02,
+   "to": 19.9,
+   "enter": "slide",
+   "source": "Sumber: perjanjian magang RI-Jepang, MHLW",
+   "kicker": "Cek sebelum mendaftar",
+   "title": "Legalitas lembaga",
+   "rows": [
+    "Diakui pemerintah Indonesia",
+    "Dasar biayanya diumumkan",
+    "Tanpa uang jaminan"
+   ],
+   "stamp": "WAJIB CEK",
+   "stampAt": 19.0
+  },
+  {
+   "type": "strokes",
+   "from": 19.9,
+   "to": 22.3,
+   "chars": [
+    {
+     "p": [
+      "M24.53,22.75c1.25,1.5,1.62,3.75,1.12,6.38c-3,15.88-9,32.5-7.38,47.62c2.02,18.84,4.5,5.75,8.5-3.5",
+      "M53.2,30.64c0.96,0.79,2.44,1.58,5.1,1.35c6.98-0.61,15.01-3.3,22.04-3.36c13.19-0.11,1.5,3.75-8.39,7.35",
+      "M52.53,68c1.76,12.92,11.92,16.01,24.23,14.93c5.08-0.45,8.9-0.8,14.27-2.06"
+     ],
+     "n": [
+      [
+       16.79,
+       22.13
+      ],
+      [
+       46.91,
+       29.0
+      ],
+      [
+       46.41,
+       66.0
+      ]
+     ]
+    },
+    {
+     "p": [
+      "M24.51,18.75c1.25,1.5,2.15,4,1.62,6.62c-3.5,17.63-6.98,37.4-4,55.88c2.5,15.5,1.12,2,5.62-6.25",
+      "M53.08,21.13c1.9,1.28,3.82,1.76,6.14,1.4c7.36-1.17,13.73-2.4,18.41-3.73c2.46-0.7,4.69-1.05,6.13-1.05",
+      "M53.83,44.3c2.21,1.44,4.46,1.98,7.16,1.57c8.59-1.31,15.78-2.44,21.23-3.94c2.87-0.79,5.72-1.18,7.41-1.18",
+      "M72.51,23c1.38,1.62,1.62,4.12,1.62,6.5c0,2.38,2,35.12,2,44.5c0,17.5-29.88,17.12-29.88,8c0-9.75,21.38-7.88,29.5-2.88c5.33,3.28,12,8.25,13.38,9.38"
+     ],
+     "n": [
+      [
+       17.13,
+       18.13
+      ],
+      [
+       46.38,
+       20.5
+      ],
+      [
+       45.51,
+       46.0
+      ],
+      [
+       66.13,
+       29.38
+      ]
+     ]
+    },
+    {
+     "p": [
+      "M56.35,16.5c0.75,1.75,1.13,5.83-0.38,8.25c-7,11.25-27.22,43.47-33.88,54.37c-9,14.75-7.62,16.25,1.5,1.25c17.86-29.36,32-23.76,32-6.75c0,25,19,26.5,34.25-5"
+     ],
+     "n": [
+      [
+       45.85,
+       15.88
+      ]
+     ]
+    },
+    {
+     "p": [
+      "M34.75,27c1.12,0.88,2.91,2.01,6,1.5c7.62-1.25,14.11-2.56,22.38-2.62c15.5-0.12,5.88,5-5.75,9",
+      "M30,68.38c2.25,14.5,15.26,17.96,31,16.75c6.5-0.5,11.88-1.25,17.62-2.88",
+      "M80.37,16.25c2.75,1.75,6,5.38,7.75,8.5",
+      "M86.75,11.38c3.06,1.57,6.68,4.82,8.62,7.62"
+     ],
+     "n": [
+      [
+       28.0,
+       26.13
+      ],
+      [
+       23.75,
+       68.38
+      ],
+      [
+       72.75,
+       15.25
+      ],
+      [
+       78.88,
+       10.13
+      ]
+     ]
+    }
+   ],
+   "done": 21.9,
+   "source": "nihongo = bahasa Jepang | goresan: KanjiVG, CC BY-SA 3.0"
+  },
+  {
+   "type": "footage",
+   "clip": "las",
+   "from": 22.3,
+   "to": 23.85,
+   "credit": "Footage: U.S. Navy, domain publik"
+  },
+  {
+   "type": "paths",
+   "from": 23.85,
+   "to": 31.95,
+   "enter": "slide",
+   "source": "Status per 28 Des 2026. Sumber: ISA, MOFA, IM Japan",
+   "noCaption": false,
+   "capY": 1500,
+   "intro": {
+    "clip": "shinkansen",
+    "credit": "Footage: Basile Morin, CC BY-SA 4.0"
+   },
+   "items": [
+    {
+     "name": "IM Japan",
+     "jp": "技能実習",
+     "status": "Masa transisi.",
+     "color": "#9A6412",
+     "sub": "Lewat Kemnaker dan IM Japan",
+     "at": 26.95,
+     "clip": "tokyo2",
+     "credit": "Footage: Tohoku Railway Movies, CC BY 3.0"
+    },
+    {
+     "name": "Magang Swasta",
+     "jp": "技能実習",
+     "status": "Masa transisi.",
+     "color": "#9A6412",
+     "sub": "Lewat lembaga pengirim (SO)",
+     "at": 28.0,
+     "clip": "pabrik2",
+     "credit": "Footage: U.S. Navy, domain publik"
+    },
+    {
+     "name": "Tokutei Ginou",
+     "jp": "特定技能",
+     "status": "Aktif.",
+     "sub": "Pekerja berketerampilan spesifik",
+     "at": 29.18,
+     "clip": "tani",
+     "credit": "Footage: Nesnad, CC BY-SA 4.0"
+    },
+    {
+     "name": "Ikusei Shuro",
+     "jp": "育成就労",
+     "status": "Mulai 1 April 2027.",
+     "color": "#0B6F90",
+     "sub": "Pengganti sistem magang",
+     "at": 30.4,
+     "clip": "kota",
+     "credit": "Footage: Tohoku Railway Movies, CC BY 3.0"
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "from": 31.95,
+   "to": 36.4,
+   "source": "Sumber: ISA, MOFA, portal IM Japan",
+   "title": "Syaratnya berbeda",
+   "step": 0.55,
+   "rows": [
+    [
+     "IM Japan",
+     "Tes matematika, fisik, bahasa"
+    ],
+    [
+     "Magang Swasta",
+     "Seleksi SO, lalu wawancara perusahaan"
+    ],
+    [
+     "Tokutei Ginou",
+     "Bahasa setara A2 + ujian keterampilan"
+    ],
+    [
+     "Ikusei Shuro",
+     "Ujian atau kursus bahasa setara A1"
+    ]
+   ]
+  },
+  {
+   "type": "footage",
+   "clip": "fuji",
+   "from": 36.4,
+   "to": 38.6,
+   "credit": "Footage: Nesnad, CC BY-SA 3.0"
+  },
+  {
+   "type": "chat",
+   "from": 38.6,
+   "to": 41.3,
+   "name": "Agen Kerja Jepang",
+   "label": "Ilustrasi, bukan percakapan nyata",
+   "items": [
+    {
+     "text": "Gaji besar, pasti lolos!",
+     "at": 38.7
+    },
+    {
+     "text": "Tanpa tes. Berangkat bulan depan.",
+     "at": 39.2
+    },
+    {
+     "text": "Transfer uang jaminan dulu ya.",
+     "at": 39.75,
+     "red": true
+    }
+   ],
+   "warn": "Uang jaminan dilarang",
+   "warnSub": "Perjanjian magang RI-Jepang (MHLW)",
+   "warnAt": 40.2,
+   "warnY": 1010
+  },
+  {
+   "type": "phone",
+   "from": 41.3,
+   "to": 46.0,
+   "enter": "fade",
+   "url": "nichiyoubi.my.id",
+   "typeAt": 43.1,
+   "typeDur": 1.3,
+   "shots": [
+    {
+     "img": "jalur",
+     "at": 41.3,
+     "scroll": [
+      {
+       "at": 41.9,
+       "y": 820,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "img": "cek",
+     "at": 44.0
+    },
+    {
+     "img": "home",
+     "at": 45.0,
+     "scroll": [
+      {
+       "at": 45.2,
+       "y": 300,
+       "dur": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "endcard",
+   "from": 46.0,
+   "to": 50.4,
+   "enter": "fade",
+   "clip": "akhir",
+   "credit": "Footage: Nesnad, CC BY-SA 3.0",
+   "logo": "logo",
+   "lines": [
+    "Persiapkan dirimu.",
+    "Bangun karier",
+    "di Jepang."
+   ],
+   "at": 46.1,
+   "url": "nichiyoubi.my.id",
+   "urlAt": 47.4,
+   "note": "Platform belajar, bukan agen penyalur",
+   "noCaption": true
+  }
+ ],
+ "sfx": [
+  {
+   "name": "hit",
+   "at": 1.05,
+   "gain": 0.7
+  },
+  {
+   "name": "whoosh",
+   "at": 4.5
+  },
+  {
+   "name": "pen",
+   "at": 9.35
+  },
+  {
+   "name": "whoosh",
+   "at": 10.35
+  },
+  {
+   "name": "tick",
+   "at": 10.8
+  },
+  {
+   "name": "tick",
+   "at": 11.6
+  },
+  {
+   "name": "tick",
+   "at": 12.72
+  },
+  {
+   "name": "whoosh",
+   "at": 14.25,
+   "gain": 0.7
+  },
+  {
+   "name": "pop",
+   "at": 15.4
+  },
+  {
+   "name": "whoosh",
+   "at": 18.05,
+   "gain": 0.7
+  },
+  {
+   "name": "stamp",
+   "at": 19.05
+  },
+  {
+   "name": "pen",
+   "at": 20.1
+  },
+  {
+   "name": "pen",
+   "at": 20.6
+  },
+  {
+   "name": "pen",
+   "at": 21.1
+  },
+  {
+   "name": "pen",
+   "at": 21.6
+  },
+  {
+   "name": "whoosh",
+   "at": 23.9
+  },
+  {
+   "name": "pop",
+   "at": 26.95
+  },
+  {
+   "name": "pop",
+   "at": 28.0
+  },
+  {
+   "name": "pop",
+   "at": 29.18
+  },
+  {
+   "name": "pop",
+   "at": 30.4
+  },
+  {
+   "name": "tick",
+   "at": 32.1
+  },
+  {
+   "name": "tick",
+   "at": 32.65
+  },
+  {
+   "name": "tick",
+   "at": 33.2
+  },
+  {
+   "name": "tick",
+   "at": 33.75
+  },
+  {
+   "name": "pop",
+   "at": 38.7
+  },
+  {
+   "name": "pop",
+   "at": 39.2
+  },
+  {
+   "name": "pop",
+   "at": 39.75
+  },
+  {
+   "name": "warn",
+   "at": 40.2
+  },
+  {
+   "name": "stamp",
+   "at": 40.22
+  },
+  {
+   "name": "whoosh",
+   "at": 41.35
+  },
+  {
+   "name": "key",
+   "at": 43.1
+  },
+  {
+   "name": "key",
+   "at": 43.181
+  },
+  {
+   "name": "key",
+   "at": 43.263
+  },
+  {
+   "name": "key",
+   "at": 43.344
+  },
+  {
+   "name": "key",
+   "at": 43.425
+  },
+  {
+   "name": "key",
+   "at": 43.506
+  },
+  {
+   "name": "key",
+   "at": 43.587
+  },
+  {
+   "name": "key",
+   "at": 43.669
+  },
+  {
+   "name": "key",
+   "at": 43.75
+  },
+  {
+   "name": "key",
+   "at": 43.831
+  },
+  {
+   "name": "key",
+   "at": 43.913
+  },
+  {
+   "name": "key",
+   "at": 43.994
+  },
+  {
+   "name": "key",
+   "at": 44.075
+  },
+  {
+   "name": "key",
+   "at": 44.156
+  },
+  {
+   "name": "key",
+   "at": 44.238
+  },
+  {
+   "name": "key",
+   "at": 44.319
+  },
+  {
+   "name": "hit",
+   "at": 46.1,
+   "gain": 0.6
+  },
+  {
+   "name": "pop",
+   "at": 47.4
+  }
+ ]
+}
