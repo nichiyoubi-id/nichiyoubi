@@ -1,0 +1,48 @@
+{
+ "brand": "nichiyoubi.my.id",
+ "scenes": [
+  { "id": "tanya", "start": 0, "label": "Syarat Fisik IM Japan",
+    "screen": { "type": "site", "route": "im-step-im-fisik-cek" },
+    "moves": [
+      { "at": "@160", "do": "badge", "text": "160 cm?", "for": 2.8 },
+      { "at": "@bisa", "do": "highlight", "to": "teks:Tinggi min. 158 cm", "for": 2.2 }
+    ] },
+  { "id": "ketat", "start": "@Jadi proses", "label": "Proses Seleksi",
+    "screen": { "type": "site", "route": "im-roadmap" },
+    "moves": [
+      { "at": "@seleksi", "do": "zoom", "to": "teks:Seleksi administrasi", "scale": 1.12 },
+      { "at": "@sangat", "do": "highlight", "to": "teks:Pemeriksaan kesamaptaan tubuh", "for": 1.6 }
+    ] },
+  { "id": "hasil", "start": "@Tapi itu", "label": "Yang Didapat Peserta",
+    "screen": { "type": "site", "route": "im-info" },
+    "moves": [
+      { "at": "@Tapi", "do": "scroll", "to": "teks:Apa itu program IM Japan?" },
+      { "at": "@didapatkan-0.9", "do": "zoom", "to": "teks:uang saku bulanan", "scale": 1.22 },
+      { "at": "@didapatkan-0.5", "do": "highlight", "to": "teks:uang saku bulanan", "for": 1.6 },
+      { "at": "@peserta-0.2", "do": "highlight", "to": "teks:dana usaha setelah program selesai", "for": 1.9 }
+    ] },
+  { "id": "syarat", "start": "@Nah, tinggi", "label": "Tinggi & Berat Minimal",
+    "screen": { "type": "site", "route": "im-info" },
+    "moves": [
+      { "at": "@Nah,", "do": "scroll", "to": "teks:Tinggi badan minimal 158 cm" },
+      { "at": "@untuk", "do": "zoom", "to": "teks:Tinggi badan minimal 158 cm", "scale": 1.2 },
+      { "at": "@158-0.3", "do": "highlight", "to": "teks:Tinggi badan minimal 158 cm", "for": 4.4 },
+      { "at": "@158", "do": "popup", "value": "158 cm", "title": "Tinggi minimal", "note": "160 cm berarti memenuhi", "tone": "hijau", "for": 2.4 },
+      { "at": "@50", "do": "popup", "value": "50 kg", "title": "Berat minimal", "note": "Syarat untuk pria", "for": 2 }
+    ] },
+  { "id": "kurang", "start": "@Kurang 1 cm", "label": "Tahap Gugur",
+    "screen": { "type": "ui", "component": "Checklist", "props": { "jp": "身体検査", "title": "Kurang sedikit pun gugur", "items": [
+      { "text": "157 cm", "note": "Kurang 1 cm dari syarat", "ok": false, "at": "@cm" },
+      { "text": "49 kg", "note": "Kurang 1 kg dari syarat", "ok": false, "at": "@kg" },
+      { "text": "158 cm dan 50 kg", "note": "Batas minimal terpenuhi", "at": "@lolos" } ] } },
+    "moves": [] },
+  { "id": "perbaiki", "start": "@Selagi", "label": "Persiapan Fisik",
+    "screen": { "type": "site", "route": "im-step-im-fisik-cek" },
+    "moves": [ { "at": "@Selagi+0.3", "do": "click", "nyata": true, "to": "teks:Tinggi & berat badan memenuhi" } ] },
+  { "id": "ajakan", "start": "@Untuk yang", "label": "Tanya & Diskusi",
+    "screen": { "type": "ui", "component": "Ajakan", "props": { "title": "Masih ada pertanyaan?", "sub": "Tulis saja, gratis",
+      "komentar": { "text": "Kak, kalau tinggi 158 pas?", "at": "@bisa" },
+      "tombol": [ { "text": "Join grup diskusi gratis", "note": "Tautan di bio akun ini", "at": "@join" } ], "maskot": "chibi-guru" } },
+    "moves": [] }
+ ]
+}
