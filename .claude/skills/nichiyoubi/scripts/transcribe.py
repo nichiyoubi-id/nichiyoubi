@@ -15,7 +15,7 @@ SR = 16000
 # Salah dengar yang umum. Kunci: regex huruf kecil.
 KAMUS = [
     (r"\bnichi ?you?bi\b", "NichiYoubi"),
-    (r"\bnichi ?you?bi ?\.? ?(me|mai|my) ?\.? ?id\b", "nichiyoubi.my.id"), (r"\bi\.?m\.? (japan|jepang)\b", "IM Japan"),
+    (r"\bnichi ?you?bi ?\.? ?(me|mei|mai|may|my) ?\.? ?id\b", "nichiyoubi.my.id"), (r"\bi\.?m\.? (japan|jepang)\b", "IM Japan"),
     (r"\btokutei gin(o|ou|oh|au)\b", "Tokutei Ginou"), (r"\bikusei s(h|y)u?ro(u)?\b", "Ikusei Shuro"),
     (r"\bgin(o|ou) jiss?h?y?u+\b", "Ginou Jisshu"), (r"\bdisnaker\b", "Disnaker"), (r"\bjlpt\b", "JLPT"),
 ]

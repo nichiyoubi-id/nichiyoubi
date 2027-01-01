@@ -55,7 +55,11 @@ Butuh footage: [references/footage.md](references/footage.md).
 
 ## Ketajaman
 
-Yang paling menentukan adalah rekaman asli, bukan ukuran hasil. `siapkan` mencetak ukuran rekaman: 720x1280 hampir selalu berarti video sudah dikecilkan saat dikirim lewat aplikasi chat atau galeri. Beri tahu pengguna dan minta berkas aslinya (1080p atau 4K, dikirim sebagai file atau lewat Google Drive); itu jauh lebih baik daripada penjernihan.
+Yang paling menentukan adalah rekaman asli, bukan ukuran hasil. `siapkan` mencetak ukuran rekaman: 720x1280 hampir selalu berarti video sudah dikecilkan saat dikirim lewat aplikasi chat atau galeri. Beri tahu pengguna dan minta berkas aslinya; itu jauh lebih baik daripada penjernihan.
+
+Cara yang terbukti berhasil: aplikasi chat mengecilkan video yang dipilih dari Foto, jadi minta pengguna menyimpan ke aplikasi File, mengunggahnya ke Google Drive (boleh di-zip), lalu membuka akses link sementara. Cari ID-nya lewat penghubung Drive, unduh dengan `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"` (host itu harus diizinkan; penghubung Drive sendiri hanya sampai 10 MB), periksa ukurannya dengan ffprobe, lalu ingatkan pengguna menutup aksesnya lagi. Untuk mengganti rekaman dengan versi lebih tajam, `siapkan` dengan nama baru lalu salin `scenes.json`; waktu `@kata` tetap cocok.
+
+Rekaman 60fps untuk TikTok dan Instagram: `siapkan ... --fps 30` memberi setiap gambar jatah data dua kali lipat sehingga lebih tahan kompresi.
 
 Kalau hanya ada versi kecil: `NY jernih <folder> --contoh 5` untuk mencoba 2 detik, lalu tanpa `--contoh` untuk semuanya (sekitar 3 detik per frame di 4 inti CPU, jadi jalankan di latar belakang). Memperjelas tepi mata, rambut, dan garis wajah; tidak mengarang pori atau mengubah ciri wajah. Jangan naikkan `--kuat` di atas 0.8: kulit mulai seperti plastik.
 

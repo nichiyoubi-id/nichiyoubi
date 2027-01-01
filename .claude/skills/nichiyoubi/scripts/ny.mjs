@@ -11,7 +11,7 @@ import { build } from './build.mjs';
 const [cmd, ...rest] = process.argv.slice(2), pos = [], o = {};
 for (let i = 0; i < rest.length; i++) if (rest[i].startsWith('--')) { const k = rest[i].slice(2); o[k] = rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[++i] : true; } else pos.push(rest[i]);
 const HELP = `node ny.mjs <perintah>
-  siapkan <video> [--nama x] [--naskah script.txt] [--online]       potong jeda, transkrip, wajah, indeks situs, draf adegan
+  siapkan <video> [--nama x] [--naskah script.txt] [--online] [--fps 30]  potong jeda, transkrip, wajah, indeks situs, draf adegan
           [--jeda 0.5 | --tanpa-potong] [--buang 12.3-15.1,40-42]   jeda lebih lama dari 0.5 dtk dipendekkan; --buang = take ulang (detik di video asli)
   footage <folder> cari|kategori|judul|intip|ambil ...              footage berlisensi dari Wikimedia Commons
   cari    <folder> "kata"                                           cari teks di indeks situs
@@ -44,9 +44,9 @@ if (cmd === 'siapkan') {
   const src = path.resolve(pos[0] || die('beri file video')); if (!fs.existsSync(src)) die(`tidak ada: ${src}`);
   const root = siteRoot() || process.cwd(), nama = (o.nama || path.basename(src).replace(/\.\w+$/, '')).replace(/[^\w-]/g, '-').slice(0, 40), d = path.join(root, 'video-output', nama), g = n => path.join(d, n); fs.mkdirSync(g('public'), { recursive: true });
   const i = probe(src); if (!i.v) die('file ini tidak punya gambar'); if (!i.a) die('file ini tidak punya suara');
-  const hdr = /arib-std-b67|smpte2084/.test(i.v.color_transfer || ''), fps = i.fps >= 49 ? 60 : 30, K = simpan(src, i.dur, fps), baru = K.reduce((n, [a, b]) => n + b - a, 0); if (!K.length) die('tidak ada bagian yang tersisa');
+  const hdr = /arib-std-b67|smpte2084/.test(i.v.color_transfer || ''), fps = +o.fps || (i.fps >= 49 ? 60 : 30), K = simpan(src, i.dur, fps), baru = K.reduce((n, [a, b]) => n + b - a, 0); if (!K.length) die('tidak ada bagian yang tersisa');
   if (K.length > 400) die('terlalu banyak potongan; naikkan --jeda');
-  const vf = [hdr && 'zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv', `fps=${fps}`, K.length > 1 || K[0][0] > 0 ? `select='${K.map(([a, b]) => `between(n,${Math.round(a * fps)},${Math.round(b * fps) - 1})`).join('+')}',setpts=N/${fps}/TB` : null, "scale='if(gt(min(iw,ih),1080),if(gt(iw,ih),-2,1080),iw)':'if(gt(min(iw,ih),1080),if(gt(iw,ih),1080,-2),ih)':flags=lanczos", 'crop=trunc(iw/2)*2:trunc(ih/2)*2', 'format=yuv420p'].filter(Boolean).join(',');
+  const vf = [hdr && 'zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv', `fps=${fps}`, K.length > 1 || K[0][0] > 0 ? `select='${K.map(([a, b]) => `between(n,${Math.round(a * fps)},${Math.round(b * fps) - 1})`).join('+')}',setpts=N/${fps}/TB` : null, "scale='if(gt(min(iw,ih),2160),if(gt(iw,ih),-2,2160),iw)':'if(gt(min(iw,ih),2160),if(gt(iw,ih),2160,-2),ih)':flags=lanczos", 'crop=trunc(iw/2)*2:trunc(ih/2)*2', 'format=yuv420p'].filter(Boolean).join(',');
   const af = K.map(([a, b], n) => `[0:a:0]atrim=${a.toFixed(5)}:${b.toFixed(5)},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st=${Math.max(0, b - a - 0.008).toFixed(5)}:d=0.008[a${n}]`).join(';') + ';' + K.map((_, n) => `[a${n}]`).join('') + `concat=n=${K.length}:v=0:a=1[a]`;
   console.log(`Video: ${i.v.width}x${i.v.height} ${i.fps.toFixed(1)}fps ${i.dur.toFixed(1)} detik${hdr ? ' (HDR, diubah ke SDR)' : ''}; setelah jeda dipotong ${baru.toFixed(1)} detik (${K.length} potongan)`); write(g('sumber.json'), { src, simpan: K });
   const jalan = (c, a) => new Promise((ok, no) => { const p = spawn(c, a); let out = '', e = ''; p.stdout.on('data', x => out += x); p.stderr.on('data', x => e += x); p.on('error', no); p.on('close', k => k ? no(Error(`${path.basename(a[0]?.endsWith?.('.py') ? a[0] : c)}: ${e.slice(-800)}`)) : ok(out.trim())); });
