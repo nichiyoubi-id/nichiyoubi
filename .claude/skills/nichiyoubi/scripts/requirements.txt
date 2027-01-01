@@ -3,3 +3,5 @@ sherpa-onnx>=1.12
 mediapipe>=0.10.30
 numpy
 scipy
+onnx
+onnxruntime

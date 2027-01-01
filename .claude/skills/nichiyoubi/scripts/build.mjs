@@ -41,6 +41,8 @@ export async function build(dir, { fps, capture = true } = {}) {
     if (p.v && Math.min(p.v.width, p.v.height) < 600) warn.push(`${W}: gambar ${m.klip || m.src} hanya ${p.v.width}x${p.v.height}, bisa buram`);
     return { focus: c?.focus, ...m, src: n, jenis, credit };
   };
+  // versi yang sudah diperjelas dipakai selama lebih baru dari videonya
+  const jernih = n => { const a = path.join(pub, n), b = path.join(pub, 'jernih-' + n); return fs.existsSync(b) && fs.statSync(b).mtimeMs > fs.statSync(a).mtimeMs ? 'jernih-' + n : n; };
   let prev = 0;
   const scenes = sj.scenes.map((s, i) => { const W = `adegan ${s.id || i + 1}`, start = i ? T(s.start, prev, W + ' start') : 0; prev = start; return { ...s, W, id: s.id || `s${i + 1}`, start, tata: s.tata || (s.layar ? 'bagi' : 'wajah') }; });
   scenes.forEach((o, i) => {
@@ -113,7 +115,7 @@ export async function build(dir, { fps, capture = true } = {}) {
   if (err.length) { [...new Set(err)].forEach(x => console.log('  SALAH: ' + x)); return null; }
   // Efek suara tipis mengikuti kejadian di layar
   const sfx = []; scenes.forEach((s, i) => { if (i && s.tata === 'penuh' && scenes[i - 1].tata !== 'penuh') sfx.push({ name: 'whoosh', at: s.start, gain: 0.7 }); s.moves.forEach(m => { if (m.do === 'klik') sfx.push({ name: 'tick', at: m.at + 0.9 }); if (m.do === 'stabilo') sfx.push({ name: 'pen', at: m.at + 0.45 }); if (m.do === 'popup') sfx.push({ name: 'pop', at: m.at }); }); s.tempel.forEach(x => { if (x.jenis === 'kutipan') sfx.push({ name: 'pen', at: x.stabilo ?? x.at + 0.35 }); if (x.jenis === 'kartu') sfx.push({ name: 'whoosh', at: x.at, gain: 0.5 }); (x.opsi || x.items || []).forEach(b => sfx.push({ name: 'pop', at: b.at, gain: 0.6 })); }); if (s.layar?.type === 'chat') s.layar.items.forEach(b => sfx.push({ name: 'pop', at: b.at })); });
-  const rate = fps || (v.fps >= 49 ? 60 : 30), props = { fps: rate, duration: dur, video: face.video || 'video.mp4', scenes, captions: captions(tr, sj.captionMax, scenes.slice(1).map(s => s.start)), face, shots: S };
+  const rate = fps || (v.fps >= 49 ? 60 : 30), props = { fps: rate, duration: dur, video: jernih(face.video || 'video.mp4'), scenes, captions: captions(tr, sj.captionMax, scenes.slice(1).map(s => s.start)), face, shots: S };
   write(f('props.json'), props); write(f('suara.json'), { duration: dur, sfx: sj.efek === false ? [] : [...sfx, ...(sj.sfx || [])], musik: sj.musik || null });
   const kredit = [...pakai.values()].map(c => `${c.credit}${c.source?.title ? ` - ${c.source.title.replace('File:', '')}` : ''}${c.source?.page ? ` - ${c.source.page}` : ''}`); if (kredit.length) fs.writeFileSync(f('kredit.txt'), kredit.join('\n') + '\n'); else fs.rmSync(f('kredit.txt'), { force: true });
   const bag = n => Math.round(grup.filter(g => g.t === n).reduce((a, g) => a + g.d, 0) / dur * 100); console.log(`Rencana sah: ${scenes.length} adegan (bagi ${bag('bagi')}%, wajah ${bag('wajah')}%, penuh ${bag('penuh')}%), ${props.captions.length} subtitle, ${dur.toFixed(1)} detik, ${rate}fps`); return props;

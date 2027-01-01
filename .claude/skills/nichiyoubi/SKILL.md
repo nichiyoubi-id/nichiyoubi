@@ -48,9 +48,18 @@ Butuh footage: [references/footage.md](references/footage.md).
 | Permintaan | Jawaban |
 |---|---|
 | "Wajahnya terlalu dekat / kejauhan" | `NY bingkai <folder> --kepala 0.36` (jauh) sampai `0.60` (dekat); bawaan 0.42 |
+| "Bikin lebih HD / 4K / jernih" | `NY jernih <folder>` lalu `NY render <folder> --4k`. Lihat "Ketajaman" |
 | "Kasih musik" | `"musik": { "file": "lagu.mp3", "db": -18 }` di akar `scenes.json` (berkas di folder kerja; `-14` lebih keras, `-24` lebih pelan). Bawaannya tanpa musik karena referensinya begitu. Pakai musik yang haknya jelas |
 | "Efek suaranya hilangkan" | `"efek": false` |
 | "Jedanya masih lama / terlalu rapat" | `siapkan` lagi dengan `--jeda 0.35` atau `0.8` |
+
+## Ketajaman
+
+Yang paling menentukan adalah rekaman asli, bukan ukuran hasil. `siapkan` mencetak ukuran rekaman: 720x1280 hampir selalu berarti video sudah dikecilkan saat dikirim lewat aplikasi chat atau galeri. Beri tahu pengguna dan minta berkas aslinya (1080p atau 4K, dikirim sebagai file atau lewat Google Drive); itu jauh lebih baik daripada penjernihan.
+
+Kalau hanya ada versi kecil: `NY jernih <folder> --contoh 5` untuk mencoba 2 detik, lalu tanpa `--contoh` untuk semuanya (sekitar 3 detik per frame di 4 inti CPU, jadi jalankan di latar belakang). Memperjelas tepi mata, rambut, dan garis wajah; tidak mengarang pori atau mengubah ciri wajah. Jangan naikkan `--kuat` di atas 0.8: kulit mulai seperti plastik.
+
+`--4k` menghasilkan `output-4k.mp4` untuk arsip dan YouTube, serta `output.mp4` 1080p untuk TikTok dan Instagram, yang umumnya menayangkan paling tinggi 1080p. Ingatkan pengguna menyalakan unggahan HD di aplikasinya dan mengirim berkas tanpa lewat WhatsApp.
 
 ## Batasan
 
