@@ -22,14 +22,15 @@ Website tidak menyimpan CV, dokumen, foto, KTP/paspor, atau nomor telepon kandid
 
 | Pengguna | Daftar lowongan | Detail + tombol Minat Lowongan |
 | --- | --- | --- |
-| Tamu (belum masuk) | Ringkasan kartu, 72 jam setelah terbit | Harus masuk akun |
-| Akun gratis | 72 jam setelah terbit | 72 jam setelah terbit |
+| Tamu (belum masuk) | Ringkasan kartu sejak terbit | Harus masuk akun |
+| Akun gratis | Ringkasan kartu sejak terbit | 72 jam setelah terbit |
 | Premium (termasuk trial) | Sejak terbit | Sejak terbit |
 | Admin | Semua, termasuk draf dan terjadwal | Semua |
 
 - `free_access_at` = `published_at` + 72 jam, dihitung database dari waktu terbit, bukan dari waktu pengguna membuka halaman.
+- Pengecualian per lowongan: `premium_first = false` (di Kelola Lowongan: "Semua akun sejak terbit") membuat `free_access_at` = `published_at`. Bawaan untuk lowongan baru tetap Premium dulu 72 jam. Lowongan yang sudah terbuka untuk semua akun tidak bisa dikunci lagi.
 - Setelah lowongan terbit, waktu terbitnya terkunci (tidak bisa diubah atau dimundurkan). Mengedit isi lowongan tidak mengubahnya.
-- Selama 72 jam pertama, tamu dan akun gratis hanya melihat kartu terkunci (bidang, jenis shokai, hitung mundur) tanpa judul atau detail.
+- Kartu lowongan sama di semua akun (permintaan Andrian, 2 Jan 2027). Selama 72 jam pertama, tamu dan akun gratis melihat kartu lengkap dengan tombol detail terkunci dan sisa waktunya. Isi kartu dikirim `job_teasers()`, yang hanya memuat kolom ringkasan; kolom detail tidak dikirim ke browser sebelum waktunya.
 - Lewat batas pendaftaran, atau status Ditutup: lowongan tetap terlihat dengan label, tombol Minat Lowongan nonaktif.
 - Kolom detail tidak bisa dibaca tamu sama sekali (hak kolom di database).
 
@@ -57,12 +58,14 @@ Website tidak menyimpan CV, dokumen, foto, KTP/paspor, atau nomor telepon kandid
 
 ## Kelola Lowongan (admin)
 
-- **+ Tambah lowongan**: isi hanya yang tertulis di sumber. Kolom kosong tampil "Belum tersedia" di halaman detail.
-- **Status**: Draf (tidak tampil), Dibuka, Ditutup. Memilih Dibuka tanpa jadwal = terbit sekarang. Jadwal terbit boleh di masa depan, tidak boleh di masa lalu.
+- **+ Tambah lowongan**: isi hanya yang tertulis di sumber. Kolom kosong tampil "Tidak dicantumkan" di halaman detail.
+- **Status**: Draf (tidak tampil), Dibuka, Tutup sementara (`paused`: terlihat, tombol Minat Lowongan nonaktif), Ditutup. Memilih Dibuka tanpa jadwal = terbit sekarang. Jadwal terbit boleh di masa depan, tidak boleh di masa lalu.
 - **Terbitkan sekarang**: untuk draf.
 - **Verifikasi**: setiap lowongan yang dimasukkan admin otomatis tercatat "Sudah diverifikasi admin NichiYoubi" dengan tanggal = tanggal lowongan dimasukkan. Jadi masukkan hanya lowongan yang sumbernya sudah kamu cek.
 - **Sumber, TSK/agen, P3MI**: tidak ditampilkan di website; dijelaskan admin lewat chat WhatsApp. Catatan internalnya disimpan di Mitra perekrut (hanya admin).
-- **Non-Free Shokai** wajib mencantumkan rincian biaya shokai.
+- **Status shokai mengikuti domisili kandidat** (ketentuan Andrian, 2 Jan 2027). Nilai `free` tampil sebagai dua status: FREE SHOKAI untuk domisili Jepang dan NO FREE SHOKAI untuk domisili Indonesia. Lowongan dengan domisili `jepang` menampilkan tanda silang "Domisili Indonesia: tidak bisa" sebagai pengganti NO FREE SHOKAI, dan tidak muncul di filter No Free Shokai. Nilai `non_free` = NO FREE SHOKAI untuk semua domisili, wajib mencantumkan rincian biaya shokai.
+- **Kategori visa**: Tokutei Ginou, Gijinkoku, Ikusei Shuro. Lowongan yang sumbernya menyebut dua visa (`SSW2_Gijinkoku`) muncul di kedua kategori. Nilai yang boleh: lihat `supabase/migrations/20270102_01_kategori_gijinkoku.sql`.
+- **Penanda TSK di kode job**: kode tersimpan `JC-0002-RM`, tampil dan diketik sebagai `JC-0002 (RM)`. Tautan lama tanpa penanda tetap membuka lowongannya.
 - **Mitra perekrut**: daftar TSK/agen/P3MI dengan nomor izin dan kontak PIC (kontak hanya terlihat admin).
 
 ## Notifikasi (fondasi, pengiriman belum aktif)

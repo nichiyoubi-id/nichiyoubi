@@ -1,9 +1,11 @@
-/* NichiYoubi — Japan Career: lowongan Tokutei Ginou (#karier, #job-KODE, #kelola-lowongan).
+/* NichiYoubi — Japan Career: lowongan Tokutei Ginou dan Gijinkoku (#karier, #job-KODE, #kelola-lowongan).
    Data lowongan ada di Supabase (tabel jobs, lihat supabase/migrations/20261222_03_japan_career_jobs.sql).
    Siapa melihat apa DIPUTUSKAN DATABASE (RLS), bukan file ini:
      - Premium (termasuk trial): lowongan terbit sejak published_at.
      - Akun gratis & tamu: sejak free_access_at (published_at + 72 jam). Tamu hanya ringkasan kartu.
-     - Lowongan masa Premium tampil ke Free/tamu sebagai kartu terkunci tanpa judul (RPC job_teasers).
+     - Lowongan dengan premium_first = false terbuka untuk semua akun sejak terbit (free_access_at = published_at).
+     - Kartu lowongan sama di semua akun. Selama masa Premium, Free/tamu menerima isi kartunya saja lewat RPC job_teasers
+       (ditandai locked); kolom detail tidak pernah dikirim database sebelum free_access_at.
    Kandidat tidak mengunggah dokumen dan tidak mengisi formulir di sini: tombol "Minat Lowongan" membuka
    WhatsApp admin dengan pesan otomatis. Nomor WA diatur admin (tabel job_settings), cadangan: adminWa di config.js.
    Bergantung pada core.js (N), auth.js (Auth), app.js (window.UI), maskot.js (MK). */
@@ -12,12 +14,26 @@ window.JOBS = (function () {
   const UIx = () => window.UI;
   const A = () => Auth.state;
   const SB = () => Auth.client();
-  const SUMMARY = 'id,job_code,title,title_jp,sector,position,location,visa,shokai_type,salary,language_requirements,skill_requirements,vacancies,source_verification_status,source_verified_at,published_at,free_access_at,application_deadline,status';
-  const SHOKAI = { free: 'Free Shokai', non_free: 'Non-Free Shokai' };
-  const VISA = { SSW: 'Tokutei Ginou', SSW1: 'Tokutei Ginou 1', SSW2: 'Tokutei Ginou 2', Ikusei: 'Ikusei Shuro' };
+  const SUMMARY = 'id,job_code,title,title_jp,sector,position,location,visa,shokai_type,candidate_domicile,salary,language_requirements,skill_requirements,vacancies,source_verification_status,source_verified_at,published_at,free_access_at,application_deadline,status';
+  /* Status shokai mengikuti DOMISILI kandidat (ketentuan Andrian, 2 Jan 2027): shokai_type 'free' = FREE SHOKAI untuk kandidat
+     yang berdomisili di Jepang, dan NO FREE SHOKAI untuk kandidat yang berdomisili di Indonesia. 'non_free' = NO FREE SHOKAI untuk semua.
+     Lowongan khusus domisili Jepang (candidate_domicile 'jepang'): status Indonesia diganti tanda silang "Domisili Indonesia: tidak bisa". */
+  const SHOKAI = { free: 'Free Shokai (domisili Jepang), No Free Shokai (domisili Indonesia)', non_free: 'No Free Shokai (semua domisili)' };
+  const jpOnly = j => j.candidate_domicile === 'jepang';
+  const shokaiTxt = j => !jpOnly(j) ? SHOKAI[j.shokai_type] || '-' : `${j.shokai_type === 'free' ? 'Free' : 'No Free'} Shokai (khusus domisili Jepang)`;
+  const shokaiHit = j => F.shokai === 'all' || j.shokai_type === F.shokai || (j.shokai_type === 'free' && !jpOnly(j));
+  const VISA = { SSW: 'Tokutei Ginou', SSW1: 'Tokutei Ginou 1', SSW2: 'Tokutei Ginou 2', Ikusei: 'Ikusei Shuro', Gijinkoku: 'Gijinkoku', SSW2_Gijinkoku: 'Tokutei Ginou 2 dan Gijinkoku' };
+  /* Kategori visa. Lowongan dengan dua visa masuk ke dua kategori. */
+  const CATS = { tg: 'Tokutei Ginou', gijinkoku: 'Gijinkoku', ikusei: 'Ikusei Shuro' };
+  const cats = v => v === 'Gijinkoku' ? ['gijinkoku'] : v === 'SSW2_Gijinkoku' ? ['tg', 'gijinkoku'] : v === 'Ikusei' ? ['ikusei'] : ['tg'];
+  const catHit = v => F.cat === 'all' || cats(v).includes(F.cat);
+  /* Bidang di luar Tokutei Ginou (tidak ada di data/fields.json). */
+  const EXTRA = { hewan: 'Peternakan (pemeliharaan hewan)' };
+  /* Akhiran huruf pada kode job = penanda TSK: tersimpan JC-0002-RM, tampil "JC-0002 (RM)". */
+  const code = c => String(c || '').replace(/-([A-Z]{2,3})$/, ' ($1)');
   const SRC = { tsk: 'TSK (登録支援機関)', agen: 'Agen perekrutan', p3mi: 'P3MI', perusahaan: 'Perusahaan', lainnya: 'Lainnya' };
-  const DOM = { jepang: 'Berdomisili di Jepang', indonesia: 'Berdomisili di Indonesia', semua: 'Di Jepang atau Indonesia' };
-  const NA = '<span class="jc-na">Belum tersedia</span>';
+  const DOM = { jepang: 'Khusus domisili Jepang', indonesia: 'Berdomisili di Indonesia', semua: 'Di Jepang atau Indonesia' };
+  const NA = '<span class="jc-na">Tidak dicantumkan</span>';
   const DISCLAIMER = [
     'NICHIYOUBI merupakan platform informasi dan fasilitasi komunikasi awal terkait peluang kerja di Jepang. NICHIYOUBI bukan P3MI dan tidak menyelenggarakan penempatan Pekerja Migran Indonesia.',
     'Proses pemeriksaan kandidat, seleksi, dan penempatan dilakukan oleh pihak yang berwenang sesuai ketentuan yang berlaku.',
@@ -26,7 +42,7 @@ window.JOBS = (function () {
   ];
 
   const st = { key: null, loading: false, err: null, jobs: [], teasers: [], offset: 0, wa: null, prefs: null, prefsDraft: null };
-  const F = { q: '', shokai: 'all', sector: 'all' };
+  const F = { q: '', shokai: 'all', sector: 'all', cat: 'all' };
   const ADM = { key: null, loading: false, err: null, list: [], partners: [], edit: null, msg: null };
 
   /* ---------- waktu: pakai jam server (dari job_teasers) supaya label "dibuka/ditutup" tidak tergantung jam HP ---------- */
@@ -38,12 +54,12 @@ window.JOBS = (function () {
   const fTime = v => { const d = new Date(v); return isNaN(d) ? '' : `${fDate(v)}, ${pad(d.getHours())}.${pad(d.getMinutes())}`; };
   const left = ms => { const h = Math.max(0, Math.ceil(ms / 36e5)); return h >= 24 ? `${Math.floor(h / 24)} hari${h % 24 ? ' ' + (h % 24) + ' jam' : ''}` : `${h} jam`; };
 
-  const fieldName = id => { const f = (D.fields.fields || []).find(x => x.id === id); return f ? f.id_name : (id || '—'); };
+  const fieldName = id => { const f = (D.fields.fields || []).find(x => x.id === id); return f ? f.id_name : (EXTRA[id] || id || '—'); };
   const fieldJp = id => { const f = (D.fields.fields || []).find(x => x.id === id); return f ? f.jp : ''; };
   const isPrem = () => !!A().entitled;
   const expired = j => !!(j.application_deadline && t(j.application_deadline) <= now());
   const isOpen = j => j.status === 'open' && !expired(j);
-  const statusLabel = j => j.status === 'draft' ? 'Draf' : j.status === 'closed' ? 'Ditutup' : expired(j) ? 'Pendaftaran berakhir' : t(j.published_at) > now() ? 'Terjadwal' : 'Dibuka';
+  const statusLabel = j => j.status === 'draft' ? 'Draf' : j.status === 'closed' ? 'Ditutup' : j.status === 'paused' ? 'Tutup sementara' : expired(j) ? 'Pendaftaran berakhir' : t(j.published_at) > now() ? 'Terjadwal' : 'Dibuka';
   const early = j => t(j.free_access_at) > now();
   const ml = s => esc(s).replace(/\n/g, '<br>');
   const val = s => (s == null || String(s).trim() === '' ? NA : ml(s));
@@ -52,7 +68,7 @@ window.JOBS = (function () {
   const waNumber = () => String(st.wa || (window.NCY_CONFIG && window.NCY_CONFIG.adminWa) || '').replace(/\D/g, '');
   function waText(j) {
     return ['Halo Admin NichiYoubi.', '', 'Saya berminat dengan lowongan berikut:', '',
-      `Kode Job: ${j.job_code}`, `Posisi: ${j.title}`, `Bidang: ${fieldName(j.sector)}`, `Lokasi: ${j.location || '-'}`, `Jenis Shokai: ${SHOKAI[j.shokai_type] || '-'}`, '',
+      `Kode Job: ${code(j.job_code)}`, `Posisi: ${j.title}`, `Bidang: ${fieldName(j.sector)}`, `Jenis visa: ${VISA[j.visa] || j.visa}`, `Lokasi: ${j.location || '-'}`, `Status shokai: ${shokaiTxt(j)}`, '',
       'Mohon informasi mengenai persyaratan awal dan proses selanjutnya.', '', 'Terima kasih.'].join('\n');
   }
   const waUrl = j => { const n = waNumber(); return /^62\d{8,13}$/.test(n) ? `https://wa.me/${n}?text=${encodeURIComponent(waText(j))}` : ''; };
@@ -76,14 +92,18 @@ window.JOBS = (function () {
     ]);
     if (jobs.error) throw jobs.error;
     if (tz.data && tz.data.server_now) st.offset = t(tz.data.server_now) - Date.now();
-    st.teasers = (tz.data && tz.data.items) || [];
+    st.teasers = ((tz.data && tz.data.items) || []).map(x => Object.assign(x, { locked: true }));
     st.jobs = (jobs.data || []).filter(j => t(j.published_at) <= now()); /* admin juga melihat yang terjadwal; di halaman publik disembunyikan */
+    const punya = new Set(st.jobs.map(j => j.job_code)); st.teasers = st.teasers.filter(x => !punya.has(x.job_code)); /* admin tanpa Premium sudah membaca lowongannya langsung */
     st.wa = wa.data && wa.data.whatsapp_number;
     st.prefs = pr.data || null; st.prefsDraft = null;
   }
 
   /* ---------- komponen ---------- */
-  const chipShokai = s => `<span class="chip jc-sh ${s === 'free' ? 'free' : 'paid'}">${esc(SHOKAI[s] || s)}</span>`;
+  const chipShokai = j => jpOnly(j)
+    ? `<span class="chip jc-sh ${j.shokai_type === 'free' ? 'free">FREE' : 'paid">NO FREE'} SHOKAI · Domisili Jepang</span><span class="chip jc-sh no"><b aria-hidden="true">✕</b>Domisili Indonesia: tidak bisa</span>`
+    : `${j.shokai_type === 'free' ? '<span class="chip jc-sh free">FREE SHOKAI · Domisili Jepang</span>' : ''}<span class="chip jc-sh paid">NO FREE SHOKAI · ${j.shokai_type === 'free' ? 'Domisili Indonesia' : 'Semua domisili'}</span>`;
+  const chipVisa = v => cats(v).map(c => `<span class="chip jc-vs ${c}">${CATS[c]}</span>`).join('');
   const chipStatus = j => { const l = statusLabel(j); return `<span class="chip ${l === 'Dibuka' ? 'done' : l === 'Terjadwal' || l === 'Draf' ? 'prog' : 'pending'}">${l}</span>`; };
   const chipVerif = j => j.source_verification_status === 'terverifikasi'
     ? `<span class="chip set">${ic('shield', 12)}Diverifikasi${j.source_verified_at ? ' ' + esc(fDate(j.source_verified_at)) : ''}</span>`
@@ -95,20 +115,14 @@ window.JOBS = (function () {
       ['pin', j.location], ['yen', j.salary], ['chat', j.language_requirements && 'Bahasa: ' + j.language_requirements], ['badge', j.skill_requirements && 'Sertifikat: ' + j.skill_requirements]
     ].filter(r => r[1]);
     return `<article class="card jc-card${isOpen(j) ? '' : ' closed'}">
-      <div class="jc-chips">${chipStatus(j)}${chipShokai(j.shokai_type)}${chipEarly(j)}</div>
+      <div class="jc-chips">${chipStatus(j)}${chipVisa(j.visa)}${chipEarly(j)}</div>
+      <div class="jc-chips">${chipShokai(j)}</div>
       <h3 class="jc-t">${esc(j.title)}</h3>
       <p class="jc-sec">${ic('brief', 14)}${esc(fieldName(j.sector))}${fieldJp(j.sector) ? ` <span class="jp">${esc(fieldJp(j.sector))}</span>` : ''}</p>
-      ${rows.length ? `<ul class="jc-meta">${rows.map(([i, v]) => `<li>${ic(i, 15)}<span>${esc(v)}</span></li>`).join('')}</ul>` : ''}
+      ${rows.length ? `<ul class="jc-meta">${rows.map(([i, v]) => `<li>${ic(i, 15)}<span>${esc(v.replace(/(^|: )- /, '$1').replace(/\n-? ?/g, ' · '))}</span></li>`).join('')}</ul>` : ''}
       <div class="jc-foot"><div class="jc-dates tiny"><span>Terbit ${esc(fDate(j.published_at))}</span>${j.application_deadline ? `<span>Batas ${esc(fDate(j.application_deadline))}</span>` : ''}</div>${chipVerif(j)}</div>
-      <a class="btn pri jc-btn" href="#job-${encodeURIComponent(j.job_code)}">Lihat Detail ${ic('arrow', 16)}</a>
-    </article>`;
-  }
-  function teaser(x) {
-    return `<article class="card jc-card jc-lock">
-      <div class="jc-chips"><span class="chip prem">${ic('lock', 12)}Khusus Premium</span>${chipShokai(x.shokai_type)}</div>
-      <h3 class="jc-t">Lowongan baru · ${esc(fieldName(x.sector))}</h3>
-      <p class="small mute">Terbit ${esc(fTime(x.published_at))}. Akun gratis bisa membukanya dalam <b>${esc(left(t(x.free_access_at) - now()))}</b> lagi.</p>
-      <a class="btn jc-btn" href="#premium">${ic('lock', 16)}Buka sekarang dengan Premium</a>
+      <a class="btn pri jc-btn" href="#job-${encodeURIComponent(j.job_code)}">${j.locked ? ic('lock', 16) : ''}Lihat Detail ${j.locked ? '' : ic('arrow', 16)}</a>
+      ${j.locked ? `<p class="tiny jc-lockn">Detail khusus Premium. Akun gratis bisa membukanya dalam <b>${esc(left(t(j.free_access_at) - now()))}</b> lagi.</p>` : ''}
     </article>`;
   }
   const disclaimer = () => `<section class="card jc-disc sec" aria-label="Disclaimer"><h2 class="h20">${ic('shield', 18)} Disclaimer</h2>${DISCLAIMER.map(p => `<p>${esc(p)}</p>`).join('')}</section>`;
@@ -121,34 +135,35 @@ window.JOBS = (function () {
   /* ---------- halaman daftar ---------- */
   function filtered() {
     const q = F.q.trim().toLowerCase();
-    const hit = j => !q || [j.job_code, j.title, j.title_jp, j.position, j.location, fieldName(j.sector), fieldJp(j.sector), j.salary, j.language_requirements, j.skill_requirements].join(' ').toLowerCase().includes(q);
-    return st.jobs.filter(j => (F.shokai === 'all' || j.shokai_type === F.shokai) && (F.sector === 'all' || j.sector === F.sector) && hit(j))
-      .sort((a, b) => (isOpen(b) - isOpen(a)) || (t(b.published_at) - t(a.published_at)));
+    const hit = j => !q || [j.job_code, code(j.job_code), VISA[j.visa], j.title, j.title_jp, j.position, j.location, fieldName(j.sector), fieldJp(j.sector), j.salary, j.language_requirements, j.skill_requirements].join(' ').toLowerCase().includes(q);
+    return [...st.jobs, ...st.teasers].filter(j => shokaiHit(j) && catHit(j.visa) && (F.sector === 'all' || j.sector === F.sector) && hit(j))
+      .sort((a, b) => (isOpen(b) - isOpen(a)) || (t(b.published_at) - t(a.published_at)) || String(a.job_code).localeCompare(String(b.job_code)));
   }
   function list() {
     ensure();
     const loading = !A().ready || (st.loading && st.key !== null && !st.jobs.length && !st.teasers.length);
-    const teas = st.teasers.filter(x => (F.shokai === 'all' || x.shokai_type === F.shokai) && (F.sector === 'all' || x.sector === F.sector) && !F.q.trim());
     const items = filtered();
     const sectors = {}; [...st.jobs, ...st.teasers].forEach(j => { sectors[j.sector] = (sectors[j.sector] || 0) + 1; });
-    const openN = st.jobs.filter(isOpen).length, any = st.jobs.length || st.teasers.length;
+    const openN = [...st.jobs, ...st.teasers].filter(isOpen).length, any = st.jobs.length || st.teasers.length;
     const hero = UIx().head({ jp: '日本で働く仕事', kana: 'にほんで はたらく しごと', romaji: 'nihon de hataraku shigoto', title: 'Japan Career',
-      sub: `<b class="jc-subt">Lowongan Tokutei Ginou</b><br>Temukan peluang kerja di Jepang berdasarkan bidang pekerjaan, jenis shokai, dan persyaratan yang sesuai. Informasi lowongan berasal dari lembaga atau mitra perekrut. Rincian perekrut dijelaskan admin lewat WhatsApp.` });
+      sub: `<b class="jc-subt">Lowongan Tokutei Ginou dan Gijinkoku</b><br>Temukan peluang kerja di Jepang berdasarkan bidang pekerjaan, jenis shokai, dan persyaratan yang sesuai. Informasi lowongan berasal dari lembaga atau mitra perekrut. Rincian perekrut dijelaskan admin lewat WhatsApp.` });
     const stats = `<div class="jc-stats"><div><b>${openN}</b><span>lowongan dibuka</span></div><div><b>${st.teasers.length + st.jobs.filter(early).length}</b><span>akses awal Premium</span></div><div><b>72 jam</b><span>lebih awal untuk Premium</span></div></div>`;
     const prem = isPrem() ? `<div class="note sec"><b>Kamu Premium.</b> Lowongan baru langsung terbuka untukmu sejak terbit.</div>`
-      : `<div class="card jc-upsell sec"><div><b>Lihat lowongan baru 72 jam lebih awal</b><p class="small mute">Akun gratis bisa membuka lowongan yang sama 72 jam setelah terbit. Premium membukanya sejak menit pertama.</p></div><a class="btn pri" href="#premium">Lihat Premium</a></div>`;
-    const seg = `<div class="jc-seg" role="group" aria-label="Jenis shokai">${[['all', 'Semua'], ['free', 'Free Shokai'], ['non_free', 'Non-Free Shokai']].map(([k, l]) => `<button type="button" data-lact="shokai" data-v="${k}" aria-pressed="${F.shokai === k}" class="${F.shokai === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-    const chips = `<div class="jc-fields" role="group" aria-label="Bidang Tokutei Ginou"><button type="button" data-lact="sector" data-v="all" class="${F.sector === 'all' ? 'on' : ''}">Semua bidang</button>${Object.keys(sectors).sort((a, b) => fieldName(a).localeCompare(fieldName(b))).map(s => `<button type="button" data-lact="sector" data-v="${esc(s)}" class="${F.sector === s ? 'on' : ''}">${esc(fieldName(s))} <span>${sectors[s]}</span></button>`).join('')}</div>`;
+      : `<div class="card jc-upsell sec"><div><b>Buka detail lowongan baru 72 jam lebih awal</b><p class="small mute">Kartu lowongan sama untuk semua akun. Detail dan tombol Minat Lowongan pada lowongan bertanda Akses awal Premium terbuka untuk akun gratis 72 jam setelah terbit.</p></div><a class="btn pri" href="#premium">Lihat Premium</a></div>`;
+    const seg = `<div class="jc-seg" role="group" aria-label="Jenis shokai">${[['all', 'Semua'], ['free', 'Free Shokai'], ['non_free', 'No Free Shokai']].map(([k, l]) => `<button type="button" data-lact="shokai" data-v="${k}" aria-pressed="${F.shokai === k}" class="${F.shokai === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+    const all = [...st.jobs, ...st.teasers], catK = ['all', 'tg', 'gijinkoku'].concat(all.some(x => x.visa === 'Ikusei') ? ['ikusei'] : []);
+    const segCat = `<div class="jc-seg" style="grid-template-columns:repeat(${catK.length},1fr)" role="group" aria-label="Kategori visa">${catK.map(k => `<button type="button" data-lact="cat" data-v="${k}" aria-pressed="${F.cat === k}" class="${F.cat === k ? 'on' : ''}">${k === 'all' ? 'Semua visa' : CATS[k]}</button>`).join('')}</div>`;
+    const chips = `<div class="jc-fields" role="group" aria-label="Bidang pekerjaan"><button type="button" data-lact="sector" data-v="all" class="${F.sector === 'all' ? 'on' : ''}">Semua bidang</button>${Object.keys(sectors).sort((a, b) => fieldName(a).localeCompare(fieldName(b))).map(s => `<button type="button" data-lact="sector" data-v="${esc(s)}" class="${F.sector === s ? 'on' : ''}">${esc(fieldName(s))} <span>${sectors[s]}</span></button>`).join('')}</div>`;
     const search = `<label class="jc-search">${ic('search', 18)}<input class="inp" type="search" data-lact="q" value="${esc(F.q)}" placeholder="Cari posisi, bidang, lokasi, kata kunci…" aria-label="Cari lowongan"></label>`;
-    const help = `<details class="jc-help tiny"><summary>Apa itu Free Shokai dan Non-Free Shokai?</summary><p><b>Free Shokai:</b> tidak ada biaya shokai (perkenalan kerja) menurut informasi dan kesepakatan yang dinyatakan sumber lowongan.</p><p><b>Non-Free Shokai:</b> ada komponen biaya shokai yang harus dijelaskan secara transparan oleh perekrut.</p><p>Biaya shokai bukan seluruh biaya penempatan. Periksa rincian semua biaya langsung ke pihak perekrut resmi.</p></details>`;
+    const help = `<details class="jc-help tiny"><summary>Apa itu Free Shokai dan No Free Shokai?</summary><p>Statusnya mengikuti domisili kandidat, jadi satu lowongan bisa punya dua status.</p><p><b>Free Shokai:</b> berlaku untuk kandidat yang berdomisili di Jepang (在日). Tidak ada biaya shokai (perkenalan kerja) menurut sumber lowongan.</p><p><b>No Free Shokai:</b> berlaku untuk kandidat yang berdomisili di Indonesia (インドネシア在住). Ada biaya shokai yang harus dijelaskan secara transparan oleh perekrut.</p><p><b>✕ Domisili Indonesia: tidak bisa:</b> lowongan itu hanya menerima kandidat yang sudah berdomisili di Jepang.</p><p>Biaya shokai bukan seluruh biaya penempatan. Periksa rincian semua biaya langsung ke pihak perekrut resmi.</p></details>`;
     let body;
     if (loading) body = '<p class="loading">Memuat lowongan…</p>';
     else if (st.err) body = `<div class="empty">Lowongan belum bisa dimuat. Periksa koneksi internet, lalu muat ulang halaman.<br><span class="tiny">${esc(st.err)}</span></div>`;
     else if (!any) body = `<div class="empty sec jc-empty">${window.MK ? MK.say('chibi-traveler', '<span>Lowongan baru akan muncul di sini.</span>', { cls: 'mk-mini' }) : ''}<h3>Belum ada lowongan saat ini</h3><p class="small">Sambil menunggu, persiapkan dirimu. Pelajari persyaratan Tokutei Ginou dan lanjutkan roadmap belajar NichiYoubi.</p><div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn pri" href="#kesiapan">${ic('gauge', 16)}Career Readiness</a><a class="btn" href="#roadmap">${ic('map', 16)}Roadmap belajar</a></div></div>`;
-    else body = `<p class="tiny jc-count">${items.length + teas.length} lowongan${F.shokai !== 'all' || F.sector !== 'all' || F.q ? ' cocok dengan filter' : ''}</p>
-      ${teas.length || items.length ? `<div class="jc-grid">${teas.map(teaser).join('')}${items.map(card).join('')}</div>` : '<div class="empty">Tidak ada lowongan yang cocok dengan filter. Coba pilih "Semua".</div>'}`;
+    else body = `<p class="tiny jc-count">${items.length} lowongan${F.shokai !== 'all' || F.cat !== 'all' || F.sector !== 'all' || F.q ? ' cocok dengan filter' : ''}</p>
+      ${items.length ? `<div class="jc-grid">${items.map(card).join('')}</div>` : '<div class="empty">Tidak ada lowongan yang cocok dengan filter. Coba pilih "Semua".</div>'}`;
     return `${hero}${any ? stats : ''}${prem}
-      ${any ? `<div class="jc-filters card sec">${seg}${search}${chips}${help}</div>` : ''}
+      ${any ? `<div class="jc-filters card sec">${segCat}${seg}${search}${chips}${help}</div>` : ''}
       ${body}
       ${A().user ? alerts() : ''}
       ${steps()}${disclaimer()}
@@ -168,26 +183,32 @@ window.JOBS = (function () {
   }
 
   /* ---------- halaman detail (wajib masuk akun; dicek juga di app.js needLogin) ---------- */
-  function detail(code) {
+  function detail(kode) {
     ensure();
     if (!A().ready || (st.loading && !st.jobs.length)) return '<p class="loading">Memuat lowongan…</p>';
-    const j = st.jobs.find(x => x.job_code === code);
+    /* tautan lama tanpa penanda TSK (#job-JC-0001) tetap membuka lowongannya */
+    const j = st.jobs.find(x => x.job_code === kode) || st.jobs.find(x => x.job_code.startsWith(kode + '-'));
+    const lk = !j && st.teasers.find(x => x.job_code === kode);
+    if (lk) return `${UIx().head({ crumb: '<a href="#karier">Japan Career</a> / Lowongan', jp: lk.title_jp || '求人', title: lk.title })}
+      <div class="jc-chips" style="margin:12px 0">${chipStatus(lk)}${chipVisa(lk.visa)}${chipShokai(lk)}${chipEarly(lk)}<span class="chip">Kode ${esc(code(lk.job_code))}</span></div>
+      <div class="card sec"><h2 class="h20">${ic('lock', 18)} Detail khusus akun Premium</h2><p>Detail lowongan ini dan tombol Minat Lowongan terbuka untuk akun gratis mulai <b>${esc(fTime(lk.free_access_at))}</b>, ${esc(left(t(lk.free_access_at) - now()))} lagi.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn pri" href="#premium">Buka lebih awal dengan Premium</a><a class="btn" href="#karier">Kembali ke daftar lowongan</a></div></div>${UIx().foot()}`;
     if (!j) return `${UIx().head({ crumb: '<a href="#karier">Japan Career</a> / Lowongan', jp: '求人', title: 'Lowongan belum bisa dibuka' })}
-      <div class="card sec"><p>Lowongan <b>${esc(code)}</b> tidak ditemukan, sudah dihapus, atau masih dalam masa akses awal Premium (72 jam pertama setelah terbit).</p>
+      <div class="card sec"><p>Lowongan <b>${esc(code(kode))}</b> tidak ditemukan, sudah dihapus, atau masih dalam masa akses awal Premium (72 jam pertama setelah terbit).</p>
       <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn" href="#karier">Kembali ke daftar lowongan</a>${isPrem() ? '' : '<a class="btn pri" href="#premium">Buka lebih awal dengan Premium</a>'}</div></div>${UIx().foot()}`;
     const op = isOpen(j), wa = waUrl(j);
     const tbl = rows => `<table class="jc-tbl"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
     const cta = (where) => `<div class="card jc-cta${where === 'top' ? '' : ' sec'}">
       ${op ? (wa ? `<a class="btn pri jc-wa" href="${esc(wa)}" target="_blank" rel="noopener" data-lact="wa">${ic('chat', 18)}Minat Lowongan</a>` : '<button class="btn" disabled>Nomor WhatsApp admin belum diatur</button>')
         : `<button class="btn" disabled>${esc(statusLabel(j))}</button>`}
-      <p class="tiny mute">${op ? 'Membuka WhatsApp admin NichiYoubi dengan pesan berisi kode dan nama lowongan ini. Admin tidak meminta dokumen pada tahap awal.' : 'Lowongan ini tidak menerima minat baru.'}</p></div>`;
-    const shokaiFee = j.shokai_fee ? ml(j.shokai_fee) : j.shokai_type === 'free' ? 'Tidak ada biaya shokai menurut sumber lowongan.' : NA;
+      <p class="tiny mute">${op ? 'Membuka WhatsApp admin NichiYoubi dengan pesan berisi kode dan nama lowongan ini. Admin tidak meminta dokumen pada tahap awal.' : j.status === 'paused' ? 'Lowongan ini ditutup sementara, jadi belum menerima minat baru.' : 'Lowongan ini tidak menerima minat baru.'}</p></div>`;
+    const shokaiFee = j.shokai_fee ? ml(j.shokai_fee) : j.shokai_type === 'free' ? 'Kandidat domisili Jepang: tidak ada biaya shokai menurut sumber lowongan. ' + (jpOnly(j) ? 'Kandidat domisili Indonesia: tidak bisa melamar lowongan ini.' : 'Kandidat domisili Indonesia: nominal biaya shokai tidak dicantumkan.') : NA;
     return `${UIx().head({ crumb: '<a href="#karier">Japan Career</a> / Lowongan', jp: j.title_jp || '求人', romaji: j.title_jp ? '' : 'kyūjin', title: j.title })}
-    <div class="jc-chips" style="margin:12px 0">${chipStatus(j)}${chipShokai(j.shokai_type)}${chipVerif(j)}${chipEarly(j)}<span class="chip">Kode ${esc(j.job_code)}</span></div>
+    <div class="jc-chips" style="margin:12px 0">${chipStatus(j)}${chipVisa(j.visa)}${chipShokai(j)}${chipVerif(j)}${chipEarly(j)}<span class="chip">Kode ${esc(code(j.job_code))}</span></div>
     ${early(j) ? `<p class="note small">Lowongan ini masih masa akses awal Premium. Akun gratis bisa membukanya mulai ${esc(fTime(j.free_access_at))}.</p>` : ''}
     ${cta('top')}
     <section class="card sec"><h2 class="h20">1. Ringkasan</h2>${tbl([
-      ['Nama pekerjaan', esc(j.title)], ['Bidang Tokutei Ginou', esc(fieldName(j.sector)) + (fieldJp(j.sector) ? ` <span class="jp mute">${esc(fieldJp(j.sector))}</span>` : '')],
+      ['Nama pekerjaan', esc(j.title)], ['Nama perusahaan', NA] /* belum ada kolomnya: sumber yang ada tidak menyebut nama perusahaan */, [cats(j.visa).includes('tg') ? 'Bidang Tokutei Ginou' : 'Bidang pekerjaan', esc(fieldName(j.sector)) + (fieldJp(j.sector) ? ` <span class="jp mute">${esc(fieldJp(j.sector))}</span>` : '')],
       ['Jenis pekerjaan', val(j.position)], ['Jenis visa', esc(VISA[j.visa] || j.visa)], ['Lokasi', val(j.location)], ['Jumlah kebutuhan', j.vacancies ? esc(j.vacancies) + ' orang' : NA]])}
       ${j.job_description ? `<h3 class="jc-h3">Deskripsi pekerjaan</h3><p class="small">${ml(j.job_description)}</p>` : ''}</section>
     <section class="card sec"><h2 class="h20">2. Gaji & kondisi kerja</h2>${tbl([
@@ -198,7 +219,7 @@ window.JOBS = (function () {
       ['Domisili kandidat', j.candidate_domicile ? esc(DOM[j.candidate_domicile]) : NA], ['Syarat lain', val(j.other_requirements)], ['Metode seleksi', val(j.selection_method)]])}
       <p class="tiny mute">Persyaratan ditulis sesuai informasi sumber lowongan. Keputusan kelayakan dibuat oleh pihak perekrut.</p></section>
     <section class="card sec"><h2 class="h20">4. Shokai & biaya</h2>${tbl([
-      ['Jenis shokai', esc(SHOKAI[j.shokai_type])], ['Rincian biaya shokai', shokaiFee], ['Informasi biaya lainnya', val(j.other_costs)]])}
+      ['Status shokai', `<span class="jc-chips">${chipShokai(j)}</span>`], ['Syarat domisili lowongan ini', j.candidate_domicile ? esc(DOM[j.candidate_domicile]) : NA], ['Rincian biaya shokai', shokaiFee], ['Informasi biaya lainnya', val(j.other_costs)]])}
       <p class="tiny mute">Biaya shokai bukan seluruh biaya penempatan. Periksa semua biaya secara tertulis langsung ke pihak perekrut resmi, dan jangan transfer ke rekening pribadi.</p></section>
     <section class="card sec"><h2 class="h20">5. Verifikasi</h2>${tbl([
       ['Status verifikasi', j.source_verification_status === 'terverifikasi' ? 'Sudah diverifikasi admin NichiYoubi' : 'Belum diverifikasi'], ['Tanggal verifikasi', j.source_verified_at ? esc(fDate(j.source_verified_at)) : NA]])}
@@ -211,7 +232,7 @@ window.JOBS = (function () {
   }
 
   /* ---------- Kelola Lowongan (admin). Database tetap menolak jika bukan admin. ---------- */
-  const STATUS_OPT = [['draft', 'Draf (belum tampil)'], ['open', 'Dibuka'], ['closed', 'Ditutup']];
+  const STATUS_OPT = [['draft', 'Draf (belum tampil)'], ['open', 'Dibuka'], ['paused', 'Tutup sementara'], ['closed', 'Ditutup']];
   const toLocalInput = v => { if (!v) return ''; const d = new Date(v); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
   function admEnsure() {
     const k = userKey();
@@ -234,12 +255,12 @@ window.JOBS = (function () {
     const e = j || { status: 'draft', shokai_type: 'free', visa: 'SSW', source_verification_status: 'belum', benefits: [] };
     const locked = !!(e.published_at && t(e.published_at) <= now());
     return `<form class="card sec jc-form" data-lform="job" data-id="${esc(e.id || '')}">
-      <div class="row between"><h2 class="h20">${j ? 'Edit lowongan ' + esc(e.job_code) : 'Tambah lowongan'}</h2><button type="button" class="btn ghost sm" data-lact="admcancel">Tutup</button></div>
-      <p class="tiny mute">Isi hanya yang tertulis di sumber lowongan. Kolom kosong tampil "Belum tersedia". Jangan isi dengan perkiraan.</p>
+      <div class="row between"><h2 class="h20">${j ? 'Edit lowongan ' + esc(code(e.job_code)) : 'Tambah lowongan'}</h2><button type="button" class="btn ghost sm" data-lact="admcancel">Tutup</button></div>
+      <p class="tiny mute">Isi hanya yang tertulis di sumber lowongan. Kolom kosong tampil "Tidak dicantumkan". Jangan isi dengan perkiraan.</p>
       <fieldset><legend>Dasar</legend><div class="jc-fg">
-        ${inp('job_code', 'Kode job', e.job_code, { req: true, max: 20, pattern: '[A-Za-z0-9\\-]{3,20}', ph: 'JC-0002', hint: 'Huruf, angka, tanda minus. Otomatis jadi huruf besar.' })}
+        ${inp('job_code', 'Kode job', code(e.job_code), { req: true, max: 20, pattern: '[A-Za-z0-9\\-]{3,16}( ?\\([A-Za-z]{2,3}\\))?', ph: 'JC-0012 (RM)', hint: 'Huruf, angka, tanda minus, lalu penanda TSK dalam kurung, misalnya (RM).' })}
         ${inp('title', 'Nama pekerjaan', e.title, { req: true, max: 160 })}
-        ${sel('sector', 'Bidang Tokutei Ginou', e.sector, (D.fields.fields || []).map(f => [f.id, `${f.id_name} · ${f.jp}`]), { req: true, blank: '— Pilih bidang —' })}
+        ${sel('sector', 'Bidang pekerjaan', e.sector, (D.fields.fields || []).map(f => [f.id, `${f.id_name} · ${f.jp}`]).concat(Object.entries(EXTRA)), { req: true, blank: '— Pilih bidang —' })}
         ${sel('visa', 'Jenis visa', e.visa, Object.entries(VISA), { req: true })}
         ${inp('position', 'Jenis pekerjaan / posisi', e.position, { max: 200 })}
         ${inp('title_jp', 'Nama pekerjaan (Jepang)', e.title_jp, { max: 120 })}
@@ -247,20 +268,20 @@ window.JOBS = (function () {
         ${inp('vacancies', 'Jumlah kebutuhan (orang)', e.vacancies, { type: 'number' })}
         ${inp('job_description', 'Deskripsi pekerjaan', e.job_description, { area: true, wide: true, max: 3000, rows: 4 })}</div></fieldset>
       <fieldset><legend>Gaji & kondisi kerja</legend><div class="jc-fg">
-        ${inp('salary', 'Gaji', e.salary, { max: 300 })}${inp('work_hours', 'Jam kerja', e.work_hours, { max: 500 })}
+        ${inp('salary', 'Gaji', e.salary, { max: 300 })}${inp('work_hours', 'Jam kerja', e.work_hours, { area: true, max: 500 })}
         ${inp('salary_system', 'Sistem pembayaran, tunjangan, potongan', e.salary_system, { area: true, wide: true })}
         ${inp('holidays', 'Hari libur', e.holidays, { max: 500 })}${inp('overtime', 'Lembur', e.overtime, { max: 500 })}
         ${inp('accommodation', 'Tempat tinggal', e.accommodation, { max: 500, wide: true })}
         ${inp('benefits', 'Fasilitas (satu per baris)', (e.benefits || []).join('\n'), { area: true, wide: true, rows: 3 })}</div></fieldset>
       <fieldset><legend>Persyaratan</legend><div class="jc-fg">
-        ${inp('language_requirements', 'Bahasa', e.language_requirements, { max: 500 })}${inp('skill_requirements', 'Sertifikat SSW / keterampilan', e.skill_requirements, { max: 500 })}
+        ${inp('language_requirements', 'Bahasa', e.language_requirements, { max: 500 })}${inp('skill_requirements', 'Sertifikat SSW / keterampilan', e.skill_requirements, { area: true, max: 500 })}
         ${inp('experience_requirements', 'Pengalaman kerja', e.experience_requirements, { max: 500 })}
-        ${sel('candidate_domicile', 'Domisili kandidat', e.candidate_domicile, Object.entries(DOM), { blank: '— Belum tersedia —' })}
+        ${sel('candidate_domicile', 'Domisili kandidat', e.candidate_domicile, Object.entries(DOM), { blank: '— Tidak dicantumkan —' })}
         ${inp('selection_method', 'Metode seleksi', e.selection_method, { max: 300 })}
         ${inp('other_requirements', 'Syarat lain', e.other_requirements, { area: true, wide: true })}</div></fieldset>
       <fieldset><legend>Shokai & biaya</legend><div class="jc-fg">
-        ${sel('shokai_type', 'Jenis shokai', e.shokai_type, Object.entries(SHOKAI), { req: true })}
-        ${inp('shokai_fee', 'Rincian biaya shokai', e.shokai_fee, { area: true, hint: 'Wajib jelas untuk Non-Free Shokai.' })}
+        ${sel('shokai_type', 'Status shokai', e.shokai_type, Object.entries(SHOKAI), { req: true })}
+        ${inp('shokai_fee', 'Rincian biaya shokai', e.shokai_fee, { area: true, hint: 'Wajib diisi jika No Free Shokai untuk semua domisili.' })}
         ${inp('other_costs', 'Informasi biaya lainnya', e.other_costs, { area: true, wide: true })}</div></fieldset>
       <fieldset><legend>Perekrut (catatan internal)</legend><div class="jc-fg">
         ${sel('partner_id', 'Mitra perekrut', e.partner_id, ADM.partners.map(p => [p.id, `${p.name} · ${SRC[p.partner_type] || p.partner_type}`]), { blank: '— Tidak dipilih —', hint: 'Tidak tampil di website. Tambah mitra di bagian Mitra perekrut di bawah.' })}
@@ -269,7 +290,8 @@ window.JOBS = (function () {
         ${sel('status', 'Status', e.status, STATUS_OPT, { req: true, hint: 'Memilih Dibuka tanpa waktu terbit = terbit sekarang.' })}
         ${locked ? `<label class="jc-f"><span>Waktu terbit</span><input class="inp" value="${esc(fTime(e.published_at))}" disabled><small>Terkunci karena sudah terbit. Akun gratis terbuka ${esc(fTime(e.free_access_at))}.</small></label>`
           : inp('published_at', 'Jadwal terbit (opsional)', toLocalInput(e.published_at), { type: 'datetime-local', hint: 'Waktu HP kamu. Tidak bisa diisi waktu yang sudah lewat.' })}
-        ${inp('application_deadline', 'Batas pendaftaran', toLocalInput(e.application_deadline), { type: 'datetime-local', hint: 'Lewat batas = ditutup otomatis untuk semua.' })}</div></fieldset>
+        ${inp('application_deadline', 'Batas pendaftaran', toLocalInput(e.application_deadline), { type: 'datetime-local', hint: 'Lewat batas = ditutup otomatis untuk semua.' })}
+        ${sel('premium_first', 'Siapa yang bisa melihat dulu', e.premium_first === false ? 'false' : 'true', [['true', 'Premium dulu, akun gratis 72 jam kemudian'], ['false', 'Semua akun sejak terbit']], { req: true, wide: true, hint: 'Lowongan yang sudah terbuka untuk semua akun tidak bisa dikunci lagi.' })}</div></fieldset>
       <div class="row" style="gap:8px;margin-top:12px"><button class="btn pri" type="submit">Simpan lowongan</button><button type="button" class="btn ghost" data-lact="admcancel">Batal</button></div>
     </form>`;
   }
@@ -287,10 +309,10 @@ window.JOBS = (function () {
     if (!A().ready) return '<p class="loading">Memeriksa akun…</p>';
     if (!A().admin) return `${UIx().head({ jp: '求人管理', title: 'Kelola Lowongan' })}<div class="empty sec">Halaman ini khusus admin.</div>${UIx().foot()}`;
     admEnsure();
-    const rows = ADM.list.map(j => `<li class="jc-ar"><div><b>${esc(j.job_code)}</b> · ${esc(j.title)}<div class="jc-chips" style="margin-top:4px">${chipStatus(j)}${chipShokai(j.shokai_type)}${chipVerif(j)}</div>
-      <span class="tiny mute">${j.published_at ? 'Terbit ' + esc(fTime(j.published_at)) + ' · Free ' + esc(fTime(j.free_access_at)) : 'Belum terbit'}</span></div>
+    const rows = ADM.list.map(j => `<li class="jc-ar"><div><b>${esc(code(j.job_code))}</b> · ${esc(j.title)}<div class="jc-chips" style="margin-top:4px">${chipStatus(j)}${chipVisa(j.visa)}${chipShokai(j)}${chipVerif(j)}</div>
+      <span class="tiny mute">${j.published_at ? 'Terbit ' + esc(fTime(j.published_at)) + ' · Free ' + esc(fTime(j.free_access_at)) : 'Belum terbit · ' + (j.premium_first === false ? 'semua akun sejak terbit' : 'Premium 72 jam lebih awal')}</span></div>
       <div class="jc-aa">${j.status === 'draft' ? `<button type="button" class="btn pri sm" data-lact="admpub" data-id="${esc(j.id)}">Terbitkan sekarang</button>` : ''}
-      ${j.status === 'open' ? `<button type="button" class="btn sm" data-lact="admclose" data-id="${esc(j.id)}">Tutup</button>` : ''}${j.status === 'closed' ? `<button type="button" class="btn sm" data-lact="admopen" data-id="${esc(j.id)}">Buka lagi</button>` : ''}
+      ${j.status === 'open' ? `<button type="button" class="btn sm" data-lact="admclose" data-id="${esc(j.id)}">Tutup</button><button type="button" class="btn sm" data-lact="admpause" data-id="${esc(j.id)}">Tutup sementara</button>` : ''}${j.status === 'closed' || j.status === 'paused' ? `<button type="button" class="btn sm" data-lact="admopen" data-id="${esc(j.id)}">Buka lagi</button>` : ''}
       <button type="button" class="btn ghost sm" data-lact="admedit" data-id="${esc(j.id)}">Edit</button>${j.status !== 'draft' ? `<a class="btn ghost sm" href="#job-${encodeURIComponent(j.job_code)}">Lihat</a>` : ''}</div></li>`).join('');
     return `${UIx().head({ jp: '求人管理', kana: 'きゅうじん かんり', romaji: 'kyūjin kanri', title: 'Kelola Lowongan', sub: 'Tambah, edit, terbitkan, dan tutup lowongan Japan Career. Waktu terbit tidak bisa diubah setelah lowongan terbit, supaya hitungan 72 jam tetap adil.' })}
       <p id="jcMsg" class="authmsg ${ADM.msg ? (ADM.msg.err ? 'err' : 'ok') : ''}" role="status">${ADM.msg ? esc(ADM.msg.t) : ''}</p>
@@ -304,7 +326,7 @@ window.JOBS = (function () {
         ${partnerForm()}</section>
       <div class="note sec small">Grup WhatsApp kandidat, PIC perekrut, dan admin bukan pengganti proses penempatan resmi. Lihat docs/JAPAN-CAREER.md untuk alur admin.</div>${UIx().foot()}`;
   }
-  const ERR = [[/waktu_terbit_terkunci/, 'Waktu terbit tidak bisa diubah setelah lowongan terbit.'], [/waktu_terbit_tidak_boleh_mundur/, 'Waktu terbit tidak boleh di masa lalu.'], [/lowongan_terbit_tidak_bisa_jadi_draf/, 'Lowongan yang sudah terbit tidak bisa dijadikan draf. Pilih Ditutup.'], [/duplicate key|jobs_job_code_key/, 'Kode job sudah dipakai lowongan lain.'], [/jobs_terbit_perlu_waktu/, 'Lowongan yang dibuka perlu waktu terbit.'], [/row-level security|permission denied/, 'Ditolak database: hanya admin yang bisa mengubah lowongan.'], [/check constraint/, 'Ada isian yang formatnya tidak valid. Periksa kode job dan panjang teks.']];
+  const ERR = [[/waktu_terbit_terkunci/, 'Waktu terbit tidak bisa diubah setelah lowongan terbit.'], [/waktu_terbit_tidak_boleh_mundur/, 'Waktu terbit tidak boleh di masa lalu.'], [/akses_semua_akun_terkunci/, 'Lowongan ini sudah terbuka untuk semua akun, jadi tidak bisa dikunci lagi untuk Premium.'], [/lowongan_terbit_tidak_bisa_jadi_draf/, 'Lowongan yang sudah terbit tidak bisa dijadikan draf. Pilih Ditutup.'], [/duplicate key|jobs_job_code_key/, 'Kode job sudah dipakai lowongan lain.'], [/jobs_terbit_perlu_waktu/, 'Lowongan yang dibuka perlu waktu terbit.'], [/row-level security|permission denied/, 'Ditolak database: hanya admin yang bisa mengubah lowongan.'], [/check constraint/, 'Ada isian yang formatnya tidak valid. Periksa kode job dan panjang teks.']];
   const tr = e => { const m = (e && e.message) || String(e); const h = ERR.find(([r]) => r.test(m)); return h ? h[1] : m; };
   async function admRun(fn, ok) {
     try { const r = await fn(); if (r && r.error) throw r.error; ADM.msg = { t: ok }; st.key = null; await admLoad().catch(() => { ADM.key = null; }); }
@@ -320,7 +342,8 @@ window.JOBS = (function () {
     const o = {};
     ['job_code', 'title', 'title_jp', 'sector', 'position', 'job_description', 'location', 'visa', 'shokai_type', 'shokai_fee', 'other_costs', 'salary', 'salary_system', 'work_hours', 'holidays', 'overtime', 'accommodation',
       'language_requirements', 'skill_requirements', 'experience_requirements', 'other_requirements', 'candidate_domicile', 'selection_method', 'partner_id', 'status'].forEach(k => { if (f.has(k)) o[k] = clean(f.get(k)); });
-    o.job_code = (o.job_code || '').toUpperCase();
+    o.job_code = (o.job_code || '').toUpperCase().replace(/\s*\(([A-Z]{2,3})\)$/, '-$1');
+    if (f.has('premium_first')) o.premium_first = f.get('premium_first') !== 'false';
     o.vacancies = f.get('vacancies') ? Math.round(+f.get('vacancies')) : null;
     o.benefits = String(f.get('benefits') || '').split('\n').map(s => s.trim()).filter(Boolean).slice(0, 20);
     if (f.has('published_at')) o.published_at = f.get('published_at') ? new Date(f.get('published_at')).toISOString() : null;
@@ -333,6 +356,7 @@ window.JOBS = (function () {
     const a = b.dataset.lact; if (!a) return false;
     const sb = SB(), id = b.dataset.id;
     if (a === 'shokai') { F.shokai = b.dataset.v; UIx().rerender(); }
+    else if (a === 'cat') { F.cat = b.dataset.v; UIx().rerender(); }
     else if (a === 'sector') { F.sector = b.dataset.v; UIx().rerender(); }
     else if (a === 'copy') { const u = location.href; try { navigator.clipboard.writeText(u).then(() => toast('Tautan disalin'), () => toast(u)); } catch (_) { toast(u); } }
     else if (a === 'wa') return true; /* biarkan tautan wa.me terbuka */
@@ -346,8 +370,9 @@ window.JOBS = (function () {
     else if (a === 'admedit') { ADM.edit = id; ADM.msg = null; UIx().rerender(); (window.pageTo || scrollTo)(0, 0); }
     else if (a === 'admcancel') { ADM.edit = null; UIx().rerender(); }
     else if (a === 'admreload') { ADM.key = null; UIx().rerender(); }
-    else if (a === 'admpub') admRun(() => sb.from('jobs').update({ status: 'open' }).eq('id', id), 'Lowongan terbit sekarang. Akun gratis bisa membukanya 72 jam lagi.');
+    else if (a === 'admpub') admRun(() => sb.from('jobs').update({ status: 'open' }).eq('id', id), (ADM.list.find(x => x.id === id) || {}).premium_first === false ? 'Lowongan terbit sekarang untuk semua akun.' : 'Lowongan terbit sekarang. Akun gratis bisa membukanya 72 jam lagi.');
     else if (a === 'admclose') admRun(() => sb.from('jobs').update({ status: 'closed' }).eq('id', id), 'Lowongan ditutup.');
+    else if (a === 'admpause') admRun(() => sb.from('jobs').update({ status: 'paused' }).eq('id', id), 'Lowongan ditutup sementara.');
     else if (a === 'admopen') admRun(() => sb.from('jobs').update({ status: 'open' }).eq('id', id), 'Lowongan dibuka lagi.');
     else return false;
     return true;
@@ -369,7 +394,7 @@ window.JOBS = (function () {
     const f = new FormData(form), sb = SB();
     if (kind === 'job') {
       const o = jobPayload(f), id = form.dataset.id;
-      if (o.shokai_type === 'non_free' && !o.shokai_fee) { ADM.msg = { t: 'Lowongan Non-Free Shokai wajib mencantumkan rincian biaya shokai.', err: true }; flash(); toast(ADM.msg.t); return true; }
+      if (o.shokai_type === 'non_free' && !o.shokai_fee) { ADM.msg = { t: 'Lowongan No Free Shokai wajib mencantumkan rincian biaya shokai.', err: true }; flash(); toast(ADM.msg.t); return true; }
       admRun(async () => { const r = id ? await sb.from('jobs').update(o).eq('id', id) : await sb.from('jobs').insert(o); if (!r.error) ADM.edit = null; return r; }, id ? 'Lowongan tersimpan.' : 'Lowongan ditambahkan.');
     } else if (kind === 'wa') {
       const n = String(f.get('wa') || '').replace(/\D/g, '');
