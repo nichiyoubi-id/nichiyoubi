@@ -1,0 +1,10 @@
+export type Rect = { x: number; y: number; w: number; h: number; lines?: { x: number; y: number; w: number; h: number }[] };
+export type Shot = { src: string; top?: string; topH: number; w: number; h: number; bg: string; rects: Record<string, Rect> };
+export type Media = { src: string; jenis: 'video' | 'foto'; in?: number; focus?: number; focusY?: number; credit?: string; gelap?: number; zoom?: number };
+export type Layout = 'bagi' | 'wajah' | 'penuh';
+export type Move = { do: string; at: number; until?: number; rect?: Rect; scale?: number; after?: string; dur?: number; [k: string]: any };
+export type Scene = { id: string; start: number; end: number; tata: Layout; topik?: string; sumber?: string; zoom?: number; layar?: any; moves: Move[]; tempel: any[] };
+export type Caption = { s: number; e: number; t: string };
+export type Key = { t: number; x: number; y: number; fx: number; fy: number; cut?: 1 };
+export type Face = { w: number; h: number; cropW: number; fullW: number; ruang: number; dagu: number; latar: 'terang' | 'gelap'; keys: Key[] };
+export type Props = { fps: number; duration: number; video: string; scenes: Scene[]; captions: Caption[]; face: Face; shots: Record<string, Shot> };

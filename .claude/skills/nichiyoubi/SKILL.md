@@ -1,0 +1,62 @@
+---
+name: nichiyoubi
+description: Edit video bicara-ke-kamera menjadi video pendek vertikal 1080x1920 bergaya berita-edukasi untuk NichiYoubi - jeda dipotong otomatis, lalu tiga tata letak bergantian (layar bagi dengan bukti di atas dan wajah di bawah, wajah penuh dengan judul atau kartu di atas kepala, grafis penuh seperti HP, laptop, footage, chat, ajakan), subtitle pil gelap, stabilo kuning mengikuti ucapan, sumber tercantum, suara -14 LUFS. Gabungan skill nichiyoubi dokumenter dan nichiyoubi video editor. Pakai setiap kali pengguna memberi video mentah untuk diedit dan menyebut "nichiyoubi", "/nichiyoubi", "edit video NichiYoubi", "pakai skill nichiyoubi", "gaya referensi", "ini video bahan yang harus diedit", atau minta video soal belajar bahasa Jepang, Tokutei Ginou, Ikusei Shuro, IM Japan, atau kerja di Jepang, dan untuk merevisi hasilnya. Skill ini pilihan utama; skill nichiyoubi lama hanya dipakai bila pengguna menyebut namanya.
+---
+
+# NichiYoubi
+
+Masukan: satu video orang bicara ke kamera (boleh mentah, berjeda). Naskah, foto, footage, dan screenshot opsional.
+Hasil: `video-output/<nama>/output.mp4`, 1080x1920, 30 atau 60fps mengikuti rekaman.
+
+`SKILL` = folder berkas ini. `NY` = `node "SKILL/scripts/ny.mjs"`, dijalankan dari folder proyek pengguna. `NY` tanpa perintah menampilkan bantuan.
+
+Sebelum menulis adegan pertama, baca [references/gaya.md](references/gaya.md) (rasa dan irama) dan [references/adegan.md](references/adegan.md) (format). Contoh jadi: [contoh/scenes.contoh.json](contoh/scenes.contoh.json).
+
+## Kapan memakai skill lama
+
+- Wajah hanya di hook, sisanya voice-over dari berkas suara terpisah: skill dokumenter.
+- Layar terbagi dari awal sampai akhir tanpa pergantian tata letak: `nichiyoubi-video-editor`.
+
+## Alur
+
+**0. Pasang sekali:** `bash "SKILL/scripts/setup.sh"` (ke `~/.nichiyoubi`).
+
+**1. Siapkan:** `NY siapkan video.mp4 --nama judul-pendek`
+Memotong jeda, membuat transkrip per kata, melacak wajah, mengindeks situs, dan menulis draf `scenes.json`.
+- Take yang diulang atau salah ucap: `--buang 12.3-15.1,40-42` (detik di video asli), lalu jalankan lagi.
+- Pengguna sudah memotong sendiri: `--tanpa-potong`.
+
+**2. Baca transkrip.** Betulkan salah dengar di `transcript.json` kolom `w`; subtitle diambil dari sana. Tulis seperti yang diucapkan, jangan diperhalus.
+
+**3. Cocokkan fakta.** Cari setiap angka, tanggal, dan syarat dengan `NY cari <folder> "158"`. Penontonnya mengambil keputusan kerja dari video ini, jadi:
+- ucapan berbeda dari situs → laporkan ke pengguna; jangan mengubah ucapannya atau menampilkan angka yang salah dengan huruf besar;
+- materi yang disebut ternyata Premium → tampilkan labelnya dan sampaikan ke pengguna.
+
+**4. Tulis ulang `scenes.json`.** Draf mesin hanya titik awal. Untuk setiap kalimat tanyakan: penonton perlu melihat bukti, wajah, atau gambaran besar? Itu menentukan `bagi`, `wajah`, atau `penuh`. Tambatkan waktu ke kata (`"@angka,"`) supaya tetap tepat saat transkrip berubah.
+Butuh footage: [references/footage.md](references/footage.md).
+
+**5. Lihat:** `NY intip <folder>`, buka `intip.jpg`. Periksa: kata yang distabilo sama dengan yang diucapkan, judul tidak menutupi wajah, tidak ada teks terpotong, subtitle tidak menimpa tulisan penting. Detik tertentu: `--di 3,12.5`.
+
+**6. Render:** `NY render <folder>` (`--draf` untuk pratinjau). Harus tertulis "Lulus pemeriksaan", lalu buka `lembar.jpg`. Render sekitar 5 detik per detik video; jalankan di latar belakang bila videonya lebih dari satu menit.
+
+**7. Serahkan** MP4-nya, dengan: bagian yang ditafsirkan sendiri, perbedaan fakta, materi Premium yang tampil, dan isi `kredit.txt` untuk caption bila ada.
+
+**Revisi:** ubah `scenes.json` atau `transcript.json`, lalu ulangi langkah 5 dan 6. Hasil lama disimpan sebagai `output_v1.mp4`, dan seterusnya.
+
+## Permintaan yang sering muncul
+
+| Permintaan | Jawaban |
+|---|---|
+| "Wajahnya terlalu dekat / kejauhan" | `NY bingkai <folder> --kepala 0.36` (jauh) sampai `0.60` (dekat); bawaan 0.42 |
+| "Kasih musik" | `"musik": { "file": "lagu.mp3", "db": -18 }` di akar `scenes.json` (berkas di folder kerja; `-14` lebih keras, `-24` lebih pelan). Bawaannya tanpa musik karena referensinya begitu. Pakai musik yang haknya jelas |
+| "Efek suaranya hilangkan" | `"efek": false` |
+| "Jedanya masih lama / terlalu rapat" | `siapkan` lagi dengan `--jeda 0.35` atau `0.8` |
+
+## Batasan
+
+- **Situs:** dipakai kode repo NichiYoubi bila dijalankan di dalamnya; selain itu situs online (`--online`). Online tanpa login, modul terkunci.
+- **Premium:** `NY login` hanya di komputer pengguna sendiri, lalu `"login": true` pada `layar`. Jangan meminta kata sandi. Video ini publik: tampilkan judul atau satu contoh, bukan isi modul atau kunci jawaban, dan pastikan nama serta email akun tidak terlihat.
+- **Ilustrasi harus berlabel.** Chat dan polling buatan otomatis diberi tanda "Ilustrasi"; jangan dihapus, dan jangan membuat kutipan atau tangkapan layar palsu atas nama orang atau lembaga nyata.
+- Jangan commit `video-output/`; repo NichiYoubi dipublikasikan sebagai situs.
+- Host yang dibutuhkan: `huggingface.co`, `us.aws.cdn.hf.co` (model suara), `commons.wikimedia.org`, `upload.wikimedia.org` (footage), `nichiyoubi.my.id` (mode online). Bila model suara diblokir, waktu per kata hanya taksiran.
+- Remotion gratis untuk perorangan dan tim sampai 3 orang (remotion.dev/license).

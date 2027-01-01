@@ -1,0 +1,248 @@
+{
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "tata": "wajah",
+   "tempel": [
+    {
+     "jenis": "judul",
+     "baris": [
+      {
+       "t": "sudah hafal",
+       "at": 0.15
+      },
+      {
+       "t": "Hiragana Katakana",
+       "at": "@Hiragana"
+      },
+      {
+       "t": "selanjutnya?",
+       "at": "@selanjutnya,",
+       "aksen": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baca",
+   "start": "@kamu",
+   "tata": "bagi",
+   "topik": "Level 2 · Bahasa Jepang Dasar",
+   "layar": {
+    "type": "dokumen",
+    "route": "level-lv2"
+   },
+   "gerak": [
+    {
+     "at": "@melatih",
+     "do": "stabilo",
+     "to": "teks:Membaca hiragana dan katakana"
+    },
+    {
+     "at": "@baca bahasa",
+     "do": "stabilo",
+     "to": "teks:mengucapkan dengan benar"
+    }
+   ]
+  },
+  {
+   "id": "urut",
+   "start": "@pengucapan",
+   "tata": "penuh",
+   "topik": "Level 2 · Bahasa Jepang Dasar",
+   "layar": {
+    "type": "site",
+    "route": "level-lv2"
+   },
+   "gerak": [
+    {
+     "at": "@pengucapan-0.3",
+     "do": "stabilo",
+     "to": "teks:Pengucapan"
+    },
+    {
+     "at": "@angka,-0.4",
+     "do": "stabilo",
+     "to": "teks:Angka",
+     "dur": 0.35
+    },
+    {
+     "at": "@waktu,-0.4",
+     "do": "stabilo",
+     "to": "teks:Waktu dan Tanggal",
+     "dur": 0.35
+    },
+    {
+     "at": "@perkenalan-0.3",
+     "do": "stabilo",
+     "to": "teks:Salam dan Perkenalan"
+    }
+   ]
+  },
+  {
+   "id": "bingung",
+   "start": "@Kalau kamu masih",
+   "tata": "wajah",
+   "tempel": [
+    {
+     "jenis": "judul",
+     "baris": [
+      {
+       "t": "kalau kamu",
+       "at": "@Kalau"
+      },
+      {
+       "t": "masih bingung",
+       "at": "@masih",
+       "aksen": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "start": "@cek aja",
+   "tata": "penuh",
+   "layar": {
+    "type": "laptop",
+    "route": "home",
+    "judul": "nichiyoubi.my.id"
+   },
+   "gerak": [
+    {
+     "at": "@website",
+     "do": "zoom",
+     "to": "teks:Ketuk salah satu untuk langsung mulai",
+     "scale": 1.3
+    }
+   ]
+  },
+  {
+   "id": "roadmap",
+   "start": "@disana itu",
+   "tata": "bagi",
+   "topik": "Urutan belajar",
+   "layar": {
+    "type": "site",
+    "route": "roadmap"
+   },
+   "gerak": [
+    {
+     "at": "@udah",
+     "do": "stabilo",
+     "to": "teks:Roadmap 8 Level"
+    },
+    {
+     "at": "@urutannya,",
+     "do": "scroll",
+     "to": "teks:Bahasa Jepang Dasar"
+    }
+   ]
+  },
+  {
+   "id": "bab1",
+   "start": "@atau mau",
+   "tata": "bagi",
+   "topik": "Level 3 · JLPT N5",
+   "layar": {
+    "type": "site",
+    "route": "level-lv3"
+   },
+   "gerak": [
+    {
+     "at": "@atau",
+     "do": "scroll",
+     "to": "teks:Bab 1–5: Hari Pertama di Tempat Kerja"
+    },
+    {
+     "at": "@bab",
+     "do": "stabilo",
+     "to": "teks:Bab 1–5: Hari Pertama di Tempat Kerja"
+    }
+   ]
+  },
+  {
+   "id": "bisa",
+   "start": "@itu bisa",
+   "tata": "wajah",
+   "tempel": [
+    {
+     "jenis": "kartu",
+     "at": "@bisa",
+     "tag": "nichiyoubi.my.id",
+     "angka": "Bab 1",
+     "ket": "Level 3 · JLPT N5 (Premium)"
+    }
+   ]
+  },
+  {
+   "id": "jalur",
+   "start": "@Kalau kamu mau",
+   "tata": "bagi",
+   "topik": "Jalur Tokutei Ginou (SSW)",
+   "layar": {
+    "type": "site",
+    "route": "ssw"
+   },
+   "gerak": [
+    {
+     "at": "@mau",
+     "do": "stabilo",
+     "to": "teks:Bisa ditempuh langsung dari Indonesia"
+    },
+    {
+     "at": "@tersedia",
+     "do": "scroll",
+     "to": "teks:Timeline: Indonesia → Jepang"
+    },
+    {
+     "at": "@tahap-tahapannya",
+     "do": "stabilo",
+     "to": "teks:Timeline: Indonesia → Jepang"
+    }
+   ]
+  },
+  {
+   "id": "tahu",
+   "start": "@kamu bisa tahu,",
+   "tata": "wajah",
+   "tempel": [
+    {
+     "jenis": "judul",
+     "baris": [
+      {
+       "t": "kamu bisa tahu",
+       "at": "@kamu"
+      },
+      {
+       "t": "coba aja cek",
+       "at": "@coba",
+       "aksen": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "komen",
+   "start": "@Kalau ada",
+   "tata": "bagi",
+   "layar": {
+    "type": "ui",
+    "component": "Ajakan",
+    "props": {
+     "title": "Ada pertanyaan?",
+     "sub": "nichiyoubi.my.id",
+     "komentar": {
+      "text": "Kak, mulai dari mana?",
+      "at": "@pertanyaan,"
+     },
+     "maskot": "chibi-guru"
+    }
+   }
+  }
+ ]
+}
