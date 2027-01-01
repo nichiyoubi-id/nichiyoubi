@@ -61,7 +61,9 @@ export async function build(dir, { fps, capture = true } = {}) {
         const j = jobs[s.shot] ||= { key: s.shot, route: s.route, live: !!s.login, laptop: lap, actions: s.actions, targets: new Set(), real: [] };
         o.moves.forEach(m => { if (m.to) j.targets.add(m.to); if (m.do === 'klik' && m.nyata) { if (s.login) err.push(`${W}: klik nyata tidak boleh di akun login (mengubah progres pengguna)`); else j.real.push(m.to); } });
       } else if (s.type === 'image' || (/dokumen|laptop/.test(s.type) && s.src)) {
-        const n = copy(s.src); if (n) { const p = probe(path.join(pub, n)).v, w = s.type === 'laptop' ? 1024 : 390, k = w / p.width; s.shot = n; media[n] = { src: n, topH: 0, w, h: p.height * k, bg: s.type === 'dokumen' ? '#FFFFFF' : '#101E32', rects: {}, k }; }
+        const n = copy(s.src); if (n) { const p = probe(path.join(pub, n)).v, w = s.type === 'laptop' ? 1024 : 390, k = w / p.width; s.shot = n; media[n] = { src: n, topH: 0, w, h: p.height * k, bg: s.latar || (s.type === 'dokumen' ? '#FFFFFF' : '#101E32'), rects: {}, k };
+          // kepala: tinggi bilah atas situs di screenshot (piksel), dibuat menempel saat digulir
+          if (s.kepala) { const a = n.replace(/\.\w+$/, '') + `-kepala${s.kepala}.png`; execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(pub, n), '-vf', `crop=iw:${s.kepala}:0:0`, '-frames:v', '1', path.join(pub, a)]); Object.assign(media[n], { top: a, topH: s.kepala * k }); } }
         if (s.type === 'dokumen' && !o.sumber) err.push(`${W}: dokumen dari gambar butuh "sumber"`);
       } else if (s.type === 'dokumen') { if (!s.teks) err.push(`${W}: dokumen butuh route, src, atau teks`); else if (!o.sumber) err.push(`${W}: dokumen dari teks butuh "sumber"`); }
       else if (s.type === 'laptop') err.push(`${W}: laptop butuh route atau src`);

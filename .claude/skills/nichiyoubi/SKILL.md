@@ -68,7 +68,7 @@ Kalau hanya ada versi kecil: `NY jernih <folder> --contoh 5` untuk mencoba 2 det
 ## Batasan
 
 - **Situs:** dipakai kode repo NichiYoubi bila dijalankan di dalamnya; selain itu situs online (`--online`). Online tanpa login, modul terkunci.
-- **Premium:** `NY login` hanya di komputer pengguna sendiri, lalu `"login": true` pada `layar`. Jangan meminta kata sandi. Video ini publik: tampilkan judul atau satu contoh, bukan isi modul atau kunci jawaban, dan pastikan nama serta email akun tidak terlihat.
+- **Premium:** begitu ucapan menyebut materi Premium, minta 2-4 screenshot dari HP pengguna sebelum render; cuplikan isi jauh lebih meyakinkan daripada halaman bergembok. Potong bilah status, sambung screenshot yang bertumpuk menjadi satu gambar panjang, lalu pakai `layar` `image` dengan `kepala` supaya bisa digulir dan distabilo (`box`). Soal latihan cocok jadi `kartu` yang pilihannya terpotong sebelum jawaban benar. Di komputer pengguna sendiri ada `NY login`, lalu `"login": true` pada `layar`. Jangan meminta kata sandi. Video ini publik: tampilkan judul atau satu contoh, bukan isi modul atau kunci jawaban, dan pastikan nama serta email akun tidak terlihat.
 - **Ilustrasi harus berlabel.** Chat dan polling buatan otomatis diberi tanda "Ilustrasi"; jangan dihapus, dan jangan membuat kutipan atau tangkapan layar palsu atas nama orang atau lembaga nyata.
 - Jangan commit `video-output/`; repo NichiYoubi dipublikasikan sebagai situs.
 - Host yang dibutuhkan: `huggingface.co`, `us.aws.cdn.hf.co` (model suara), `commons.wikimedia.org`, `upload.wikimedia.org` (footage), `nichiyoubi.my.id` (mode online). Bila model suara diblokir, waktu per kata hanya taksiran.

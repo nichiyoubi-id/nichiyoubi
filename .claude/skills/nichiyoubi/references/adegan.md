@@ -33,7 +33,7 @@ Kolom akar opsional: `efek: false`, `musik: {file, db}`, `captionMax` (bawaan 24
 | `chat` | `nama`, `items: [{dari: "saya"/"dia", t, at, bahaya}]` | percakapan, otomatis berlabel Ilustrasi |
 | `korsel` | `kartu: [{judul, klip/src, at}]`, `akun` | kartu yang bergeser |
 | `ajakan` | `judul`, `sub`, `qr`, `tombol` | penutup dengan kode QR |
-| `image`, `video` | `src` | screenshot atau rekaman layar di HP |
+| `image`, `video` | `src`; gambar juga `kepala` (tinggi bilah atas situs dalam piksel, tetap menempel saat digulir) dan `latar` (warna bawah halaman) | screenshot atau rekaman layar di HP |
 | `ui` | `component`, `props` | komponen tiruan di HP |
 
 Teks di dalam lipatan halaman harus dibuka dulu: `"actions": [{ "click": "teks:Judul lipatan" }]`.
